@@ -1,0 +1,273 @@
+{
+  "schema_version": "dynamic_ppt_eval_strategy_registry_v1",
+  "registry_version": "v1.0",
+  "updated_at": "2026-07-16",
+  "principle": "Every checklist item is evaluated by a named strategy that specifies target localization, Playwright evidence collection, deterministic signals, and model-judge inputs. The query/checklist gives coarse intent; the generated HTML/DOM/visual affordances refine the concrete target.",
+  "qa_viewport": {
+    "deck_capture": "1280x720",
+    "frontend_review": "1600x900"
+  },
+  "evidence_policy": {
+    "screenshots": "Use screenshots for layout review and before/after states, not as the only dynamic proof.",
+    "motion": "Use frame timelines or short video/contact sheets for entry, sustained motion, process motion, and interactions.",
+    "video_priority": "If the runtime can encode video reliably, store a short MP4/WebM per dynamic episode; otherwise store dense frame sequences plus pixel/DOM timelines.",
+    "baseline": "For interaction and sustained animation, collect a no-input or ambient baseline before attributing changes to the action."
+  },
+  "target_localization_pipeline": [
+    "Parse checklist source_span, page, location, target_objects, trigger, and expected_observation.",
+    "Navigate to the target page and wait for the relevant entry/settle window.",
+    "Build a DOM and affordance inventory: visible text, buttons, links, role=button, onclick/data-action/data-target, input[type=range], SVG/canvas/visual regions, event listeners, bbox, cursor pointer, and nav-like controls.",
+    "Rank candidates by trigger compatibility, target-object text hits, rough location match, event/listener support, visibility/hit-test success, and nav-like exclusion.",
+    "Run the strategy action on the best candidates, record before/mid/after state, and keep target_resolution_trace with candidate_count, ranked_candidates, chosen_targets, confidence, and fallback reason.",
+    "Judge target validity by behavior, not by label alone: a button named Next may be valid inside a process page, while a button named Next Page is deck chrome only if it changes slide navigation.",
+    "When the query does not state an exact interaction count, do not invent one as a pass/fail condition. Use strategy-level minimum sufficient evidence such as distinct states, terminal/no-change detection, and semantic coverage.",
+    "Only evaluate optional controls when the checklist/query declares them. Replay/reset is tested only when a source span such as '能重来' or 'replay/reset' produced a supporting_control item.",
+    "If no reliable target is found, mark probe_failed or missing according to the strategy; do not let a model judge upgrade it to observed without hard evidence. A multimodal/VLM bbox proposal is allowed only as a last-resort target candidate and must still be validated by Playwright action evidence."
+  ],
+  "strategies": {
+    "delivery.single_html_offline_pages": {
+      "label": "Delivery / single offline deck",
+      "applies_to": ["delivery"],
+      "target_localization": ["file_audit", "html_asset_scan", "network_audit", "navigation_trace"],
+      "playwright_actions": ["open deck file", "attempt page navigation through all expected pages"],
+      "evidence_bundle": ["deck_info.json", "probes/navigation.json", "probes/console_errors.json", "screenshots/page_*_entry_4_4p0s.png"],
+      "deterministic_checks": ["deck exists", "external src/href/@import absent", "expected page count reachable", "Chinese text visible for zh cases"],
+      "judge_input": ["final page screenshots only for language/visual sanity"],
+      "status_mapping": "critical delivery failures can cap final score; external refs are warnings or partial according to contract severity",
+      "implementation_status": "admitted"
+    },
+    "content.static_semantic_presence": {
+      "label": "Page content / semantic presence",
+      "applies_to": ["content"],
+      "target_localization": ["page number", "visible DOM text", "final settled screenshot", "canvas-heavy visual fallback"],
+      "playwright_actions": ["navigate to page", "capture settled final frame", "extract visible text"],
+      "evidence_bundle": ["screenshots/page_{n}_entry_4_4p0s.png", "probes/entry_reveal_trace.json#page_{n}"],
+      "deterministic_checks": ["required terms present", "placeholder/TODO absent", "page reachable"],
+      "judge_input": ["final screenshot", "required concepts and source_span"],
+      "status_mapping": "observed only when required concepts are present on the correct page and understandable",
+      "implementation_status": "admitted"
+    },
+    "animation.entry_reveal_timeline": {
+      "label": "Entry / reveal timeline",
+      "applies_to": ["entry_animation", "page_enter_or_summary_step"],
+      "target_localization": ["page number", "target_objects", "source_span"],
+      "playwright_actions": ["navigate/re-enter page", "capture one shared 4-second entry episode", "sample DOM/WAAPI state on a millisecond timeline", "record a 6 fps H.264 screencast", "capture before/mid/after/settled keyframes at 0, 2, 3, and 4 seconds"],
+      "evidence_bundle": ["screenshots/page_{n}_entry_6fps.mp4", "screenshots/page_{n}_entry_keyframe_*.jpg", "screenshots/page_{n}_entry_terminal_4p0s.png", "probes/entry_reveal_trace.json#page_{n}"],
+      "deterministic_checks": ["pixel/DOM changes above baseline", "terminal target text visible"],
+      "judge_input": ["one complete 6 fps temporal video when the subclaim needs timing", "before/mid/after/settled timestamped stills", "target-level DOM/WAAPI timing", "terminal state", "expected reveal order"],
+      "status_mapping": "light hooks can be partial if terminal content is visible but staged motion is weak",
+      "implementation_status": "admitted"
+    },
+    "animation.continuous_ambient_or_semantic": {
+      "label": "Background ambient motion",
+      "applies_to": ["background_motion"],
+      "target_localization": ["declared background region", "background/content separation"],
+      "playwright_actions": ["wait for entry to settle", "sample 6-8 frames over 5-8 seconds"],
+      "evidence_bundle": ["screenshots/page_{n}_continuous_*.png", "probes/continuous_trace.json#page_{n}", "static_readability_check"],
+      "deterministic_checks": ["mean/max pixel delta above ambient threshold", "main text remains readable"],
+      "judge_input": ["sample timeline", "non-interference target"],
+      "status_mapping": "this strategy is only for query-declared background ambient motion; foreground semantic motion uses animation.sustained_semantic_roi",
+      "implementation_status": "admitted"
+    },
+    "animation.sustained_semantic_roi": {
+      "label": "Sustained semantic foreground motion",
+      "applies_to": ["sustained_semantic"],
+      "target_localization": ["query-declared foreground object ROI", "stable reference ROI", "semantic direction or phase"],
+      "playwright_actions": ["wait for entry to settle", "sample target and reference ROIs over 6-8 seconds", "cover multiple valid intervals or two cycles"],
+      "evidence_bundle": ["target ROI frame timeline", "object motion trace", "stable reference trace"],
+      "deterministic_checks": ["declared target changes across multiple intervals", "reference remains stable", "change is not only whole-page or background drift"],
+      "judge_input": ["target timeline", "declared semantic variable/direction/phase", "settled context"],
+      "status_mapping": "planned; unavailable until target-ROI executor and synthetic admission pass",
+      "implementation_status": "admitted"
+    },
+    "animation.named_state_transition": {
+      "label": "Named state transition",
+      "applies_to": ["state_transition"],
+      "target_localization": ["declared from/to states", "trigger target when applicable", "response object identity"],
+      "playwright_actions": ["capture no-input baseline", "apply the declared trigger", "sample 0, 0.1, 0.25, 0.5, 1.0, and 1.5 seconds through settle"],
+      "evidence_bundle": ["before/intermediate/settled frames", "DOM state signatures", "runtime and navigation trace"],
+      "deterministic_checks": ["trigger is valid and stays in page", "from/to states are distinct", "declared terminal state is reached"],
+      "judge_input": ["transition frames", "declared states and order", "object identity evidence"],
+      "status_mapping": "planned outside the admitted manual-step process profile",
+      "implementation_status": "admitted"
+    },
+    "animation.data_morph_checkpoints": {
+      "label": "Data morph across declared checkpoints",
+      "applies_to": ["data_morph"],
+      "target_localization": ["data view", "series/entity identity", "axes and legend", "declared checkpoints"],
+      "playwright_actions": ["reach each declared checkpoint", "capture dense transition frames before and after each checkpoint", "extract chart geometry and visible labels where possible"],
+      "evidence_bundle": ["checkpoint frames", "geometry trace", "axis/legend snapshots", "linked control trace"],
+      "deterministic_checks": ["all checkpoints reached", "intermediate geometry changes", "series/entity identity remains traceable", "axes/legend do not silently change"],
+      "judge_input": ["checkpoint contact sheet", "declared data states", "identity and invariant evidence"],
+      "status_mapping": "planned; endpoint-only slider evidence is insufficient",
+      "implementation_status": "admitted"
+    },
+    "animation.process_path_progression": {
+      "label": "Progressive process or route path",
+      "applies_to": ["process_path"],
+      "target_localization": ["ordered nodes and segments", "start/end", "current marker", "manual or automatic trigger"],
+      "playwright_actions": ["capture initial path", "advance or observe every distinct state", "capture transition and settled state until terminal"],
+      "evidence_bundle": ["path state frames", "node/edge visibility trace", "accepted action or timed-state trace"],
+      "deterministic_checks": ["path coverage grows in declared order", "current marker matches state", "terminal path is complete"],
+      "judge_input": ["ordered path frames", "declared nodes/segments", "state semantics"],
+      "status_mapping": "candidate implementation passes synthetic conformance; final dual-real-output validation is pending after stage-correlated response tracking",
+      "implementation_status": "conformance_validated_pending_real_trials"
+    },
+    "animation.local_emphasis_roi": {
+      "label": "Local semantic emphasis",
+      "applies_to": ["local_emphasis"],
+      "target_localization": ["declared cue target ROI", "surrounding context ROI", "linked trigger when applicable"],
+      "playwright_actions": ["capture ambient baseline", "sample 0, 0.1, 0.25, 0.5, 1.0, and 1.5 seconds around the cue", "observe return only when declared"],
+      "evidence_bundle": ["target and context ROI frames", "local/global pixel delta", "DOM style/animation state"],
+      "deterministic_checks": ["target change exceeds ambient baseline", "surrounding content remains stable", "declared target receives the emphasis"],
+      "judge_input": ["local contact sheet", "declared cue and purpose", "context stability evidence"],
+      "status_mapping": "planned and normally light/minor",
+      "implementation_status": "admitted"
+    },
+    "process.manual_step_sequence": {
+      "label": "Manual step process sequence",
+      "applies_to": ["process_motion", "manual_step_control"],
+      "target_localization": ["step/next/continue controls", "clickable step nodes/cards", "current-state labels", "role/state explanation"],
+      "playwright_actions": ["capture initial state", "adaptively click ranked manual-step candidates until terminal/no-change/max exploration cap", "capture multiple distinct states", "try replay/reset only if declared"],
+      "evidence_bundle": ["screenshots/page_{n}_process_*.png", "probes/process_trace.json#page_{n}", "target_resolution_trace"],
+      "deterministic_checks": ["manual control found", "accepted in-page state changes after multiple clicks", "unique text/state snapshots >= checklist minimum, typically >= 3 when the query says step-by-step but not an exact count", "nav-only changes excluded", "replay/reset validated only when declared"],
+      "judge_input": ["step screenshots", "clicked target labels/bbox", "visible state/role/encryption labels"],
+      "status_mapping": "observed does not require a fixed number of clicks unless the query says so; it requires enough validated distinct states to satisfy expected_observation. Auto-only process can be at most partial when the checklist explicitly requires teacher-controlled manual stepping",
+      "implementation_status": "admitted"
+    },
+    "process.auto_staged_sequence": {
+      "label": "Auto-staged process sequence",
+      "applies_to": ["auto_staged", "timed_sequence"],
+      "target_localization": ["page number", "process region", "target_objects"],
+      "playwright_actions": ["enter page", "sample dense timeline until terminal state", "record state labels over time"],
+      "evidence_bundle": ["frame timeline/video", "probes/process_trace.json#page_{n}"],
+      "deterministic_checks": ["multiple states appear over time", "terminal state reachable", "state order is stable on replay"],
+      "judge_input": ["timeline/contact sheet", "expected process order"],
+      "status_mapping": "candidate implementation is valid only when auto-staged trigger is declared or manual control is not required; final dual-real-output validation is pending",
+      "implementation_status": "admitted"
+    },
+    "interaction.click_semantic_target": {
+      "label": "Click semantic target",
+      "applies_to": ["interaction", "click", "click_or_point"],
+      "target_localization": ["target_objects", "visible text/role/button/onclick", "rough location", "nav-like exclusion"],
+      "playwright_actions": ["capture no-input baseline", "click 2-4 ranked candidates", "capture before/mid/after screenshots and DOM states"],
+      "evidence_bundle": ["screenshots/ep*_click_before.png", "screenshots/ep*_click_after.png", "probes/interaction_trace.json#page_{n}", "target_resolution_trace"],
+      "deterministic_checks": ["target found", "in-page response not navigation", "text/visual/local pixel change above baseline"],
+      "judge_input": ["target label/bbox", "before/after frames", "expected semantic feedback"],
+      "status_mapping": "observed requires target, trigger, and semantic feedback; decorative color-only change is partial unless the query only asked for highlight",
+      "implementation_status": "admitted"
+    },
+    "interaction.hover_tooltip_or_highlight": {
+      "label": "Hover or pointer feedback",
+      "applies_to": ["hover", "mousemove"],
+      "target_localization": ["hoverable visual/text region", "mousemove listeners", "cursor pointer", "rough location"],
+      "playwright_actions": ["capture no-input baseline", "hover every query-declared target", "capture explanation and linked visual state for each target", "move pointer away only when sampling_plan includes mouseleave"],
+      "evidence_bundle": ["screenshots/ep*_hover_before.png", "screenshots/ep*_hover_mid.png", "screenshots/ep*_hover_after.png", "probes/interaction_trace.json"],
+      "deterministic_checks": ["all declared targets found", "hover accepted for each target", "explanation state changes", "linked visual state changes", "text and visual state identify the same target", "mouseleave checked only when query-declared"],
+      "judge_input": ["before/mid/after frames", "target text/bbox", "expected feedback"],
+      "status_mapping": "observed requires declared targets, accepted hover, semantic explanation update, linked visual update, and synchronization; mouseleave is NA unless the query declares it",
+      "implementation_status": "admitted"
+    },
+    "interaction.hover_motion_timeline": {
+      "label": "Hover-triggered local motion",
+      "applies_to": ["hover", "local_motion", "state_transition"],
+      "target_localization": ["query-declared hover target", "pointerenter/mouseenter listeners", "target and response ROIs", "nav-like exclusion"],
+      "playwright_actions": ["capture no-input baseline", "hover each declared target", "sample before, enter, mid-transition, settled, and leave frames", "repeat one target to verify response stability"],
+      "evidence_bundle": ["target-local hover timeline", "ambient baseline", "DOM style/animation state", "runtime and navigation trace"],
+      "deterministic_checks": ["all declared targets found", "hover accepted", "target-local change exceeds ambient baseline", "response remains in-page", "mouseleave checked only when declared"],
+      "judge_input": ["target-local temporal frames", "declared motion or transition semantics", "before and settled states"],
+      "status_mapping": "planned; semantic hover feedback and hover-triggered motion are separate contracts even when one episode supplies both evidence bundles",
+      "implementation_status": "admitted"
+    },
+    "interaction.pointer_position_field": {
+      "label": "Pointer-position scene response",
+      "applies_to": ["mousemove", "pointer_position_field"],
+      "target_localization": ["declared scene region", "pointermove/mousemove listener", "canvas/SVG/visual surface"],
+      "playwright_actions": ["capture a no-input baseline", "sample a bounded coordinate grid", "repeat one coordinate", "capture before/mid/after for each accepted position"],
+      "evidence_bundle": ["coordinate-indexed frames", "pointer path and event-delivery trace", "ambient baseline", "runtime/navigation trace"],
+      "deterministic_checks": ["interaction surface located", "multiple positions sampled", "trusted pointer events delivered", "response exceeds ambient baseline", "repeated position is stable"],
+      "judge_input": ["coordinate-indexed frames", "declared position-dependent semantics", "DOM/runtime trace"],
+      "status_mapping": "admitted after positive/negative conformance and SVG/Canvas real-output trials; Playwright must deliver trusted pointer events at a bounded coordinate grid, observe at least two response positions above ambient baseline, preserve page identity, and record a repeated coordinate for critic review",
+      "implementation_status": "admitted"
+    },
+    "interaction.state_switch_control": {
+      "label": "Toggle / tab / filter state switch",
+      "applies_to": ["toggle", "tab", "filter", "state_switch"],
+      "target_localization": ["declared controls", "role=tab/switch/button", "active/selected state", "linked content region"],
+      "playwright_actions": ["capture baseline", "activate every declared state", "capture active state and linked content", "repeat one state transition"],
+      "evidence_bundle": ["state-indexed frames", "ARIA/class/DOM state", "event-delivery trace", "runtime/navigation trace"],
+      "deterministic_checks": ["declared controls located", "state switch accepted", "active state changes", "linked content changes", "repeat operation remains stable"],
+      "judge_input": ["state-indexed frames", "selected labels", "declared linked-content semantics"],
+      "status_mapping": "positive and negative browser conformance pass; remain unavailable to production compilation until real generated-deck trials verify state identity, linked content, and cycle stability",
+      "implementation_status": "admitted"
+    },
+    "interaction.text_input_control": {
+      "label": "Text or numeric input with result feedback",
+      "applies_to": ["text_input", "numeric_input", "search", "form"],
+      "target_localization": ["declared input", "label/name/placeholder", "submit control", "result region"],
+      "playwright_actions": ["capture baseline", "fill declared sample", "submit using declared control or Enter", "capture result", "repeat with one contrast sample when declared"],
+      "evidence_bundle": ["input/action trace", "before/after frames", "DOM value and result state", "runtime/navigation trace"],
+      "deterministic_checks": ["input located", "declared value accepted", "submission stays in page", "result state changes", "no fatal runtime error"],
+      "judge_input": ["input value", "result frames", "declared input-result semantics"],
+      "status_mapping": "fill/submit executor and positive/negative browser conformance pass; the input control itself is masked from response pixels, and production admission waits for real generated-deck trials",
+      "implementation_status": "admitted"
+    },
+    "interaction.drag_surface_or_object": {
+      "label": "Drag object or surface",
+      "applies_to": ["drag", "pan", "scrub"],
+      "target_localization": ["canvas/SVG/track/object with pointerdown/mousedown support", "rough location"],
+      "playwright_actions": ["capture baseline", "pointer down/move/up on target", "capture before/mid/after", "repeat with alternate vector if needed"],
+      "evidence_bundle": ["screenshots/ep*_drag_*.png", "probes/interaction_trace.json"],
+      "deterministic_checks": ["local or global in-page transform above baseline", "state not just deck navigation", "no new fatal errors"],
+      "judge_input": ["drag path", "before/after frames", "expected object/surface response"],
+      "status_mapping": "observed requires response tied to dragged object/surface; generic accidental movement is partial or ambiguous",
+      "implementation_status": "admitted"
+    },
+    "interaction.slider_range_control": {
+      "label": "Slider / range control",
+      "applies_to": ["slider", "range"],
+      "target_localization": ["input[type=range]", "role=slider", "track/handle visual hints", "aria-valuenow"],
+      "playwright_actions": ["locate the declared slider/scrubber", "set or drag through every query-declared checkpoint in sampling_plan order", "dispatch input/change", "capture control value and linked DOM/visual state at each checkpoint"],
+      "evidence_bundle": ["screenshots/ep*_slider_*.png", "probes/interaction_trace.json"],
+      "deterministic_checks": ["declared slider target found", "control value changes", "all declared checkpoints reached", "linked visual/text changes at checkpoints", "control value, label, and linked state remain semantically consistent", "response exceeds no-input baseline"],
+      "judge_input": ["value change evidence", "before/after linked display", "expected variable/visual update"],
+      "status_mapping": "observed requires target presence, real control movement, all query-declared checkpoints, linked state updates, and semantic consistency",
+      "implementation_status": "admitted"
+    },
+    "interaction.replay_reset_control": {
+      "label": "Replay / reset support",
+      "applies_to": ["supporting_control", "replay", "reset"],
+      "target_localization": ["replay/reset labels", "step controls", "page re-entry fallback"],
+      "playwright_actions": ["after terminal state, click replay/reset if found", "otherwise re-enter page and compare initial state"],
+      "evidence_bundle": ["screenshots/page_{n}_replay*.png", "probes/process_trace.json", "probes/interaction_trace.json"],
+      "deterministic_checks": ["explicit replay/reset control exists or page re-entry resets state", "process can be run again"],
+      "judge_input": ["before reset and after reset states"],
+      "status_mapping": "explicit reset is observed; page re-entry replay is partial when the query asks for 'can replay' but not a named button",
+      "implementation_status": "admitted"
+    },
+    "static.layout_readability_occlusion": {
+      "label": "Static layout / readability / occlusion",
+      "registry_role": "fixed_page_rubric_diagnostic",
+      "applies_to": ["static", "layout", "readability", "occlusion"],
+      "target_localization": ["all pages", "text boxes", "major diagrams/cards", "safe margins"],
+      "playwright_actions": ["capture settled screenshots", "extract text lengths and bounding boxes where possible"],
+      "evidence_bundle": ["screenshots/page_*_entry_4_4p0s.png", "probes/static_readability.json"],
+      "deterministic_checks": ["low text pages", "placeholder pages", "viewport overflow/cropping hints", "external font warnings"],
+      "judge_input": ["final screenshots", "readability/overlap rubric"],
+      "status_mapping": "static failures should remain visible in D section and may cap final score",
+      "implementation_status": "admitted"
+    },
+    "robustness.navigation_runtime": {
+      "label": "Navigation and runtime robustness",
+      "registry_role": "global_delivery_and_hard_gate",
+      "applies_to": ["navigation", "runtime", "console"],
+      "target_localization": ["deck shell", "page turn controls", "browser console"],
+      "playwright_actions": ["turn through all pages", "reload", "repeat selected interactions", "collect console/page errors"],
+      "evidence_bundle": ["probes/navigation.json", "probes/console_errors.json"],
+      "deterministic_checks": ["all pages reachable", "no fatal page errors", "interactions do not break navigation"],
+      "judge_input": ["error summary only when visual consequence matters"],
+      "status_mapping": "fatal runtime or navigation failure caps relevant F/A delivery items",
+      "implementation_status": "admitted"
+    }
+  }
+}

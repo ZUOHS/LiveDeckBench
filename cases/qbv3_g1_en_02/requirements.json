@@ -1,0 +1,2649 @@
+{
+  "case_id": "qbv3_g1_en_02",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v8_manual_step_full_state_coverage",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "10 pages"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "10 pages"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Offline single-file delivery",
+      "bindings": {
+        "target": [
+          "10 pages"
+        ],
+        "trigger": "package_audit",
+        "response": "10 pages",
+        "checkpoints": [],
+        "source_span": "10 pages",
+        "requirement": "10 pages",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "10 pages",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 1 | Cover / Opening",
+            "Use \"Climb High",
+            "Sleep Low\" as the title with the subtitle \"Machame Route — a seven-day acclimatization plan",
+            "name this as the pre-climb briefing in Moshi"
+          ],
+          "location_candidates": [
+            "Main content area on page 1"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 1 | Cover / Opening",
+          "Use \"Climb High",
+          "Sleep Low\" as the title with the subtitle \"Machame Route — a seven-day acclimatization plan",
+          "name this as the pre-climb briefing in Moshi"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "1. Page 1 | Cover / Opening: Use \"Climb High, Sleep Low\" as the title with the subtitle \"Machame Route — a seven-day acclimatization plan,\" and name this as the pre-climb briefing in Moshi; let a single elevation profile line sketch itself gently across the base, then the title and line hold still.",
+        "page": 1,
+        "target_objects": [
+          "Page 1 | Cover / Opening",
+          "Use \"Climb High",
+          "Sleep Low\" as the title with the subtitle \"Machame Route — a seven-day acclimatization plan",
+          "name this as the pre-climb briefing in Moshi"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 1"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 2 | The pacing principle",
+            "State the core idea that acclimatization is supported by slow daily gains plus days where we ascend to a high point",
+            "return to sleep at a lower camp",
+            "that this pacing pattern supports acclimatization",
+            "can reduce altitude-related risk",
+            "but does not guarantee prevention"
+          ],
+          "location_candidates": [
+            "Main content area on page 2"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 2 | The pacing principle",
+          "State the core idea that acclimatization is supported by slow daily gains plus days where we ascend to a high point",
+          "return to sleep at a lower camp",
+          "that this pacing pattern supports acclimatization",
+          "can reduce altitude-related risk",
+          "but does not guarantee prevention"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "2. Page 2 | The pacing principle: State the core idea that acclimatization is supported by slow daily gains plus days where we ascend to a high point and then return to sleep at a lower camp, and that this pacing pattern supports acclimatization and can reduce altitude-related risk, but does not guarantee prevention; keep one plain sentence explaining that the body adapts overnight at the lower sleeping elevation.",
+        "page": 2,
+        "target_objects": [
+          "Page 2 | The pacing principle",
+          "State the core idea that acclimatization is supported by slow daily gains plus days where we ascend to a high point",
+          "return to sleep at a lower camp",
+          "that this pacing pattern supports acclimatization",
+          "can reduce altitude-related risk",
+          "but does not guarantee prevention"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 2"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 3 | Days 1–2, rainforest to Shira Plateau",
+            "Show the opening progression from Machame Gate at about 1",
+            "800m up through Machame Camp near 3",
+            "000m",
+            "on to Shira Camp around 3",
+            "850m",
+            "note that these first sleeping elevations set the baseline the rest of the plan builds on"
+          ],
+          "location_candidates": [
+            "Main content area on page 3"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 3 | Days 1–2, rainforest to Shira Plateau",
+          "Show the opening progression from Machame Gate at about 1",
+          "800m up through Machame Camp near 3",
+          "000m",
+          "on to Shira Camp around 3",
+          "850m",
+          "note that these first sleeping elevations set the baseline the rest of the plan builds on"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "3. Page 3 | Days 1–2, rainforest to Shira Plateau: Show the opening progression from Machame Gate at about 1,800m up through Machame Camp near 3,000m and on to Shira Camp around 3,850m, and note that these first sleeping elevations set the baseline the rest of the plan builds on; add one supporting detail that the trail changes from dense rainforest into open moorland as we gain height.",
+        "page": 3,
+        "target_objects": [
+          "Page 3 | Days 1–2, rainforest to Shira Plateau",
+          "Show the opening progression from Machame Gate at about 1",
+          "800m up through Machame Camp near 3",
+          "000m",
+          "on to Shira Camp around 3",
+          "850m",
+          "note that these first sleeping elevations set the baseline the rest of the plan builds on"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 3"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 4 | Day 3, the Lava Tower acclimatization day",
+            "Present this as the clearest example of climbing high",
+            "sleeping low",
+            "ascending from Barranco toward Lava Tower at roughly 4",
+            "600m",
+            "descending to sleep back at Barranco Camp at 3",
+            "900m"
+          ],
+          "location_candidates": [
+            "Main content area on page 4"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 4 | Day 3, the Lava Tower acclimatization day",
+          "Present this as the clearest example of climbing high",
+          "sleeping low",
+          "ascending from Barranco toward Lava Tower at roughly 4",
+          "600m",
+          "descending to sleep back at Barranco Camp at 3",
+          "900m"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "4. Page 4 | Day 3, the Lava Tower acclimatization day: Present this as the clearest example of climbing high and sleeping low, ascending from Barranco toward Lava Tower at roughly 4,600m and then descending to sleep back at Barranco Camp at 3,900m. Advance a visible Next control through this day step by step; each step moves the marker's altitude, updates the running exposure note, and re-states the low sleeping target together, so trekkers see that the day's peak is far above where we actually rest.",
+        "page": 4,
+        "target_objects": [
+          "Page 4 | Day 3, the Lava Tower acclimatization day",
+          "Present this as the clearest example of climbing high",
+          "sleeping low",
+          "ascending from Barranco toward Lava Tower at roughly 4",
+          "600m",
+          "descending to sleep back at Barranco Camp at 3",
+          "900m"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 4"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK",
+      "template_id": "process.manual_step",
+      "page": 4,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.manual_step_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "manual_process_step",
+          "declared": "manual-step"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "Next",
+            "marker's altitude",
+            "running exposure note",
+            "low sleeping target",
+            "Day 3 altitude marker along the climb-high-sleep-low sequence"
+          ],
+          "location_candidates": [
+            "Next",
+            "marker's altitude",
+            "running exposure note",
+            "low sleeping target",
+            "Day 3 altitude marker along the climb-high-sleep-low sequence",
+            "Page 4 area related to Day 3 altitude marker along the climb-high-sleep-low sequence"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence",
+          "repeated"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "marker's altitude",
+            "running exposure note",
+            "low sleeping target"
+          ],
+          "expected_observation": "The Next control advances through the day to the low sleeping target at Barranco Camp."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.manual_step_sequence",
+          "requirements": [
+            "target_resolution_trace",
+            "step_click_log",
+            "process_frames",
+            "dom_states"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.barranco",
+            "unit_kind": "step",
+            "label": "Barranco",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "marker's altitude",
+              "running exposure note",
+              "low sleeping target"
+            ]
+          },
+          {
+            "unit_id": "p4.lavatower",
+            "unit_kind": "step",
+            "label": "Lava Tower",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "marker's altitude",
+              "running exposure note",
+              "low sleeping target"
+            ]
+          },
+          {
+            "unit_id": "p4.barrancocamp",
+            "unit_kind": "step",
+            "label": "Barranco Camp",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "marker's altitude",
+              "running exposure note",
+              "low sleeping target"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Manual step process",
+      "bindings": {
+        "target": [
+          "Next",
+          "marker's altitude",
+          "running exposure note",
+          "low sleeping target",
+          "Day 3 altitude marker along the climb-high-sleep-low sequence"
+        ],
+        "trigger": "manual-step",
+        "response": "The Next control advances through the day to the low sleeping target at Barranco Camp.",
+        "checkpoints": [],
+        "source_span": "Advance a visible Next control through this day step by step; each step moves the marker's altitude, updates the running exposure note, and re-states the low sleeping target together, so trekkers see that the day's peak is far above where we actually rest.",
+        "page": 4,
+        "target_objects": [
+          "Next",
+          "marker's altitude",
+          "running exposure note",
+          "low sleeping target",
+          "Day 3 altitude marker along the climb-high-sleep-low sequence"
+        ],
+        "trigger_targets": [
+          "Next"
+        ],
+        "response_targets": [
+          "marker's altitude",
+          "running exposure note",
+          "low sleeping target"
+        ],
+        "expected_observation": "The Next control advances through the day to the low sleeping target at Barranco Camp.",
+        "location_candidates": [
+          "Next",
+          "marker's altitude",
+          "running exposure note",
+          "low sleeping target",
+          "Day 3 altitude marker along the climb-high-sleep-low sequence",
+          "Page 4 area related to Day 3 altitude marker along the climb-high-sleep-low sequence"
+        ],
+        "action_params": {
+          "mode": "adaptive_until_terminal_or_no_change",
+          "action": "click_ranked_manual_step_target",
+          "targets": [
+            "Next"
+          ],
+          "target_mode": "query_declared_or_presenter_control_family",
+          "minimum_distinct_states": 3,
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p4.barranco",
+              "unit_label": "Barranco",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p4.lavatower",
+              "unit_label": "Lava Tower",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p4.barrancocamp",
+              "unit_label": "Barranco Camp",
+              "source_target": "Next"
+            }
+          ],
+          "initial_observation_unit_ids": [],
+          "capture_per_state": [
+            "clicked_target",
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The Next control advances through the day to the low sleeping target at Barranco Camp.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "step_click_log",
+          "process_frames",
+          "dom_states"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p4_lava_tower_steps",
+        "declared_states": [
+          "Barranco",
+          "Lava Tower",
+          "Barranco Camp"
+        ],
+        "declared_checkpoints": [],
+        "control_family": "presenter_manual_step",
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.barranco",
+            "unit_kind": "step",
+            "label": "Barranco",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "marker's altitude",
+              "running exposure note",
+              "low sleeping target"
+            ]
+          },
+          {
+            "unit_id": "p4.lavatower",
+            "unit_kind": "step",
+            "label": "Lava Tower",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "marker's altitude",
+              "running exposure note",
+              "low sleeping target"
+            ]
+          },
+          {
+            "unit_id": "p4.barrancocamp",
+            "unit_kind": "step",
+            "label": "Barranco Camp",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "marker's altitude",
+              "running exposure note",
+              "low sleeping target"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "runtime_and_navigation_valid",
+          "accepted_steps_detected"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_progresses",
+        "declared_states_are_distinct",
+        "state_semantics_match_request",
+        "reset_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 5 | The seven-day elevation profile",
+            "Give the full ascent-",
+            "-rest profile with the named camps",
+            "their sleeping elevations along a single day axis",
+            "label that no single day's sleeping gain should be excessive"
+          ],
+          "location_candidates": [
+            "Main content area on page 5"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 5 | The seven-day elevation profile",
+          "Give the full ascent-",
+          "-rest profile with the named camps",
+          "their sleeping elevations along a single day axis",
+          "label that no single day's sleeping gain should be excessive"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "5. Page 5 | The seven-day elevation profile: Give the full ascent-and-rest profile with the named camps and their sleeping elevations along a single day axis, and label that no single day's sleeping gain should be excessive. Provide a day slider running from Day 1 to Day 7 with clear checkpoints at Day 1, Day 3, and Day 6; as it moves, the profile line draws forward to that day, the current camp name and its elevation reading update, and the note on that day's altitude gain changes together, so the audience can trace how the plan stair-steps upward.",
+        "page": 5,
+        "target_objects": [
+          "Page 5 | The seven-day elevation profile",
+          "Give the full ascent-",
+          "-rest profile with the named camps",
+          "their sleeping elevations along a single day axis",
+          "label that no single day's sleeping gain should be excessive"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 5"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "interaction.slider_or_scrubber",
+      "page": 5,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.slider_range_control",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "value_slider_scrubber",
+          "declared": "slider"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "day slider driving the elevation profile",
+            "profile line",
+            "current camp name and elevation reading",
+            "day's altitude gain note"
+          ],
+          "location_candidates": [
+            "day slider driving the elevation profile",
+            "profile line",
+            "current camp name and elevation reading",
+            "day's altitude gain note",
+            "Page 5 area related to day slider driving the elevation profile"
+          ]
+        },
+        "temporal_pattern": [
+          "checkpointed"
+        ],
+        "response": {
+          "channels": [
+            "numeric_value",
+            "semantic_text",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "profile line",
+            "current camp name and elevation reading",
+            "day's altitude gain note"
+          ],
+          "expected_observation": "Each checkpoint from Day 1 to Day 7 is reachable and updates the linked profile, camp, and gain readings."
+        },
+        "relation": {
+          "types": [
+            "checkpoint_correspondence"
+          ],
+          "checkpoints": [
+            "Day 1",
+            "Day 3",
+            "Day 6"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.slider_range_control",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p5.day1",
+            "unit_kind": "checkpoint",
+            "label": "Day 1",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "profile line",
+              "current camp name and elevation reading",
+              "day's altitude gain note"
+            ]
+          },
+          {
+            "unit_id": "p5.day3",
+            "unit_kind": "checkpoint",
+            "label": "Day 3",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "profile line",
+              "current camp name and elevation reading",
+              "day's altitude gain note"
+            ]
+          },
+          {
+            "unit_id": "p5.day6",
+            "unit_kind": "checkpoint",
+            "label": "Day 6",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "profile line",
+              "current camp name and elevation reading",
+              "day's altitude gain note"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Slider or scrubber linkage",
+      "bindings": {
+        "target": [
+          "day slider driving the elevation profile",
+          "profile line",
+          "current camp name and elevation reading",
+          "day's altitude gain note"
+        ],
+        "trigger": "slider",
+        "response": "Each checkpoint from Day 1 to Day 7 is reachable and updates the linked profile, camp, and gain readings.",
+        "checkpoints": [
+          "Day 1",
+          "Day 3",
+          "Day 6"
+        ],
+        "source_span": "Provide a day slider running from Day 1 to Day 7 with clear checkpoints at Day 1, Day 3, and Day 6; as it moves, the profile line draws forward to that day, the current camp name and its elevation reading update, and the note on that day's altitude gain changes together, so the audience can trace how the plan stair-steps upward.",
+        "page": 5,
+        "target_objects": [
+          "day slider driving the elevation profile",
+          "profile line",
+          "current camp name and elevation reading",
+          "day's altitude gain note"
+        ],
+        "trigger_targets": [
+          "day slider driving the elevation profile"
+        ],
+        "response_targets": [
+          "profile line",
+          "current camp name and elevation reading",
+          "day's altitude gain note"
+        ],
+        "expected_observation": "Each checkpoint from Day 1 to Day 7 is reachable and updates the linked profile, camp, and gain readings.",
+        "location_candidates": [
+          "day slider driving the elevation profile",
+          "profile line",
+          "current camp name and elevation reading",
+          "day's altitude gain note",
+          "Page 5 area related to day slider driving the elevation profile"
+        ],
+        "action_params": {
+          "mode": "declared_checkpoints",
+          "action": "set_range_value_or_drag_handle",
+          "checkpoints": [
+            "Day 1",
+            "Day 3",
+            "Day 6"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p5.day1",
+              "unit_label": "Day 1",
+              "source_target": "selected day along the seven-day schedule",
+              "checkpoint": "Day 1"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p5.day3",
+              "unit_label": "Day 3",
+              "source_target": "selected day along the seven-day schedule",
+              "checkpoint": "Day 3"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p5.day6",
+              "unit_label": "Day 6",
+              "source_target": "selected day along the seven-day schedule",
+              "checkpoint": "Day 6"
+            }
+          ],
+          "require_all_declared": true,
+          "capture_per_checkpoint": [
+            "control_value",
+            "linked_dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each checkpoint from Day 1 to Day 7 is reachable and updates the linked profile, camp, and gain readings.",
+          "checkpoints": [
+            {
+              "value": "Day 1",
+              "expected_response": "Each checkpoint from Day 1 to Day 7 is reachable and updates the linked profile, camp, and gain readings."
+            },
+            {
+              "value": "Day 3",
+              "expected_response": "Each checkpoint from Day 1 to Day 7 is reachable and updates the linked profile, camp, and gain readings."
+            },
+            {
+              "value": "Day 6",
+              "expected_response": "Each checkpoint from Day 1 to Day 7 is reachable and updates the linked profile, camp, and gain readings."
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p5_day_slider",
+        "declared_states": [
+          "Day 1",
+          "Day 3",
+          "Day 6"
+        ],
+        "declared_checkpoints": [
+          "Day 1",
+          "Day 3",
+          "Day 6"
+        ],
+        "controlled_variable": "selected day along the seven-day schedule",
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p5.day1",
+            "unit_kind": "checkpoint",
+            "label": "Day 1",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "profile line",
+              "current camp name and elevation reading",
+              "day's altitude gain note"
+            ]
+          },
+          {
+            "unit_id": "p5.day3",
+            "unit_kind": "checkpoint",
+            "label": "Day 3",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "profile line",
+              "current camp name and elevation reading",
+              "day's altitude gain note"
+            ]
+          },
+          {
+            "unit_id": "p5.day6",
+            "unit_kind": "checkpoint",
+            "label": "Day 6",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "profile line",
+              "current camp name and elevation reading",
+              "day's altitude gain note"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "control_moved",
+          "declared_checkpoints_reached",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "linked_state_updates_at_checkpoints",
+        "control_and_state_semantically_consistent"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 6 | The three high camps",
+            "Compare Barranco Camp at 3",
+            "900m",
+            "Karanga Camp near 4",
+            "000m",
+            "Barafu Camp around 4",
+            "600m as the staging camps before the summit"
+          ],
+          "location_candidates": [
+            "Main content area on page 6"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 6 | The three high camps",
+          "Compare Barranco Camp at 3",
+          "900m",
+          "Karanga Camp near 4",
+          "000m",
+          "Barafu Camp around 4",
+          "600m as the staging camps before the summit"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "6. Page 6 | The three high camps: Compare Barranco Camp at 3,900m, Karanga Camp near 4,000m, and Barafu Camp around 4,600m as the staging camps before the summit; hovering each camp in turn updates its elevation reading, its short role note, and its highlighted position on the ridge profile together, so all three can be compared directly.",
+        "page": 6,
+        "target_objects": [
+          "Page 6 | The three high camps",
+          "Compare Barranco Camp at 3",
+          "900m",
+          "Karanga Camp near 4",
+          "000m",
+          "Barafu Camp around 4",
+          "600m as the staging camps before the summit"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 6"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "interaction.hover_semantic",
+      "page": 6,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "hover_enter_leave",
+          "declared": "hover"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "Barranco Camp",
+            "Karanga Camp",
+            "Barafu Camp",
+            "elevation reading",
+            "role note",
+            "highlighted position on ridge profile",
+            "high camp on the ridge profile"
+          ],
+          "location_candidates": [
+            "Barranco Camp",
+            "Karanga Camp",
+            "Barafu Camp",
+            "elevation reading",
+            "role note",
+            "highlighted position on ridge profile",
+            "high camp on the ridge profile",
+            "Page 6 area related to high camp on the ridge profile"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition",
+          "reversible"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "numeric_value",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "elevation reading",
+            "role note",
+            "highlighted position on ridge profile"
+          ],
+          "expected_observation": "Hovering each of the three camps in turn updates its elevation, role note, and highlighted profile position."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.hover_tooltip_or_highlight",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.barranco",
+            "unit_kind": "target",
+            "label": "Barranco Camp",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "elevation reading",
+              "role note",
+              "highlighted position on ridge profile"
+            ]
+          },
+          {
+            "unit_id": "p6.karanga",
+            "unit_kind": "target",
+            "label": "Karanga Camp",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "elevation reading",
+              "role note",
+              "highlighted position on ridge profile"
+            ]
+          },
+          {
+            "unit_id": "p6.barafu",
+            "unit_kind": "target",
+            "label": "Barafu Camp",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "elevation reading",
+              "role note",
+              "highlighted position on ridge profile"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic hover response",
+      "bindings": {
+        "target": [
+          "Barranco Camp",
+          "Karanga Camp",
+          "Barafu Camp",
+          "elevation reading",
+          "role note",
+          "highlighted position on ridge profile",
+          "high camp on the ridge profile"
+        ],
+        "trigger": "hover",
+        "response": "Hovering each of the three camps in turn updates its elevation, role note, and highlighted profile position.",
+        "checkpoints": [],
+        "source_span": "hovering each camp in turn updates its elevation reading, its short role note, and its highlighted position on the ridge profile together, so all three can be compared directly.",
+        "page": 6,
+        "target_objects": [
+          "Barranco Camp",
+          "Karanga Camp",
+          "Barafu Camp",
+          "elevation reading",
+          "role note",
+          "highlighted position on ridge profile",
+          "high camp on the ridge profile"
+        ],
+        "trigger_targets": [
+          "Barranco Camp",
+          "Karanga Camp",
+          "Barafu Camp"
+        ],
+        "response_targets": [
+          "elevation reading",
+          "role note",
+          "highlighted position on ridge profile"
+        ],
+        "expected_observation": "Hovering each of the three camps in turn updates its elevation, role note, and highlighted profile position.",
+        "location_candidates": [
+          "Barranco Camp",
+          "Karanga Camp",
+          "Barafu Camp",
+          "elevation reading",
+          "role note",
+          "highlighted position on ridge profile",
+          "high camp on the ridge profile",
+          "Page 6 area related to high camp on the ridge profile"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "hover_target",
+          "targets": [
+            "Barranco Camp",
+            "Karanga Camp",
+            "Barafu Camp"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "hover",
+              "unit_id": "p6.barranco",
+              "unit_label": "Barranco Camp",
+              "source_target": "Barranco Camp"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "hover",
+              "unit_id": "p6.karanga",
+              "unit_label": "Karanga Camp",
+              "source_target": "Karanga Camp"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "hover",
+              "unit_id": "p6.barafu",
+              "unit_label": "Barafu Camp",
+              "source_target": "Barafu Camp"
+            }
+          ],
+          "phases": [
+            "before",
+            "hover"
+          ],
+          "ambient_baseline": true
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Hovering each of the three camps in turn updates its elevation, role note, and highlighted profile position.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_camp_hover",
+        "declared_states": [
+          "Barranco Camp",
+          "Karanga Camp",
+          "Barafu Camp"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.barranco",
+            "unit_kind": "target",
+            "label": "Barranco Camp",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "elevation reading",
+              "role note",
+              "highlighted position on ridge profile"
+            ]
+          },
+          {
+            "unit_id": "p6.karanga",
+            "unit_kind": "target",
+            "label": "Karanga Camp",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "elevation reading",
+              "role note",
+              "highlighted position on ridge profile"
+            ]
+          },
+          {
+            "unit_id": "p6.barafu",
+            "unit_kind": "target",
+            "label": "Barafu Camp",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "elevation reading",
+              "role note",
+              "highlighted position on ridge profile"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "hover_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_hovered_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit",
+        "mouseleave_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 7 | Hydration and rest milestones",
+            "Explain the daily routine that supports acclimatization — steady water intake through each trekking day",
+            "protected rest",
+            "sleep at every camp —",
+            "note that arriving early to camp to rest is part of the pacing",
+            "not lost time"
+          ],
+          "location_candidates": [
+            "Main content area on page 7"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 7 | Hydration and rest milestones",
+          "Explain the daily routine that supports acclimatization — steady water intake through each trekking day",
+          "protected rest",
+          "sleep at every camp —",
+          "note that arriving early to camp to rest is part of the pacing",
+          "not lost time"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "7. Page 7 | Hydration and rest milestones: Explain the daily routine that supports acclimatization — steady water intake through each trekking day and protected rest and sleep at every camp — and note that arriving early to camp to rest is part of the pacing, not lost time; keep this to two clear points so it reads as the human rhythm behind the elevation numbers.",
+        "page": 7,
+        "target_objects": [
+          "Page 7 | Hydration and rest milestones",
+          "Explain the daily routine that supports acclimatization — steady water intake through each trekking day",
+          "protected rest",
+          "sleep at every camp —",
+          "note that arriving early to camp to rest is part of the pacing",
+          "not lost time"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 7"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 8 | Summit night, midnight to sunrise",
+            "Describe the summit push that starts at midnight from Barafu to reach Stella Point around 5",
+            "756m at sunrise before continuing to Uhuru Peak at 5",
+            "895m"
+          ],
+          "location_candidates": [
+            "Main content area on page 8"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 8 | Summit night, midnight to sunrise",
+          "Describe the summit push that starts at midnight from Barafu to reach Stella Point around 5",
+          "756m at sunrise before continuing to Uhuru Peak at 5",
+          "895m"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "8. Page 8 | Summit night, midnight to sunrise: Describe the summit push that starts at midnight from Barafu to reach Stella Point around 5,756m at sunrise before continuing to Uhuru Peak at 5,895m. When the page opens, let the night ascent advance automatically through its named stages — midnight departure, Stella Point at first light, then the summit — keeping each completed stage visible and stopping on the summit as the readable end state, so the timing of the climb is unmistakable.",
+        "page": 8,
+        "target_objects": [
+          "Page 8 | Summit night, midnight to sunrise",
+          "Describe the summit push that starts at midnight from Barafu to reach Stella Point around 5",
+          "756m at sunrise before continuing to Uhuru Peak at 5",
+          "895m"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 8"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-HOOK",
+      "template_id": "process.auto_staged",
+      "page": 8,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.auto_staged_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "auto_process_step",
+          "declared": "auto-staged"
+        },
+        "carrier": {
+          "type": "process_region",
+          "declared_targets": [
+            "night ascent stage",
+            "night ascent through its named stages"
+          ],
+          "location_candidates": [
+            "night ascent stage",
+            "night ascent through its named stages",
+            "Page 8 area related to night ascent through its named stages"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "night ascent stage"
+          ],
+          "expected_observation": "The animation advances through all named stages and stops on the summit as the readable end state."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.auto_staged_sequence",
+          "requirements": [
+            "process_frames",
+            "dom_states",
+            "terminal_state"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p8.midnight",
+            "unit_kind": "step",
+            "label": "midnight departure",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "night ascent stage"
+            ]
+          },
+          {
+            "unit_id": "p8.stella",
+            "unit_kind": "step",
+            "label": "Stella Point at first light",
+            "ordinal": 2,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "night ascent stage"
+            ]
+          },
+          {
+            "unit_id": "p8.summit",
+            "unit_kind": "step",
+            "label": "the summit",
+            "ordinal": 3,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "night ascent stage"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Automatically staged process",
+      "bindings": {
+        "target": [
+          "night ascent stage",
+          "night ascent through its named stages"
+        ],
+        "trigger": "auto-staged",
+        "response": "The animation advances through all named stages and stops on the summit as the readable end state.",
+        "checkpoints": [],
+        "source_span": "When the page opens, let the night ascent advance automatically through its named stages — midnight departure, Stella Point at first light, then the summit — keeping each completed stage visible and stopping on the summit as the readable end state, so the timing of the climb is unmistakable.",
+        "page": 8,
+        "target_objects": [
+          "night ascent stage",
+          "night ascent through its named stages"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "night ascent stage"
+        ],
+        "expected_observation": "The animation advances through all named stages and stops on the summit as the readable end state.",
+        "location_candidates": [
+          "night ascent stage",
+          "night ascent through its named stages",
+          "Page 8 area related to night ascent through its named stages"
+        ],
+        "action_params": {
+          "mode": "dense_timeline_until_terminal",
+          "action": "wait_after_page_entry",
+          "targets": [
+            "night ascent stage"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "The animation advances through all named stages and stops on the summit as the readable end state.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "process_frames",
+          "dom_states",
+          "terminal_state"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p8_summit_night_stages",
+        "declared_states": [
+          "midnight departure",
+          "Stella Point at first light",
+          "the summit"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p8.midnight",
+            "unit_kind": "step",
+            "label": "midnight departure",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "night ascent stage"
+            ]
+          },
+          {
+            "unit_id": "p8.stella",
+            "unit_kind": "step",
+            "label": "Stella Point at first light",
+            "ordinal": 2,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "night ascent stage"
+            ]
+          },
+          {
+            "unit_id": "p8.summit",
+            "unit_kind": "step",
+            "label": "the summit",
+            "ordinal": 3,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "night ascent stage"
+            ]
+          }
+        ],
+        "stages": [
+          {
+            "stage_id": "p8_summit_night_stages.stage.1",
+            "ordinal": 1,
+            "semantic_label": "midnight departure",
+            "targets": [
+              {
+                "target_id": "p8_summit_night_stages.stage.1.target",
+                "kind": "node",
+                "semantic_label": "midnight departure"
+              }
+            ]
+          },
+          {
+            "stage_id": "p8_summit_night_stages.stage.2",
+            "ordinal": 2,
+            "semantic_label": "Stella Point at first light",
+            "targets": [
+              {
+                "target_id": "p8_summit_night_stages.stage.2.target",
+                "kind": "node",
+                "semantic_label": "Stella Point at first light"
+              }
+            ]
+          },
+          {
+            "stage_id": "p8_summit_night_stages.stage.3",
+            "ordinal": 3,
+            "semantic_label": "the summit",
+            "targets": [
+              {
+                "target_id": "p8_summit_night_stages.stage.3.target",
+                "kind": "node",
+                "semantic_label": "the summit"
+              }
+            ]
+          }
+        ],
+        "stage_bindings": [
+          {
+            "stage_id": "p8_summit_night_stages.stage.1",
+            "ordinal": 1,
+            "semantic_label": "midnight departure",
+            "targets": [
+              {
+                "target_id": "p8_summit_night_stages.stage.1.target",
+                "kind": "node",
+                "semantic_label": "midnight departure"
+              }
+            ]
+          },
+          {
+            "stage_id": "p8_summit_night_stages.stage.2",
+            "ordinal": 2,
+            "semantic_label": "Stella Point at first light",
+            "targets": [
+              {
+                "target_id": "p8_summit_night_stages.stage.2.target",
+                "kind": "node",
+                "semantic_label": "Stella Point at first light"
+              }
+            ]
+          },
+          {
+            "stage_id": "p8_summit_night_stages.stage.3",
+            "ordinal": 3,
+            "semantic_label": "the summit",
+            "targets": [
+              {
+                "target_id": "p8_summit_night_stages.stage.3.target",
+                "kind": "node",
+                "semantic_label": "the summit"
+              }
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "process_binding_valid",
+          "process_timeline_valid",
+          "secondary_timeline_collected",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_order",
+        "declared_state_semantics",
+        "requested_end_state_reached"
+      ]
+    },
+    {
+      "selection_id": "SEL-P9-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 9,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 9 | Full itinerary recap",
+            "Lay out the whole seven-day sequence of camps in order as a compact timeline"
+          ],
+          "location_candidates": [
+            "Main content area on page 9"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 9 | Full itinerary recap",
+          "Lay out the whole seven-day sequence of camps in order as a compact timeline"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "9. Page 9 | Full itinerary recap: Lay out the whole seven-day sequence of camps in order as a compact timeline; clicking any day reveals that day's camp name, its sleeping elevation, and whether it is an ascent day or an acclimatization/rest emphasis, so trekkers can review any single day on demand.",
+        "page": 9,
+        "target_objects": [
+          "Page 9 | Full itinerary recap",
+          "Lay out the whole seven-day sequence of camps in order as a compact timeline"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 9"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 9
+        },
+        "expectations": {
+          "before": "page 9 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P9-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 9,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "any day",
+            "camp name",
+            "sleeping elevation",
+            "ascent day or acclimatization/rest emphasis",
+            "a day on the itinerary timeline"
+          ],
+          "location_candidates": [
+            "any day",
+            "camp name",
+            "sleeping elevation",
+            "ascent day or acclimatization/rest emphasis",
+            "a day on the itinerary timeline",
+            "Page 9 area related to a day on the itinerary timeline"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "camp name",
+            "sleeping elevation",
+            "ascent day or acclimatization/rest emphasis"
+          ],
+          "expected_observation": "Clicking a day reveals its camp name, sleeping elevation, and ascent-or-rest emphasis."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "any",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p9.anyday",
+            "unit_kind": "target",
+            "label": "any day",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "camp name",
+              "sleeping elevation",
+              "ascent day or acclimatization/rest emphasis"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "any day",
+          "camp name",
+          "sleeping elevation",
+          "ascent day or acclimatization/rest emphasis",
+          "a day on the itinerary timeline"
+        ],
+        "trigger": "click",
+        "response": "Clicking a day reveals its camp name, sleeping elevation, and ascent-or-rest emphasis.",
+        "checkpoints": [],
+        "source_span": "clicking any day reveals that day's camp name, its sleeping elevation, and whether it is an ascent day or an acclimatization/rest emphasis, so trekkers can review any single day on demand.",
+        "page": 9,
+        "target_objects": [
+          "any day",
+          "camp name",
+          "sleeping elevation",
+          "ascent day or acclimatization/rest emphasis",
+          "a day on the itinerary timeline"
+        ],
+        "trigger_targets": [
+          "any day"
+        ],
+        "response_targets": [
+          "camp name",
+          "sleeping elevation",
+          "ascent day or acclimatization/rest emphasis"
+        ],
+        "expected_observation": "Clicking a day reveals its camp name, sleeping elevation, and ascent-or-rest emphasis.",
+        "location_candidates": [
+          "any day",
+          "camp name",
+          "sleeping elevation",
+          "ascent day or acclimatization/rest emphasis",
+          "a day on the itinerary timeline",
+          "Page 9 area related to a day on the itinerary timeline"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "any day"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 1,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p9.anyday",
+              "unit_label": "any day",
+              "source_target": "any day"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Clicking a day reveals its camp name, sleeping elevation, and ascent-or-rest emphasis.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p9_day_click",
+        "declared_states": [
+          "ascent day",
+          "acclimatization/rest emphasis"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "any",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p9.anyday",
+            "unit_kind": "target",
+            "label": "any day",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "camp name",
+              "sleeping elevation",
+              "ascent day or acclimatization/rest emphasis"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P10-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 10,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 10 | Closing",
+            "Close on the reassurance that following the pace — slow gains",
+            "deliberate high-then-low days",
+            "hydration",
+            "rest — is what supports a safer acclimatization plan for the group"
+          ],
+          "location_candidates": [
+            "Main content area on page 10"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 10 | Closing",
+          "Close on the reassurance that following the pace — slow gains",
+          "deliberate high-then-low days",
+          "hydration",
+          "rest — is what supports a safer acclimatization plan for the group"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "10. Page 10 | Closing: Close on the reassurance that following the pace — slow gains, deliberate high-then-low days, hydration, and rest — is what supports a safer acclimatization plan for the group; let the elevation line reappear and hold quietly beneath a short send-off.",
+        "page": 10,
+        "target_objects": [
+          "Page 10 | Closing",
+          "Close on the reassurance that following the pace — slow gains",
+          "deliberate high-then-low days",
+          "hydration",
+          "rest — is what supports a safer acclimatization plan for the group"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 10"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 10
+        },
+        "expectations": {
+          "before": "page 10 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P10-CONTENT": [
+          "P10-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-AN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-AN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ],
+        "SEL-P9-HOOK": [
+          "P9-IN1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P10-CONTENT": [
+          "P10-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-AN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-AN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ],
+        "SEL-P9-HOOK": [
+          "P9-IN1"
+        ]
+      }
+    }
+  }
+}

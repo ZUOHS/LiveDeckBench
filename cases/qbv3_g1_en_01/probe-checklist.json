@@ -1,0 +1,1236 @@
+{
+  "case_id": "qbv3_g1_en_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "Output a single HTML file",
+      "source_span": "one HTML file",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"The Causeway Clock: One Tidal Day on Holy Island\" as the title with a subtitle marking this as our final pre-departure briefing; a single tide line rises gently from the bottom of the screen, then the title and line hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"The Causeway Clock",
+              "One Tidal Day on Holy Island\" as the title with a subtitle marking this as our final pre-departure briefing"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Why the table, not our eyes",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Why the table, not our eyes.",
+          "source_span": "2. Page 2 | Why the table, not our eyes: State that Holy Island is reached by a tidal road causeway and that Northumberland County Council publishes safe-crossing windows for specific dates, and stress that a low-looking tide or a road that appears dry is not a safe substitute for the official window. Let travelers hover three misleading cues in turn — \"the water looks low,\" \"the road looks dry,\" and \"another car just crossed\" — and for each cue the caption, a risk marker, and a short explanation switch together to show why that judgement can strand a vehicle.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Why the table, not our eyes",
+              "State that Holy Island is reached by a tidal road causeway",
+              "that Northumberland County Council publishes safe-crossing windows for specific dates",
+              "stress that a low-looking tide",
+              "road that appears dry is not a safe substitute for the official window"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "three misleading crossing cues: Each of the three cues can be hovered and switches its caption, risk marker, and explanation together.",
+          "source_span": "Let travelers hover three misleading cues in turn — \"the water looks low,\" \"the road looks dry,\" and \"another car just crossed\" — and for each cue the caption, a risk marker, and a short explanation switch together to show why that judgement can strand a vehicle.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 2 area related to three misleading crossing cues",
+            "target_objects": [
+              "the water looks low",
+              "the road looks dry",
+              "another car just crossed",
+              "caption",
+              "risk marker",
+              "short explanation",
+              "three misleading crossing cues"
+            ],
+            "trigger_targets": [
+              "the water looks low",
+              "the road looks dry",
+              "another car just crossed"
+            ],
+            "response_targets": [
+              "caption",
+              "risk marker",
+              "short explanation"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the three cues can be hovered and switches its caption, risk marker, and explanation together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "the water looks low",
+              "the road looks dry",
+              "another car just crossed"
+            ],
+            "explanation_targets": [
+              "caption",
+              "risk marker",
+              "short explanation"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "the water looks low",
+                "the road looks dry",
+                "another car just crossed"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p2.water_low",
+                  "unit_label": "the water looks low",
+                  "source_target": "the water looks low"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p2.road_dry",
+                  "unit_label": "the road looks dry",
+                  "source_target": "the road looks dry"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p2.car_crossed",
+                  "unit_label": "another car just crossed",
+                  "source_target": "another car just crossed"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "the water looks low",
+              "the road looks dry",
+              "another car just crossed"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p2.water_low",
+                "unit_kind": "target",
+                "label": "the water looks low",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p2.road_dry",
+                "unit_kind": "target",
+                "label": "the road looks dry",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p2.car_crossed",
+                "unit_kind": "target",
+                "label": "another car just crossed",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The five blocks of the day",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The five blocks of the day.",
+          "source_span": "3. Page 3 | The five blocks of the day: Present the schedule skeleton as an ordered chain of mainland arrival buffer, outbound crossing, island visit block, return buffer, and final crossing. A visible Next control steps through the five blocks one at a time; each step reveals that block's purpose, keeps the earlier blocks visible in sequence, and updates a running \"time committed so far\" summary so the group sees how the day is assembled.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The five blocks of the day",
+              "Present the schedule skeleton as an ordered chain of mainland arrival buffer",
+              "outbound crossing",
+              "island visit block",
+              "return buffer",
+              "final crossing"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "five schedule blocks: The Next control advances through all five blocks in order, keeping earlier blocks visible and updating the committed-time summary.",
+          "source_span": "A visible Next control steps through the five blocks one at a time; each step reveals that block's purpose, keeps the earlier blocks visible in sequence, and updates a running \"time committed so far\" summary so the group sees how the day is assembled.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 3 area related to five schedule blocks",
+            "target_objects": [
+              "Next",
+              "block purpose",
+              "earlier blocks visible in sequence",
+              "time committed so far summary",
+              "five schedule blocks"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "block purpose",
+              "earlier blocks visible in sequence",
+              "time committed so far summary"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The Next control advances through all five blocks in order, keeping earlier blocks visible and updating the committed-time summary.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.outbound_crossing",
+                  "unit_label": "outbound crossing",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.island_visit",
+                  "unit_label": "island visit block",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3.return_buffer",
+                  "unit_label": "return buffer",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p3.final_crossing",
+                  "unit_label": "final crossing",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p3.mainland_buffer"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "mainland arrival buffer",
+              "outbound crossing",
+              "island visit block",
+              "return buffer",
+              "final crossing"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 5,
+            "declared_units": [
+              {
+                "unit_id": "p3.mainland_buffer",
+                "unit_kind": "step",
+                "label": "mainland arrival buffer",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.outbound_crossing",
+                "unit_kind": "step",
+                "label": "outbound crossing",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.island_visit",
+                "unit_kind": "step",
+                "label": "island visit block",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.return_buffer",
+                "unit_kind": "step",
+                "label": "return buffer",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.final_crossing",
+                "unit_kind": "step",
+                "label": "final crossing",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Choose the travel date",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Choose the travel date.",
+          "source_span": "4. Page 4 | Choose the travel date: Explain that the entire schedule is rewritten by whichever date we actually travel. Clicking any of three candidate travel-date buttons loads that date's official outbound and return safe-crossing windows, and together the two crossing windows, the fitted itinerary block times, and a feasibility badge (comfortable, tight, or not viable) all change to match the selected date.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Choose the travel date",
+              "Explain that the entire schedule is rewritten by whichever date we actually travel"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "candidate travel-date buttons: Clicking a candidate date loads its official windows and updates the crossing windows, block times, and feasibility badge together.",
+          "source_span": "Clicking any of three candidate travel-date buttons loads that date's official outbound and return safe-crossing windows, and together the two crossing windows, the fitted itinerary block times, and a feasibility badge (comfortable, tight, or not viable) all change to match the selected date.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 4 area related to candidate travel-date buttons",
+            "target_objects": [
+              "three candidate travel-date buttons 1",
+              "three candidate travel-date buttons 2",
+              "three candidate travel-date buttons 3",
+              "two crossing windows",
+              "fitted itinerary block times",
+              "feasibility badge",
+              "candidate travel-date buttons"
+            ],
+            "trigger_targets": [
+              "three candidate travel-date buttons 1",
+              "three candidate travel-date buttons 2",
+              "three candidate travel-date buttons 3"
+            ],
+            "response_targets": [
+              "two crossing windows",
+              "fitted itinerary block times",
+              "feasibility badge"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Clicking a candidate date loads its official windows and updates the crossing windows, block times, and feasibility badge together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "three candidate travel-date buttons 1",
+                "three candidate travel-date buttons 2",
+                "three candidate travel-date buttons 3"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.date_buttons.1",
+                  "unit_label": "three candidate travel-date buttons 1",
+                  "source_target": "three candidate travel-date buttons 1"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.date_buttons.2",
+                  "unit_label": "three candidate travel-date buttons 2",
+                  "source_target": "three candidate travel-date buttons 2"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4.date_buttons.3",
+                  "unit_label": "three candidate travel-date buttons 3",
+                  "source_target": "three candidate travel-date buttons 3"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "comfortable",
+              "tight",
+              "not viable"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.date_buttons.1",
+                "unit_kind": "target",
+                "label": "three candidate travel-date buttons 1",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.date_buttons.2",
+                "unit_kind": "target",
+                "label": "three candidate travel-date buttons 2",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.date_buttons.3",
+                "unit_kind": "target",
+                "label": "three candidate travel-date buttons 3",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | One tidal day, watched",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | One tidal day, watched.",
+          "source_span": "5. Page 5 | One tidal day, watched: Show the day as a timeline where water advances across the causeway and the open road window narrows toward the return crossing. A slider scrubs the time of day between the morning opening and the evening close, with at least the outbound-open point and the final-close point labelled; as it moves, the water level on the causeway, the remaining safe-road duration, and the highlighted block on the timeline update together so travelers feel how little slack exists.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | One tidal day, watched",
+              "Show the day as a timeline where water advances across the causeway",
+              "open road window narrows toward the return crossing"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "time-of-day slider: The slider reaches both labelled points and updates water level, remaining safe-road duration, and highlighted block together.",
+          "source_span": "A slider scrubs the time of day between the morning opening and the evening close, with at least the outbound-open point and the final-close point labelled; as it moves, the water level on the causeway, the remaining safe-road duration, and the highlighted block on the timeline update together so travelers feel how little slack exists.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 5 area related to time-of-day slider",
+            "target_objects": [
+              "time-of-day slider",
+              "water level on the causeway",
+              "remaining safe-road duration",
+              "highlighted block on the timeline"
+            ],
+            "trigger_targets": [
+              "time-of-day slider"
+            ],
+            "response_targets": [
+              "water level on the causeway",
+              "remaining safe-road duration",
+              "highlighted block on the timeline"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "The slider reaches both labelled points and updates water level, remaining safe-road duration, and highlighted block together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "time of day",
+            "declared_checkpoints": [
+              "outbound-open point",
+              "final-close point"
+            ],
+            "linked_state_targets": [
+              "water level on the causeway",
+              "remaining safe-road duration",
+              "highlighted block on the timeline"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "outbound-open point",
+                "final-close point"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5.outbound_open",
+                  "unit_label": "outbound-open point",
+                  "source_target": "time of day",
+                  "checkpoint": "outbound-open point"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p5.final_close",
+                  "unit_label": "final-close point",
+                  "source_target": "time of day",
+                  "checkpoint": "final-close point"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "outbound-open point",
+              "final-close point"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p5.outbound_open",
+                "unit_kind": "checkpoint",
+                "label": "outbound-open point",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.final_close",
+                "unit_kind": "checkpoint",
+                "label": "final-close point",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Go, shorten, or cancel",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Go, shorten, or cancel.",
+          "source_span": "6. Page 6 | Go, shorten, or cancel: Frame the decision gate around when our minibus actually reaches the mainland side, with a live return countdown to the final crossing that keeps ticking down throughout while the amber closing gate steadily narrows and the water keeps creeping up as the safe window shrinks, so the pressure of the approaching tide is always advancing on screen. A slider sets our real arrival time from early to late, and the outcome resolves into one of three states — proceed as planned, shorten the island visit, or cancel today's crossing — while the decision badge, the surviving itinerary blocks, and a plain-language instruction to the driver all change together at each state.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Go, shorten, or cancel",
+              "Frame the decision gate around when our minibus actually reaches the mainland side"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "arrival-time slider: Moving the slider from early to late resolves the three outcome states and updates badge, surviving blocks, and driver instruction together.",
+          "source_span": "A slider sets our real arrival time from early to late, and the outcome resolves into one of three states — proceed as planned, shorten the island visit, or cancel today's crossing — while the decision badge, the surviving itinerary blocks, and a plain-language instruction to the driver all change together at each state.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 6 area related to arrival-time slider",
+            "target_objects": [
+              "arrival-time slider",
+              "decision badge",
+              "surviving itinerary blocks",
+              "plain-language instruction to the driver"
+            ],
+            "trigger_targets": [
+              "arrival-time slider"
+            ],
+            "response_targets": [
+              "decision badge",
+              "surviving itinerary blocks",
+              "plain-language instruction to the driver"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Moving the slider from early to late resolves the three outcome states and updates badge, surviving blocks, and driver instruction together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "real arrival time",
+            "declared_checkpoints": [
+              "early",
+              "late"
+            ],
+            "linked_state_targets": [
+              "decision badge",
+              "surviving itinerary blocks",
+              "plain-language instruction to the driver"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "early",
+                "late"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.early",
+                  "unit_label": "early",
+                  "source_target": "real arrival time",
+                  "checkpoint": "early"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.late",
+                  "unit_label": "late",
+                  "source_target": "real arrival time",
+                  "checkpoint": "late"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "proceed as planned",
+              "shorten the island visit",
+              "cancel today's crossing"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p6.early",
+                "unit_kind": "checkpoint",
+                "label": "early",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.late",
+                "unit_kind": "checkpoint",
+                "label": "late",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        },
+        {
+          "id": "P6-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "return countdown, closing gate, and rising water: The countdown keeps ticking down while the amber gate narrows and the water keeps creeping up throughout the page.",
+          "source_span": "with a live return countdown to the final crossing that keeps ticking down throughout while the amber closing gate steadily narrows and the water keeps creeping up as the safe window shrinks, so the pressure of the approaching tide is always advancing on screen.",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 6 area related to return countdown, closing gate, and rising water",
+            "target_objects": [
+              "return countdown",
+              "amber closing gate",
+              "water level",
+              "return countdown, closing gate, and rising water"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "return countdown",
+              "amber closing gate",
+              "water level"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "The countdown keeps ticking down while the amber gate narrows and the water keeps creeping up throughout the page.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "return countdown",
+                "amber closing gate",
+                "water level"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "The countdown keeps ticking down while the amber gate narrows and the water keeps creeping up throughout the page."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "time remaining to the final crossing",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.countdown",
+                "unit_kind": "target",
+                "label": "live return countdown to the final crossing",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | What drops first on the way back",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | What drops first on the way back.",
+          "source_span": "7. Page 7 | What drops first on the way back: List the optional island activities as removable items against the return countdown to the final crossing. Travelers drag activities into priority order, and as lower-priority items fall past the return-buffer boundary they are marked as dropped, while the projected finish time and a \"safe to make the crossing\" indicator update together to show which plans survive.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | What drops first on the way back",
+              "List the optional island activities as removable items against the return countdown to the final crossing"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "optional island activities: Dragging activities into priority order marks over-boundary items as dropped and updates finish time and the safe-crossing indicator together.",
+          "source_span": "Travelers drag activities into priority order, and as lower-priority items fall past the return-buffer boundary they are marked as dropped, while the projected finish time and a \"safe to make the crossing\" indicator update together to show which plans survive.",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 7 area related to optional island activities",
+            "target_objects": [
+              "optional island activities",
+              "dropped marking",
+              "projected finish time",
+              "safe to make the crossing indicator"
+            ],
+            "trigger_targets": [
+              "optional island activities"
+            ],
+            "response_targets": [
+              "dropped marking",
+              "projected finish time",
+              "safe to make the crossing indicator"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "Dragging activities into priority order marks over-boundary items as dropped and updates finish time and the safe-crossing indicator together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "optional island activities"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.activities",
+                  "unit_label": "optional island activities",
+                  "source_target": "optional island activities",
+                  "destination_target": "optional island activities"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "Dragging activities into priority order marks over-boundary items as dropped and updates finish time and the safe-crossing indicator together."
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.activities",
+                "unit_kind": "target",
+                "label": "optional island activities",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "optional island activities",
+                "destination_target": "optional island activities"
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | From tide table to an approved plan",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | From tide table to an approved plan.",
+          "source_span": "8. Page 8 | From tide table to an approved plan: Use \"We follow the clock, not the coastline\" to connect the mechanics to the group's decision; the confirmed date, the two locked crossing windows, and the go/shorten/cancel rule converge into a single approval line.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | From tide table to an approved plan",
+              "Use \"We follow the clock",
+              "not the coastline\" to connect the mechanics to the group's decision"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing.",
+          "source_span": "9. Page 9 | Closing: Close with the one rule to remember — we cross only inside the published window — and point travelers to check the official crossing times and general tide-safety guidance again the night before we leave.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing",
+              "Close with the one rule to remember — we cross only inside the published window —",
+              "point travelers to check the official crossing times",
+              "general tide-safety guidance again the night before we leave"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "A visible Next control steps through the five blocks one at a time; each step reveals that block's purpose, keeps the earlier blocks visible in sequence, and updates a running \"time committed so far\" summary so the group sees how the day is assembled.",
+      "object": "five schedule blocks",
+      "expected_motion": "The Next control advances through all five blocks in order, keeping earlier blocks visible and updating the committed-time summary.",
+      "semantic_purpose": "Show how the day is assembled block by block.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P6-CA1",
+      "page": 6,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "with a live return countdown to the final crossing that keeps ticking down throughout while the amber closing gate steadily narrows and the water keeps creeping up as the safe window shrinks, so the pressure of the approaching tide is always advancing on screen.",
+      "object": "return countdown, closing gate, and rising water",
+      "expected_motion": "The countdown keeps ticking down while the amber gate narrows and the water keeps creeping up throughout the page.",
+      "semantic_purpose": "Keep the pressure of the approaching tide visibly advancing.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK-2"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Let travelers hover three misleading cues in turn — \"the water looks low,\" \"the road looks dry,\" and \"another car just crossed\" — and for each cue the caption, a risk marker, and a short explanation switch together to show why that judgement can strand a vehicle.",
+      "object": "three misleading crossing cues",
+      "expected_feedback": "Each of the three cues can be hovered and switches its caption, risk marker, and explanation together.",
+      "semantic_purpose": "Explain why each visual judgement can strand a vehicle instead of the official window.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Clicking any of three candidate travel-date buttons loads that date's official outbound and return safe-crossing windows, and together the two crossing windows, the fitted itinerary block times, and a feasibility badge (comfortable, tight, or not viable) all change to match the selected date.",
+      "object": "candidate travel-date buttons",
+      "expected_feedback": "Clicking a candidate date loads its official windows and updates the crossing windows, block times, and feasibility badge together.",
+      "semantic_purpose": "Show how the chosen date rewrites the crossing windows and feasibility of the itinerary.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "A slider scrubs the time of day between the morning opening and the evening close, with at least the outbound-open point and the final-close point labelled; as it moves, the water level on the causeway, the remaining safe-road duration, and the highlighted block on the timeline update together so travelers feel how little slack exists.",
+      "object": "time-of-day slider",
+      "expected_feedback": "The slider reaches both labelled points and updates water level, remaining safe-road duration, and highlighted block together.",
+      "semantic_purpose": "Let travelers feel how little slack exists across the tidal day.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "A slider sets our real arrival time from early to late, and the outcome resolves into one of three states — proceed as planned, shorten the island visit, or cancel today's crossing — while the decision badge, the surviving itinerary blocks, and a plain-language instruction to the driver all change together at each state.",
+      "object": "arrival-time slider",
+      "expected_feedback": "Moving the slider from early to late resolves the three outcome states and updates badge, surviving blocks, and driver instruction together.",
+      "semantic_purpose": "Show how arrival time determines whether to proceed, shorten, or cancel.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Travelers drag activities into priority order, and as lower-priority items fall past the return-buffer boundary they are marked as dropped, while the projected finish time and a \"safe to make the crossing\" indicator update together to show which plans survive.",
+      "object": "optional island activities",
+      "expected_feedback": "Dragging activities into priority order marks over-boundary items as dropped and updates finish time and the safe-crossing indicator together.",
+      "semantic_purpose": "Show which plans survive against the return countdown.",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

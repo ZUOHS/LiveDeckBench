@@ -1,0 +1,3378 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_g1_zh_02",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "hard_2d",
+  "query_sha256": "dad2e7c3c5f4e33b33ebf1318f7c5c84b4a52fd9e5976c1829ca1c359c3494de",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "大标题“清晨半日：阿尔斯梅尔花卉交易参访”",
+        "“清晨公共交通和访客开放时段，真的能在时间轴上对上吗？”"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "封面呈现主标题“清晨半日：阿尔斯梅尔花卉交易参访”",
+          "anchor_type": "entity",
+          "expected_observation": "封面显示大标题“清晨半日：阿尔斯梅尔花卉交易参访”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "大标题“清晨半日：阿尔斯梅尔花卉交易参访”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_core_question",
+          "page": 1,
+          "claim": "封面立起核心问题：清晨公共交通与访客开放时段能否在时间轴上对上",
+          "anchor_type": "conclusion",
+          "expected_observation": "封面出现核心问题句“清晨公共交通和访客开放时段，真的能在时间轴上对上吗？”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "“清晨公共交通和访客开放时段，真的能在时间轴上对上吗？”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_core_question": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并排画出上方“公共交通轴”（前夜准备、起床退房、首段公交、换乘缓冲）和下方“设施开放轴”（入场时段、参访、复盘）",
+        "任何具体车次、票价和开放时间都只能标为所选日期的官方/查询结果，会随工作日和当天运营变更",
+        "真正判断可行的关键是两轴上“入场窗口”那段能否重叠"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_two_timelines",
+          "page": 2,
+          "claim": "并排呈现公共交通轴（前夜准备、起床退房、首段公交、换乘缓冲）与设施开放轴（入场时段、参访、复盘）",
+          "anchor_type": "visual_structure",
+          "expected_observation": "页面上下并排两条时间轴，公共交通轴含前夜准备、起床退房、首段公交、换乘缓冲，设施开放轴含入场时段、参访、复盘。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并排画出上方“公共交通轴”（前夜准备、起床退房、首段公交、换乘缓冲）和下方“设施开放轴”（入场时段、参访、复盘）",
+          "required_state_ids": [
+            "baseline",
+            "p2_dual_pointer_sync:stage:p2.transport_axis",
+            "p2_dual_pointer_sync:stage:p2.opening_axis"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_placeholder_disclaimer",
+          "page": 2,
+          "claim": "具体车次、票价和开放时间只能标为所选日期的官方/查询结果并会随运营变更",
+          "anchor_type": "fact",
+          "expected_observation": "页面注明具体车次、票价、开放时间均为所选日期的官方/查询结果，会随工作日和当天运营变更。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "任何具体车次、票价和开放时间都只能标为所选日期的官方/查询结果，会随工作日和当天运营变更",
+          "required_state_ids": [
+            "baseline",
+            "p2_dual_pointer_sync:stage:p2.transport_axis",
+            "p2_dual_pointer_sync:stage:p2.opening_axis",
+            "p2_dual_pointer_sync:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_overlap_key",
+          "page": 2,
+          "claim": "判断行程是否可行的关键是两轴上入场窗口那段能否重叠",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明可行性取决于两轴“入场窗口”段是否有交集/重叠。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "真正判断可行的关键是两轴上“入场窗口”那段能否重叠",
+          "required_state_ids": [
+            "baseline",
+            "p2_dual_pointer_sync:stage:p2.transport_axis",
+            "p2_dual_pointer_sync:stage:p2.opening_axis",
+            "p2_dual_pointer_sync:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_dual_pointer_sync:stage:p2.transport_axis",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.transport_axis",
+            "label": "公共交通轴"
+          },
+          {
+            "state_id": "p2_dual_pointer_sync:stage:p2.opening_axis",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.opening_axis",
+            "label": "设施开放轴"
+          },
+          {
+            "state_id": "p2_dual_pointer_sync:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_dual_pointer_sync",
+            "page": 2,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_dual_pointer_sync:stage:p2.transport_axis",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.transport_axis",
+                "label": "公共交通轴"
+              },
+              {
+                "state_id": "p2_dual_pointer_sync:stage:p2.opening_axis",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.opening_axis",
+                "label": "设施开放轴"
+              },
+              {
+                "state_id": "p2_dual_pointer_sync:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_dual_pointer_sync:stage:p2.transport_axis",
+              "p2_dual_pointer_sync:stage:p2.opening_axis",
+              "p2_dual_pointer_sync:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_dual_pointer_sync:stage:p2.transport_axis",
+          "p2_dual_pointer_sync:stage:p2.opening_axis",
+          "p2_dual_pointer_sync:settled"
+        ],
+        "anchor_bindings": {
+          "p2_two_timelines": [
+            "baseline",
+            "p2_dual_pointer_sync:stage:p2.transport_axis",
+            "p2_dual_pointer_sync:stage:p2.opening_axis"
+          ],
+          "p2_placeholder_disclaimer": [
+            "baseline",
+            "p2_dual_pointer_sync:stage:p2.transport_axis",
+            "p2_dual_pointer_sync:stage:p2.opening_axis",
+            "p2_dual_pointer_sync:settled"
+          ],
+          "p2_overlap_key": [
+            "baseline",
+            "p2_dual_pointer_sync:stage:p2.transport_axis",
+            "p2_dual_pointer_sync:stage:p2.opening_axis",
+            "p2_dual_pointer_sync:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "列出出发前一晚要落定的三件事——确认所选日期的官方开放信息、就近选住宿以缩短清晨接驳、整理行李与退房时点",
+        "补充说明摄影、行李、安全与无障碍要求都应以当期访客规则为准，并在出发前再检查一次",
+        "住宿离首段公交越近，清晨可用的缓冲就越多"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_three_things",
+          "page": 3,
+          "claim": "出发前一晚要落定三件事：确认官方开放信息、就近选住宿、整理行李与退房时点",
+          "anchor_type": "sequence",
+          "expected_observation": "页面列出前夜三件事：确认所选日期官方开放信息、就近选住宿以缩短清晨接驳、整理行李与退房时点。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "列出出发前一晚要落定的三件事——确认所选日期的官方开放信息、就近选住宿以缩短清晨接驳、整理行李与退房时点",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_visitor_rules",
+          "page": 3,
+          "claim": "摄影、行李、安全与无障碍要求应以当期访客规则为准并在出发前复查",
+          "anchor_type": "fact",
+          "expected_observation": "页面提示摄影、行李、安全与无障碍要求以当期访客规则为准，出发前再检查一次。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "补充说明摄影、行李、安全与无障碍要求都应以当期访客规则为准，并在出发前再检查一次",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_conclusion",
+          "page": 3,
+          "claim": "住宿离首段公交越近，清晨可用的缓冲越多",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面结论指出住宿离首段公交越近，清晨缓冲越多。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "住宿离首段公交越近，清晨可用的缓冲就越多",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p3_three_things": [
+            "baseline"
+          ],
+          "p3_visitor_rules": [
+            "baseline"
+          ],
+          "p3_conclusion": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明清晨从阿姆斯特丹方向前往阿尔斯梅尔通常需要一到两段公共交通与换乘，不存在永远不变的直达线",
+        "实际车次和换乘要按所选日期在行程规划里查；强调即便查到了车次，仍要关注当天运营变更",
+        "首段发车时刻决定了后面所有缓冲，是整条行程的起点变量"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_transfers_needed",
+          "page": 4,
+          "claim": "清晨从阿姆斯特丹方向到阿尔斯梅尔通常需一到两段公交与换乘，不存在永远不变的直达线",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明该段通常需要一到两段公共交通与换乘，无永远不变的直达线。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明清晨从阿姆斯特丹方向前往阿尔斯梅尔通常需要一到两段公共交通与换乘，不存在永远不变的直达线",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_query_disclaimer",
+          "page": 4,
+          "claim": "实际车次与换乘需按所选日期查询，并仍需关注当天运营变更",
+          "anchor_type": "fact",
+          "expected_observation": "页面提示实际车次和换乘按所选日期在行程规划中查询，且需关注当天运营变更。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "实际车次和换乘要按所选日期在行程规划里查；强调即便查到了车次，仍要关注当天运营变更",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_first_departure_key",
+          "page": 4,
+          "claim": "首段发车时刻决定后面所有缓冲，是整条行程的起点变量",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面指出首段发车时刻是整条行程的起点变量，决定后续所有缓冲。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "首段发车时刻决定了后面所有缓冲，是整条行程的起点变量",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p4_transfers_needed": [
+            "baseline"
+          ],
+          "p4_query_disclaimer": [
+            "baseline"
+          ],
+          "p4_first_departure_key": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "下方换乘缓冲条的长度与颜色（绿=充裕、黄=紧张、红=不足）",
+        "出发早一点换乘缓冲就变宽、入场稳妥；晚到某个点后缓冲被吃光、两轴不再相交，入场变得不可行"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_buffer_color_code",
+          "page": 5,
+          "claim": "换乘缓冲条以长度与颜色表示状态：绿=充裕、黄=紧张、红=不足",
+          "anchor_type": "fact",
+          "expected_observation": "页面显示换乘缓冲条以长度和颜色编码：绿色充裕、黄色紧张、红色不足。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "下方换乘缓冲条的长度与颜色（绿=充裕、黄=紧张、红=不足）",
+          "required_state_ids": [
+            "baseline",
+            "p5_departure_slider:after:p5.early",
+            "p5_departure_slider:after:p5.ontime",
+            "p5_departure_slider:after:p5.late"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_timing_conclusion",
+          "page": 5,
+          "claim": "出发早缓冲变宽入场稳妥；晚到某点后缓冲被吃光、两轴不再相交、入场不可行",
+          "anchor_type": "conclusion",
+          "expected_observation": "只检查缓冲颜色、两轴相交状态和可行性结论是否随页面自己声明的出发时点一致变化；不核对未冻结的真实公交或开放时刻。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "出发早一点换乘缓冲就变宽、入场稳妥；晚到某个点后缓冲被吃光、两轴不再相交，入场变得不可行",
+          "required_state_ids": [
+            "baseline",
+            "p5_departure_slider:after:p5.early",
+            "p5_departure_slider:after:p5.ontime",
+            "p5_departure_slider:after:p5.late"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_departure_slider:after:p5.early",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.early",
+            "label": "偏早"
+          },
+          {
+            "state_id": "p5_departure_slider:after:p5.ontime",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.ontime",
+            "label": "刚好"
+          },
+          {
+            "state_id": "p5_departure_slider:after:p5.late",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.late",
+            "label": "偏晚"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_departure_slider",
+            "page": 5,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_departure_slider:after:p5.early",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.early",
+                "label": "偏早"
+              },
+              {
+                "state_id": "p5_departure_slider:after:p5.ontime",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.ontime",
+                "label": "刚好"
+              },
+              {
+                "state_id": "p5_departure_slider:after:p5.late",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.late",
+                "label": "偏晚"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_departure_slider:after:p5.early",
+              "p5_departure_slider:after:p5.ontime",
+              "p5_departure_slider:after:p5.late"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_departure_slider:after:p5.early",
+          "p5_departure_slider:after:p5.ontime",
+          "p5_departure_slider:after:p5.late"
+        ],
+        "anchor_bindings": {
+          "p5_buffer_color_code": [
+            "baseline",
+            "p5_departure_slider:after:p5.early",
+            "p5_departure_slider:after:p5.ontime",
+            "p5_departure_slider:after:p5.late"
+          ],
+          "p5_timing_conclusion": [
+            "baseline",
+            "p5_departure_slider:after:p5.early",
+            "p5_departure_slider:after:p5.ontime",
+            "p5_departure_slider:after:p5.late"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "把公共交通轴的“计划到达”与设施开放轴的“入场时段”叠在同一时间刻度上",
+        "明确指出可行的前提是到达时刻落在开放入场窗口之内",
+        "落在窗口后则明确提示已错过、不能假定门票顺延"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_overlay_scale",
+          "page": 6,
+          "claim": "把公共交通轴的“计划到达”与设施开放轴的“入场时段”叠在同一时间刻度上",
+          "anchor_type": "visual_structure",
+          "expected_observation": "页面将“计划到达”与“入场时段”叠放在同一时间刻度上对照。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "把公共交通轴的“计划到达”与设施开放轴的“入场时段”叠在同一时间刻度上",
+          "required_state_ids": [
+            "baseline",
+            "p6_arrival_click:after:p6.inside",
+            "p6_arrival_click:after:p6.before",
+            "p6_arrival_click:after:p6.after"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_feasibility_premise",
+          "page": 6,
+          "claim": "可行的前提是到达时刻落在开放入场窗口之内",
+          "anchor_type": "relationship",
+          "expected_observation": "只检查页面是否明确并一致应用“计划到达落在所示入场窗口内才可行”的规则；不判断所示窗口是否等于外部实时开放信息。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "明确指出可行的前提是到达时刻落在开放入场窗口之内",
+          "required_state_ids": [
+            "baseline",
+            "p6_arrival_click:after:p6.inside",
+            "p6_arrival_click:after:p6.before",
+            "p6_arrival_click:after:p6.after"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_no_carryover",
+          "page": 6,
+          "claim": "到达落在窗口后即已错过，不能假定门票顺延",
+          "anchor_type": "fact",
+          "expected_observation": "页面提示到达落在窗口之后为已错过，不能假定门票顺延。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "落在窗口后则明确提示已错过、不能假定门票顺延",
+          "required_state_ids": [
+            "baseline",
+            "p6_arrival_click:after:p6.after"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_arrival_click:after:p6.inside",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.inside",
+            "label": "落在窗口内"
+          },
+          {
+            "state_id": "p6_arrival_click:after:p6.before",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.before",
+            "label": "落在窗口前"
+          },
+          {
+            "state_id": "p6_arrival_click:after:p6.after",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.after",
+            "label": "落在窗口后"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_arrival_click",
+            "page": 6,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_arrival_click:after:p6.inside",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.inside",
+                "label": "落在窗口内"
+              },
+              {
+                "state_id": "p6_arrival_click:after:p6.before",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.before",
+                "label": "落在窗口前"
+              },
+              {
+                "state_id": "p6_arrival_click:after:p6.after",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.after",
+                "label": "落在窗口后"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_arrival_click:after:p6.inside",
+              "p6_arrival_click:after:p6.before",
+              "p6_arrival_click:after:p6.after"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_arrival_click:after:p6.inside",
+          "p6_arrival_click:after:p6.before",
+          "p6_arrival_click:after:p6.after"
+        ],
+        "anchor_bindings": {
+          "p6_overlay_scale": [
+            "baseline",
+            "p6_arrival_click:after:p6.inside",
+            "p6_arrival_click:after:p6.before",
+            "p6_arrival_click:after:p6.after"
+          ],
+          "p6_feasibility_premise": [
+            "baseline",
+            "p6_arrival_click:after:p6.inside",
+            "p6_arrival_click:after:p6.before",
+            "p6_arrival_click:after:p6.after"
+          ],
+          "p6_no_carryover": [
+            "baseline",
+            "p6_arrival_click:after:p6.after"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "在参访时段轴上画出“较活跃”与“较平缓”的定性忙闲带，说明这是依据官方建议表现的观察窗口，不是每小时交易数据",
+        "现场可观察花卉物流、搬运与交易设施",
+        "不应仅凭车辆数量推断成交量，也不要把数字化交易理解为所有花卉都通过可见钟盘即时成交"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_qualitative_bands",
+          "page": 7,
+          "claim": "参访时段轴上以“较活跃”“较平缓”定性忙闲带表现观察窗口，非每小时交易数据",
+          "anchor_type": "fact",
+          "expected_observation": "页面在参访时段轴上画出较活跃与较平缓的定性忙闲带，并注明依据官方建议、非每小时交易数据。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "在参访时段轴上画出“较活跃”与“较平缓”的定性忙闲带，说明这是依据官方建议表现的观察窗口，不是每小时交易数据",
+          "required_state_ids": [
+            "baseline",
+            "p7_observation_hover:after:p7.early",
+            "p7_observation_hover:after:p7.mid",
+            "p7_observation_hover:after:p7.late"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_observe_scope",
+          "page": 7,
+          "claim": "现场可观察花卉物流、搬运与交易设施",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明现场可观察花卉物流、搬运与交易设施。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "现场可观察花卉物流、搬运与交易设施",
+          "required_state_ids": [
+            "baseline",
+            "p7_observation_hover:after:p7.early",
+            "p7_observation_hover:after:p7.mid",
+            "p7_observation_hover:after:p7.late"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_no_inference",
+          "page": 7,
+          "claim": "不应仅凭车辆数量推断成交量，也不要把数字化交易理解为所有花卉都经可见钟盘即时成交",
+          "anchor_type": "fact",
+          "expected_observation": "页面提醒不能凭车辆数量推断成交量，也不把数字化交易理解为所有花卉都通过可见钟盘即时成交。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "不应仅凭车辆数量推断成交量，也不要把数字化交易理解为所有花卉都通过可见钟盘即时成交",
+          "required_state_ids": [
+            "baseline",
+            "p7_observation_hover:after:p7.early",
+            "p7_observation_hover:after:p7.mid",
+            "p7_observation_hover:after:p7.late"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_observation_hover:after:p7.early",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.early",
+            "label": "早段"
+          },
+          {
+            "state_id": "p7_observation_hover:after:p7.mid",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.mid",
+            "label": "中段"
+          },
+          {
+            "state_id": "p7_observation_hover:after:p7.late",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.late",
+            "label": "后段"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_observation_hover",
+            "page": 7,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_observation_hover:after:p7.early",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.early",
+                "label": "早段"
+              },
+              {
+                "state_id": "p7_observation_hover:after:p7.mid",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.mid",
+                "label": "中段"
+              },
+              {
+                "state_id": "p7_observation_hover:after:p7.late",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.late",
+                "label": "后段"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_observation_hover:after:p7.early",
+              "p7_observation_hover:after:p7.mid",
+              "p7_observation_hover:after:p7.late"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_observation_hover:after:p7.early",
+          "p7_observation_hover:after:p7.mid",
+          "p7_observation_hover:after:p7.late"
+        ],
+        "anchor_bindings": {
+          "p7_qualitative_bands": [
+            "baseline",
+            "p7_observation_hover:after:p7.early",
+            "p7_observation_hover:after:p7.mid",
+            "p7_observation_hover:after:p7.late"
+          ],
+          "p7_observe_scope": [
+            "baseline",
+            "p7_observation_hover:after:p7.early",
+            "p7_observation_hover:after:p7.mid",
+            "p7_observation_hover:after:p7.late"
+          ],
+          "p7_no_inference": [
+            "baseline",
+            "p7_observation_hover:after:p7.early",
+            "p7_observation_hover:after:p7.mid",
+            "p7_observation_hover:after:p7.late"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-3",
+          "page": 7,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "同时提醒：现场可观察花卉物流、搬运与交易设施，但对交易机制的解释应遵从官方展陈，不应仅凭车辆数量推断成交量，也不要把数字化交易理解为所有花卉都通过可见钟盘即时成交。",
+          "source_span": "同时提醒：现场可观察花卉物流、搬运与交易设施，但对交易机制的解释应遵从官方展陈，不应仅凭车辆数量推断成交量，也不要把数字化交易理解为所有花卉都通过可见钟盘即时成交。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "模拟“首段公交取消或换乘延误”的情形",
+        "让判断节点在三种状态间给出结果——“继续（仍能赶上入场）”“改乘（换后续车次并重算缓冲）”“放弃/改期（无法满足入场）”",
+        "错过某段公交后要重新核对是否仍赶得上入场，赶不上就该放弃或改期，而不是假定门票能随意顺延"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_scenario",
+          "page": 8,
+          "claim": "本页模拟首段公交取消或换乘延误的情形",
+          "anchor_type": "fact",
+          "expected_observation": "页面标明所模拟的情形是“首段公交取消或换乘延误”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "模拟“首段公交取消或换乘延误”的情形",
+          "required_state_ids": [
+            "baseline",
+            "p8_delay_branch:after:p8.continue",
+            "p8_delay_branch:after:p8.reroute",
+            "p8_delay_branch:after:p8.abandon"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_three_branches",
+          "page": 8,
+          "claim": "判断节点在三种状态给出结果：继续、改乘、放弃/改期",
+          "anchor_type": "fact",
+          "expected_observation": "只检查继续、改乘、放弃/改期三个分支是否依据页面自己展示的到达指针与入场窗口一致切换；不要求未提供的真实替代车次。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "让判断节点在三种状态间给出结果——“继续（仍能赶上入场）”“改乘（换后续车次并重算缓冲）”“放弃/改期（无法满足入场）”",
+          "required_state_ids": [
+            "baseline",
+            "p8_delay_branch:after:p8.continue",
+            "p8_delay_branch:after:p8.reroute",
+            "p8_delay_branch:after:p8.abandon"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_principle",
+          "page": 8,
+          "claim": "错过公交后要重新核对能否赶上入场，赶不上就放弃或改期，不假定门票顺延",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面强调错过某段公交后重新核对能否赶上入场，赶不上就放弃或改期，而非假定门票能随意顺延。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "错过某段公交后要重新核对是否仍赶得上入场，赶不上就该放弃或改期，而不是假定门票能随意顺延",
+          "required_state_ids": [
+            "baseline",
+            "p8_delay_branch:after:p8.continue",
+            "p8_delay_branch:after:p8.reroute",
+            "p8_delay_branch:after:p8.abandon"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_delay_branch:after:p8.continue",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.continue",
+            "label": "继续"
+          },
+          {
+            "state_id": "p8_delay_branch:after:p8.reroute",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.reroute",
+            "label": "改乘"
+          },
+          {
+            "state_id": "p8_delay_branch:after:p8.abandon",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.abandon",
+            "label": "放弃/改期"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_delay_branch",
+            "page": 8,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_delay_branch:after:p8.continue",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.continue",
+                "label": "继续"
+              },
+              {
+                "state_id": "p8_delay_branch:after:p8.reroute",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.reroute",
+                "label": "改乘"
+              },
+              {
+                "state_id": "p8_delay_branch:after:p8.abandon",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.abandon",
+                "label": "放弃/改期"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_delay_branch:after:p8.continue",
+              "p8_delay_branch:after:p8.reroute",
+              "p8_delay_branch:after:p8.abandon"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_delay_branch:after:p8.continue",
+          "p8_delay_branch:after:p8.reroute",
+          "p8_delay_branch:after:p8.abandon"
+        ],
+        "anchor_bindings": {
+          "p8_scenario": [
+            "baseline",
+            "p8_delay_branch:after:p8.continue",
+            "p8_delay_branch:after:p8.reroute",
+            "p8_delay_branch:after:p8.abandon"
+          ],
+          "p8_three_branches": [
+            "baseline",
+            "p8_delay_branch:after:p8.continue",
+            "p8_delay_branch:after:p8.reroute",
+            "p8_delay_branch:after:p8.abandon"
+          ],
+          "p8_principle": [
+            "baseline",
+            "p8_delay_branch:after:p8.continue",
+            "p8_delay_branch:after:p8.reroute",
+            "p8_delay_branch:after:p8.abandon"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "给出一份按时间推进的行前检查清单——所选日期官方开放信息、门票、公共交通车次、行李与安全规则、摄影要求、返程车次确认",
+        "只有当交通轴与开放轴相交、且返程也已核对，这条清晨半日行程才算真正可行"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_checklist_items",
+          "page": 9,
+          "claim": "行前检查清单含六项：官方开放信息、门票、公共交通车次、行李与安全规则、摄影要求、返程车次确认",
+          "anchor_type": "sequence",
+          "expected_observation": "页面列出按时间推进的六项检查清单：所选日期官方开放信息、门票、公共交通车次、行李与安全规则、摄影要求、返程车次确认。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "给出一份按时间推进的行前检查清单——所选日期官方开放信息、门票、公共交通车次、行李与安全规则、摄影要求、返程车次确认",
+          "required_state_ids": [
+            "baseline",
+            "p9_checklist_unlock:after:p9.official_info",
+            "p9_checklist_unlock:after:p9.ticket",
+            "p9_checklist_unlock:after:p9.transit",
+            "p9_checklist_unlock:after:p9.luggage_safety",
+            "p9_checklist_unlock:after:p9.photography",
+            "p9_checklist_unlock:after:p9.return_trip"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p9_final_conclusion",
+          "page": 9,
+          "claim": "只有交通轴与开放轴相交且返程已核对，行程才真正可行",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面收束结论指出仅当交通轴与开放轴相交且返程已核对时，行程才真正可行。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "只有当交通轴与开放轴相交、且返程也已核对，这条清晨半日行程才算真正可行",
+          "required_state_ids": [
+            "baseline",
+            "p9_checklist_unlock:after:p9.official_info",
+            "p9_checklist_unlock:after:p9.ticket",
+            "p9_checklist_unlock:after:p9.transit",
+            "p9_checklist_unlock:after:p9.luggage_safety",
+            "p9_checklist_unlock:after:p9.photography",
+            "p9_checklist_unlock:after:p9.return_trip"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.official_info",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.official_info",
+            "label": "所选日期官方开放信息"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.ticket",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.ticket",
+            "label": "门票"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.transit",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.transit",
+            "label": "公共交通车次"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.luggage_safety",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.luggage_safety",
+            "label": "行李与安全规则"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.photography",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.photography",
+            "label": "摄影要求"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.return_trip",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.return_trip",
+            "label": "返程车次确认"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p9_checklist_unlock",
+            "page": 9,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p9_checklist_unlock:after:p9.official_info",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.official_info",
+                "label": "所选日期官方开放信息"
+              },
+              {
+                "state_id": "p9_checklist_unlock:after:p9.ticket",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.ticket",
+                "label": "门票"
+              },
+              {
+                "state_id": "p9_checklist_unlock:after:p9.transit",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.transit",
+                "label": "公共交通车次"
+              },
+              {
+                "state_id": "p9_checklist_unlock:after:p9.luggage_safety",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.luggage_safety",
+                "label": "行李与安全规则"
+              },
+              {
+                "state_id": "p9_checklist_unlock:after:p9.photography",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.photography",
+                "label": "摄影要求"
+              },
+              {
+                "state_id": "p9_checklist_unlock:after:p9.return_trip",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.return_trip",
+                "label": "返程车次确认"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p9_checklist_unlock:after:p9.official_info",
+              "p9_checklist_unlock:after:p9.ticket",
+              "p9_checklist_unlock:after:p9.transit",
+              "p9_checklist_unlock:after:p9.luggage_safety",
+              "p9_checklist_unlock:after:p9.photography",
+              "p9_checklist_unlock:after:p9.return_trip"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p9_checklist_unlock:after:p9.official_info",
+          "p9_checklist_unlock:after:p9.ticket",
+          "p9_checklist_unlock:after:p9.transit",
+          "p9_checklist_unlock:after:p9.luggage_safety",
+          "p9_checklist_unlock:after:p9.photography",
+          "p9_checklist_unlock:after:p9.return_trip"
+        ],
+        "anchor_bindings": {
+          "p9_checklist_items": [
+            "baseline",
+            "p9_checklist_unlock:after:p9.official_info",
+            "p9_checklist_unlock:after:p9.ticket",
+            "p9_checklist_unlock:after:p9.transit",
+            "p9_checklist_unlock:after:p9.luggage_safety",
+            "p9_checklist_unlock:after:p9.photography",
+            "p9_checklist_unlock:after:p9.return_trip"
+          ],
+          "p9_final_conclusion": [
+            "baseline",
+            "p9_checklist_unlock:after:p9.official_info",
+            "p9_checklist_unlock:after:p9.ticket",
+            "p9_checklist_unlock:after:p9.transit",
+            "p9_checklist_unlock:after:p9.luggage_safety",
+            "p9_checklist_unlock:after:p9.photography",
+            "p9_checklist_unlock:after:p9.return_trip"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_dual_pointer_sync",
+      "origin_contract_id": "p2_dual_pointer_sync",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "进入本页后两条时间轴的进度指针从各自起点自动同步向右推进，走到入场时段处停下并让重叠区域亮起淡绿高亮带，帮观众直观看到“能不能对上”就是看这段有没有交集。",
+      "target": "两条时间轴的进度指针",
+      "carrier_scope": "content",
+      "semantic_variable": "时间推进",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p2.transport_axis",
+          "unit_kind": "target",
+          "label": "公共交通轴",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "进度指针位置",
+            "重叠区域淡绿高亮带"
+          ]
+        },
+        {
+          "unit_id": "p2.opening_axis",
+          "unit_kind": "target",
+          "label": "设施开放轴",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "进度指针位置",
+            "重叠区域淡绿高亮带"
+          ]
+        }
+      ],
+      "required_states": [
+        "从起点向右推进",
+        "走到入场时段处停下",
+        "重叠区域亮起淡绿高亮带"
+      ],
+      "required_response_channels": [
+        "进度指针位置",
+        "重叠区域淡绿高亮带"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "进度指针位置",
+          "重叠区域淡绿高亮带"
+        ],
+        "per_unit": {
+          "p2.transport_axis": [
+            "进度指针位置",
+            "重叠区域淡绿高亮带"
+          ],
+          "p2.opening_axis": [
+            "进度指针位置",
+            "重叠区域淡绿高亮带"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "两轴指针同步推进到入场时段停下，并让重叠区域亮起淡绿高亮带。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.transport_axis",
+            "label": "公共交通轴"
+          },
+          {
+            "id": "p2.opening_axis",
+            "label": "设施开放轴"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "从起点向右推进"
+          },
+          {
+            "id": "state-2",
+            "label": "走到入场时段处停下"
+          },
+          {
+            "id": "state-3",
+            "label": "重叠区域亮起淡绿高亮带"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "进度指针位置"
+          },
+          {
+            "id": "channel-2",
+            "label": "重叠区域淡绿高亮带"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "两轴指针同步推进到入场时段停下，并让重叠区域亮起淡绿高亮带。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "两轴指针同步推进到入场时段停下，并让重叠区域亮起淡绿高亮带。",
+      "semantic_purpose": "让观众看到两轴入场窗口有无交集即为“能不能对上”。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_dual_pointer_sync",
+        "page": 2,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_dual_pointer_sync:stage:p2.transport_axis",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.transport_axis",
+            "label": "公共交通轴"
+          },
+          {
+            "state_id": "p2_dual_pointer_sync:stage:p2.opening_axis",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.opening_axis",
+            "label": "设施开放轴"
+          },
+          {
+            "state_id": "p2_dual_pointer_sync:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_dual_pointer_sync:stage:p2.transport_axis",
+          "p2_dual_pointer_sync:stage:p2.opening_axis",
+          "p2_dual_pointer_sync:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_departure_slider",
+      "origin_contract_id": "p5_departure_slider",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "放一个“住宿地出发时点”滑杆，至少设三个有名字的检查点——“偏早”“刚好”“偏晚”。拖动滑杆在这三点间切换时，同步更新至少两类反馈：一是下方换乘缓冲条的长度与颜色（绿=充裕、黄=紧张、红=不足），二是右侧“能否按开放时段入场”的状态文字与那条淡绿入场窗口是否仍相交。",
+      "target": "住宿地出发时点滑杆",
+      "carrier_scope": "content",
+      "semantic_variable": "住宿地出发时点",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.early",
+          "unit_kind": "checkpoint",
+          "label": "偏早",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "换乘缓冲条的长度与颜色",
+            "入场状态文字与入场窗口是否相交"
+          ]
+        },
+        {
+          "unit_id": "p5.ontime",
+          "unit_kind": "checkpoint",
+          "label": "刚好",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "换乘缓冲条的长度与颜色",
+            "入场状态文字与入场窗口是否相交"
+          ]
+        },
+        {
+          "unit_id": "p5.late",
+          "unit_kind": "checkpoint",
+          "label": "偏晚",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "换乘缓冲条的长度与颜色",
+            "入场状态文字与入场窗口是否相交"
+          ]
+        }
+      ],
+      "required_states": [
+        "偏早",
+        "刚好",
+        "偏晚"
+      ],
+      "required_response_channels": [
+        "换乘缓冲条的长度与颜色",
+        "入场状态文字与入场窗口是否相交"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "换乘缓冲条的长度与颜色",
+          "入场状态文字与入场窗口是否相交"
+        ],
+        "per_unit": {
+          "p5.early": [
+            "换乘缓冲条的长度与颜色",
+            "入场状态文字与入场窗口是否相交"
+          ],
+          "p5.ontime": [
+            "换乘缓冲条的长度与颜色",
+            "入场状态文字与入场窗口是否相交"
+          ],
+          "p5.late": [
+            "换乘缓冲条的长度与颜色",
+            "入场状态文字与入场窗口是否相交"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三个命名检查点都能到达，并各自更新缓冲条与入场状态两类反馈。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.early",
+            "label": "偏早"
+          },
+          {
+            "id": "p5.ontime",
+            "label": "刚好"
+          },
+          {
+            "id": "p5.late",
+            "label": "偏晚"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "偏早"
+          },
+          {
+            "id": "state-2",
+            "label": "刚好"
+          },
+          {
+            "id": "state-3",
+            "label": "偏晚"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "换乘缓冲条的长度与颜色"
+          },
+          {
+            "id": "channel-2",
+            "label": "入场状态文字与入场窗口是否相交"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三个命名检查点都能到达，并各自更新缓冲条与入场状态两类反馈。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三个命名检查点都能到达，并各自更新缓冲条与入场状态两类反馈。",
+      "semantic_purpose": "让观众看清出发早晚如何改变换乘缓冲与入场可行性。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_departure_slider",
+        "page": 5,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_departure_slider:after:p5.early",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.early",
+            "label": "偏早"
+          },
+          {
+            "state_id": "p5_departure_slider:after:p5.ontime",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.ontime",
+            "label": "刚好"
+          },
+          {
+            "state_id": "p5_departure_slider:after:p5.late",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.late",
+            "label": "偏晚"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_departure_slider:after:p5.early",
+          "p5_departure_slider:after:p5.ontime",
+          "p5_departure_slider:after:p5.late"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_arrival_click",
+      "origin_contract_id": "p6_arrival_click",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击“计划到达”标记时，展开这一到达对应的判定说明：落在窗口内显示“可入场”，落在窗口前需说明是否需等待，落在窗口后则明确提示已错过、不能假定门票顺延。",
+      "target": "计划到达标记",
+      "carrier_scope": "content",
+      "semantic_variable": "到达时刻相对入场窗口的位置",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.inside",
+          "unit_kind": "checkpoint",
+          "label": "落在窗口内",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "判定说明文字"
+          ]
+        },
+        {
+          "unit_id": "p6.before",
+          "unit_kind": "checkpoint",
+          "label": "落在窗口前",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "判定说明文字"
+          ]
+        },
+        {
+          "unit_id": "p6.after",
+          "unit_kind": "checkpoint",
+          "label": "落在窗口后",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "判定说明文字"
+          ]
+        }
+      ],
+      "required_states": [
+        "可入场",
+        "需说明是否需等待",
+        "已错过"
+      ],
+      "required_response_channels": [
+        "判定说明文字"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "判定说明文字"
+        ],
+        "per_unit": {
+          "p6.inside": [
+            "判定说明文字"
+          ],
+          "p6.before": [
+            "判定说明文字"
+          ],
+          "p6.after": [
+            "判定说明文字"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击计划到达标记后展开与到达位置对应的判定说明（窗口内/前/后）。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.inside",
+            "label": "落在窗口内"
+          },
+          {
+            "id": "p6.before",
+            "label": "落在窗口前"
+          },
+          {
+            "id": "p6.after",
+            "label": "落在窗口后"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "可入场"
+          },
+          {
+            "id": "state-2",
+            "label": "需说明是否需等待"
+          },
+          {
+            "id": "state-3",
+            "label": "已错过"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "判定说明文字"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击计划到达标记后展开与到达位置对应的判定说明（窗口内/前/后）。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击计划到达标记后展开与到达位置对应的判定说明（窗口内/前/后）。",
+      "semantic_purpose": "把“时间对上”落成可核对的入场判定结论。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_arrival_click",
+        "page": 6,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_arrival_click:after:p6.inside",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.inside",
+            "label": "落在窗口内"
+          },
+          {
+            "state_id": "p6_arrival_click:after:p6.before",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.before",
+            "label": "落在窗口前"
+          },
+          {
+            "state_id": "p6_arrival_click:after:p6.after",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.after",
+            "label": "落在窗口后"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_arrival_click:after:p6.inside",
+          "p6_arrival_click:after:p6.before",
+          "p6_arrival_click:after:p6.after"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_observation_hover",
+      "origin_contract_id": "p7_observation_hover",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "依次悬停“早段、中段、后段”三处观察点时，右侧的观察建议文字、忙闲带高亮和一句提示同步切换（例如早段更可能看到活跃的搬运与物流场景）；",
+      "target": "参访时段轴上的观察点",
+      "carrier_scope": "content",
+      "semantic_variable": "当前观察点",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p7.early",
+          "unit_kind": "target",
+          "label": "早段",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "观察建议文字",
+            "忙闲带高亮",
+            "提示"
+          ]
+        },
+        {
+          "unit_id": "p7.mid",
+          "unit_kind": "target",
+          "label": "中段",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "观察建议文字",
+            "忙闲带高亮",
+            "提示"
+          ]
+        },
+        {
+          "unit_id": "p7.late",
+          "unit_kind": "target",
+          "label": "后段",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "观察建议文字",
+            "忙闲带高亮",
+            "提示"
+          ]
+        }
+      ],
+      "required_states": [
+        "早段",
+        "中段",
+        "后段"
+      ],
+      "required_response_channels": [
+        "观察建议文字",
+        "忙闲带高亮",
+        "提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "观察建议文字",
+          "忙闲带高亮",
+          "提示"
+        ],
+        "per_unit": {
+          "p7.early": [
+            "观察建议文字",
+            "忙闲带高亮",
+            "提示"
+          ],
+          "p7.mid": [
+            "观察建议文字",
+            "忙闲带高亮",
+            "提示"
+          ],
+          "p7.late": [
+            "观察建议文字",
+            "忙闲带高亮",
+            "提示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "依次悬停早段、中段、后段时观察建议文字、忙闲带高亮和提示同步切换。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.early",
+            "label": "早段"
+          },
+          {
+            "id": "p7.mid",
+            "label": "中段"
+          },
+          {
+            "id": "p7.late",
+            "label": "后段"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "早段"
+          },
+          {
+            "id": "state-2",
+            "label": "中段"
+          },
+          {
+            "id": "state-3",
+            "label": "后段"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "观察建议文字"
+          },
+          {
+            "id": "channel-2",
+            "label": "忙闲带高亮"
+          },
+          {
+            "id": "channel-3",
+            "label": "提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "依次悬停早段、中段、后段时观察建议文字、忙闲带高亮和提示同步切换。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "依次悬停早段、中段、后段时观察建议文字、忙闲带高亮和提示同步切换。",
+      "semantic_purpose": "让观众按定性忙闲窗口理解各观察点适合看到的场景。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_observation_hover",
+        "page": 7,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_observation_hover:after:p7.early",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.early",
+            "label": "早段"
+          },
+          {
+            "state_id": "p7_observation_hover:after:p7.mid",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.mid",
+            "label": "中段"
+          },
+          {
+            "state_id": "p7_observation_hover:after:p7.late",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.late",
+            "label": "后段"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_observation_hover:after:p7.early",
+          "p7_observation_hover:after:p7.mid",
+          "p7_observation_hover:after:p7.late"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_delay_branch",
+      "origin_contract_id": "p8_delay_branch",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击“发生延误”按钮，让判断节点在三种状态间给出结果——“继续（仍能赶上入场）”“改乘（换后续车次并重算缓冲）”“放弃/改期（无法满足入场）”；每次切换状态时同步改变两类反馈：一是时间轴上到达指针相对入场窗口的位置移动，二是节点旁的行动建议文字更新。",
+      "target": "发生延误按钮与判断节点",
+      "carrier_scope": "content",
+      "semantic_variable": "延误后的判断结果",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.continue",
+          "unit_kind": "checkpoint",
+          "label": "继续",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "到达指针相对入场窗口的位置",
+            "行动建议文字"
+          ]
+        },
+        {
+          "unit_id": "p8.reroute",
+          "unit_kind": "checkpoint",
+          "label": "改乘",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "到达指针相对入场窗口的位置",
+            "行动建议文字"
+          ]
+        },
+        {
+          "unit_id": "p8.abandon",
+          "unit_kind": "checkpoint",
+          "label": "放弃/改期",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "到达指针相对入场窗口的位置",
+            "行动建议文字"
+          ]
+        }
+      ],
+      "required_states": [
+        "继续",
+        "改乘",
+        "放弃/改期"
+      ],
+      "required_response_channels": [
+        "到达指针相对入场窗口的位置",
+        "行动建议文字"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "到达指针相对入场窗口的位置",
+          "行动建议文字"
+        ],
+        "per_unit": {
+          "p8.continue": [
+            "到达指针相对入场窗口的位置",
+            "行动建议文字"
+          ],
+          "p8.reroute": [
+            "到达指针相对入场窗口的位置",
+            "行动建议文字"
+          ],
+          "p8.abandon": [
+            "到达指针相对入场窗口的位置",
+            "行动建议文字"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击发生延误后判断节点在三种状态间切换，并同步移动到达指针与更新行动建议文字。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.continue",
+            "label": "继续"
+          },
+          {
+            "id": "p8.reroute",
+            "label": "改乘"
+          },
+          {
+            "id": "p8.abandon",
+            "label": "放弃/改期"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "继续"
+          },
+          {
+            "id": "state-2",
+            "label": "改乘"
+          },
+          {
+            "id": "state-3",
+            "label": "放弃/改期"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "到达指针相对入场窗口的位置"
+          },
+          {
+            "id": "channel-2",
+            "label": "行动建议文字"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击发生延误后判断节点在三种状态间切换，并同步移动到达指针与更新行动建议文字。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击发生延误后判断节点在三种状态间切换，并同步移动到达指针与更新行动建议文字。",
+      "semantic_purpose": "演示错过公交后应如何重新判断继续、改乘或放弃改期。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_delay_branch",
+        "page": 8,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_delay_branch:after:p8.continue",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.continue",
+            "label": "继续"
+          },
+          {
+            "state_id": "p8_delay_branch:after:p8.reroute",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.reroute",
+            "label": "改乘"
+          },
+          {
+            "state_id": "p8_delay_branch:after:p8.abandon",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.abandon",
+            "label": "放弃/改期"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_delay_branch:after:p8.continue",
+          "p8_delay_branch:after:p8.reroute",
+          "p8_delay_branch:after:p8.abandon"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p9_checklist_unlock",
+      "origin_contract_id": "p9_checklist_unlock",
+      "contract_role": "equal",
+      "page": 9,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "由讲者点击“下一步”逐项解锁，每点一次勾选一项并累计显示“已确认几项 / 共几项”，全部确认后给出收束结论：只有当交通轴与开放轴相交、且返程也已核对，这条清晨半日行程才算真正可行。",
+      "target": "行前检查清单",
+      "carrier_scope": "content",
+      "semantic_variable": "已确认项目进度",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 6,
+      "declared_units": [
+        {
+          "unit_id": "p9.official_info",
+          "unit_kind": "step",
+          "label": "所选日期官方开放信息",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ]
+        },
+        {
+          "unit_id": "p9.ticket",
+          "unit_kind": "step",
+          "label": "门票",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ]
+        },
+        {
+          "unit_id": "p9.transit",
+          "unit_kind": "step",
+          "label": "公共交通车次",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ]
+        },
+        {
+          "unit_id": "p9.luggage_safety",
+          "unit_kind": "step",
+          "label": "行李与安全规则",
+          "ordinal": 4,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ]
+        },
+        {
+          "unit_id": "p9.photography",
+          "unit_kind": "step",
+          "label": "摄影要求",
+          "ordinal": 5,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ]
+        },
+        {
+          "unit_id": "p9.return_trip",
+          "unit_kind": "step",
+          "label": "返程车次确认",
+          "ordinal": 6,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ]
+        }
+      ],
+      "required_states": [
+        "逐项解锁勾选",
+        "全部确认后给出收束结论"
+      ],
+      "required_response_channels": [
+        "勾选状态",
+        "已确认几项 / 共几项计数"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "勾选状态",
+          "已确认几项 / 共几项计数"
+        ],
+        "per_unit": {
+          "p9.official_info": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ],
+          "p9.ticket": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ],
+          "p9.transit": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ],
+          "p9.luggage_safety": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ],
+          "p9.photography": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ],
+          "p9.return_trip": [
+            "勾选状态",
+            "已确认几项 / 共几项计数"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "讲者点击“下一步”逐项解锁勾选六项并累计计数，全部确认后给出收束结论。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p9.official_info",
+            "label": "所选日期官方开放信息"
+          },
+          {
+            "id": "p9.ticket",
+            "label": "门票"
+          },
+          {
+            "id": "p9.transit",
+            "label": "公共交通车次"
+          },
+          {
+            "id": "p9.luggage_safety",
+            "label": "行李与安全规则"
+          },
+          {
+            "id": "p9.photography",
+            "label": "摄影要求"
+          },
+          {
+            "id": "p9.return_trip",
+            "label": "返程车次确认"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "逐项解锁勾选"
+          },
+          {
+            "id": "state-2",
+            "label": "全部确认后给出收束结论"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "勾选状态"
+          },
+          {
+            "id": "channel-2",
+            "label": "已确认几项 / 共几项计数"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "讲者点击“下一步”逐项解锁勾选六项并累计计数，全部确认后给出收束结论。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "讲者点击“下一步”逐项解锁勾选六项并累计计数，全部确认后给出收束结论。",
+      "semantic_purpose": "以逐项解锁核对行前要点，落成行程可行的最终结论。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p9_checklist_unlock",
+        "page": 9,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.official_info",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.official_info",
+            "label": "所选日期官方开放信息"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.ticket",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.ticket",
+            "label": "门票"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.transit",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.transit",
+            "label": "公共交通车次"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.luggage_safety",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.luggage_safety",
+            "label": "行李与安全规则"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.photography",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.photography",
+            "label": "摄影要求"
+          },
+          {
+            "state_id": "p9_checklist_unlock:after:p9.return_trip",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.return_trip",
+            "label": "返程车次确认"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p9_checklist_unlock:after:p9.official_info",
+          "p9_checklist_unlock:after:p9.ticket",
+          "p9_checklist_unlock:after:p9.transit",
+          "p9_checklist_unlock:after:p9.luggage_safety",
+          "p9_checklist_unlock:after:p9.photography",
+          "p9_checklist_unlock:after:p9.return_trip"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_dual_pointer_sync",
+      "page": 2,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_dual_pointer_sync:stage:p2.transport_axis",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.transport_axis",
+          "label": "公共交通轴"
+        },
+        {
+          "state_id": "p2_dual_pointer_sync:stage:p2.opening_axis",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.opening_axis",
+          "label": "设施开放轴"
+        },
+        {
+          "state_id": "p2_dual_pointer_sync:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_dual_pointer_sync:stage:p2.transport_axis",
+        "p2_dual_pointer_sync:stage:p2.opening_axis",
+        "p2_dual_pointer_sync:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_departure_slider",
+      "page": 5,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_departure_slider:after:p5.early",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.early",
+          "label": "偏早"
+        },
+        {
+          "state_id": "p5_departure_slider:after:p5.ontime",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.ontime",
+          "label": "刚好"
+        },
+        {
+          "state_id": "p5_departure_slider:after:p5.late",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.late",
+          "label": "偏晚"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_departure_slider:after:p5.early",
+        "p5_departure_slider:after:p5.ontime",
+        "p5_departure_slider:after:p5.late"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_arrival_click",
+      "page": 6,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_arrival_click:after:p6.inside",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.inside",
+          "label": "落在窗口内"
+        },
+        {
+          "state_id": "p6_arrival_click:after:p6.before",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.before",
+          "label": "落在窗口前"
+        },
+        {
+          "state_id": "p6_arrival_click:after:p6.after",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.after",
+          "label": "落在窗口后"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_arrival_click:after:p6.inside",
+        "p6_arrival_click:after:p6.before",
+        "p6_arrival_click:after:p6.after"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_observation_hover",
+      "page": 7,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_observation_hover:after:p7.early",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.early",
+          "label": "早段"
+        },
+        {
+          "state_id": "p7_observation_hover:after:p7.mid",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.mid",
+          "label": "中段"
+        },
+        {
+          "state_id": "p7_observation_hover:after:p7.late",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.late",
+          "label": "后段"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_observation_hover:after:p7.early",
+        "p7_observation_hover:after:p7.mid",
+        "p7_observation_hover:after:p7.late"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_delay_branch",
+      "page": 8,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_delay_branch:after:p8.continue",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.continue",
+          "label": "继续"
+        },
+        {
+          "state_id": "p8_delay_branch:after:p8.reroute",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.reroute",
+          "label": "改乘"
+        },
+        {
+          "state_id": "p8_delay_branch:after:p8.abandon",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.abandon",
+          "label": "放弃/改期"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_delay_branch:after:p8.continue",
+        "p8_delay_branch:after:p8.reroute",
+        "p8_delay_branch:after:p8.abandon"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p9_checklist_unlock",
+      "page": 9,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p9_checklist_unlock:after:p9.official_info",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.official_info",
+          "label": "所选日期官方开放信息"
+        },
+        {
+          "state_id": "p9_checklist_unlock:after:p9.ticket",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.ticket",
+          "label": "门票"
+        },
+        {
+          "state_id": "p9_checklist_unlock:after:p9.transit",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.transit",
+          "label": "公共交通车次"
+        },
+        {
+          "state_id": "p9_checklist_unlock:after:p9.luggage_safety",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.luggage_safety",
+          "label": "行李与安全规则"
+        },
+        {
+          "state_id": "p9_checklist_unlock:after:p9.photography",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.photography",
+          "label": "摄影要求"
+        },
+        {
+          "state_id": "p9_checklist_unlock:after:p9.return_trip",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.return_trip",
+          "label": "返程车次确认"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p9_checklist_unlock:after:p9.official_info",
+        "p9_checklist_unlock:after:p9.ticket",
+        "p9_checklist_unlock:after:p9.transit",
+        "p9_checklist_unlock:after:p9.luggage_safety",
+        "p9_checklist_unlock:after:p9.photography",
+        "p9_checklist_unlock:after:p9.return_trip"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "大标题“清晨半日：阿尔斯梅尔花卉交易参访”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_core_question",
+      "page": 1,
+      "source_span": "“清晨公共交通和访客开放时段，真的能在时间轴上对上吗？”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_two_timelines",
+      "page": 2,
+      "source_span": "并排画出上方“公共交通轴”（前夜准备、起床退房、首段公交、换乘缓冲）和下方“设施开放轴”（入场时段、参访、复盘）",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_placeholder_disclaimer",
+      "page": 2,
+      "source_span": "任何具体车次、票价和开放时间都只能标为所选日期的官方/查询结果，会随工作日和当天运营变更",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_overlap_key",
+      "page": 2,
+      "source_span": "真正判断可行的关键是两轴上“入场窗口”那段能否重叠",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_three_things",
+      "page": 3,
+      "source_span": "列出出发前一晚要落定的三件事——确认所选日期的官方开放信息、就近选住宿以缩短清晨接驳、整理行李与退房时点",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_visitor_rules",
+      "page": 3,
+      "source_span": "补充说明摄影、行李、安全与无障碍要求都应以当期访客规则为准，并在出发前再检查一次",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_conclusion",
+      "page": 3,
+      "source_span": "住宿离首段公交越近，清晨可用的缓冲就越多",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_transfers_needed",
+      "page": 4,
+      "source_span": "说明清晨从阿姆斯特丹方向前往阿尔斯梅尔通常需要一到两段公共交通与换乘，不存在永远不变的直达线",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_query_disclaimer",
+      "page": 4,
+      "source_span": "实际车次和换乘要按所选日期在行程规划里查；强调即便查到了车次，仍要关注当天运营变更",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_first_departure_key",
+      "page": 4,
+      "source_span": "首段发车时刻决定了后面所有缓冲，是整条行程的起点变量",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_buffer_color_code",
+      "page": 5,
+      "source_span": "下方换乘缓冲条的长度与颜色（绿=充裕、黄=紧张、红=不足）",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_timing_conclusion",
+      "page": 5,
+      "source_span": "出发早一点换乘缓冲就变宽、入场稳妥；晚到某个点后缓冲被吃光、两轴不再相交，入场变得不可行",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_overlay_scale",
+      "page": 6,
+      "source_span": "把公共交通轴的“计划到达”与设施开放轴的“入场时段”叠在同一时间刻度上",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_feasibility_premise",
+      "page": 6,
+      "source_span": "明确指出可行的前提是到达时刻落在开放入场窗口之内",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_no_carryover",
+      "page": 6,
+      "source_span": "落在窗口后则明确提示已错过、不能假定门票顺延",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_qualitative_bands",
+      "page": 7,
+      "source_span": "在参访时段轴上画出“较活跃”与“较平缓”的定性忙闲带，说明这是依据官方建议表现的观察窗口，不是每小时交易数据",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_observe_scope",
+      "page": 7,
+      "source_span": "现场可观察花卉物流、搬运与交易设施",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_no_inference",
+      "page": 7,
+      "source_span": "不应仅凭车辆数量推断成交量，也不要把数字化交易理解为所有花卉都通过可见钟盘即时成交",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_scenario",
+      "page": 8,
+      "source_span": "模拟“首段公交取消或换乘延误”的情形",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_three_branches",
+      "page": 8,
+      "source_span": "让判断节点在三种状态间给出结果——“继续（仍能赶上入场）”“改乘（换后续车次并重算缓冲）”“放弃/改期（无法满足入场）”",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_principle",
+      "page": 8,
+      "source_span": "错过某段公交后要重新核对是否仍赶得上入场，赶不上就该放弃或改期，而不是假定门票能随意顺延",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_checklist_items",
+      "page": 9,
+      "source_span": "给出一份按时间推进的行前检查清单——所选日期官方开放信息、门票、公共交通车次、行李与安全规则、摄影要求、返程车次确认",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_final_conclusion",
+      "page": 9,
+      "source_span": "只有当交通轴与开放轴相交、且返程也已核对，这条清晨半日行程才算真正可行",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 2,
+      "source_span": "进入本页后两条时间轴的进度指针从各自起点自动同步向右推进，走到入场时段处停下并让重叠区域亮起淡绿高亮带，帮观众直观看到“能不能对上”就是看这段有没有交集。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_dual_pointer_sync"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 6,
+      "source_span": "点击“计划到达”标记时，展开这一到达对应的判定说明：落在窗口内显示“可入场”，落在窗口前需说明是否需等待，落在窗口后则明确提示已错过、不能假定门票顺延。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_arrival_click"
+    },
+    {
+      "requirement_id": "constraint-3",
+      "page": 7,
+      "source_span": "同时提醒：现场可观察花卉物流、搬运与交易设施，但对交易机制的解释应遵从官方展陈，不应仅凭车辆数量推断成交量，也不要把数字化交易理解为所有花卉都通过可见钟盘即时成交。",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p2_dual_pointer_sync",
+      "page": 2,
+      "source_span": "进入本页后两条时间轴的进度指针从各自起点自动同步向右推进，走到入场时段处停下并让重叠区域亮起淡绿高亮带，帮观众直观看到“能不能对上”就是看这段有没有交集。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_dual_pointer_sync"
+    },
+    {
+      "requirement_id": "p5_departure_slider",
+      "page": 5,
+      "source_span": "放一个“住宿地出发时点”滑杆，至少设三个有名字的检查点——“偏早”“刚好”“偏晚”。拖动滑杆在这三点间切换时，同步更新至少两类反馈：一是下方换乘缓冲条的长度与颜色（绿=充裕、黄=紧张、红=不足），二是右侧“能否按开放时段入场”的状态文字与那条淡绿入场窗口是否仍相交。",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_departure_slider"
+    },
+    {
+      "requirement_id": "p6_arrival_click",
+      "page": 6,
+      "source_span": "点击“计划到达”标记时，展开这一到达对应的判定说明：落在窗口内显示“可入场”，落在窗口前需说明是否需等待，落在窗口后则明确提示已错过、不能假定门票顺延。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_arrival_click"
+    },
+    {
+      "requirement_id": "p7_observation_hover",
+      "page": 7,
+      "source_span": "依次悬停“早段、中段、后段”三处观察点时，右侧的观察建议文字、忙闲带高亮和一句提示同步切换（例如早段更可能看到活跃的搬运与物流场景）；",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_observation_hover"
+    },
+    {
+      "requirement_id": "p8_delay_branch",
+      "page": 8,
+      "source_span": "点击“发生延误”按钮，让判断节点在三种状态间给出结果——“继续（仍能赶上入场）”“改乘（换后续车次并重算缓冲）”“放弃/改期（无法满足入场）”；每次切换状态时同步改变两类反馈：一是时间轴上到达指针相对入场窗口的位置移动，二是节点旁的行动建议文字更新。",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_delay_branch"
+    },
+    {
+      "requirement_id": "p9_checklist_unlock",
+      "page": 9,
+      "source_span": "由讲者点击“下一步”逐项解锁，每点一次勾选一项并累计显示“已确认几项 / 共几项”，全部确认后给出收束结论：只有当交通轴与开放轴相交、且返程也已核对，这条清晨半日行程才算真正可行。",
+      "owner": "declared_dynamic",
+      "owner_id": "p9_checklist_unlock"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_dual_pointer_sync",
+        "page": 2,
+        "source_span": "进入本页后两条时间轴的进度指针从各自起点自动同步向右推进，走到入场时段处停下并让重叠区域亮起淡绿高亮带，帮观众直观看到“能不能对上”就是看这段有没有交集。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_dual_pointer_sync"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_departure_slider",
+        "page": 5,
+        "source_span": "放一个“住宿地出发时点”滑杆，至少设三个有名字的检查点——“偏早”“刚好”“偏晚”。拖动滑杆在这三点间切换时，同步更新至少两类反馈：一是下方换乘缓冲条的长度与颜色（绿=充裕、黄=紧张、红=不足），二是右侧“能否按开放时段入场”的状态文字与那条淡绿入场窗口是否仍相交。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_departure_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_arrival_click",
+        "page": 6,
+        "source_span": "点击“计划到达”标记时，展开这一到达对应的判定说明：落在窗口内显示“可入场”，落在窗口前需说明是否需等待，落在窗口后则明确提示已错过、不能假定门票顺延。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_arrival_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_observation_hover",
+        "page": 7,
+        "source_span": "依次悬停“早段、中段、后段”三处观察点时，右侧的观察建议文字、忙闲带高亮和一句提示同步切换（例如早段更可能看到活跃的搬运与物流场景）；",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_observation_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_delay_branch",
+        "page": 8,
+        "source_span": "点击“发生延误”按钮，让判断节点在三种状态间给出结果——“继续（仍能赶上入场）”“改乘（换后续车次并重算缓冲）”“放弃/改期（无法满足入场）”；每次切换状态时同步改变两类反馈：一是时间轴上到达指针相对入场窗口的位置移动，二是节点旁的行动建议文字更新。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_delay_branch"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p9_checklist_unlock",
+        "page": 9,
+        "source_span": "由讲者点击“下一步”逐项解锁，每点一次勾选一项并累计显示“已确认几项 / 共几项”，全部确认后给出收束结论：只有当交通轴与开放轴相交、且返程也已核对，这条清晨半日行程才算真正可行。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p9_checklist_unlock"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "a944b845cd374855b18155a06ac38d3b02eaa51c2120b37acac40ccde4ef571b"
+}

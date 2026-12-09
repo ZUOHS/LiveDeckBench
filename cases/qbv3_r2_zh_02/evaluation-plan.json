@@ -1,0 +1,2860 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_r2_zh_02",
+  "lang": "zh",
+  "page_count": 8,
+  "difficulty_track": "hard_2d",
+  "query_sha256": "d3680616435fb683130aff94ac941e2a73dd0a7a999249d3a39cedc390a2718d",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "主标题“发酵之后的风味”",
+        "副标题点明这是面向本届产业博览会采购与烘焙从业者的云南产区厌氧发酵微批次杯测趋势报告"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_main_title",
+          "page": 1,
+          "claim": "封面主标题为“发酵之后的风味”",
+          "anchor_type": "entity",
+          "expected_observation": "封面居中呈现主标题“发酵之后的风味”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "主标题“发酵之后的风味”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_subtitle_scope",
+          "page": 1,
+          "claim": "副标题点明这是面向本届产业博览会采购与烘焙从业者的云南产区厌氧发酵微批次杯测趋势报告",
+          "anchor_type": "fact",
+          "expected_observation": "副标题说明报告主题为云南产区厌氧发酵微批次杯测趋势，面向采购与烘焙从业者。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "副标题点明这是面向本届产业博览会采购与烘焙从业者的云南产区厌氧发酵微批次杯测趋势报告",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_main_title": [
+            "baseline"
+          ],
+          "p1_subtitle_scope": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明厌氧发酵是在密闭容器中控制氧气含量、促使乳酸菌等特定微生物主导发酵的处理法",
+        "让观众看清“密闭—缺氧—乳酸主导”这一链条"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_anaerobic_definition",
+          "page": 2,
+          "claim": "厌氧发酵是在密闭容器中控制氧气含量、促使乳酸菌等特定微生物主导发酵的处理法",
+          "anchor_type": "fact",
+          "expected_observation": "页面文字说明厌氧发酵通过密闭控氧让乳酸菌等微生物主导发酵。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明厌氧发酵是在密闭容器中控制氧气含量、促使乳酸菌等特定微生物主导发酵的处理法",
+          "required_state_ids": [
+            "baseline",
+            "p2_fermentation_stages:stage:p2.oxygen",
+            "p2_fermentation_stages:stage:p2.co2",
+            "p2_fermentation_stages:stage:p2.ph",
+            "p2_fermentation_stages:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_closed_anoxic_lactic_chain",
+          "page": 2,
+          "claim": "呈现“密闭—缺氧—乳酸主导”这一链条",
+          "anchor_type": "relationship",
+          "expected_observation": "页面能读出密闭、缺氧、乳酸主导三者的先后因果链条。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "让观众看清“密闭—缺氧—乳酸主导”这一链条",
+          "required_state_ids": [
+            "baseline",
+            "p2_fermentation_stages:stage:p2.oxygen",
+            "p2_fermentation_stages:stage:p2.co2",
+            "p2_fermentation_stages:stage:p2.ph",
+            "p2_fermentation_stages:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_fermentation_stages:stage:p2.oxygen",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.oxygen",
+            "label": "罐内氧气浓度下降"
+          },
+          {
+            "state_id": "p2_fermentation_stages:stage:p2.co2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.co2",
+            "label": "二氧化碳上升"
+          },
+          {
+            "state_id": "p2_fermentation_stages:stage:p2.ph",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.ph",
+            "label": "pH 值随乳酸生成而走低"
+          },
+          {
+            "state_id": "p2_fermentation_stages:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_fermentation_stages",
+            "page": 2,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_fermentation_stages:stage:p2.oxygen",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.oxygen",
+                "label": "罐内氧气浓度下降"
+              },
+              {
+                "state_id": "p2_fermentation_stages:stage:p2.co2",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.co2",
+                "label": "二氧化碳上升"
+              },
+              {
+                "state_id": "p2_fermentation_stages:stage:p2.ph",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.ph",
+                "label": "pH 值随乳酸生成而走低"
+              },
+              {
+                "state_id": "p2_fermentation_stages:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_fermentation_stages:stage:p2.oxygen",
+              "p2_fermentation_stages:stage:p2.co2",
+              "p2_fermentation_stages:stage:p2.ph",
+              "p2_fermentation_stages:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_fermentation_stages:stage:p2.oxygen",
+          "p2_fermentation_stages:stage:p2.co2",
+          "p2_fermentation_stages:stage:p2.ph",
+          "p2_fermentation_stages:settled"
+        ],
+        "anchor_bindings": {
+          "p2_anaerobic_definition": [
+            "baseline",
+            "p2_fermentation_stages:stage:p2.oxygen",
+            "p2_fermentation_stages:stage:p2.co2",
+            "p2_fermentation_stages:stage:p2.ph",
+            "p2_fermentation_stages:settled"
+          ],
+          "p2_closed_anoxic_lactic_chain": [
+            "baseline",
+            "p2_fermentation_stages:stage:p2.oxygen",
+            "p2_fermentation_stages:stage:p2.co2",
+            "p2_fermentation_stages:stage:p2.ph",
+            "p2_fermentation_stages:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "停在 72 小时时风味轮上红酒与深色浆果调性的色块最大",
+        "滑到 120 小时时色块转向并膨胀到热带水果（菠萝蜜、百香果）与酒香区域",
+        "滑到 168 小时时负面的“醋酸味/酱感”色块显著扩大"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_72h_flavor",
+          "page": 3,
+          "claim": "72 小时时风味轮上红酒与深色浆果调性的色块最大",
+          "anchor_type": "value",
+          "expected_observation": "停在 72 小时检查点时，红酒与深色浆果调性的色块占比最大。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "停在 72 小时时风味轮上红酒与深色浆果调性的色块最大",
+          "required_state_ids": [
+            "baseline",
+            "p3_duration_slider:after:p3.h72"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_120h_flavor",
+          "page": 3,
+          "claim": "120 小时时色块转向并膨胀到热带水果（菠萝蜜、百香果）与酒香区域",
+          "anchor_type": "value",
+          "expected_observation": "滑到 120 小时检查点时，色块转向热带水果与酒香区域并膨胀。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "滑到 120 小时时色块转向并膨胀到热带水果（菠萝蜜、百香果）与酒香区域",
+          "required_state_ids": [
+            "baseline",
+            "p3_duration_slider:after:p3.h120"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_168h_flavor",
+          "page": 3,
+          "claim": "168 小时时负面的“醋酸味/酱感”色块显著扩大",
+          "anchor_type": "value",
+          "expected_observation": "滑到 168 小时检查点时，负面的醋酸味/酱感色块显著扩大。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "滑到 168 小时时负面的“醋酸味/酱感”色块显著扩大",
+          "required_state_ids": [
+            "baseline",
+            "p3_duration_slider:after:p3.h168"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_duration_slider:after:p3.h72",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.h72",
+            "label": "72 小时"
+          },
+          {
+            "state_id": "p3_duration_slider:after:p3.h120",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.h120",
+            "label": "120 小时"
+          },
+          {
+            "state_id": "p3_duration_slider:after:p3.h168",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.h168",
+            "label": "168 小时"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_duration_slider",
+            "page": 3,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_duration_slider:after:p3.h72",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.h72",
+                "label": "72 小时"
+              },
+              {
+                "state_id": "p3_duration_slider:after:p3.h120",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.h120",
+                "label": "120 小时"
+              },
+              {
+                "state_id": "p3_duration_slider:after:p3.h168",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.h168",
+                "label": "168 小时"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_duration_slider:after:p3.h72",
+              "p3_duration_slider:after:p3.h120",
+              "p3_duration_slider:after:p3.h168"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_duration_slider:after:p3.h72",
+          "p3_duration_slider:after:p3.h120",
+          "p3_duration_slider:after:p3.h168"
+        ],
+        "anchor_bindings": {
+          "p3_72h_flavor": [
+            "baseline",
+            "p3_duration_slider:after:p3.h72"
+          ],
+          "p3_120h_flavor": [
+            "baseline",
+            "p3_duration_slider:after:p3.h120"
+          ],
+          "p3_168h_flavor": [
+            "baseline",
+            "p3_duration_slider:after:p3.h168"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "发酵时间从 72 小时延长到 120 小时，生豆乳酸含量显著上升，杯测醇厚度(Body)得分从 7.5 提升到 8.2",
+        "生豆乳酸含量显著上升"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_body_score_rise",
+          "page": 4,
+          "claim": "发酵从 72 小时延长到 120 小时时，杯测醇厚度(Body)得分从 7.5 提升到 8.2",
+          "anchor_type": "value",
+          "expected_observation": "曲线显示醇厚度得分由 72 小时的 7.5 提升到 120 小时的 8.2。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "发酵时间从 72 小时延长到 120 小时，生豆乳酸含量显著上升，杯测醇厚度(Body)得分从 7.5 提升到 8.2",
+          "required_state_ids": [
+            "baseline",
+            "p4_body_manual_steps:after:p4.base72",
+            "p4_body_manual_steps:after:p4.lactic",
+            "p4_body_manual_steps:after:p4.rise120"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_lactic_acid_rise",
+          "page": 4,
+          "claim": "发酵时间延长时生豆乳酸含量显著上升",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明随发酵时间延长，生豆乳酸含量显著上升。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "生豆乳酸含量显著上升",
+          "required_state_ids": [
+            "baseline",
+            "p4_body_manual_steps:after:p4.base72",
+            "p4_body_manual_steps:after:p4.lactic",
+            "p4_body_manual_steps:after:p4.rise120"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_body_manual_steps:after:p4.base72",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.base72",
+            "label": "72 小时的 7.5 分基准"
+          },
+          {
+            "state_id": "p4_body_manual_steps:after:p4.lactic",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.lactic",
+            "label": "乳酸上升的说明"
+          },
+          {
+            "state_id": "p4_body_manual_steps:after:p4.rise120",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.rise120",
+            "label": "120 小时的 8.2 分并标出提升幅度"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_body_manual_steps",
+            "page": 4,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_body_manual_steps:after:p4.base72",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.base72",
+                "label": "72 小时的 7.5 分基准"
+              },
+              {
+                "state_id": "p4_body_manual_steps:after:p4.lactic",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.lactic",
+                "label": "乳酸上升的说明"
+              },
+              {
+                "state_id": "p4_body_manual_steps:after:p4.rise120",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.rise120",
+                "label": "120 小时的 8.2 分并标出提升幅度"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_body_manual_steps:after:p4.base72",
+              "p4_body_manual_steps:after:p4.lactic",
+              "p4_body_manual_steps:after:p4.rise120"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_body_manual_steps:after:p4.base72",
+          "p4_body_manual_steps:after:p4.lactic",
+          "p4_body_manual_steps:after:p4.rise120"
+        ],
+        "anchor_bindings": {
+          "p4_body_score_rise": [
+            "baseline",
+            "p4_body_manual_steps:after:p4.base72",
+            "p4_body_manual_steps:after:p4.lactic",
+            "p4_body_manual_steps:after:p4.rise120"
+          ],
+          "p4_lactic_acid_rise": [
+            "baseline",
+            "p4_body_manual_steps:after:p4.base72",
+            "p4_body_manual_steps:after:p4.lactic",
+            "p4_body_manual_steps:after:p4.rise120"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "明确指出当发酵超过 168 小时，超过 40% 的样本在杯测中出现负面的“醋酸味”或“酱感”",
+        "提示采购商这是需要规避的发酵上限"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_overfermentation_risk",
+          "page": 5,
+          "claim": "发酵超过 168 小时，超过 40% 的样本在杯测中出现负面的“醋酸味”或“酱感”",
+          "anchor_type": "value",
+          "expected_observation": "页面指出超过 168 小时时超过 40% 样本出现醋酸味或酱感。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "明确指出当发酵超过 168 小时，超过 40% 的样本在杯测中出现负面的“醋酸味”或“酱感”",
+          "required_state_ids": [
+            "baseline",
+            "p5_risk_boundary_click:after:p5.boundary"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_upper_limit_conclusion",
+          "page": 5,
+          "claim": "168 小时是需要规避的发酵上限",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面提示 168 小时一侧为需要规避的风险发酵上限。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "提示采购商这是需要规避的发酵上限",
+          "required_state_ids": [
+            "baseline",
+            "p5_risk_boundary_click:after:p5.boundary"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_risk_boundary_click:after:p5.boundary",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.boundary",
+            "label": "安全区 / 风险区"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_risk_boundary_click",
+            "page": 5,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_risk_boundary_click:after:p5.boundary",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.boundary",
+                "label": "安全区 / 风险区"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_risk_boundary_click:after:p5.boundary"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_risk_boundary_click:after:p5.boundary"
+        ],
+        "anchor_bindings": {
+          "p5_overfermentation_risk": [
+            "baseline",
+            "p5_risk_boundary_click:after:p5.boundary"
+          ],
+          "p5_upper_limit_conclusion": [
+            "baseline",
+            "p5_risk_boundary_click:after:p5.boundary"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并排给出两个批次的风味定位——72 小时批次多呈现红酒与深色浆果调性，120 小时批次转向热带水果及酒香",
+        "最后两组底部的酸甜比对照条自动生长到各自数值"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_batch_comparison",
+          "page": 6,
+          "claim": "并排对照 72 小时批次（红酒与深色浆果）与 120 小时批次（热带水果及酒香）的风味定位",
+          "anchor_type": "comparison",
+          "expected_observation": "页面并排给出两批次的主导风味定位以供对照。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并排给出两个批次的风味定位——72 小时批次多呈现红酒与深色浆果调性，120 小时批次转向热带水果及酒香",
+          "required_state_ids": [
+            "baseline",
+            "p6_side_by_side_stages:stage:p6.left72",
+            "p6_side_by_side_stages:stage:p6.right120",
+            "p6_side_by_side_stages:stage:p6.acidbars",
+            "p6_side_by_side_stages:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_acid_sweet_bars",
+          "page": 6,
+          "claim": "两组底部有各自数值的酸甜比对照条",
+          "anchor_type": "comparison",
+          "expected_observation": "两批次底部各自呈现酸甜比对照条并显示各自数值。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "最后两组底部的酸甜比对照条自动生长到各自数值",
+          "required_state_ids": [
+            "baseline",
+            "p6_side_by_side_stages:stage:p6.acidbars"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_side_by_side_stages:stage:p6.left72",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.left72",
+            "label": "左侧 72 小时批次的醇厚度与主导风味词"
+          },
+          {
+            "state_id": "p6_side_by_side_stages:stage:p6.right120",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.right120",
+            "label": "右侧 120 小时批次的醇厚度与主导风味词"
+          },
+          {
+            "state_id": "p6_side_by_side_stages:stage:p6.acidbars",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.acidbars",
+            "label": "酸甜比对照条"
+          },
+          {
+            "state_id": "p6_side_by_side_stages:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_side_by_side_stages",
+            "page": 6,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_side_by_side_stages:stage:p6.left72",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.left72",
+                "label": "左侧 72 小时批次的醇厚度与主导风味词"
+              },
+              {
+                "state_id": "p6_side_by_side_stages:stage:p6.right120",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.right120",
+                "label": "右侧 120 小时批次的醇厚度与主导风味词"
+              },
+              {
+                "state_id": "p6_side_by_side_stages:stage:p6.acidbars",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.acidbars",
+                "label": "酸甜比对照条"
+              },
+              {
+                "state_id": "p6_side_by_side_stages:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_side_by_side_stages:stage:p6.left72",
+              "p6_side_by_side_stages:stage:p6.right120",
+              "p6_side_by_side_stages:stage:p6.acidbars",
+              "p6_side_by_side_stages:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_side_by_side_stages:stage:p6.left72",
+          "p6_side_by_side_stages:stage:p6.right120",
+          "p6_side_by_side_stages:stage:p6.acidbars",
+          "p6_side_by_side_stages:settled"
+        ],
+        "anchor_bindings": {
+          "p6_batch_comparison": [
+            "baseline",
+            "p6_side_by_side_stages:stage:p6.left72",
+            "p6_side_by_side_stages:stage:p6.right120",
+            "p6_side_by_side_stages:stage:p6.acidbars",
+            "p6_side_by_side_stages:settled"
+          ],
+          "p6_acid_sweet_bars": [
+            "baseline",
+            "p6_side_by_side_stages:stage:p6.acidbars"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明云南保山与普洱两个产区昼夜温差存在差异，因此发酵罐的控温策略需要各自本地化调整",
+        "右侧的昼夜温差描述、对应的控温侧重和发酵节奏提示一起切换"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_regional_temperature",
+          "page": 7,
+          "claim": "云南保山与普洱昼夜温差存在差异，控温策略需要各自本地化调整",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明保山与普洱昼夜温差不同，需要本地化控温策略。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明云南保山与普洱两个产区昼夜温差存在差异，因此发酵罐的控温策略需要各自本地化调整",
+          "required_state_ids": [
+            "baseline",
+            "p7_region_hover:after:p7.baoshan",
+            "p7_region_hover:after:p7.puer"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p7_two_region_dimensions",
+          "page": 7,
+          "claim": "对比保山与普洱两地的昼夜温差、控温侧重与发酵节奏",
+          "anchor_type": "comparison",
+          "expected_observation": "右侧从昼夜温差、控温侧重、发酵节奏三个维度比较两地。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "右侧的昼夜温差描述、对应的控温侧重和发酵节奏提示一起切换",
+          "required_state_ids": [
+            "baseline",
+            "p7_region_hover:after:p7.baoshan",
+            "p7_region_hover:after:p7.puer"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_region_hover:after:p7.baoshan",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.baoshan",
+            "label": "保山"
+          },
+          {
+            "state_id": "p7_region_hover:after:p7.puer",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.puer",
+            "label": "普洱"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_region_hover",
+            "page": 7,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_region_hover:after:p7.baoshan",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.baoshan",
+                "label": "保山"
+              },
+              {
+                "state_id": "p7_region_hover:after:p7.puer",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.puer",
+                "label": "普洱"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_region_hover:after:p7.baoshan",
+              "p7_region_hover:after:p7.puer"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_region_hover:after:p7.baoshan",
+          "p7_region_hover:after:p7.puer"
+        ],
+        "anchor_bindings": {
+          "p7_regional_temperature": [
+            "baseline",
+            "p7_region_hover:after:p7.baoshan",
+            "p7_region_hover:after:p7.puer"
+          ],
+          "p7_two_region_dimensions": [
+            "baseline",
+            "p7_region_hover:after:p7.baoshan",
+            "p7_region_hover:after:p7.puer"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "用一句“时长决定调性、边界决定安全”收束全篇",
+        "并保留一个待观众自行决定的问题：按目标产品应锁定哪一段发酵时长区间"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_closing_conclusion",
+          "page": 8,
+          "claim": "用“时长决定调性、边界决定安全”收束全篇",
+          "anchor_type": "conclusion",
+          "expected_observation": "收束页呈现“时长决定调性、边界决定安全”这一总结句。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用一句“时长决定调性、边界决定安全”收束全篇",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_open_question",
+          "page": 8,
+          "claim": "保留一个待观众自行决定的问题：按目标产品应锁定哪一段发酵时长区间",
+          "anchor_type": "fact",
+          "expected_observation": "收束页留下按目标产品锁定发酵时长区间的开放问题。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并保留一个待观众自行决定的问题：按目标产品应锁定哪一段发酵时长区间",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p8_closing_conclusion": [
+            "baseline"
+          ],
+          "p8_open_question": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_fermentation_stages",
+      "origin_contract_id": "p2_fermentation_stages",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "进入本页后自动分阶段播放发酵罐微环境的变化：先是罐内氧气浓度下降，随后二氧化碳上升，最后 pH 值随乳酸生成而走低；三条曲线依次点亮并保留，最终停在可读的完成态，让观众看清“密闭—缺氧—乳酸主导”这一链条。",
+      "target": "发酵罐微环境三条曲线",
+      "carrier_scope": "content",
+      "semantic_variable": "发酵罐微环境阶段",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.oxygen",
+          "unit_kind": "step",
+          "label": "罐内氧气浓度下降",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "氧气浓度曲线"
+          ]
+        },
+        {
+          "unit_id": "p2.co2",
+          "unit_kind": "step",
+          "label": "二氧化碳上升",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "二氧化碳曲线"
+          ]
+        },
+        {
+          "unit_id": "p2.ph",
+          "unit_kind": "step",
+          "label": "pH 值随乳酸生成而走低",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "pH 曲线"
+          ]
+        }
+      ],
+      "required_states": [
+        "氧气浓度下降",
+        "二氧化碳上升",
+        "pH 值走低"
+      ],
+      "required_response_channels": [
+        "氧气浓度曲线",
+        "二氧化碳曲线",
+        "pH 曲线"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "氧气浓度曲线",
+          "二氧化碳曲线",
+          "pH 曲线"
+        ],
+        "per_unit": {
+          "p2.oxygen": [
+            "氧气浓度曲线"
+          ],
+          "p2.co2": [
+            "二氧化碳曲线"
+          ],
+          "p2.ph": [
+            "pH 曲线"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三条曲线依次点亮并保留，最终停在可读的完成态。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.oxygen",
+            "label": "罐内氧气浓度下降"
+          },
+          {
+            "id": "p2.co2",
+            "label": "二氧化碳上升"
+          },
+          {
+            "id": "p2.ph",
+            "label": "pH 值随乳酸生成而走低"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "氧气浓度下降"
+          },
+          {
+            "id": "state-2",
+            "label": "二氧化碳上升"
+          },
+          {
+            "id": "state-3",
+            "label": "pH 值走低"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "氧气浓度曲线"
+          },
+          {
+            "id": "channel-2",
+            "label": "二氧化碳曲线"
+          },
+          {
+            "id": "channel-3",
+            "label": "pH 曲线"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三条曲线依次点亮并保留，最终停在可读的完成态。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三条曲线依次点亮并保留，最终停在可读的完成态。",
+      "semantic_purpose": "让观众看清密闭—缺氧—乳酸主导这一发酵链条。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_fermentation_stages",
+        "page": 2,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_fermentation_stages:stage:p2.oxygen",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.oxygen",
+            "label": "罐内氧气浓度下降"
+          },
+          {
+            "state_id": "p2_fermentation_stages:stage:p2.co2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.co2",
+            "label": "二氧化碳上升"
+          },
+          {
+            "state_id": "p2_fermentation_stages:stage:p2.ph",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.ph",
+            "label": "pH 值随乳酸生成而走低"
+          },
+          {
+            "state_id": "p2_fermentation_stages:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_fermentation_stages:stage:p2.oxygen",
+          "p2_fermentation_stages:stage:p2.co2",
+          "p2_fermentation_stages:stage:p2.ph",
+          "p2_fermentation_stages:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_duration_slider",
+      "origin_contract_id": "p3_duration_slider",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "放一个“发酵时长”滑杆，在 72 小时、120 小时、168 小时三个有名称的检查点之间切换。",
+      "target": "发酵时长滑杆",
+      "carrier_scope": "content",
+      "semantic_variable": "发酵时长",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p3.h72",
+          "unit_kind": "checkpoint",
+          "label": "72 小时",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "风味轮高频词色块",
+            "醇厚度读数",
+            "酸甜比标签"
+          ]
+        },
+        {
+          "unit_id": "p3.h120",
+          "unit_kind": "checkpoint",
+          "label": "120 小时",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "风味轮高频词色块",
+            "醇厚度读数",
+            "酸甜比标签"
+          ]
+        },
+        {
+          "unit_id": "p3.h168",
+          "unit_kind": "checkpoint",
+          "label": "168 小时",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "风味轮高频词色块",
+            "醇厚度读数",
+            "酸甜比标签"
+          ]
+        }
+      ],
+      "required_states": [
+        "72 小时",
+        "120 小时",
+        "168 小时"
+      ],
+      "required_response_channels": [
+        "风味轮高频词色块",
+        "醇厚度读数",
+        "酸甜比标签"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "风味轮高频词色块",
+          "醇厚度读数",
+          "酸甜比标签"
+        ],
+        "per_unit": {
+          "p3.h72": [
+            "风味轮高频词色块",
+            "醇厚度读数",
+            "酸甜比标签"
+          ],
+          "p3.h120": [
+            "风味轮高频词色块",
+            "醇厚度读数",
+            "酸甜比标签"
+          ],
+          "p3.h168": [
+            "风味轮高频词色块",
+            "醇厚度读数",
+            "酸甜比标签"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三个命名检查点均可到达，并各自同步更新三处联动结果。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.h72",
+            "label": "72 小时"
+          },
+          {
+            "id": "p3.h120",
+            "label": "120 小时"
+          },
+          {
+            "id": "p3.h168",
+            "label": "168 小时"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "72 小时"
+          },
+          {
+            "id": "state-2",
+            "label": "120 小时"
+          },
+          {
+            "id": "state-3",
+            "label": "168 小时"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "风味轮高频词色块"
+          },
+          {
+            "id": "channel-2",
+            "label": "醇厚度读数"
+          },
+          {
+            "id": "channel-3",
+            "label": "酸甜比标签"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三个命名检查点均可到达，并各自同步更新三处联动结果。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三个命名检查点均可到达，并各自同步更新三处联动结果。",
+      "semantic_purpose": "帮助采购商看清发酵时长与风味走向的对应关系。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_duration_slider",
+        "page": 3,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_duration_slider:after:p3.h72",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.h72",
+            "label": "72 小时"
+          },
+          {
+            "state_id": "p3_duration_slider:after:p3.h120",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.h120",
+            "label": "120 小时"
+          },
+          {
+            "state_id": "p3_duration_slider:after:p3.h168",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.h168",
+            "label": "168 小时"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_duration_slider:after:p3.h72",
+          "p3_duration_slider:after:p3.h120",
+          "p3_duration_slider:after:p3.h168"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_body_manual_steps",
+      "origin_contract_id": "p4_body_manual_steps",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "由讲者点击“下一步”手动逐步推进：第一步落定 72 小时的 7.5 分基准，第二步补上乳酸上升的说明，第三步推进到 120 小时的 8.2 分并标出提升幅度，每一步当前数值与已走过的曲线段同步保留。",
+      "target": "醇厚度随时间曲线",
+      "carrier_scope": "content",
+      "semantic_variable": "杯测醇厚度得分",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p4.base72",
+          "unit_kind": "step",
+          "label": "72 小时的 7.5 分基准",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "当前数值",
+            "已走过的曲线段"
+          ]
+        },
+        {
+          "unit_id": "p4.lactic",
+          "unit_kind": "step",
+          "label": "乳酸上升的说明",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "当前数值",
+            "已走过的曲线段"
+          ]
+        },
+        {
+          "unit_id": "p4.rise120",
+          "unit_kind": "step",
+          "label": "120 小时的 8.2 分并标出提升幅度",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "当前数值",
+            "已走过的曲线段"
+          ]
+        }
+      ],
+      "required_states": [
+        "72 小时基准",
+        "乳酸上升说明",
+        "120 小时提升"
+      ],
+      "required_response_channels": [
+        "当前数值",
+        "已走过的曲线段"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "当前数值",
+          "已走过的曲线段"
+        ],
+        "per_unit": {
+          "p4.base72": [
+            "当前数值",
+            "已走过的曲线段"
+          ],
+          "p4.lactic": [
+            "当前数值",
+            "已走过的曲线段"
+          ],
+          "p4.rise120": [
+            "当前数值",
+            "已走过的曲线段"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三步依次推进，每步当前数值与已走过的曲线段同步保留。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.base72",
+            "label": "72 小时的 7.5 分基准"
+          },
+          {
+            "id": "p4.lactic",
+            "label": "乳酸上升的说明"
+          },
+          {
+            "id": "p4.rise120",
+            "label": "120 小时的 8.2 分并标出提升幅度"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "72 小时基准"
+          },
+          {
+            "id": "state-2",
+            "label": "乳酸上升说明"
+          },
+          {
+            "id": "state-3",
+            "label": "120 小时提升"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "当前数值"
+          },
+          {
+            "id": "channel-2",
+            "label": "已走过的曲线段"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三步依次推进，每步当前数值与已走过的曲线段同步保留。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三步依次推进，每步当前数值与已走过的曲线段同步保留。",
+      "semantic_purpose": "解释发酵时间延长时醇厚度得分如何随乳酸上升而提升。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_body_manual_steps",
+        "page": 4,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_body_manual_steps:after:p4.base72",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.base72",
+            "label": "72 小时的 7.5 分基准"
+          },
+          {
+            "state_id": "p4_body_manual_steps:after:p4.lactic",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.lactic",
+            "label": "乳酸上升的说明"
+          },
+          {
+            "state_id": "p4_body_manual_steps:after:p4.rise120",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.rise120",
+            "label": "120 小时的 8.2 分并标出提升幅度"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_body_manual_steps:after:p4.base72",
+          "p4_body_manual_steps:after:p4.lactic",
+          "p4_body_manual_steps:after:p4.rise120"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_risk_boundary_click",
+      "origin_contract_id": "p5_risk_boundary_click",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "设一个可点击的“安全区 / 风险区”边界标记，点击后展开这批样本的负面描述词占比，并让 168 小时一侧的区域标红，提示采购商这是需要规避的发酵上限。",
+      "target": "安全区 / 风险区边界标记",
+      "carrier_scope": "content",
+      "semantic_variable": "发酵安全边界",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p5.boundary",
+          "unit_kind": "target",
+          "label": "安全区 / 风险区",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "负面描述词占比",
+            "168 小时一侧区域标红"
+          ]
+        }
+      ],
+      "required_states": [
+        "安全区",
+        "风险区"
+      ],
+      "required_response_channels": [
+        "负面描述词占比",
+        "168 小时一侧区域标红"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "负面描述词占比",
+          "168 小时一侧区域标红"
+        ],
+        "per_unit": {
+          "p5.boundary": [
+            "负面描述词占比",
+            "168 小时一侧区域标红"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击边界标记后展开负面描述词占比并将 168 小时一侧区域标红。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.boundary",
+            "label": "安全区 / 风险区"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "安全区"
+          },
+          {
+            "id": "state-2",
+            "label": "风险区"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "负面描述词占比"
+          },
+          {
+            "id": "channel-2",
+            "label": "168 小时一侧区域标红"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击边界标记后展开负面描述词占比并将 168 小时一侧区域标红。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击边界标记后展开负面描述词占比并将 168 小时一侧区域标红。",
+      "semantic_purpose": "提示采购商 168 小时是需要规避的发酵风险上限。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_risk_boundary_click",
+        "page": 5,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_risk_boundary_click:after:p5.boundary",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.boundary",
+            "label": "安全区 / 风险区"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_risk_boundary_click:after:p5.boundary"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_side_by_side_stages",
+      "origin_contract_id": "p6_side_by_side_stages",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "进入本页后按顺序自动分阶段呈现对照：先让左侧 72 小时批次的醇厚度与主导风味词依次落定，再让右侧 120 小时批次的醇厚度与主导风味词接续浮现，最后两组底部的酸甜比对照条自动生长到各自数值并停在可读的完成态并保留，方便按目标产品线取舍。",
+      "target": "72 小时与 120 小时并排对照",
+      "carrier_scope": "content",
+      "semantic_variable": "两批次对照呈现进度",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.left72",
+          "unit_kind": "step",
+          "label": "左侧 72 小时批次的醇厚度与主导风味词",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "醇厚度",
+            "主导风味词"
+          ]
+        },
+        {
+          "unit_id": "p6.right120",
+          "unit_kind": "step",
+          "label": "右侧 120 小时批次的醇厚度与主导风味词",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "醇厚度",
+            "主导风味词"
+          ]
+        },
+        {
+          "unit_id": "p6.acidbars",
+          "unit_kind": "step",
+          "label": "酸甜比对照条",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "酸甜比对照条"
+          ]
+        }
+      ],
+      "required_states": [
+        "左侧 72 小时落定",
+        "右侧 120 小时浮现",
+        "酸甜比对照条生长完成"
+      ],
+      "required_response_channels": [
+        "醇厚度",
+        "主导风味词",
+        "酸甜比对照条"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "醇厚度",
+          "主导风味词",
+          "酸甜比对照条"
+        ],
+        "per_unit": {
+          "p6.left72": [
+            "醇厚度",
+            "主导风味词"
+          ],
+          "p6.right120": [
+            "醇厚度",
+            "主导风味词"
+          ],
+          "p6.acidbars": [
+            "酸甜比对照条"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "左右两批次依次落定，酸甜比对照条生长到各自数值并停在可读完成态并保留。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.left72",
+            "label": "左侧 72 小时批次的醇厚度与主导风味词"
+          },
+          {
+            "id": "p6.right120",
+            "label": "右侧 120 小时批次的醇厚度与主导风味词"
+          },
+          {
+            "id": "p6.acidbars",
+            "label": "酸甜比对照条"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "左侧 72 小时落定"
+          },
+          {
+            "id": "state-2",
+            "label": "右侧 120 小时浮现"
+          },
+          {
+            "id": "state-3",
+            "label": "酸甜比对照条生长完成"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "醇厚度"
+          },
+          {
+            "id": "channel-2",
+            "label": "主导风味词"
+          },
+          {
+            "id": "channel-3",
+            "label": "酸甜比对照条"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "左右两批次依次落定，酸甜比对照条生长到各自数值并停在可读完成态并保留。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "左右两批次依次落定，酸甜比对照条生长到各自数值并停在可读完成态并保留。",
+      "semantic_purpose": "方便按目标产品线在两个发酵时长批次之间取舍。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_side_by_side_stages",
+        "page": 6,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_side_by_side_stages:stage:p6.left72",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.left72",
+            "label": "左侧 72 小时批次的醇厚度与主导风味词"
+          },
+          {
+            "state_id": "p6_side_by_side_stages:stage:p6.right120",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.right120",
+            "label": "右侧 120 小时批次的醇厚度与主导风味词"
+          },
+          {
+            "state_id": "p6_side_by_side_stages:stage:p6.acidbars",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.acidbars",
+            "label": "酸甜比对照条"
+          },
+          {
+            "state_id": "p6_side_by_side_stages:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_side_by_side_stages:stage:p6.left72",
+          "p6_side_by_side_stages:stage:p6.right120",
+          "p6_side_by_side_stages:stage:p6.acidbars",
+          "p6_side_by_side_stages:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_region_hover",
+      "origin_contract_id": "p7_region_hover",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "悬停“保山”或“普洱”任一产区时，右侧的昼夜温差描述、对应的控温侧重和发酵节奏提示一起切换，让观众直接比较两地差异。",
+      "target": "保山 / 普洱产区",
+      "carrier_scope": "content",
+      "semantic_variable": "当前产区控温策略",
+      "trigger": "hover",
+      "unit_quantifier": "any",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p7.baoshan",
+          "unit_kind": "target",
+          "label": "保山",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "昼夜温差描述",
+            "控温侧重",
+            "发酵节奏提示"
+          ]
+        },
+        {
+          "unit_id": "p7.puer",
+          "unit_kind": "target",
+          "label": "普洱",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "昼夜温差描述",
+            "控温侧重",
+            "发酵节奏提示"
+          ]
+        }
+      ],
+      "required_states": [
+        "保山",
+        "普洱"
+      ],
+      "required_response_channels": [
+        "昼夜温差描述",
+        "控温侧重",
+        "发酵节奏提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "昼夜温差描述",
+          "控温侧重",
+          "发酵节奏提示"
+        ],
+        "per_unit": {
+          "p7.baoshan": [
+            "昼夜温差描述",
+            "控温侧重",
+            "发酵节奏提示"
+          ],
+          "p7.puer": [
+            "昼夜温差描述",
+            "控温侧重",
+            "发酵节奏提示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "悬停任一产区时右侧三项信息随之切换。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.baoshan",
+            "label": "保山"
+          },
+          {
+            "id": "p7.puer",
+            "label": "普洱"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "保山"
+          },
+          {
+            "id": "state-2",
+            "label": "普洱"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "昼夜温差描述"
+          },
+          {
+            "id": "channel-2",
+            "label": "控温侧重"
+          },
+          {
+            "id": "channel-3",
+            "label": "发酵节奏提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "悬停任一产区时右侧三项信息随之切换。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "悬停任一产区时右侧三项信息随之切换。",
+      "semantic_purpose": "让观众直接比较保山与普洱两地控温差异。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_region_hover",
+        "page": 7,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_region_hover:after:p7.baoshan",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.baoshan",
+            "label": "保山"
+          },
+          {
+            "state_id": "p7_region_hover:after:p7.puer",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.puer",
+            "label": "普洱"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_region_hover:after:p7.baoshan",
+          "p7_region_hover:after:p7.puer"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_fermentation_stages",
+      "page": 2,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_fermentation_stages:stage:p2.oxygen",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.oxygen",
+          "label": "罐内氧气浓度下降"
+        },
+        {
+          "state_id": "p2_fermentation_stages:stage:p2.co2",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.co2",
+          "label": "二氧化碳上升"
+        },
+        {
+          "state_id": "p2_fermentation_stages:stage:p2.ph",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.ph",
+          "label": "pH 值随乳酸生成而走低"
+        },
+        {
+          "state_id": "p2_fermentation_stages:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_fermentation_stages:stage:p2.oxygen",
+        "p2_fermentation_stages:stage:p2.co2",
+        "p2_fermentation_stages:stage:p2.ph",
+        "p2_fermentation_stages:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_duration_slider",
+      "page": 3,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_duration_slider:after:p3.h72",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.h72",
+          "label": "72 小时"
+        },
+        {
+          "state_id": "p3_duration_slider:after:p3.h120",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.h120",
+          "label": "120 小时"
+        },
+        {
+          "state_id": "p3_duration_slider:after:p3.h168",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.h168",
+          "label": "168 小时"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_duration_slider:after:p3.h72",
+        "p3_duration_slider:after:p3.h120",
+        "p3_duration_slider:after:p3.h168"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_body_manual_steps",
+      "page": 4,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_body_manual_steps:after:p4.base72",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.base72",
+          "label": "72 小时的 7.5 分基准"
+        },
+        {
+          "state_id": "p4_body_manual_steps:after:p4.lactic",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.lactic",
+          "label": "乳酸上升的说明"
+        },
+        {
+          "state_id": "p4_body_manual_steps:after:p4.rise120",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.rise120",
+          "label": "120 小时的 8.2 分并标出提升幅度"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_body_manual_steps:after:p4.base72",
+        "p4_body_manual_steps:after:p4.lactic",
+        "p4_body_manual_steps:after:p4.rise120"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_risk_boundary_click",
+      "page": 5,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_risk_boundary_click:after:p5.boundary",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.boundary",
+          "label": "安全区 / 风险区"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_risk_boundary_click:after:p5.boundary"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_side_by_side_stages",
+      "page": 6,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_side_by_side_stages:stage:p6.left72",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.left72",
+          "label": "左侧 72 小时批次的醇厚度与主导风味词"
+        },
+        {
+          "state_id": "p6_side_by_side_stages:stage:p6.right120",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.right120",
+          "label": "右侧 120 小时批次的醇厚度与主导风味词"
+        },
+        {
+          "state_id": "p6_side_by_side_stages:stage:p6.acidbars",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.acidbars",
+          "label": "酸甜比对照条"
+        },
+        {
+          "state_id": "p6_side_by_side_stages:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_side_by_side_stages:stage:p6.left72",
+        "p6_side_by_side_stages:stage:p6.right120",
+        "p6_side_by_side_stages:stage:p6.acidbars",
+        "p6_side_by_side_stages:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_region_hover",
+      "page": 7,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_region_hover:after:p7.baoshan",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.baoshan",
+          "label": "保山"
+        },
+        {
+          "state_id": "p7_region_hover:after:p7.puer",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.puer",
+          "label": "普洱"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_region_hover:after:p7.baoshan",
+        "p7_region_hover:after:p7.puer"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_main_title",
+      "page": 1,
+      "source_span": "主标题“发酵之后的风味”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_subtitle_scope",
+      "page": 1,
+      "source_span": "副标题点明这是面向本届产业博览会采购与烘焙从业者的云南产区厌氧发酵微批次杯测趋势报告",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_anaerobic_definition",
+      "page": 2,
+      "source_span": "说明厌氧发酵是在密闭容器中控制氧气含量、促使乳酸菌等特定微生物主导发酵的处理法",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_closed_anoxic_lactic_chain",
+      "page": 2,
+      "source_span": "让观众看清“密闭—缺氧—乳酸主导”这一链条",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_72h_flavor",
+      "page": 3,
+      "source_span": "停在 72 小时时风味轮上红酒与深色浆果调性的色块最大",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_120h_flavor",
+      "page": 3,
+      "source_span": "滑到 120 小时时色块转向并膨胀到热带水果（菠萝蜜、百香果）与酒香区域",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_168h_flavor",
+      "page": 3,
+      "source_span": "滑到 168 小时时负面的“醋酸味/酱感”色块显著扩大",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_body_score_rise",
+      "page": 4,
+      "source_span": "发酵时间从 72 小时延长到 120 小时，生豆乳酸含量显著上升，杯测醇厚度(Body)得分从 7.5 提升到 8.2",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_lactic_acid_rise",
+      "page": 4,
+      "source_span": "生豆乳酸含量显著上升",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_overfermentation_risk",
+      "page": 5,
+      "source_span": "明确指出当发酵超过 168 小时，超过 40% 的样本在杯测中出现负面的“醋酸味”或“酱感”",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_upper_limit_conclusion",
+      "page": 5,
+      "source_span": "提示采购商这是需要规避的发酵上限",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_batch_comparison",
+      "page": 6,
+      "source_span": "并排给出两个批次的风味定位——72 小时批次多呈现红酒与深色浆果调性，120 小时批次转向热带水果及酒香",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_acid_sweet_bars",
+      "page": 6,
+      "source_span": "最后两组底部的酸甜比对照条自动生长到各自数值",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_regional_temperature",
+      "page": 7,
+      "source_span": "说明云南保山与普洱两个产区昼夜温差存在差异，因此发酵罐的控温策略需要各自本地化调整",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_two_region_dimensions",
+      "page": 7,
+      "source_span": "右侧的昼夜温差描述、对应的控温侧重和发酵节奏提示一起切换",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_closing_conclusion",
+      "page": 8,
+      "source_span": "用一句“时长决定调性、边界决定安全”收束全篇",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_open_question",
+      "page": 8,
+      "source_span": "并保留一个待观众自行决定的问题：按目标产品应锁定哪一段发酵时长区间",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p2_fermentation_stages",
+      "page": 2,
+      "source_span": "进入本页后自动分阶段播放发酵罐微环境的变化：先是罐内氧气浓度下降，随后二氧化碳上升，最后 pH 值随乳酸生成而走低；三条曲线依次点亮并保留，最终停在可读的完成态，让观众看清“密闭—缺氧—乳酸主导”这一链条。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_fermentation_stages"
+    },
+    {
+      "requirement_id": "p3_duration_slider",
+      "page": 3,
+      "source_span": "放一个“发酵时长”滑杆，在 72 小时、120 小时、168 小时三个有名称的检查点之间切换。",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_duration_slider"
+    },
+    {
+      "requirement_id": "p4_body_manual_steps",
+      "page": 4,
+      "source_span": "由讲者点击“下一步”手动逐步推进：第一步落定 72 小时的 7.5 分基准，第二步补上乳酸上升的说明，第三步推进到 120 小时的 8.2 分并标出提升幅度，每一步当前数值与已走过的曲线段同步保留。",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_body_manual_steps"
+    },
+    {
+      "requirement_id": "p5_risk_boundary_click",
+      "page": 5,
+      "source_span": "设一个可点击的“安全区 / 风险区”边界标记，点击后展开这批样本的负面描述词占比，并让 168 小时一侧的区域标红，提示采购商这是需要规避的发酵上限。",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_risk_boundary_click"
+    },
+    {
+      "requirement_id": "p6_side_by_side_stages",
+      "page": 6,
+      "source_span": "进入本页后按顺序自动分阶段呈现对照：先让左侧 72 小时批次的醇厚度与主导风味词依次落定，再让右侧 120 小时批次的醇厚度与主导风味词接续浮现，最后两组底部的酸甜比对照条自动生长到各自数值并停在可读的完成态并保留，方便按目标产品线取舍。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_side_by_side_stages"
+    },
+    {
+      "requirement_id": "p7_region_hover",
+      "page": 7,
+      "source_span": "悬停“保山”或“普洱”任一产区时，右侧的昼夜温差描述、对应的控温侧重和发酵节奏提示一起切换，让观众直接比较两地差异。",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_region_hover"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_fermentation_stages",
+        "page": 2,
+        "source_span": "进入本页后自动分阶段播放发酵罐微环境的变化：先是罐内氧气浓度下降，随后二氧化碳上升，最后 pH 值随乳酸生成而走低；三条曲线依次点亮并保留，最终停在可读的完成态，让观众看清“密闭—缺氧—乳酸主导”这一链条。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_fermentation_stages"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_duration_slider",
+        "page": 3,
+        "source_span": "放一个“发酵时长”滑杆，在 72 小时、120 小时、168 小时三个有名称的检查点之间切换。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_duration_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_body_manual_steps",
+        "page": 4,
+        "source_span": "由讲者点击“下一步”手动逐步推进：第一步落定 72 小时的 7.5 分基准，第二步补上乳酸上升的说明，第三步推进到 120 小时的 8.2 分并标出提升幅度，每一步当前数值与已走过的曲线段同步保留。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_body_manual_steps"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_risk_boundary_click",
+        "page": 5,
+        "source_span": "设一个可点击的“安全区 / 风险区”边界标记，点击后展开这批样本的负面描述词占比，并让 168 小时一侧的区域标红，提示采购商这是需要规避的发酵上限。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_risk_boundary_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_side_by_side_stages",
+        "page": 6,
+        "source_span": "进入本页后按顺序自动分阶段呈现对照：先让左侧 72 小时批次的醇厚度与主导风味词依次落定，再让右侧 120 小时批次的醇厚度与主导风味词接续浮现，最后两组底部的酸甜比对照条自动生长到各自数值并停在可读的完成态并保留，方便按目标产品线取舍。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_side_by_side_stages"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_region_hover",
+        "page": 7,
+        "source_span": "悬停“保山”或“普洱”任一产区时，右侧的昼夜温差描述、对应的控温侧重和发酵节奏提示一起切换，让观众直接比较两地差异。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_region_hover"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "db4453845178554e3944682e6908236bd87323470f095910e0452f4572475bb9"
+}

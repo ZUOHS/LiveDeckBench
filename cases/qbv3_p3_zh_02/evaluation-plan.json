@@ -1,0 +1,3684 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_p3_zh_02",
+  "lang": "zh",
+  "page_count": 10,
+  "difficulty_track": "spatial_3d",
+  "query_sha256": "a7645945fd7216ef9a91c93d62e2955957dd06bd44f5bd41a1786829445e0b14",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "主标题“散场不散材”",
+        "副标题点明这是给巡演制作与回仓伙伴看的部件护照与回仓联盟提案"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "封面主标题为“散场不散材”",
+          "anchor_type": "entity",
+          "expected_observation": "封面清晰显示主标题“散场不散材”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "主标题“散场不散材”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_subtitle_purpose",
+          "page": 1,
+          "claim": "副标题点明这是给巡演制作与回仓伙伴的部件护照与回仓联盟提案",
+          "anchor_type": "fact",
+          "expected_observation": "副标题说明本页面是面向巡演制作与回仓伙伴的部件护照与回仓联盟提案。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "副标题点明这是给巡演制作与回仓伙伴看的部件护照与回仓联盟提案",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_subtitle_purpose": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "布景的复用潜力很大程度上由设计和采购早期的决定影响，不能等到拆台时才临时寻找去向",
+        "优先使用现有库存、租赁或借用、为拆解而设计、保留可用部件，最后才处理确实无法复用的材料",
+        "帮助观众看到决策发生的时点越靠前越好"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_early_decision",
+          "page": 2,
+          "claim": "布景复用潜力很大程度上由设计和采购早期决定影响，不能等到拆台才临时找去向",
+          "anchor_type": "fact",
+          "expected_observation": "页面陈述复用潜力由早期设计与采购决定，不应拖到拆台时临时处理。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "布景的复用潜力很大程度上由设计和采购早期的决定影响，不能等到拆台时才临时寻找去向",
+          "required_state_ids": [
+            "baseline",
+            "p2_priority_chain:stage:p2.stock",
+            "p2_priority_chain:stage:p2.rentborrow",
+            "p2_priority_chain:stage:p2.designdisassembly",
+            "p2_priority_chain:stage:p2.keepparts",
+            "p2_priority_chain:stage:p2.disposal",
+            "p2_priority_chain:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_priority_order",
+          "page": 2,
+          "claim": "建议优先级：现有库存、租赁或借用、为拆解而设计、保留可用部件，最后处理无法复用材料",
+          "anchor_type": "sequence",
+          "expected_observation": "页面按顺序呈现库存、租赁借用、为拆解设计、保留部件、最后处理无法复用材料的优先级链。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "优先使用现有库存、租赁或借用、为拆解而设计、保留可用部件，最后才处理确实无法复用的材料",
+          "required_state_ids": [
+            "baseline",
+            "p2_priority_chain:stage:p2.stock",
+            "p2_priority_chain:stage:p2.rentborrow",
+            "p2_priority_chain:stage:p2.designdisassembly",
+            "p2_priority_chain:stage:p2.keepparts",
+            "p2_priority_chain:stage:p2.disposal"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_earlier_better",
+          "page": 2,
+          "claim": "决策发生的时点越靠前越好",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面传达越早做复用决策效果越好的结论。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "帮助观众看到决策发生的时点越靠前越好",
+          "required_state_ids": [
+            "baseline",
+            "p2_priority_chain:stage:p2.stock",
+            "p2_priority_chain:stage:p2.rentborrow",
+            "p2_priority_chain:stage:p2.designdisassembly",
+            "p2_priority_chain:stage:p2.keepparts",
+            "p2_priority_chain:stage:p2.disposal",
+            "p2_priority_chain:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.stock",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stock",
+            "label": "使用现有库存"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.rentborrow",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.rentborrow",
+            "label": "租赁或借用"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.designdisassembly",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.designdisassembly",
+            "label": "为拆解而设计"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.keepparts",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.keepparts",
+            "label": "保留可用部件"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.disposal",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.disposal",
+            "label": "处理确实无法复用的材料"
+          },
+          {
+            "state_id": "p2_priority_chain:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_priority_chain",
+            "page": 2,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_priority_chain:stage:p2.stock",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.stock",
+                "label": "使用现有库存"
+              },
+              {
+                "state_id": "p2_priority_chain:stage:p2.rentborrow",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.rentborrow",
+                "label": "租赁或借用"
+              },
+              {
+                "state_id": "p2_priority_chain:stage:p2.designdisassembly",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.designdisassembly",
+                "label": "为拆解而设计"
+              },
+              {
+                "state_id": "p2_priority_chain:stage:p2.keepparts",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.keepparts",
+                "label": "保留可用部件"
+              },
+              {
+                "state_id": "p2_priority_chain:stage:p2.disposal",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.disposal",
+                "label": "处理确实无法复用的材料"
+              },
+              {
+                "state_id": "p2_priority_chain:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_priority_chain:stage:p2.stock",
+              "p2_priority_chain:stage:p2.rentborrow",
+              "p2_priority_chain:stage:p2.designdisassembly",
+              "p2_priority_chain:stage:p2.keepparts",
+              "p2_priority_chain:stage:p2.disposal",
+              "p2_priority_chain:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_priority_chain:stage:p2.stock",
+          "p2_priority_chain:stage:p2.rentborrow",
+          "p2_priority_chain:stage:p2.designdisassembly",
+          "p2_priority_chain:stage:p2.keepparts",
+          "p2_priority_chain:stage:p2.disposal",
+          "p2_priority_chain:settled"
+        ],
+        "anchor_bindings": {
+          "p2_early_decision": [
+            "baseline",
+            "p2_priority_chain:stage:p2.stock",
+            "p2_priority_chain:stage:p2.rentborrow",
+            "p2_priority_chain:stage:p2.designdisassembly",
+            "p2_priority_chain:stage:p2.keepparts",
+            "p2_priority_chain:stage:p2.disposal",
+            "p2_priority_chain:settled"
+          ],
+          "p2_priority_order": [
+            "baseline",
+            "p2_priority_chain:stage:p2.stock",
+            "p2_priority_chain:stage:p2.rentborrow",
+            "p2_priority_chain:stage:p2.designdisassembly",
+            "p2_priority_chain:stage:p2.keepparts",
+            "p2_priority_chain:stage:p2.disposal"
+          ],
+          "p2_earlier_better": [
+            "baseline",
+            "p2_priority_chain:stage:p2.stock",
+            "p2_priority_chain:stage:p2.rentborrow",
+            "p2_priority_chain:stage:p2.designdisassembly",
+            "p2_priority_chain:stage:p2.keepparts",
+            "p2_priority_chain:stage:p2.disposal",
+            "p2_priority_chain:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "把一台完整示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱的爆炸视图",
+        "每个可识别部件都应单独登记",
+        "视角变化时各部件的相对位置与归属关系始终保持可辨认"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_explode_parts",
+          "page": 3,
+          "claim": "爆炸视图把示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱",
+          "anchor_type": "visual_structure",
+          "expected_observation": "三维爆炸视图中可见三面景片、两组平台、一个拱架、连接件与运输箱。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "把一台完整示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱的爆炸视图",
+          "required_state_ids": [
+            "baseline",
+            "p3_explode_scene:after:p3.scenery",
+            "p3_explode_scene:after:p3.platforms",
+            "p3_explode_scene:after:p3.arch",
+            "p3_explode_scene:after:p3.connectors",
+            "p3_explode_scene:after:p3.crates"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_passport_granularity",
+          "page": 3,
+          "claim": "部件护照的粒度是每个可识别部件都单独登记",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明每个可识别部件都应单独登记。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "每个可识别部件都应单独登记",
+          "required_state_ids": [
+            "baseline",
+            "p3_explode_scene:after:p3.scenery",
+            "p3_explode_scene:after:p3.platforms",
+            "p3_explode_scene:after:p3.arch",
+            "p3_explode_scene:after:p3.connectors",
+            "p3_explode_scene:after:p3.crates"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_relation_recognizable",
+          "page": 3,
+          "claim": "视角变化时各部件相对位置与归属关系始终可辨认",
+          "anchor_type": "relationship",
+          "expected_observation": "旋转或缩放时部件的相对位置与归属关系保持清楚可辨。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "视角变化时各部件的相对位置与归属关系始终保持可辨认",
+          "required_state_ids": [
+            "baseline",
+            "p3_explode_scene:after:p3.scenery",
+            "p3_explode_scene:after:p3.platforms",
+            "p3_explode_scene:after:p3.arch",
+            "p3_explode_scene:after:p3.connectors",
+            "p3_explode_scene:after:p3.crates"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.scenery",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.scenery",
+            "label": "三面景片"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.platforms",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.platforms",
+            "label": "两组平台"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.arch",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.arch",
+            "label": "一个拱架"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.connectors",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.connectors",
+            "label": "若干连接件"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.crates",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.crates",
+            "label": "运输箱"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_explode_scene",
+            "page": 3,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_explode_scene:after:p3.scenery",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.scenery",
+                "label": "三面景片"
+              },
+              {
+                "state_id": "p3_explode_scene:after:p3.platforms",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.platforms",
+                "label": "两组平台"
+              },
+              {
+                "state_id": "p3_explode_scene:after:p3.arch",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.arch",
+                "label": "一个拱架"
+              },
+              {
+                "state_id": "p3_explode_scene:after:p3.connectors",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.connectors",
+                "label": "若干连接件"
+              },
+              {
+                "state_id": "p3_explode_scene:after:p3.crates",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.crates",
+                "label": "运输箱"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_explode_scene:mid:p3.scenery",
+              "p3_explode_scene:after:p3.scenery",
+              "p3_explode_scene:mid:p3.platforms",
+              "p3_explode_scene:after:p3.platforms",
+              "p3_explode_scene:mid:p3.arch",
+              "p3_explode_scene:after:p3.arch",
+              "p3_explode_scene:mid:p3.connectors",
+              "p3_explode_scene:after:p3.connectors",
+              "p3_explode_scene:mid:p3.crates",
+              "p3_explode_scene:after:p3.crates"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_explode_scene:after:p3.scenery",
+          "p3_explode_scene:after:p3.platforms",
+          "p3_explode_scene:after:p3.arch",
+          "p3_explode_scene:after:p3.connectors",
+          "p3_explode_scene:after:p3.crates"
+        ],
+        "anchor_bindings": {
+          "p3_explode_parts": [
+            "baseline",
+            "p3_explode_scene:after:p3.scenery",
+            "p3_explode_scene:after:p3.platforms",
+            "p3_explode_scene:after:p3.arch",
+            "p3_explode_scene:after:p3.connectors",
+            "p3_explode_scene:after:p3.crates"
+          ],
+          "p3_passport_granularity": [
+            "baseline",
+            "p3_explode_scene:after:p3.scenery",
+            "p3_explode_scene:after:p3.platforms",
+            "p3_explode_scene:after:p3.arch",
+            "p3_explode_scene:after:p3.connectors",
+            "p3_explode_scene:after:p3.crates"
+          ],
+          "p3_relation_recognizable": [
+            "baseline",
+            "p3_explode_scene:after:p3.scenery",
+            "p3_explode_scene:after:p3.platforms",
+            "p3_explode_scene:after:p3.arch",
+            "p3_explode_scene:after:p3.connectors",
+            "p3_explode_scene:after:p3.crates"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "明确它可记录部件编号、材料、尺寸、连接方式、表面处理、重量来源、所有权、状态和下一去向",
+        "机械连接、模块化尺寸和可识别部件通常更利于拆解与重组",
+        "而不可逆粘接、复杂复合材料和难以辨认的涂层会增加分流难度"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_passport_fields",
+          "page": 4,
+          "claim": "护照可记录部件编号、材料、尺寸、连接方式、表面处理、重量来源、所有权、状态和下一去向",
+          "anchor_type": "fact",
+          "expected_observation": "护照卡片列出编号、材料、尺寸、连接方式、表面处理、重量来源、所有权、状态和下一去向等字段。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "明确它可记录部件编号、材料、尺寸、连接方式、表面处理、重量来源、所有权、状态和下一去向",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_easy_disassembly",
+          "page": 4,
+          "claim": "机械连接、模块化尺寸和可识别部件更利于拆解与重组",
+          "anchor_type": "relationship",
+          "expected_observation": "页面点出机械连接、模块化尺寸、可识别部件有利于拆解重组。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "机械连接、模块化尺寸和可识别部件通常更利于拆解与重组",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_hard_disassembly",
+          "page": 4,
+          "claim": "不可逆粘接、复杂复合材料和难以辨认的涂层会增加分流难度",
+          "anchor_type": "relationship",
+          "expected_observation": "页面点出不可逆粘接、复杂复合材料、难辨认涂层增加分流难度。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "而不可逆粘接、复杂复合材料和难以辨认的涂层会增加分流难度",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p4_passport_fields": [
+            "baseline"
+          ],
+          "p4_easy_disassembly": [
+            "baseline"
+          ],
+          "p4_hard_disassembly": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并排给出可逆机械连接与破坏性粘接两类接口",
+        "理解接口选择如何提前锁定去向"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_interface_comparison",
+          "page": 5,
+          "claim": "并排给出可逆机械连接与破坏性粘接两类接口",
+          "anchor_type": "comparison",
+          "expected_observation": "页面并排呈现可逆机械连接与破坏性粘接两类接口。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并排给出可逆机械连接与破坏性粘接两类接口",
+          "required_state_ids": [
+            "baseline",
+            "p5_interface_click:after:p5.reversible",
+            "p5_interface_click:after:p5.destructive"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p5_interface_locks_fate",
+          "page": 5,
+          "claim": "接口选择会提前锁定部件去向",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面传达接口选择如何提前锁定去向的结论。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "理解接口选择如何提前锁定去向",
+          "required_state_ids": [
+            "baseline",
+            "p5_interface_click:after:p5.reversible",
+            "p5_interface_click:after:p5.destructive"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_interface_click:after:p5.reversible",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.reversible",
+            "label": "可逆机械连接"
+          },
+          {
+            "state_id": "p5_interface_click:after:p5.destructive",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.destructive",
+            "label": "破坏性粘接"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_interface_click",
+            "page": 5,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_interface_click:after:p5.reversible",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.reversible",
+                "label": "可逆机械连接"
+              },
+              {
+                "state_id": "p5_interface_click:after:p5.destructive",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.destructive",
+                "label": "破坏性粘接"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_interface_click:after:p5.reversible",
+              "p5_interface_click:after:p5.destructive"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_interface_click:after:p5.reversible",
+          "p5_interface_click:after:p5.destructive"
+        ],
+        "anchor_bindings": {
+          "p5_interface_comparison": [
+            "baseline",
+            "p5_interface_click:after:p5.reversible",
+            "p5_interface_click:after:p5.destructive"
+          ],
+          "p5_interface_locks_fate": [
+            "baseline",
+            "p5_interface_click:after:p5.reversible",
+            "p5_interface_click:after:p5.destructive"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "让同一组示意部件在“拆台堆栈”“装车排列”“回仓货位”三种空间形态间切换",
+        "并同步显示该形态下的空间约束提示（堆叠高度、装车顺序与重心、货位占用）",
+        "同时明确标注运输箱、装车顺序和重心安排属于空间规划问题，须由合格的舞台、运输和安全人员确认"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_three_forms",
+          "page": 6,
+          "claim": "同一组部件在拆台堆栈、装车排列、回仓货位三种空间形态间切换",
+          "anchor_type": "comparison",
+          "expected_observation": "页面呈现拆台堆栈、装车排列、回仓货位三种空间形态。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "让同一组示意部件在“拆台堆栈”“装车排列”“回仓货位”三种空间形态间切换",
+          "required_state_ids": [
+            "baseline",
+            "p6_form_switch:after:p6.stack",
+            "p6_form_switch:after:p6.loading",
+            "p6_form_switch:after:p6.storage"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p6_space_constraints",
+          "page": 6,
+          "claim": "每种形态显示空间约束提示：堆叠高度、装车顺序与重心、货位占用",
+          "anchor_type": "fact",
+          "expected_observation": "各形态下显示堆叠高度、装车顺序与重心、货位占用的约束提示。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并同步显示该形态下的空间约束提示（堆叠高度、装车顺序与重心、货位占用）",
+          "required_state_ids": [
+            "baseline",
+            "p6_form_switch:after:p6.stack",
+            "p6_form_switch:after:p6.loading",
+            "p6_form_switch:after:p6.storage"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_needs_confirmation",
+          "page": 6,
+          "claim": "运输箱、装车顺序和重心安排属空间规划问题，须由合格的舞台、运输和安全人员确认",
+          "anchor_type": "fact",
+          "expected_observation": "页面标注这些空间安排须由合格的舞台、运输和安全人员确认。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "同时明确标注运输箱、装车顺序和重心安排属于空间规划问题，须由合格的舞台、运输和安全人员确认",
+          "required_state_ids": [
+            "baseline",
+            "p6_form_switch:after:p6.stack",
+            "p6_form_switch:after:p6.loading",
+            "p6_form_switch:after:p6.storage"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_form_switch:after:p6.stack",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.stack",
+            "label": "拆台堆栈"
+          },
+          {
+            "state_id": "p6_form_switch:after:p6.loading",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.loading",
+            "label": "装车排列"
+          },
+          {
+            "state_id": "p6_form_switch:after:p6.storage",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.storage",
+            "label": "回仓货位"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_form_switch",
+            "page": 6,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_form_switch:after:p6.stack",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.stack",
+                "label": "拆台堆栈"
+              },
+              {
+                "state_id": "p6_form_switch:after:p6.loading",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.loading",
+                "label": "装车排列"
+              },
+              {
+                "state_id": "p6_form_switch:after:p6.storage",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.storage",
+                "label": "回仓货位"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_form_switch:after:p6.stack",
+              "p6_form_switch:after:p6.loading",
+              "p6_form_switch:after:p6.storage"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_form_switch:after:p6.stack",
+          "p6_form_switch:after:p6.loading",
+          "p6_form_switch:after:p6.storage"
+        ],
+        "anchor_bindings": {
+          "p6_three_forms": [
+            "baseline",
+            "p6_form_switch:after:p6.stack",
+            "p6_form_switch:after:p6.loading",
+            "p6_form_switch:after:p6.storage"
+          ],
+          "p6_space_constraints": [
+            "baseline",
+            "p6_form_switch:after:p6.stack",
+            "p6_form_switch:after:p6.loading",
+            "p6_form_switch:after:p6.storage"
+          ],
+          "p6_needs_confirmation": [
+            "baseline",
+            "p6_form_switch:after:p6.stack",
+            "p6_form_switch:after:p6.loading",
+            "p6_form_switch:after:p6.storage"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "做一个由讲者手动点击“下一站”推进的时间线，覆盖多个巡演站点",
+        "本站产生的损伤、缺件和返修记录就回写进对应部件护照，当前站状态与累计的下一站准备清单同步更新"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_timeline_stations",
+          "page": 7,
+          "claim": "时间线由讲者手动推进，覆盖多个巡演站点",
+          "anchor_type": "fact",
+          "expected_observation": "页面呈现一条覆盖多个巡演站点、由手动推进的时间线。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "做一个由讲者手动点击“下一站”推进的时间线，覆盖多个巡演站点",
+          "required_state_ids": [
+            "baseline",
+            "p7_station_timeline:after:p7.nextstation"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p7_record_writeback",
+          "page": 7,
+          "claim": "每站损伤、缺件和返修记录回写护照，形成下一站准备清单",
+          "anchor_type": "relationship",
+          "expected_observation": "推进时本站损伤、缺件、返修记录回写护照并更新下一站准备清单。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "本站产生的损伤、缺件和返修记录就回写进对应部件护照，当前站状态与累计的下一站准备清单同步更新",
+          "required_state_ids": [
+            "baseline",
+            "p7_station_timeline:after:p7.nextstation"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_station_timeline:after:p7.nextstation",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.nextstation",
+            "label": "下一站"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_station_timeline",
+            "page": 7,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_station_timeline:after:p7.nextstation",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.nextstation",
+                "label": "下一站"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_station_timeline:after:p7.nextstation"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_station_timeline:after:p7.nextstation"
+        ],
+        "anchor_bindings": {
+          "p7_timeline_stations": [
+            "baseline",
+            "p7_station_timeline:after:p7.nextstation"
+          ],
+          "p7_record_writeback": [
+            "baseline",
+            "p7_station_timeline:after:p7.nextstation"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "列出三张具名示意部件卡“景片 A”“平台 A”“拱架”，初始都标记为“未指派”；让听众把每张部件卡拖到“继续巡演、直接转场、返修、入库、拆件、转让、末端处理”七个去向栏中的一个",
+        "右侧责任交接说明（谁有权决定去向、交接给谁）同步更新",
+        "并提示转赠或共享不会自动成立，仍需确认接收方需求、存储条件、运输成本和安全适用性"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_seven_destinations",
+          "page": 8,
+          "claim": "景片 A、平台 A、拱架三张示意部件卡可分别拖入继续巡演、直接转场、返修、入库、拆件、转让或末端处理之一。",
+          "anchor_type": "entity",
+          "expected_observation": "页面显示三张初始未指派的具名部件卡和七个去向栏。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "列出三张具名示意部件卡“景片 A”“平台 A”“拱架”，初始都标记为“未指派”；让听众把每张部件卡拖到“继续巡演、直接转场、返修、入库、拆件、转让、末端处理”七个去向栏中的一个",
+          "required_state_ids": [
+            "baseline",
+            "p8_destination_assign:after:p8.component1",
+            "p8_destination_assign:after:p8.component2",
+            "p8_destination_assign:after:p8.component3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_handover_note",
+          "page": 8,
+          "claim": "责任交接说明谁有权决定去向、交接给谁。",
+          "anchor_type": "fact",
+          "expected_observation": "每次指派后，右侧责任交接说明同步显示决策权与交接对象。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "右侧责任交接说明（谁有权决定去向、交接给谁）同步更新",
+          "required_state_ids": [
+            "baseline",
+            "p8_destination_assign:after:p8.component1",
+            "p8_destination_assign:after:p8.component2",
+            "p8_destination_assign:after:p8.component3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_transfer_not_auto",
+          "page": 8,
+          "claim": "转赠或共享不会自动成立，仍需确认接收方需求、存储条件、运输成本和安全适用性",
+          "anchor_type": "fact",
+          "expected_observation": "页面提示转赠或共享须确认接收方需求、存储条件、运输成本与安全适用性。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并提示转赠或共享不会自动成立，仍需确认接收方需求、存储条件、运输成本和安全适用性",
+          "required_state_ids": [
+            "baseline",
+            "p8_destination_assign:after:p8.component1",
+            "p8_destination_assign:after:p8.component2",
+            "p8_destination_assign:after:p8.component3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_destination_assign:after:p8.component1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.component1",
+            "label": "景片 A"
+          },
+          {
+            "state_id": "p8_destination_assign:after:p8.component2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.component2",
+            "label": "平台 A"
+          },
+          {
+            "state_id": "p8_destination_assign:after:p8.component3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.component3",
+            "label": "拱架"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_destination_assign",
+            "page": 8,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_destination_assign:after:p8.component1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.component1",
+                "label": "景片 A"
+              },
+              {
+                "state_id": "p8_destination_assign:after:p8.component2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.component2",
+                "label": "平台 A"
+              },
+              {
+                "state_id": "p8_destination_assign:after:p8.component3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.component3",
+                "label": "拱架"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_destination_assign:mid:p8.component1",
+              "p8_destination_assign:after:p8.component1",
+              "p8_destination_assign:mid:p8.component2",
+              "p8_destination_assign:after:p8.component2",
+              "p8_destination_assign:mid:p8.component3",
+              "p8_destination_assign:after:p8.component3"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_destination_assign:after:p8.component1",
+          "p8_destination_assign:after:p8.component2",
+          "p8_destination_assign:after:p8.component3"
+        ],
+        "anchor_bindings": {
+          "p8_seven_destinations": [
+            "baseline",
+            "p8_destination_assign:after:p8.component1",
+            "p8_destination_assign:after:p8.component2",
+            "p8_destination_assign:after:p8.component3"
+          ],
+          "p8_handover_note": [
+            "baseline",
+            "p8_destination_assign:after:p8.component1",
+            "p8_destination_assign:after:p8.component2",
+            "p8_destination_assign:after:p8.component3"
+          ],
+          "p8_transfer_not_auto": [
+            "baseline",
+            "p8_destination_assign:after:p8.component1",
+            "p8_destination_assign:after:p8.component2",
+            "p8_destination_assign:after:p8.component3"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "它不能替代结构审查、阻燃证明、电气检查或场馆验收，复用部件仍须满足下一场景的安全要求",
+        "拆台前必须明确谁有权决定部件去向，避免制作方、场馆、工坊与资助方对所有权产生冲突"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_not_a_substitute",
+          "page": 9,
+          "claim": "护照不能替代结构审查、阻燃证明、电气检查或场馆验收，复用部件仍须满足安全要求",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明护照不替代结构审查、阻燃证明、电气检查或场馆验收，复用须满足安全要求。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "它不能替代结构审查、阻燃证明、电气检查或场馆验收，复用部件仍须满足下一场景的安全要求",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_ownership_clarity",
+          "page": 9,
+          "claim": "拆台前必须明确谁有权决定部件去向，避免各方对所有权产生冲突",
+          "anchor_type": "fact",
+          "expected_observation": "页面强调拆台前明确去向决定权，避免制作方、场馆、工坊与资助方冲突。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "拆台前必须明确谁有权决定部件去向，避免制作方、场馆、工坊与资助方对所有权产生冲突",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p9_safety_pulse",
+            "page": 9,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p9_safety_pulse:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_not_a_substitute": [
+            "baseline"
+          ],
+          "p9_ownership_clarity": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-2",
+          "page": 9,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "第 9 页｜护照不越界：明确说明部件护照是一种建议的数据结构，它不能替代结构审查、阻燃证明、电气检查或场馆验收，复用部件仍须满足下一场景的安全要求；",
+          "source_span": "第 9 页｜护照不越界：明确说明部件护照是一种建议的数据结构，它不能替代结构审查、阻燃证明、电气检查或场馆验收，复用部件仍须满足下一场景的安全要求；"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P10-CONTENT",
+      "page": 10,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "把复用规划前移到首演之前，让散场不再等于散材",
+        "选定一部巡演作品试用统一部件护照，并在制作前确认拆装接口、装车责任和闭幕后去向"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p10_closing",
+          "page": 10,
+          "claim": "收束句：把复用规划前移到首演之前，让散场不再等于散材",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面用一句话收束，强调把复用规划前移到首演之前。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "把复用规划前移到首演之前，让散场不再等于散材",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p10_request",
+          "page": 10,
+          "claim": "明确请求：选定一部作品试用统一部件护照，并在制作前确认拆装接口、装车责任和闭幕后去向",
+          "anchor_type": "fact",
+          "expected_observation": "页面给出明确请求，包括试用统一护照并确认接口、装车责任与去向。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "选定一部巡演作品试用统一部件护照，并在制作前确认拆装接口、装车责任和闭幕后去向",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 10,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p10_closing": [
+            "baseline"
+          ],
+          "p10_request": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_priority_chain",
+      "origin_contract_id": "p2_priority_chain",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让这条优先级链条自左向右分阶段自动点亮，已点亮的环节保留，最终停在完整可读的一条链上",
+      "target": "优先级链条",
+      "carrier_scope": "content",
+      "semantic_variable": "决策优先级顺序",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p2.stock",
+          "unit_kind": "step",
+          "label": "使用现有库存",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "链条环节点亮"
+          ]
+        },
+        {
+          "unit_id": "p2.rentborrow",
+          "unit_kind": "step",
+          "label": "租赁或借用",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "链条环节点亮"
+          ]
+        },
+        {
+          "unit_id": "p2.designdisassembly",
+          "unit_kind": "step",
+          "label": "为拆解而设计",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "链条环节点亮"
+          ]
+        },
+        {
+          "unit_id": "p2.keepparts",
+          "unit_kind": "step",
+          "label": "保留可用部件",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "链条环节点亮"
+          ]
+        },
+        {
+          "unit_id": "p2.disposal",
+          "unit_kind": "step",
+          "label": "处理确实无法复用的材料",
+          "ordinal": 5,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "链条环节点亮"
+          ]
+        }
+      ],
+      "required_states": [
+        "逐段点亮中",
+        "完整可读链条"
+      ],
+      "required_response_channels": [
+        "链条环节点亮"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "链条环节点亮"
+        ],
+        "per_unit": {
+          "p2.stock": [
+            "链条环节点亮"
+          ],
+          "p2.rentborrow": [
+            "链条环节点亮"
+          ],
+          "p2.designdisassembly": [
+            "链条环节点亮"
+          ],
+          "p2.keepparts": [
+            "链条环节点亮"
+          ],
+          "p2.disposal": [
+            "链条环节点亮"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "五个环节自左向右依次点亮并保留，最终停在完整可读的链条上。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.stock",
+            "label": "使用现有库存"
+          },
+          {
+            "id": "p2.rentborrow",
+            "label": "租赁或借用"
+          },
+          {
+            "id": "p2.designdisassembly",
+            "label": "为拆解而设计"
+          },
+          {
+            "id": "p2.keepparts",
+            "label": "保留可用部件"
+          },
+          {
+            "id": "p2.disposal",
+            "label": "处理确实无法复用的材料"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "逐段点亮中"
+          },
+          {
+            "id": "state-2",
+            "label": "完整可读链条"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "链条环节点亮"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "五个环节自左向右依次点亮并保留，最终停在完整可读的链条上。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "五个环节自左向右依次点亮并保留，最终停在完整可读的链条上。",
+      "semantic_purpose": "帮助观众理解复用决策应尽量提前发生的优先级顺序。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_priority_chain",
+        "page": 2,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.stock",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stock",
+            "label": "使用现有库存"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.rentborrow",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.rentborrow",
+            "label": "租赁或借用"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.designdisassembly",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.designdisassembly",
+            "label": "为拆解而设计"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.keepparts",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.keepparts",
+            "label": "保留可用部件"
+          },
+          {
+            "state_id": "p2_priority_chain:stage:p2.disposal",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.disposal",
+            "label": "处理确实无法复用的材料"
+          },
+          {
+            "state_id": "p2_priority_chain:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_priority_chain:stage:p2.stock",
+          "p2_priority_chain:stage:p2.rentborrow",
+          "p2_priority_chain:stage:p2.designdisassembly",
+          "p2_priority_chain:stage:p2.keepparts",
+          "p2_priority_chain:stage:p2.disposal",
+          "p2_priority_chain:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_explode_scene",
+      "origin_contract_id": "p3_explode_scene",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "请用 Three.js 实时构建一个可操作的三维场景，把一台完整示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱的爆炸视图；观众可拖动旋转视角、缩放观察，视角变化时各部件的相对位置与归属关系始终保持可辨认",
+      "target": "三维爆炸视图",
+      "carrier_scope": "spatial_scene",
+      "semantic_variable": "观察视角",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p3.scenery",
+          "unit_kind": "target",
+          "label": "三面景片",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "相对位置",
+            "归属关系"
+          ]
+        },
+        {
+          "unit_id": "p3.platforms",
+          "unit_kind": "target",
+          "label": "两组平台",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "相对位置",
+            "归属关系"
+          ]
+        },
+        {
+          "unit_id": "p3.arch",
+          "unit_kind": "target",
+          "label": "一个拱架",
+          "ordinal": 3,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "相对位置",
+            "归属关系"
+          ]
+        },
+        {
+          "unit_id": "p3.connectors",
+          "unit_kind": "target",
+          "label": "若干连接件",
+          "ordinal": 4,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "相对位置",
+            "归属关系"
+          ]
+        },
+        {
+          "unit_id": "p3.crates",
+          "unit_kind": "target",
+          "label": "运输箱",
+          "ordinal": 5,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "相对位置",
+            "归属关系"
+          ]
+        }
+      ],
+      "required_states": [
+        "旋转视角",
+        "缩放视图"
+      ],
+      "required_response_channels": [
+        "相对位置",
+        "归属关系"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "相对位置",
+          "归属关系"
+        ],
+        "per_unit": {
+          "p3.scenery": [
+            "相对位置",
+            "归属关系"
+          ],
+          "p3.platforms": [
+            "相对位置",
+            "归属关系"
+          ],
+          "p3.arch": [
+            "相对位置",
+            "归属关系"
+          ],
+          "p3.connectors": [
+            "相对位置",
+            "归属关系"
+          ],
+          "p3.crates": [
+            "相对位置",
+            "归属关系"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "观众可拖动旋转与缩放三维场景，且各部件相对位置与归属关系始终可辨认。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.scenery",
+            "label": "三面景片"
+          },
+          {
+            "id": "p3.platforms",
+            "label": "两组平台"
+          },
+          {
+            "id": "p3.arch",
+            "label": "一个拱架"
+          },
+          {
+            "id": "p3.connectors",
+            "label": "若干连接件"
+          },
+          {
+            "id": "p3.crates",
+            "label": "运输箱"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "旋转视角"
+          },
+          {
+            "id": "state-2",
+            "label": "缩放视图"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "相对位置"
+          },
+          {
+            "id": "channel-2",
+            "label": "归属关系"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "观众可拖动旋转与缩放三维场景，且各部件相对位置与归属关系始终可辨认。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "观众可拖动旋转与缩放三维场景，且各部件相对位置与归属关系始终可辨认。",
+      "semantic_purpose": "让观众看清一台布景可拆到的部件粒度及其空间归属关系。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_explode_scene",
+        "page": 3,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_explode_scene:mid:p3.scenery",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p3.scenery",
+            "label": "三面景片操作中"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.scenery",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.scenery",
+            "label": "三面景片"
+          },
+          {
+            "state_id": "p3_explode_scene:mid:p3.platforms",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p3.platforms",
+            "label": "两组平台操作中"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.platforms",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.platforms",
+            "label": "两组平台"
+          },
+          {
+            "state_id": "p3_explode_scene:mid:p3.arch",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p3.arch",
+            "label": "一个拱架操作中"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.arch",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.arch",
+            "label": "一个拱架"
+          },
+          {
+            "state_id": "p3_explode_scene:mid:p3.connectors",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p3.connectors",
+            "label": "若干连接件操作中"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.connectors",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.connectors",
+            "label": "若干连接件"
+          },
+          {
+            "state_id": "p3_explode_scene:mid:p3.crates",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p3.crates",
+            "label": "运输箱操作中"
+          },
+          {
+            "state_id": "p3_explode_scene:after:p3.crates",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.crates",
+            "label": "运输箱"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_explode_scene:mid:p3.scenery",
+          "p3_explode_scene:after:p3.scenery",
+          "p3_explode_scene:mid:p3.platforms",
+          "p3_explode_scene:after:p3.platforms",
+          "p3_explode_scene:mid:p3.arch",
+          "p3_explode_scene:after:p3.arch",
+          "p3_explode_scene:mid:p3.connectors",
+          "p3_explode_scene:after:p3.connectors",
+          "p3_explode_scene:mid:p3.crates",
+          "p3_explode_scene:after:p3.crates"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_interface_click",
+      "origin_contract_id": "p5_interface_click",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击其中任一连接方式时，右侧同步切换出该方式对应的拆解难度、部件完好程度和后续可能路径",
+      "target": "连接方式接口",
+      "carrier_scope": "content",
+      "semantic_variable": "当前连接方式",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p5.reversible",
+          "unit_kind": "target",
+          "label": "可逆机械连接",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "拆解难度",
+            "部件完好程度",
+            "后续可能路径"
+          ]
+        },
+        {
+          "unit_id": "p5.destructive",
+          "unit_kind": "target",
+          "label": "破坏性粘接",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "拆解难度",
+            "部件完好程度",
+            "后续可能路径"
+          ]
+        }
+      ],
+      "required_states": [
+        "可逆机械连接",
+        "破坏性粘接"
+      ],
+      "required_response_channels": [
+        "拆解难度",
+        "部件完好程度",
+        "后续可能路径"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "拆解难度",
+          "部件完好程度",
+          "后续可能路径"
+        ],
+        "per_unit": {
+          "p5.reversible": [
+            "拆解难度",
+            "部件完好程度",
+            "后续可能路径"
+          ],
+          "p5.destructive": [
+            "拆解难度",
+            "部件完好程度",
+            "后续可能路径"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "两类连接方式都可点击，并各自在右侧切换出对应的拆解难度、部件完好程度和后续可能路径。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.reversible",
+            "label": "可逆机械连接"
+          },
+          {
+            "id": "p5.destructive",
+            "label": "破坏性粘接"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "可逆机械连接"
+          },
+          {
+            "id": "state-2",
+            "label": "破坏性粘接"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "拆解难度"
+          },
+          {
+            "id": "channel-2",
+            "label": "部件完好程度"
+          },
+          {
+            "id": "channel-3",
+            "label": "后续可能路径"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "两类连接方式都可点击，并各自在右侧切换出对应的拆解难度、部件完好程度和后续可能路径。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "两类连接方式都可点击，并各自在右侧切换出对应的拆解难度、部件完好程度和后续可能路径。",
+      "semantic_purpose": "让观众比较为拆解而设计与难以复用两类接口如何提前锁定去向。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_interface_click",
+        "page": 5,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_interface_click:after:p5.reversible",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.reversible",
+            "label": "可逆机械连接"
+          },
+          {
+            "state_id": "p5_interface_click:after:p5.destructive",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.destructive",
+            "label": "破坏性粘接"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_interface_click:after:p5.reversible",
+          "p5_interface_click:after:p5.destructive"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_form_switch",
+      "origin_contract_id": "p6_form_switch",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让同一组示意部件在“拆台堆栈”“装车排列”“回仓货位”三种空间形态间切换。观众每选一种形态，三维摆放方式随之重排，并同步显示该形态下的空间约束提示（堆叠高度、装车顺序与重心、货位占用）",
+      "target": "示意部件三维摆放",
+      "carrier_scope": "spatial_scene",
+      "semantic_variable": "空间形态",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.stack",
+          "unit_kind": "checkpoint",
+          "label": "拆台堆栈",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "三维摆放方式",
+            "空间约束提示"
+          ]
+        },
+        {
+          "unit_id": "p6.loading",
+          "unit_kind": "checkpoint",
+          "label": "装车排列",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "三维摆放方式",
+            "空间约束提示"
+          ]
+        },
+        {
+          "unit_id": "p6.storage",
+          "unit_kind": "checkpoint",
+          "label": "回仓货位",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "三维摆放方式",
+            "空间约束提示"
+          ]
+        }
+      ],
+      "required_states": [
+        "拆台堆栈",
+        "装车排列",
+        "回仓货位"
+      ],
+      "required_response_channels": [
+        "三维摆放方式",
+        "空间约束提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "三维摆放方式",
+          "空间约束提示"
+        ],
+        "per_unit": {
+          "p6.stack": [
+            "三维摆放方式",
+            "空间约束提示"
+          ],
+          "p6.loading": [
+            "三维摆放方式",
+            "空间约束提示"
+          ],
+          "p6.storage": [
+            "三维摆放方式",
+            "空间约束提示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三种空间形态都能选中，三维摆放随之重排并显示对应的空间约束提示。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.stack",
+            "label": "拆台堆栈"
+          },
+          {
+            "id": "p6.loading",
+            "label": "装车排列"
+          },
+          {
+            "id": "p6.storage",
+            "label": "回仓货位"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "拆台堆栈"
+          },
+          {
+            "id": "state-2",
+            "label": "装车排列"
+          },
+          {
+            "id": "state-3",
+            "label": "回仓货位"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "三维摆放方式"
+          },
+          {
+            "id": "channel-2",
+            "label": "空间约束提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三种空间形态都能选中，三维摆放随之重排并显示对应的空间约束提示。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三种空间形态都能选中，三维摆放随之重排并显示对应的空间约束提示。",
+      "semantic_purpose": "让观众看清同一批部件在不同空间形态下的约束如何影响复用可行性。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_form_switch",
+        "page": 6,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_form_switch:after:p6.stack",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.stack",
+            "label": "拆台堆栈"
+          },
+          {
+            "state_id": "p6_form_switch:after:p6.loading",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.loading",
+            "label": "装车排列"
+          },
+          {
+            "state_id": "p6_form_switch:after:p6.storage",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.storage",
+            "label": "回仓货位"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_form_switch:after:p6.stack",
+          "p6_form_switch:after:p6.loading",
+          "p6_form_switch:after:p6.storage"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_station_timeline",
+      "origin_contract_id": "p7_station_timeline",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "做一个由讲者手动点击“下一站”推进的时间线，覆盖多个巡演站点。每推进一步，本站产生的损伤、缺件和返修记录就回写进对应部件护照，当前站状态与累计的下一站准备清单同步更新",
+      "target": "巡演站点时间线",
+      "carrier_scope": "content",
+      "semantic_variable": "巡演站点进度",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p7.nextstation",
+          "unit_kind": "step",
+          "label": "下一站",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "本站损伤缺件返修记录回写",
+            "当前站状态",
+            "下一站准备清单"
+          ]
+        }
+      ],
+      "required_states": [
+        "当前站状态",
+        "累计的下一站准备清单"
+      ],
+      "required_response_channels": [
+        "本站损伤缺件返修记录回写",
+        "当前站状态",
+        "下一站准备清单"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "本站损伤缺件返修记录回写",
+          "当前站状态",
+          "下一站准备清单"
+        ],
+        "per_unit": {
+          "p7.nextstation": [
+            "本站损伤缺件返修记录回写",
+            "当前站状态",
+            "下一站准备清单"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "每次点击下一站都推进时间线，并把本站记录回写护照、同步更新当前站状态与下一站准备清单。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.nextstation",
+            "label": "下一站"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "当前站状态"
+          },
+          {
+            "id": "state-2",
+            "label": "累计的下一站准备清单"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "本站损伤缺件返修记录回写"
+          },
+          {
+            "id": "channel-2",
+            "label": "当前站状态"
+          },
+          {
+            "id": "channel-3",
+            "label": "下一站准备清单"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "每次点击下一站都推进时间线，并把本站记录回写护照、同步更新当前站状态与下一站准备清单。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "每次点击下一站都推进时间线，并把本站记录回写护照、同步更新当前站状态与下一站准备清单。",
+      "semantic_purpose": "展示护照如何把每次装拆记录变成下一站的准备依据。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_station_timeline",
+        "page": 7,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_station_timeline:after:p7.nextstation",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.nextstation",
+            "label": "下一站"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_station_timeline:after:p7.nextstation"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_destination_assign",
+      "origin_contract_id": "p8_destination_assign",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "列出三张具名示意部件卡“景片 A”“平台 A”“拱架”，初始都标记为“未指派”；让听众把每张部件卡拖到“继续巡演、直接转场、返修、入库、拆件、转让、末端处理”七个去向栏中的一个。每次放下后，该部件的状态标记与颜色、右侧责任交接说明（谁有权决定去向、交接给谁）同步更新",
+      "target": "三张具名示意部件卡的去向指派",
+      "carrier_scope": "content",
+      "semantic_variable": "部件去向",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.component1",
+          "unit_kind": "target",
+          "label": "景片 A",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "状态标记与颜色",
+            "责任交接说明"
+          ],
+          "source_target": "景片 A",
+          "destination_target": "七个去向栏中的一个"
+        },
+        {
+          "unit_id": "p8.component2",
+          "unit_kind": "target",
+          "label": "平台 A",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "状态标记与颜色",
+            "责任交接说明"
+          ],
+          "source_target": "平台 A",
+          "destination_target": "七个去向栏中的一个"
+        },
+        {
+          "unit_id": "p8.component3",
+          "unit_kind": "target",
+          "label": "拱架",
+          "ordinal": 3,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "状态标记与颜色",
+            "责任交接说明"
+          ],
+          "source_target": "拱架",
+          "destination_target": "七个去向栏中的一个"
+        }
+      ],
+      "required_states": [
+        "未指派",
+        "已指派到七个去向栏中的一个"
+      ],
+      "required_response_channels": [
+        "状态标记与颜色",
+        "责任交接说明"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "状态标记与颜色",
+          "责任交接说明"
+        ],
+        "per_unit": {
+          "p8.component1": [
+            "状态标记与颜色",
+            "责任交接说明"
+          ],
+          "p8.component2": [
+            "状态标记与颜色",
+            "责任交接说明"
+          ],
+          "p8.component3": [
+            "状态标记与颜色",
+            "责任交接说明"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三张具名部件卡都能从未指派状态拖入任一去向栏，并同步更新状态颜色与责任交接说明。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.component1",
+            "label": "景片 A"
+          },
+          {
+            "id": "p8.component2",
+            "label": "平台 A"
+          },
+          {
+            "id": "p8.component3",
+            "label": "拱架"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "未指派"
+          },
+          {
+            "id": "state-2",
+            "label": "已指派到七个去向栏中的一个"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "状态标记与颜色"
+          },
+          {
+            "id": "channel-2",
+            "label": "责任交接说明"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三张具名部件卡都能从未指派状态拖入任一去向栏，并同步更新状态颜色与责任交接说明。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三张具名部件卡都能从未指派状态拖入任一去向栏，并同步更新状态颜色与责任交接说明。",
+      "semantic_purpose": "用明确的三张部件卡测试闭幕后去向决策及责任交接反馈。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_destination_assign",
+        "page": 8,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_destination_assign:mid:p8.component1",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p8.component1",
+            "label": "景片 A操作中"
+          },
+          {
+            "state_id": "p8_destination_assign:after:p8.component1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.component1",
+            "label": "景片 A"
+          },
+          {
+            "state_id": "p8_destination_assign:mid:p8.component2",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p8.component2",
+            "label": "平台 A操作中"
+          },
+          {
+            "state_id": "p8_destination_assign:after:p8.component2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.component2",
+            "label": "平台 A"
+          },
+          {
+            "state_id": "p8_destination_assign:mid:p8.component3",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p8.component3",
+            "label": "拱架操作中"
+          },
+          {
+            "state_id": "p8_destination_assign:after:p8.component3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.component3",
+            "label": "拱架"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_destination_assign:mid:p8.component1",
+          "p8_destination_assign:after:p8.component1",
+          "p8_destination_assign:mid:p8.component2",
+          "p8_destination_assign:after:p8.component2",
+          "p8_destination_assign:mid:p8.component3",
+          "p8_destination_assign:after:p8.component3"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p9_safety_pulse",
+      "origin_contract_id": "p9_safety_pulse",
+      "contract_role": "equal",
+      "page": 9,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "用一个轻微、持续的橙色安全校验脉冲提醒这些前置条件始终存在",
+      "target": "橙色安全校验脉冲",
+      "carrier_scope": "foreground",
+      "semantic_variable": "安全前置条件提醒",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p9.pulse",
+          "unit_kind": "target",
+          "label": "橙色安全校验脉冲",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "安全前置条件提醒"
+          ]
+        }
+      ],
+      "required_states": [
+        "持续脉冲"
+      ],
+      "required_response_channels": [
+        "安全前置条件提醒"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "安全前置条件提醒"
+        ],
+        "per_unit": {
+          "p9.pulse": [
+            "安全前置条件提醒"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "停留在该页时橙色安全校验脉冲持续、轻微地运行，提醒前置条件始终存在。"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p9.pulse",
+            "label": "橙色安全校验脉冲"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "持续脉冲"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "安全前置条件提醒"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "停留在该页时橙色安全校验脉冲持续、轻微地运行，提醒前置条件始终存在。"
+          }
+        ]
+      },
+      "completion_condition": "停留在该页时橙色安全校验脉冲持续、轻微地运行，提醒前置条件始终存在。",
+      "semantic_purpose": "持续提醒复用仍须满足结构、阻燃、电气与场馆等安全前置条件。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p9_safety_pulse",
+        "page": 9,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_safety_pulse:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p9.pulse",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p9_safety_pulse:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_priority_chain",
+      "page": 2,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_priority_chain:stage:p2.stock",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.stock",
+          "label": "使用现有库存"
+        },
+        {
+          "state_id": "p2_priority_chain:stage:p2.rentborrow",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.rentborrow",
+          "label": "租赁或借用"
+        },
+        {
+          "state_id": "p2_priority_chain:stage:p2.designdisassembly",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.designdisassembly",
+          "label": "为拆解而设计"
+        },
+        {
+          "state_id": "p2_priority_chain:stage:p2.keepparts",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.keepparts",
+          "label": "保留可用部件"
+        },
+        {
+          "state_id": "p2_priority_chain:stage:p2.disposal",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.disposal",
+          "label": "处理确实无法复用的材料"
+        },
+        {
+          "state_id": "p2_priority_chain:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_priority_chain:stage:p2.stock",
+        "p2_priority_chain:stage:p2.rentborrow",
+        "p2_priority_chain:stage:p2.designdisassembly",
+        "p2_priority_chain:stage:p2.keepparts",
+        "p2_priority_chain:stage:p2.disposal",
+        "p2_priority_chain:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_explode_scene",
+      "page": 3,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_explode_scene:mid:p3.scenery",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p3.scenery",
+          "label": "三面景片操作中"
+        },
+        {
+          "state_id": "p3_explode_scene:after:p3.scenery",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.scenery",
+          "label": "三面景片"
+        },
+        {
+          "state_id": "p3_explode_scene:mid:p3.platforms",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p3.platforms",
+          "label": "两组平台操作中"
+        },
+        {
+          "state_id": "p3_explode_scene:after:p3.platforms",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.platforms",
+          "label": "两组平台"
+        },
+        {
+          "state_id": "p3_explode_scene:mid:p3.arch",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p3.arch",
+          "label": "一个拱架操作中"
+        },
+        {
+          "state_id": "p3_explode_scene:after:p3.arch",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.arch",
+          "label": "一个拱架"
+        },
+        {
+          "state_id": "p3_explode_scene:mid:p3.connectors",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p3.connectors",
+          "label": "若干连接件操作中"
+        },
+        {
+          "state_id": "p3_explode_scene:after:p3.connectors",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.connectors",
+          "label": "若干连接件"
+        },
+        {
+          "state_id": "p3_explode_scene:mid:p3.crates",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p3.crates",
+          "label": "运输箱操作中"
+        },
+        {
+          "state_id": "p3_explode_scene:after:p3.crates",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.crates",
+          "label": "运输箱"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_explode_scene:mid:p3.scenery",
+        "p3_explode_scene:after:p3.scenery",
+        "p3_explode_scene:mid:p3.platforms",
+        "p3_explode_scene:after:p3.platforms",
+        "p3_explode_scene:mid:p3.arch",
+        "p3_explode_scene:after:p3.arch",
+        "p3_explode_scene:mid:p3.connectors",
+        "p3_explode_scene:after:p3.connectors",
+        "p3_explode_scene:mid:p3.crates",
+        "p3_explode_scene:after:p3.crates"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_interface_click",
+      "page": 5,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_interface_click:after:p5.reversible",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.reversible",
+          "label": "可逆机械连接"
+        },
+        {
+          "state_id": "p5_interface_click:after:p5.destructive",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.destructive",
+          "label": "破坏性粘接"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_interface_click:after:p5.reversible",
+        "p5_interface_click:after:p5.destructive"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_form_switch",
+      "page": 6,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_form_switch:after:p6.stack",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.stack",
+          "label": "拆台堆栈"
+        },
+        {
+          "state_id": "p6_form_switch:after:p6.loading",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.loading",
+          "label": "装车排列"
+        },
+        {
+          "state_id": "p6_form_switch:after:p6.storage",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.storage",
+          "label": "回仓货位"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_form_switch:after:p6.stack",
+        "p6_form_switch:after:p6.loading",
+        "p6_form_switch:after:p6.storage"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_station_timeline",
+      "page": 7,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_station_timeline:after:p7.nextstation",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.nextstation",
+          "label": "下一站"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_station_timeline:after:p7.nextstation"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_destination_assign",
+      "page": 8,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_destination_assign:mid:p8.component1",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p8.component1",
+          "label": "景片 A操作中"
+        },
+        {
+          "state_id": "p8_destination_assign:after:p8.component1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.component1",
+          "label": "景片 A"
+        },
+        {
+          "state_id": "p8_destination_assign:mid:p8.component2",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p8.component2",
+          "label": "平台 A操作中"
+        },
+        {
+          "state_id": "p8_destination_assign:after:p8.component2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.component2",
+          "label": "平台 A"
+        },
+        {
+          "state_id": "p8_destination_assign:mid:p8.component3",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p8.component3",
+          "label": "拱架操作中"
+        },
+        {
+          "state_id": "p8_destination_assign:after:p8.component3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.component3",
+          "label": "拱架"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_destination_assign:mid:p8.component1",
+        "p8_destination_assign:after:p8.component1",
+        "p8_destination_assign:mid:p8.component2",
+        "p8_destination_assign:after:p8.component2",
+        "p8_destination_assign:mid:p8.component3",
+        "p8_destination_assign:after:p8.component3"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p9_safety_pulse",
+      "page": 9,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p9_safety_pulse:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p9.pulse",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p9_safety_pulse:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "主标题“散场不散材”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_subtitle_purpose",
+      "page": 1,
+      "source_span": "副标题点明这是给巡演制作与回仓伙伴看的部件护照与回仓联盟提案",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_early_decision",
+      "page": 2,
+      "source_span": "布景的复用潜力很大程度上由设计和采购早期的决定影响，不能等到拆台时才临时寻找去向",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_priority_order",
+      "page": 2,
+      "source_span": "优先使用现有库存、租赁或借用、为拆解而设计、保留可用部件，最后才处理确实无法复用的材料",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_earlier_better",
+      "page": 2,
+      "source_span": "帮助观众看到决策发生的时点越靠前越好",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_explode_parts",
+      "page": 3,
+      "source_span": "把一台完整示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱的爆炸视图",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_passport_granularity",
+      "page": 3,
+      "source_span": "每个可识别部件都应单独登记",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_relation_recognizable",
+      "page": 3,
+      "source_span": "视角变化时各部件的相对位置与归属关系始终保持可辨认",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_passport_fields",
+      "page": 4,
+      "source_span": "明确它可记录部件编号、材料、尺寸、连接方式、表面处理、重量来源、所有权、状态和下一去向",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_easy_disassembly",
+      "page": 4,
+      "source_span": "机械连接、模块化尺寸和可识别部件通常更利于拆解与重组",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_hard_disassembly",
+      "page": 4,
+      "source_span": "而不可逆粘接、复杂复合材料和难以辨认的涂层会增加分流难度",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_interface_comparison",
+      "page": 5,
+      "source_span": "并排给出可逆机械连接与破坏性粘接两类接口",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_interface_locks_fate",
+      "page": 5,
+      "source_span": "理解接口选择如何提前锁定去向",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_three_forms",
+      "page": 6,
+      "source_span": "让同一组示意部件在“拆台堆栈”“装车排列”“回仓货位”三种空间形态间切换",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_space_constraints",
+      "page": 6,
+      "source_span": "并同步显示该形态下的空间约束提示（堆叠高度、装车顺序与重心、货位占用）",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_needs_confirmation",
+      "page": 6,
+      "source_span": "同时明确标注运输箱、装车顺序和重心安排属于空间规划问题，须由合格的舞台、运输和安全人员确认",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_timeline_stations",
+      "page": 7,
+      "source_span": "做一个由讲者手动点击“下一站”推进的时间线，覆盖多个巡演站点",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_record_writeback",
+      "page": 7,
+      "source_span": "本站产生的损伤、缺件和返修记录就回写进对应部件护照，当前站状态与累计的下一站准备清单同步更新",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_seven_destinations",
+      "page": 8,
+      "source_span": "列出三张具名示意部件卡“景片 A”“平台 A”“拱架”，初始都标记为“未指派”；让听众把每张部件卡拖到“继续巡演、直接转场、返修、入库、拆件、转让、末端处理”七个去向栏中的一个",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_handover_note",
+      "page": 8,
+      "source_span": "右侧责任交接说明（谁有权决定去向、交接给谁）同步更新",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_transfer_not_auto",
+      "page": 8,
+      "source_span": "并提示转赠或共享不会自动成立，仍需确认接收方需求、存储条件、运输成本和安全适用性",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_not_a_substitute",
+      "page": 9,
+      "source_span": "它不能替代结构审查、阻燃证明、电气检查或场馆验收，复用部件仍须满足下一场景的安全要求",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_ownership_clarity",
+      "page": 9,
+      "source_span": "拆台前必须明确谁有权决定部件去向，避免制作方、场馆、工坊与资助方对所有权产生冲突",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p10_closing",
+      "page": 10,
+      "source_span": "把复用规划前移到首演之前，让散场不再等于散材",
+      "owner": "content_anchors",
+      "owner_id": "P10-CONTENT"
+    },
+    {
+      "requirement_id": "p10_request",
+      "page": 10,
+      "source_span": "选定一部巡演作品试用统一部件护照，并在制作前确认拆装接口、装车责任和闭幕后去向",
+      "owner": "content_anchors",
+      "owner_id": "P10-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 2,
+      "source_span": "第 2 页｜为什么必须提前规划：讲清核心观点——布景的复用潜力很大程度上由设计和采购早期的决定影响，不能等到拆台时才临时寻找去向；",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 9,
+      "source_span": "第 9 页｜护照不越界：明确说明部件护照是一种建议的数据结构，它不能替代结构审查、阻燃证明、电气检查或场馆验收，复用部件仍须满足下一场景的安全要求；",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_priority_chain",
+      "page": 2,
+      "source_span": "让这条优先级链条自左向右分阶段自动点亮，已点亮的环节保留，最终停在完整可读的一条链上",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_priority_chain"
+    },
+    {
+      "requirement_id": "p3_explode_scene",
+      "page": 3,
+      "source_span": "请用 Three.js 实时构建一个可操作的三维场景，把一台完整示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱的爆炸视图；观众可拖动旋转视角、缩放观察，视角变化时各部件的相对位置与归属关系始终保持可辨认",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_explode_scene"
+    },
+    {
+      "requirement_id": "p5_interface_click",
+      "page": 5,
+      "source_span": "点击其中任一连接方式时，右侧同步切换出该方式对应的拆解难度、部件完好程度和后续可能路径",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_interface_click"
+    },
+    {
+      "requirement_id": "p6_form_switch",
+      "page": 6,
+      "source_span": "让同一组示意部件在“拆台堆栈”“装车排列”“回仓货位”三种空间形态间切换。观众每选一种形态，三维摆放方式随之重排，并同步显示该形态下的空间约束提示（堆叠高度、装车顺序与重心、货位占用）",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_form_switch"
+    },
+    {
+      "requirement_id": "p7_station_timeline",
+      "page": 7,
+      "source_span": "做一个由讲者手动点击“下一站”推进的时间线，覆盖多个巡演站点。每推进一步，本站产生的损伤、缺件和返修记录就回写进对应部件护照，当前站状态与累计的下一站准备清单同步更新",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_station_timeline"
+    },
+    {
+      "requirement_id": "p8_destination_assign",
+      "page": 8,
+      "source_span": "列出三张具名示意部件卡“景片 A”“平台 A”“拱架”，初始都标记为“未指派”；让听众把每张部件卡拖到“继续巡演、直接转场、返修、入库、拆件、转让、末端处理”七个去向栏中的一个。每次放下后，该部件的状态标记与颜色、右侧责任交接说明（谁有权决定去向、交接给谁）同步更新",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_destination_assign"
+    },
+    {
+      "requirement_id": "p9_safety_pulse",
+      "page": 9,
+      "source_span": "用一个轻微、持续的橙色安全校验脉冲提醒这些前置条件始终存在",
+      "owner": "declared_dynamic",
+      "owner_id": "p9_safety_pulse"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P10-FIXED-ENTRY",
+      "page": 10,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P10-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_priority_chain",
+        "page": 2,
+        "source_span": "让这条优先级链条自左向右分阶段自动点亮，已点亮的环节保留，最终停在完整可读的一条链上",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_priority_chain"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_explode_scene",
+        "page": 3,
+        "source_span": "请用 Three.js 实时构建一个可操作的三维场景，把一台完整示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱的爆炸视图；观众可拖动旋转视角、缩放观察，视角变化时各部件的相对位置与归属关系始终保持可辨认",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_explode_scene"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_interface_click",
+        "page": 5,
+        "source_span": "点击其中任一连接方式时，右侧同步切换出该方式对应的拆解难度、部件完好程度和后续可能路径",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_interface_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_form_switch",
+        "page": 6,
+        "source_span": "让同一组示意部件在“拆台堆栈”“装车排列”“回仓货位”三种空间形态间切换。观众每选一种形态，三维摆放方式随之重排，并同步显示该形态下的空间约束提示（堆叠高度、装车顺序与重心、货位占用）",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_form_switch"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_station_timeline",
+        "page": 7,
+        "source_span": "做一个由讲者手动点击“下一站”推进的时间线，覆盖多个巡演站点。每推进一步，本站产生的损伤、缺件和返修记录就回写进对应部件护照，当前站状态与累计的下一站准备清单同步更新",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_station_timeline"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_destination_assign",
+        "page": 8,
+        "source_span": "列出三张具名示意部件卡“景片 A”“平台 A”“拱架”，初始都标记为“未指派”；让听众把每张部件卡拖到“继续巡演、直接转场、返修、入库、拆件、转让、末端处理”七个去向栏中的一个。每次放下后，该部件的状态标记与颜色、右侧责任交接说明（谁有权决定去向、交接给谁）同步更新",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_destination_assign"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p9_safety_pulse",
+        "page": 9,
+        "source_span": "用一个轻微、持续的橙色安全校验脉冲提醒这些前置条件始终存在",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p9_safety_pulse"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "69b3f4d9ffa2277190db3d295c9d995d1d2a75b2231a7155b53b8c98255278ae"
+}

@@ -1,0 +1,1679 @@
+{
+  "case_id": "qbv3_r3_en_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track.",
+    "Atoms from one source span aggregate inside their contract group; do not encode a fixed template/free ratio."
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_en": "Page 1 | Cover / Opening",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1",
+        "P1-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT",
+        "SEL-P1-EXACT-1"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_en": "Page 2 | Why this matters",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1",
+        "P2-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT",
+        "SEL-P2-EXACT-1"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_en": "Page 3 | How pXRF reads a surface",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1",
+        "P3-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT",
+        "SEL-P3-EXACT-1"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_en": "pXRF measurement path stages",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_en": "Page 4 | The reference-coupon design",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1",
+        "P4-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT",
+        "SEL-P4-EXACT-1"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_en": "Page 5 | Under the surface — the measurement path",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1",
+        "P5-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT",
+        "SEL-P5-EXACT-1"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_en": "coupon cross-section for the four conditions",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "Hovering the flat-uncoated, coated, curved, and fur-covered coupons in turn switches the cross-section drawing, the path-attenuation note, and the highlighted layer together, so the audience can compare how each condition lengthens or obstructs the route between surface and detector.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_en": "Page 6 | Signal change across conditions",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1",
+        "P6-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT",
+        "SEL-P6-EXACT-1"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_en": "overlaid response traces",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "Provide a visible Next control that steps through the conditions one at a time; each step adds that condition's trace, keeps the earlier traces on screen for comparison, and updates the caption naming which condition was just added.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_en": "Page 7 | Classification at the cut point",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1",
+        "P7-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT",
+        "SEL-P7-EXACT-1"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_en": "confusion matrix with cut-point slider",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "Build this around an interactive confusion matrix with a cut-point slider: the predefined cut point is a labelled checkpoint that displays these exact four sensitivities and the specificity, while dragging toward a more sensitive checkpoint and a more specific checkpoint updates the false-negative count, the false-positive count, and the matrix shading together, so examiners see qualitatively how the trade-off moves as the boundary shifts.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_en": "Page 8 | Screening is not safety",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1",
+        "P8-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT",
+        "SEL-P8-EXACT-1"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_en": "three clickable role zones",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "Offer three clickable zones labelled screening, confirmatory analysis, and handling-risk assessment; clicking each zone changes the active panel, the boundary highlight, and the plain-language statement of what that stage can and cannot conclude, so the three roles stay clearly separated.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_en": "Page 9 | Closing — limits on the conclusions",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1",
+        "P9-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT",
+        "SEL-P9-EXACT-1"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "Output a single HTML file",
+      "source_span": "single self-contained HTML file",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D4",
+      "text": "Deck can be paged through",
+      "source_span": "page through",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D4"
+    },
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"Under the Fur\" as the title with the subtitle \"Does geometry destabilize pXRF arsenic screening?\", and identify this as a master's thesis defense in conservation science; keep it to the title and setting only, letting a faint instrument reticle drift onto the coupon and then hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"Under the Fur\" as the title with the subtitle \"Does geometry destabilize pXRF arsenic screening",
+              "identify this as a master's thesis defense in conservation science"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        },
+        {
+          "id": "P1-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "Values, dates, versions, or thresholds explicitly protected by the query remain correct and non-conflicting.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "page"
+            ],
+            "exact_value_tokens": [
+              "page"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "Constrained values, dates, versions, or thresholds stay faithful to the query with no conflicting claim; semantically equivalent natural formatting is allowed.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P1-EXACT-1"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Why this matters",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Why this matters.",
+          "source_span": "2. Page 2 | Why this matters: State that legacy pesticide treatments can leave arsenic-related hazards in museum collections, that the risk is greatest where treatment histories are incomplete, and that this is the health-and-conservation problem the study addresses. Include the supporting point that natural-history specimens are handled and moved often, which raises the stakes of getting screening right.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Why this matters",
+              "State that legacy pesticide treatments can leave arsenic-related hazards in museum collections",
+              "that the risk is greatest where treatment histories are incomplete",
+              "that this is the health-",
+              "-conservation problem the study addresses",
+              "Include the supporting point that natural-history specimens are handled",
+              "moved often",
+              "which raises the stakes of getting screening right"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "Values, dates, versions, or thresholds explicitly protected by the query remain correct and non-conflicting.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "page",
+              "that",
+              "where"
+            ],
+            "exact_value_tokens": [
+              "page",
+              "that",
+              "where"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "Constrained values, dates, versions, or thresholds stay faithful to the query with no conflicting claim; semantically equivalent natural formatting is allowed.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P2-EXACT-1"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | How pXRF reads a surface",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | How pXRF reads a surface.",
+          "source_span": "3. Page 3 | How pXRF reads a surface: Establish that portable X-ray fluorescence is a surface-sensitive elemental screening technique whose response can be shifted by matrix, geometry, distance, and any intervening layers. When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | How pXRF reads a surface",
+              "Establish that portable X-ray fluorescence is a surface-sensitive elemental screening technique whose response can be shifted by matrix",
+              "geometry",
+              "distance",
+              "any intervening layers"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "Values, dates, versions, or thresholds explicitly protected by the query remain correct and non-conflicting.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "advances",
+              "characteristic",
+              "coating",
+              "completed",
+              "could",
+              "curved",
+              "detector",
+              "each",
+              "emitted",
+              "examiners",
+              "excitation",
+              "fluorescence",
+              "incident",
+              "interrupt",
+              "keeping",
+              "labelled",
+              "named",
+              "opens",
+              "page",
+              "path",
+              "reaches",
+              "reading",
+              "records",
+              "response",
+              "run",
+              "see",
+              "stage",
+              "staged",
+              "stages",
+              "stopping",
+              "surface",
+              "that",
+              "through",
+              "visible",
+              "when",
+              "where"
+            ],
+            "exact_value_tokens": [
+              "advances",
+              "characteristic",
+              "coating",
+              "completed",
+              "could",
+              "curved",
+              "detector",
+              "each",
+              "emitted",
+              "examiners",
+              "excitation",
+              "fluorescence",
+              "incident",
+              "interrupt",
+              "keeping",
+              "labelled",
+              "named",
+              "opens",
+              "page",
+              "path",
+              "reaches",
+              "reading",
+              "records",
+              "response",
+              "run",
+              "see",
+              "stage",
+              "staged",
+              "stages",
+              "stopping",
+              "surface",
+              "that",
+              "through",
+              "visible",
+              "when",
+              "where"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "Constrained values, dates, versions, or thresholds stay faithful to the query with no conflicting claim; semantically equivalent natural formatting is allowed.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P3-EXACT-1"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "pXRF measurement path stages: All three named stages have played in order, remain visible, and the view holds on the labelled detector reading.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 3 area related to pXRF measurement path stages",
+            "target_objects": [
+              "stage visualization",
+              "labelled detector reading",
+              "pXRF measurement path stages"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "stage visualization",
+              "labelled detector reading"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "All three named stages have played in order, remain visible, and the view holds on the labelled detector reading.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "stage visualization",
+                "labelled detector reading"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "incident excitation reaches the surface",
+              "characteristic fluorescence is emitted",
+              "the detector records the response"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p3.s1",
+                "unit_kind": "step",
+                "label": "incident excitation reaches the surface",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s2",
+                "unit_kind": "step",
+                "label": "characteristic fluorescence is emitted",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s3",
+                "unit_kind": "step",
+                "label": "the detector records the response",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | The reference-coupon design",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | The reference-coupon design.",
+          "source_span": "4. Page 4 | The reference-coupon design: Explain that 48 controlled reference coupons are divided among four surface conditions — flat uncoated, coated, curved, and fur-covered — created so the effect of surface layers and geometry can be isolated. Add the supporting point that this controlled design, rather than real specimens, is what makes the comparison fair and repeatable.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | The reference-coupon design",
+              "Explain that 48 controlled reference coupons are divided among four surface conditions — flat uncoated",
+              "coated",
+              "curved",
+              "fur-covered — created so the effect of surface layers",
+              "geometry can be isolated",
+              "Add the supporting point that this controlled design",
+              "rather than real specimens",
+              "is what makes the comparison fair",
+              "repeatable"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "Values, dates, versions, or thresholds explicitly protected by the query remain correct and non-conflicting.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "curved",
+              "page",
+              "surface",
+              "that"
+            ],
+            "exact_value_tokens": [
+              "curved",
+              "page",
+              "surface",
+              "that"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "Constrained values, dates, versions, or thresholds stay faithful to the query with no conflicting claim; semantically equivalent natural formatting is allowed.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P4-EXACT-1"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Under the surface — the measurement path",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Under the surface — the measurement path.",
+          "source_span": "5. Page 5 | Under the surface — the measurement path: Present a cross-section for each of the four conditions showing how the signal path is altered. Hovering the flat-uncoated, coated, curved, and fur-covered coupons in turn switches the cross-section drawing, the path-attenuation note, and the highlighted layer together, so the audience can compare how each condition lengthens or obstructs the route between surface and detector.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Under the surface — the measurement path",
+              "Present a cross-section for each of the four conditions showing how the signal path is altered"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "Values, dates, versions, or thresholds explicitly protected by the query remain correct and non-conflicting.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "curved",
+              "detector",
+              "each",
+              "page",
+              "path",
+              "surface"
+            ],
+            "exact_value_tokens": [
+              "curved",
+              "detector",
+              "each",
+              "page",
+              "path",
+              "surface"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "Constrained values, dates, versions, or thresholds stay faithful to the query with no conflicting claim; semantically equivalent natural formatting is allowed.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P5-EXACT-1"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "coupon cross-section for the four conditions: Each of the four coupon conditions can be hovered and switches its linked cross-section drawing, attenuation note, and highlighted layer together.",
+          "source_span": "Hovering the flat-uncoated, coated, curved, and fur-covered coupons in turn switches the cross-section drawing, the path-attenuation note, and the highlighted layer together, so the audience can compare how each condition lengthens or obstructs the route between surface and detector.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 5 area related to coupon cross-section for the four conditions",
+            "target_objects": [
+              "flat-uncoated",
+              "coated",
+              "curved",
+              "fur-covered",
+              "cross-section drawing",
+              "path-attenuation note",
+              "highlighted layer",
+              "coupon cross-section for the four conditions"
+            ],
+            "trigger_targets": [
+              "flat-uncoated",
+              "coated",
+              "curved",
+              "fur-covered"
+            ],
+            "response_targets": [
+              "cross-section drawing",
+              "path-attenuation note",
+              "highlighted layer"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the four coupon conditions can be hovered and switches its linked cross-section drawing, attenuation note, and highlighted layer together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "flat-uncoated",
+              "coated",
+              "curved",
+              "fur-covered"
+            ],
+            "explanation_targets": [
+              "cross-section drawing",
+              "path-attenuation note"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "highlighted layer"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "flat-uncoated",
+                "coated",
+                "curved",
+                "fur-covered"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p5.flat",
+                  "unit_label": "flat-uncoated",
+                  "source_target": "flat-uncoated"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p5.coated",
+                  "unit_label": "coated",
+                  "source_target": "coated"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p5.curved",
+                  "unit_label": "curved",
+                  "source_target": "curved"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p5.fur",
+                  "unit_label": "fur-covered",
+                  "source_target": "fur-covered"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "flat-uncoated",
+              "coated",
+              "curved",
+              "fur-covered"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p5.flat",
+                "unit_kind": "target",
+                "label": "flat-uncoated",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.coated",
+                "unit_kind": "target",
+                "label": "coated",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.curved",
+                "unit_kind": "target",
+                "label": "curved",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.fur",
+                "unit_kind": "target",
+                "label": "fur-covered",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Signal change across conditions",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Signal change across conditions.",
+          "source_span": "6. Page 6 | Signal change across conditions: Show overlaid response traces that emphasize how the recorded signal weakens as layers and curvature are introduced, without converting any trace into a concentration value. Provide a visible Next control that steps through the conditions one at a time; each step adds that condition's trace, keeps the earlier traces on screen for comparison, and updates the caption naming which condition was just added.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Signal change across conditions",
+              "Show overlaid response traces that emphasize how the recorded signal weakens as layers",
+              "curvature are introduced",
+              "converting any trace into a concentration value"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "Values, dates, versions, or thresholds explicitly protected by the query remain correct and non-conflicting.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "each",
+              "page",
+              "response",
+              "that",
+              "through",
+              "visible"
+            ],
+            "exact_value_tokens": [
+              "each",
+              "page",
+              "response",
+              "that",
+              "through",
+              "visible"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "Constrained values, dates, versions, or thresholds stay faithful to the query with no conflicting claim; semantically equivalent natural formatting is allowed.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P6-EXACT-1"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "overlaid response traces: The Next control advances through all conditions one at a time, retains the earlier traces on screen, and updates the caption naming the condition just added.",
+          "source_span": "Provide a visible Next control that steps through the conditions one at a time; each step adds that condition's trace, keeps the earlier traces on screen for comparison, and updates the caption naming which condition was just added.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 6 area related to overlaid response traces",
+            "target_objects": [
+              "Next",
+              "added trace",
+              "caption",
+              "overlaid response traces"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "added trace",
+              "caption"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The Next control advances through all conditions one at a time, retains the earlier traces on screen, and updates the caption naming the condition just added.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.coated",
+                  "unit_label": "coated",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.curved",
+                  "unit_label": "curved",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p6.fur",
+                  "unit_label": "fur-covered",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p6.flat"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "flat uncoated",
+              "coated",
+              "curved",
+              "fur-covered"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p6.flat",
+                "unit_kind": "step",
+                "label": "flat uncoated",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.coated",
+                "unit_kind": "step",
+                "label": "coated",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.curved",
+                "unit_kind": "step",
+                "label": "curved",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.fur",
+                "unit_kind": "step",
+                "label": "fur-covered",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Classification at the cut point",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Classification at the cut point.",
+          "source_span": "7. Page 7 | Classification at the cut point: Report that, at the predefined instrument-response cut point, illustrative sensitivity is 0.92 for flat uncoated, 0.83 for coated, 0.75 for curved, and 0.68 for fur-covered, with an overall specificity of 0.90. Here sensitivity means the share of truly arsenic-positive areas the rule catches, while specificity means the share of truly negative areas it correctly leaves unflagged. Build this around an interactive confusion matrix with a cut-point slider: the predefined cut point is a labelled checkpoint that displays these exact four sensitivities and the specificity, while dragging toward a more sensitive checkpoint and a more specific checkpoint updates the false-negative count, the false-positive count, and the matrix shading together, so examiners see qualitatively how the trade-off moves as the boundary shifts.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Classification at the cut point",
+              "Report that",
+              "at the predefined instrument-response cut point",
+              "illustrative sensitivity is 0.92 for flat uncoated",
+              "0.83 for coated",
+              "0.75 for curved",
+              "0.68 for fur-covered",
+              "an overall specificity of 0.90. Here sensitivity means the share of truly arsenic-positive areas the rule catches",
+              "while specificity means the share of truly negative areas it correctly leaves unflagged"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "Values, dates, versions, or thresholds explicitly protected by the query remain correct and non-conflicting.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "curved",
+              "examiners",
+              "labelled",
+              "page",
+              "response",
+              "see",
+              "that"
+            ],
+            "exact_value_tokens": [
+              "curved",
+              "examiners",
+              "labelled",
+              "page",
+              "response",
+              "see",
+              "that"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "Constrained values, dates, versions, or thresholds stay faithful to the query with no conflicting claim; semantically equivalent natural formatting is allowed.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P7-EXACT-1"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "confusion matrix with cut-point slider: Each checkpoint is reachable, the predefined cut point displays the four sensitivities and specificity, and moving the slider updates the false-negative count, false-positive count, and matrix shading together.",
+          "source_span": "Build this around an interactive confusion matrix with a cut-point slider: the predefined cut point is a labelled checkpoint that displays these exact four sensitivities and the specificity, while dragging toward a more sensitive checkpoint and a more specific checkpoint updates the false-negative count, the false-positive count, and the matrix shading together, so examiners see qualitatively how the trade-off moves as the boundary shifts.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 7 area related to confusion matrix with cut-point slider",
+            "target_objects": [
+              "confusion matrix with cut-point slider",
+              "false-negative count",
+              "false-positive count",
+              "matrix shading"
+            ],
+            "trigger_targets": [
+              "confusion matrix with cut-point slider"
+            ],
+            "response_targets": [
+              "false-negative count",
+              "false-positive count",
+              "matrix shading"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Each checkpoint is reachable, the predefined cut point displays the four sensitivities and specificity, and moving the slider updates the false-negative count, false-positive count, and matrix shading together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "classification cut point",
+            "declared_checkpoints": [
+              "predefined cut point",
+              "more sensitive checkpoint",
+              "more specific checkpoint"
+            ],
+            "linked_state_targets": [
+              "false-negative count",
+              "false-positive count",
+              "matrix shading"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "predefined cut point",
+                "more sensitive checkpoint",
+                "more specific checkpoint"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.predefined",
+                  "unit_label": "predefined cut point",
+                  "source_target": "classification cut point",
+                  "checkpoint": "predefined cut point"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.sensitive",
+                  "unit_label": "more sensitive checkpoint",
+                  "source_target": "classification cut point",
+                  "checkpoint": "more sensitive checkpoint"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p7.specific",
+                  "unit_label": "more specific checkpoint",
+                  "source_target": "classification cut point",
+                  "checkpoint": "more specific checkpoint"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "predefined cut point",
+              "more sensitive checkpoint",
+              "more specific checkpoint"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p7.predefined",
+                "unit_kind": "checkpoint",
+                "label": "predefined cut point",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p7.sensitive",
+                "unit_kind": "checkpoint",
+                "label": "more sensitive checkpoint",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p7.specific",
+                "unit_kind": "checkpoint",
+                "label": "more specific checkpoint",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | Screening is not safety",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | Screening is not safety.",
+          "source_span": "8. Page 8 | Screening is not safety: Make the interpretation boundary explicit — a screening result must not, on its own, be presented as an exposure assessment, a comparison to a legal limit, or proof that an object is safe to handle. Offer three clickable zones labelled screening, confirmatory analysis, and handling-risk assessment; clicking each zone changes the active panel, the boundary highlight, and the plain-language statement of what that stage can and cannot conclude, so the three roles stay clearly separated.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | Screening is not safety",
+              "the interpretation boundary explicit — a screening result must not",
+              "on its own",
+              "be presented as an exposure assessment",
+              "comparison to a legal limit",
+              "proof that an object is safe to handle"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "Values, dates, versions, or thresholds explicitly protected by the query remain correct and non-conflicting.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "each",
+              "labelled",
+              "page",
+              "stage",
+              "that"
+            ],
+            "exact_value_tokens": [
+              "each",
+              "labelled",
+              "page",
+              "stage",
+              "that"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "Constrained values, dates, versions, or thresholds stay faithful to the query with no conflicting claim; semantically equivalent natural formatting is allowed.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P8-EXACT-1"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "three clickable role zones: Each of the three zones can be clicked and changes the active panel, boundary highlight, and plain-language statement of what that stage can and cannot conclude.",
+          "source_span": "Offer three clickable zones labelled screening, confirmatory analysis, and handling-risk assessment; clicking each zone changes the active panel, the boundary highlight, and the plain-language statement of what that stage can and cannot conclude, so the three roles stay clearly separated.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 8 area related to three clickable role zones",
+            "target_objects": [
+              "screening",
+              "confirmatory analysis",
+              "handling-risk assessment",
+              "active panel",
+              "boundary highlight",
+              "plain-language statement",
+              "three clickable role zones"
+            ],
+            "trigger_targets": [
+              "screening",
+              "confirmatory analysis",
+              "handling-risk assessment"
+            ],
+            "response_targets": [
+              "active panel",
+              "boundary highlight",
+              "plain-language statement"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Each of the three zones can be clicked and changes the active panel, boundary highlight, and plain-language statement of what that stage can and cannot conclude.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "screening",
+                "confirmatory analysis",
+                "handling-risk assessment"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8.screening",
+                  "unit_label": "screening",
+                  "source_target": "screening"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8.confirmatory",
+                  "unit_label": "confirmatory analysis",
+                  "source_target": "confirmatory analysis"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p8.handling",
+                  "unit_label": "handling-risk assessment",
+                  "source_target": "handling-risk assessment"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "screening",
+              "confirmatory analysis",
+              "handling-risk assessment"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p8.screening",
+                "unit_kind": "target",
+                "label": "screening",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p8.confirmatory",
+                "unit_kind": "target",
+                "label": "confirmatory analysis",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p8.handling",
+                "unit_kind": "target",
+                "label": "handling-risk assessment",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing — limits on the conclusions",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing — limits on the conclusions.",
+          "source_span": "9. Page 9 | Closing — limits on the conclusions: Close by stating what the coupon study does and does not license, keeping it to the point that these results characterize instrument behaviour across surface conditions but do not by themselves clear any collection or specimen for safe handling. Let the recurring spectral trace resolve into a single quiet line beneath this closing statement.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing — limits on the conclusions",
+              "Close by stating what the coupon study does",
+              "does not license",
+              "keeping it to the point that these results characterize instrument behaviour across surface conditions but do not by themselves clear any collection",
+              "specimen for safe handling",
+              "the recurring spectral trace resolve into a single quiet line beneath this closing statement"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "Values, dates, versions, or thresholds explicitly protected by the query remain correct and non-conflicting.",
+          "source_span": "When the page opens, run a staged path that advances through named stages — incident excitation reaches the surface, characteristic fluorescence is emitted, and the detector records the response — keeping each completed stage visible and stopping on the labelled detector reading, so examiners see exactly where a coating or curved surface could interrupt the path.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "keeping",
+              "page",
+              "surface",
+              "that"
+            ],
+            "exact_value_tokens": [
+              "keeping",
+              "page",
+              "surface",
+              "that"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "Constrained values, dates, versions, or thresholds stay faithful to the query with no conflicting claim; semantically equivalent natural formatting is allowed.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P9-EXACT-1"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

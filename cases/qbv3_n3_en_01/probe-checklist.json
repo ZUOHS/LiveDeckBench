@@ -1,0 +1,1237 @@
+{
+  "case_id": "qbv3_n3_en_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"The Year the Lines Became Visible\" as the title and identify this as our 2025 year-end captioning showcase for our theatre community; a single caption line rises softly from the bottom of the screen, then the title and line hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"The Year the Lines Became Visible\" as the title",
+              "identify this as our 2025 year-end captioning showcase for our theatre community"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | What theatre captioning actually is",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | What theatre captioning actually is.",
+          "source_span": "2. Page 2 | What theatre captioning actually is: State plainly that theatre captions present the spoken text and relevant sound information in view of the audience during a live performance, and make clear that captioning is its own service, distinct from audio description and not the same thing as translated surtitles. Hover the captioning, audio-description, and translated-surtitle cards in turn; each card's short definition, its one-line example, and the highlighted point of difference switch together, so the audience can see exactly why captioning stands on its own.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | What theatre captioning actually is",
+              "State plainly that theatre captions present the spoken text",
+              "relevant sound information in view of the audience during a live performance",
+              "clear that captioning is its own service",
+              "distinct from audio description",
+              "not the same thing as translated surtitles"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "captioning, audio-description, and translated-surtitle cards: Each of the three cards can be hovered and shows its linked definition, example, and point of difference.",
+          "source_span": "Hover the captioning, audio-description, and translated-surtitle cards in turn; each card's short definition, its one-line example, and the highlighted point of difference switch together, so the audience can see exactly why captioning stands on its own.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 2 area related to captioning, audio-description, and translated-surtitle cards",
+            "target_objects": [
+              "captioning",
+              "audio-description",
+              "translated-surtitle",
+              "short definition",
+              "one-line example",
+              "highlighted point of difference",
+              "captioning, audio-description, and translated-surtitle cards"
+            ],
+            "trigger_targets": [
+              "captioning",
+              "audio-description",
+              "translated-surtitle"
+            ],
+            "response_targets": [
+              "short definition",
+              "one-line example",
+              "highlighted point of difference"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the three cards can be hovered and shows its linked definition, example, and point of difference.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "captioning",
+              "audio-description",
+              "translated-surtitle"
+            ],
+            "explanation_targets": [
+              "short definition",
+              "one-line example"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "highlighted point of difference"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "captioning",
+                "audio-description",
+                "translated-surtitle"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p2.captioning",
+                  "unit_label": "captioning",
+                  "source_target": "captioning"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p2.audio-description",
+                  "unit_label": "audio-description",
+                  "source_target": "audio-description"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p2.translated-surtitle",
+                  "unit_label": "translated-surtitle",
+                  "source_target": "translated-surtitle"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "captioning",
+              "audio-description",
+              "translated-surtitle"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.captioning",
+                "unit_kind": "target",
+                "label": "captioning",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p2.audio-description",
+                "unit_kind": "target",
+                "label": "audio-description",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p2.translated-surtitle",
+                "unit_kind": "target",
+                "label": "translated-surtitle",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The year in totals",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The year in totals.",
+          "source_span": "3. Page 3 | The year in totals: Present the four headline figures of 2025 — 62 captioned performances, across 28 productions, in 14 venues, with 5,840 total audience visits at caption-designated performances. Add the honest note that this 5,840 is a count of audience visits, not a count of deaf or hard-of-hearing caption users; the four numbers count up once on entry and then rest as a clean tally.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The year in totals",
+              "Present the four headline figures of 2025 — 62 captioned performances",
+              "across 28 productions",
+              "in 14 venues",
+              "840 total audience visits at caption-designated performances",
+              "Add the honest note that this 5",
+              "840 is a count of audience visits",
+              "not a count of deaf",
+              "hard-of-hearing caption users"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "the four headline numbers: The four numbers count up once on entry and settle at their final values.",
+          "source_span": "the four numbers count up once on entry and then rest as a clean tally",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 3 area related to the four headline numbers",
+            "target_objects": [
+              "counting numeric value",
+              "the four headline numbers"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "counting numeric value"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "The four numbers count up once on entry and settle at their final values.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "counting numeric value"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "counting up",
+              "final resting tally"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.performances",
+                "unit_kind": "target",
+                "label": "62 captioned performances",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.productions",
+                "unit_kind": "target",
+                "label": "28 productions",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.venues",
+                "unit_kind": "target",
+                "label": "14 venues",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.visits",
+                "unit_kind": "target",
+                "label": "5,840 total audience visits",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | From cues to performance nights",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | From cues to performance nights.",
+          "source_span": "4. Page 4 | From cues to performance nights: Show how the season's work builds up, beginning with 91,300 prepared caption cues. Press Continue to advance through the stages — first the 91,300 prepared cues, then their grouping across 28 productions, then their delivery across the 62 captioned performances; each step keeps the earlier totals on screen while the running tally and the stage label update together, so the pipeline from preparation to performance stays visible as one accumulating story.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | From cues to performance nights",
+              "Show how the season's work builds up",
+              "beginning with 91",
+              "300 prepared caption cues"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "caption pipeline stages: Pressing Continue advances through all three stages while earlier totals stay on screen.",
+          "source_span": "Press Continue to advance through the stages — first the 91,300 prepared cues, then their grouping across 28 productions, then their delivery across the 62 captioned performances; each step keeps the earlier totals on screen while the running tally and the stage label update together, so the pipeline from preparation to performance stays visible as one accumulating story.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 4 area related to caption pipeline stages",
+            "target_objects": [
+              "Continue",
+              "running tally",
+              "stage label",
+              "caption pipeline stages"
+            ],
+            "trigger_targets": [
+              "Continue"
+            ],
+            "response_targets": [
+              "running tally",
+              "stage label"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "Pressing Continue advances through all three stages while earlier totals stay on screen.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Continue"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.grouping",
+                  "unit_label": "grouping across 28 productions",
+                  "source_target": "Continue"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.delivery",
+                  "unit_label": "delivery across the 62 captioned performances",
+                  "source_target": "Continue"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p4.cues"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "91,300 prepared cues",
+              "grouping across 28 productions",
+              "delivery across the 62 captioned performances"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.cues",
+                "unit_kind": "step",
+                "label": "91,300 prepared cues",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.grouping",
+                "unit_kind": "step",
+                "label": "grouping across 28 productions",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.delivery",
+                "unit_kind": "step",
+                "label": "delivery across the 62 captioned performances",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Reading the caption line",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Reading the caption line.",
+          "source_span": "5. Page 5 | Reading the caption line: Explain that a single caption line does more than one job — it carries dialogue, it identifies who is speaking, and it conveys relevant sound information — while staying legible throughout. Click the Dialogue, Speaker-identification, and Sound-information modes; the sample caption line's text styling, the mode label, and the example wording change together across all three modes, so the audience feels how one legible line shifts register during a live scene.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Reading the caption line",
+              "Explain that a single caption line does more than one job — it carries dialogue",
+              "it identifies who is speaking",
+              "it conveys relevant sound information — while staying legible throughout"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "sample caption line: All three modes can be clicked and change the sample line's styling, label, and example together.",
+          "source_span": "Click the Dialogue, Speaker-identification, and Sound-information modes; the sample caption line's text styling, the mode label, and the example wording change together across all three modes, so the audience feels how one legible line shifts register during a live scene.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 5 area related to sample caption line",
+            "target_objects": [
+              "Dialogue",
+              "Speaker-identification",
+              "Sound-information",
+              "text styling",
+              "mode label",
+              "example wording",
+              "sample caption line"
+            ],
+            "trigger_targets": [
+              "Dialogue",
+              "Speaker-identification",
+              "Sound-information"
+            ],
+            "response_targets": [
+              "text styling",
+              "mode label",
+              "example wording"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "All three modes can be clicked and change the sample line's styling, label, and example together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "Dialogue",
+                "Speaker-identification",
+                "Sound-information"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.dialogue",
+                  "unit_label": "Dialogue",
+                  "source_target": "Dialogue"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.speaker",
+                  "unit_label": "Speaker-identification",
+                  "source_target": "Speaker-identification"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.sound",
+                  "unit_label": "Sound-information",
+                  "source_target": "Sound-information"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "Dialogue",
+              "Speaker-identification",
+              "Sound-information"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.dialogue",
+                "unit_kind": "target",
+                "label": "Dialogue",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.speaker",
+                "unit_kind": "target",
+                "label": "Speaker-identification",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.sound",
+                "unit_kind": "target",
+                "label": "Sound-information",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Sixty-two nights, four recovered",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Sixty-two nights, four recovered.",
+          "source_span": "6. Page 6 | Sixty-two nights, four recovered: Lay out the 62 performance nights as a single strip and tell the calm truth of the season — 58 nights carried no logged caption interruption, and four had a logged interruption that was recovered during the performance. Move the pointer along the strip of nights; the highlighted night, its status label (uninterrupted, or interruption recovered on the night), and the two running counts of 58 clean nights and 4 recovered nights update as the pointer travels, presenting the recoveries steadily rather than sensationally.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Sixty-two nights, four recovered",
+              "Lay out the 62 performance nights as a single strip",
+              "tell the calm truth of the season — 58 nights carried no logged caption interruption",
+              "four had a logged interruption that was recovered during the performance"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.mousemove_scene",
+          "check": "strip of performance nights: Moving the pointer along the strip highlights nights and updates the status label and the two running counts.",
+          "source_span": "Move the pointer along the strip of nights; the highlighted night, its status label (uninterrupted, or interruption recovered on the night), and the two running counts of 58 clean nights and 4 recovered nights update as the pointer travels, presenting the recoveries steadily rather than sensationally.",
+          "structured": {
+            "strategy_id": "interaction.pointer_position_field",
+            "location": "Page 6 area related to strip of performance nights",
+            "target_objects": [
+              "uninterrupted",
+              "interruption recovered on the night",
+              "highlighted night",
+              "status label",
+              "running counts of 58 clean nights and 4 recovered nights",
+              "strip of performance nights"
+            ],
+            "trigger_targets": [
+              "uninterrupted",
+              "interruption recovered on the night"
+            ],
+            "response_targets": [
+              "highlighted night",
+              "status label",
+              "running counts of 58 clean nights and 4 recovered nights"
+            ],
+            "trigger": "move_pointer_over_declared_surface",
+            "expected_observation": "Moving the pointer along the strip highlights nights and updates the status label and the two running counts.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "move_pointer_over_surface",
+              "targets": [
+                "uninterrupted",
+                "interruption recovered on the night"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "mousemove",
+                  "unit_id": "p6.uninterrupted",
+                  "unit_label": "uninterrupted",
+                  "source_target": "uninterrupted"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "mousemove",
+                  "unit_id": "p6.recovered",
+                  "unit_label": "interruption recovered on the night",
+                  "source_target": "interruption recovered on the night"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "uninterrupted",
+              "interruption recovered on the night"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.uninterrupted",
+                "unit_kind": "target",
+                "label": "uninterrupted",
+                "ordinal": 1,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              },
+              {
+                "unit_id": "p6.recovered",
+                "unit_kind": "target",
+                "label": "interruption recovered on the night",
+                "ordinal": 2,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | The wider community footprint",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | The wider community footprint.",
+          "source_span": "7. Page 7 | The wider community footprint: Bring together the parts of the year that reach beyond ticketed evenings — the 14 venues that hosted captioned performances, the seven family matinees, and the 410 volunteer and trainee hours behind the work. Hover the venues panel, the family-matinees panel, and the training-hours panel in turn; each panel reveals a short plain-language description of what it represents and highlights while the others dim, so the community can see reach, family programming, and volunteer effort as three sides of the same year.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | The wider community footprint",
+              "Bring together the parts of the year that reach beyond ticketed evenings — the 14 venues that hosted captioned performances",
+              "seven family matinees",
+              "410 volunteer",
+              "trainee hours behind the work"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "venues, family-matinees, and training-hours panels: Each panel can be hovered to reveal its description and highlight while the others dim.",
+          "source_span": "Hover the venues panel, the family-matinees panel, and the training-hours panel in turn; each panel reveals a short plain-language description of what it represents and highlights while the others dim, so the community can see reach, family programming, and volunteer effort as three sides of the same year.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 7 area related to venues, family-matinees, and training-hours panels",
+            "target_objects": [
+              "venues panel",
+              "family-matinees panel",
+              "training-hours panel",
+              "plain-language description",
+              "highlight while others dim",
+              "venues, family-matinees, and training-hours panels"
+            ],
+            "trigger_targets": [
+              "venues panel",
+              "family-matinees panel",
+              "training-hours panel"
+            ],
+            "response_targets": [
+              "plain-language description",
+              "highlight while others dim"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each panel can be hovered to reveal its description and highlight while the others dim.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "venues panel",
+              "family-matinees panel",
+              "training-hours panel"
+            ],
+            "explanation_targets": [
+              "plain-language description"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "highlight while others dim"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "venues panel",
+                "family-matinees panel",
+                "training-hours panel"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p7.venues",
+                  "unit_label": "venues panel",
+                  "source_target": "venues panel"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p7.matinees",
+                  "unit_label": "family-matinees panel",
+                  "source_target": "family-matinees panel"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p7.training",
+                  "unit_label": "training-hours panel",
+                  "source_target": "training-hours panel"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "venues panel",
+              "family-matinees panel",
+              "training-hours panel"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.venues",
+                "unit_kind": "target",
+                "label": "venues panel",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.matinees",
+                "unit_kind": "target",
+                "label": "family-matinees panel",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.training",
+                "unit_kind": "target",
+                "label": "training-hours panel",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | Chapter transition",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | Chapter transition.",
+          "source_span": "8. Page 8 | Chapter transition: Use \"From preparing every line to belonging to the company\" to turn from the counting toward the closing feeling; the recurring caption line carries the phrase across the screen and comes to rest.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | Chapter transition",
+              "Use \"From preparing every line to belonging to the company\" to turn from the counting toward the closing feeling"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing mosaic",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing mosaic.",
+          "source_span": "9. Page 9 | Closing mosaic: Reassemble the same fixed totals — 62 performances, 28 productions, 14 venues, 5,840 audience visits, 91,300 prepared cues, 410 volunteer and trainee hours, and seven family matinees — into one celebratory closing mosaic that gently keeps rearranging the same numbers by venue and by production, holding the year together as a single picture of access woven into the performance.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing mosaic",
+              "Reassemble the same fixed totals — 62 performances",
+              "28 productions",
+              "14 venues",
+              "840 audience visits",
+              "91",
+              "300 prepared cues",
+              "410 volunteer",
+              "trainee hours",
+              "seven family matinees —"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "closing mosaic of the fixed totals: The mosaic gently keeps rearranging the same fixed totals by venue and by production while the page is active.",
+          "source_span": "into one celebratory closing mosaic that gently keeps rearranging the same numbers by venue and by production, holding the year together as a single picture of access woven into the performance",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 9 area related to closing mosaic of the fixed totals",
+            "target_objects": [
+              "rearranging numbers",
+              "closing mosaic of the fixed totals"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "rearranging numbers"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "The mosaic gently keeps rearranging the same fixed totals by venue and by production while the page is active.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "rearranging numbers"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "arranged by venue",
+              "arranged by production"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "mosaic arrangement",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p9.byvenue",
+                "unit_kind": "target",
+                "label": "by venue",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p9.byproduction",
+                "unit_kind": "target",
+                "label": "by production",
+                "ordinal": 2,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "the four numbers count up once on entry and then rest as a clean tally",
+      "object": "the four headline numbers",
+      "expected_motion": "The four numbers count up once on entry and settle at their final values.",
+      "semantic_purpose": "Present the four 2025 headline totals as a clean settled tally.",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-AN1",
+      "page": 4,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "Press Continue to advance through the stages — first the 91,300 prepared cues, then their grouping across 28 productions, then their delivery across the 62 captioned performances; each step keeps the earlier totals on screen while the running tally and the stage label update together, so the pipeline from preparation to performance stays visible as one accumulating story.",
+      "object": "caption pipeline stages",
+      "expected_motion": "Pressing Continue advances through all three stages while earlier totals stay on screen.",
+      "semantic_purpose": "Show the accumulating pipeline from preparation to performance as one story.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P9-CA1",
+      "page": 9,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "into one celebratory closing mosaic that gently keeps rearranging the same numbers by venue and by production, holding the year together as a single picture of access woven into the performance",
+      "object": "closing mosaic of the fixed totals",
+      "expected_motion": "The mosaic gently keeps rearranging the same fixed totals by venue and by production while the page is active.",
+      "semantic_purpose": "Hold the year's totals together as a single picture of woven access.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P9-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hover the captioning, audio-description, and translated-surtitle cards in turn; each card's short definition, its one-line example, and the highlighted point of difference switch together, so the audience can see exactly why captioning stands on its own.",
+      "object": "captioning, audio-description, and translated-surtitle cards",
+      "expected_feedback": "Each of the three cards can be hovered and shows its linked definition, example, and point of difference.",
+      "semantic_purpose": "Show why captioning is a distinct service from audio description and translated surtitles.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Click the Dialogue, Speaker-identification, and Sound-information modes; the sample caption line's text styling, the mode label, and the example wording change together across all three modes, so the audience feels how one legible line shifts register during a live scene.",
+      "object": "sample caption line",
+      "expected_feedback": "All three modes can be clicked and change the sample line's styling, label, and example together.",
+      "semantic_purpose": "Show how one legible caption line shifts register across its different jobs.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Move the pointer along the strip of nights; the highlighted night, its status label (uninterrupted, or interruption recovered on the night), and the two running counts of 58 clean nights and 4 recovered nights update as the pointer travels, presenting the recoveries steadily rather than sensationally.",
+      "object": "strip of performance nights",
+      "expected_feedback": "Moving the pointer along the strip highlights nights and updates the status label and the two running counts.",
+      "semantic_purpose": "Present the season's uninterrupted and recovered nights steadily.",
+      "strategy_id": "interaction.pointer_position_field",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hover the venues panel, the family-matinees panel, and the training-hours panel in turn; each panel reveals a short plain-language description of what it represents and highlights while the others dim, so the community can see reach, family programming, and volunteer effort as three sides of the same year.",
+      "object": "venues, family-matinees, and training-hours panels",
+      "expected_feedback": "Each panel can be hovered to reveal its description and highlight while the others dim.",
+      "semantic_purpose": "Show reach, family programming, and volunteer effort as three sides of the year.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

@@ -1,0 +1,1032 @@
+{
+  "case_id": "qbv3_n1_en_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "Output a single HTML file",
+      "source_span": "single self-contained HTML file",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "8 pages",
+      "source_span": "8 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"Life After Leviathan: The Whale Fall\" as the title with the subtitle that a single skeleton can nourish an entire deep-sea community for up to 50 years; a faint whale silhouette sinks gently from the top and the marine snow drifts, then the title and silhouette hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"Life After Leviathan",
+              "Whale Fall\" as the title with the subtitle that a single skeleton can nourish an entire deep-sea community for up to 50 years"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        },
+        {
+          "id": "P1-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "drifting marine snow: Marine snow keeps drifting after the whale silhouette sinks in and the title and silhouette hold still.",
+          "source_span": "a faint whale silhouette sinks gently from the top and the marine snow drifts, then the title and silhouette hold still",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 1 area related to drifting marine snow",
+            "target_objects": [
+              "continuous marine snow drift",
+              "drifting marine snow"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "continuous marine snow drift"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "Marine snow keeps drifting after the whale silhouette sinks in and the title and silhouette hold still.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "continuous marine snow drift"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "Marine snow keeps drifting after the whale silhouette sinks in and the title and silhouette hold still."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "falling marine snow",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p1.marine_snow",
+                "unit_kind": "target",
+                "label": "marine snow",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P1-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Descent into the abyss",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Descent into the abyss.",
+          "source_span": "2. Page 2 | Descent into the abyss: Convey that a whale fall lands on a cold, nutrient-poor seabed far below the reach of sunlight, where the surrounding plain holds almost no life. As the reader moves the pointer downward across the page, the depth reading increases and the surrounding light fades toward pitch black while marine snow keeps drifting past, so the pointer position controls perceived depth and darkness and communicates how remote and lightless this world is.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Descent into the abyss",
+              "Convey that a whale fall lands on a cold",
+              "nutrient-poor seabed far below the reach of sunlight",
+              "where the surrounding plain holds almost no life",
+              "As the reader moves the pointer downward across the page",
+              "depth reading increases",
+              "surrounding light fades toward pitch black while",
+              "so the pointer position controls perceived depth",
+              "darkness",
+              "communicates how remote"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "drifting marine snow: Marine snow keeps drifting past throughout the descent while the pointer controls depth and darkness.",
+          "source_span": "marine snow keeps drifting past",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 2 area related to drifting marine snow",
+            "target_objects": [
+              "continuous marine snow drift",
+              "drifting marine snow"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "continuous marine snow drift"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "Marine snow keeps drifting past throughout the descent while the pointer controls depth and darkness.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "continuous marine snow drift"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "Marine snow keeps drifting past throughout the descent while the pointer controls depth and darkness."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "falling marine snow",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.marine_snow",
+                "unit_kind": "target",
+                "label": "marine snow",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.mousemove_scene",
+          "check": "pointer-controlled depth and darkness: Moving the pointer downward drives the depth reading up and the surrounding light toward pitch black across the range.",
+          "source_span": "As the reader moves the pointer downward across the page, the depth reading increases and the surrounding light fades toward pitch black while marine snow keeps drifting past, so the pointer position controls perceived depth and darkness and communicates how remote and lightless this world is.",
+          "structured": {
+            "strategy_id": "interaction.pointer_position_field",
+            "location": "Page 2 area related to pointer-controlled depth and darkness",
+            "target_objects": [
+              "pointer",
+              "depth reading",
+              "surrounding light",
+              "pointer-controlled depth and darkness"
+            ],
+            "trigger_targets": [
+              "pointer"
+            ],
+            "response_targets": [
+              "depth reading",
+              "surrounding light"
+            ],
+            "trigger": "move_pointer_over_declared_surface",
+            "expected_observation": "Moving the pointer downward drives the depth reading up and the surrounding light toward pitch black across the range.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "move_pointer_over_surface",
+              "targets": [
+                "pointer"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "mousemove",
+                  "unit_id": "p2.pointer",
+                  "unit_label": "pointer",
+                  "source_target": "pointer"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "Moving the pointer downward drives the depth reading up and the surrounding light toward pitch black across the range."
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.pointer",
+                "unit_kind": "target",
+                "label": "pointer",
+                "ordinal": 1,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | Stage one — the mobile scavengers",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | Stage one — the mobile scavengers.",
+          "source_span": "3. Page 3 | Stage one — the mobile scavengers: Establish that the first successional stage is the mobile-scavenger stage, in which hagfish and sleeper sharks arrive to strip the whale's soft tissue from the bones, and note that this feeding frenzy can rapidly clear the flesh. Hovering the hagfish and then the sleeper shark in turn updates a field-note panel, a feeding-rate marker, and a highlight on the part of the carcass each one consumes, so readers can compare how the two scavengers work on the body together.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | Stage one — the mobile scavengers",
+              "Establish that the first successional stage is the mobile-scavenger stage",
+              "in which hagfish",
+              "sleeper sharks arrive to strip the whale's soft tissue from the bones",
+              "note that this feeding frenzy can rapidly clear the flesh"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "scavenger field-note comparison: Hovering each scavenger updates the field-note panel, feeding-rate marker, and carcass highlight for that animal.",
+          "source_span": "Hovering the hagfish and then the sleeper shark in turn updates a field-note panel, a feeding-rate marker, and a highlight on the part of the carcass each one consumes, so readers can compare how the two scavengers work on the body together.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 3 area related to scavenger field-note comparison",
+            "target_objects": [
+              "hagfish",
+              "sleeper shark",
+              "field-note panel",
+              "feeding-rate marker",
+              "carcass highlight",
+              "scavenger field-note comparison"
+            ],
+            "trigger_targets": [
+              "hagfish",
+              "sleeper shark"
+            ],
+            "response_targets": [
+              "field-note panel",
+              "feeding-rate marker",
+              "carcass highlight"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Hovering each scavenger updates the field-note panel, feeding-rate marker, and carcass highlight for that animal.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "hagfish",
+              "sleeper shark"
+            ],
+            "explanation_targets": [
+              "field-note panel",
+              "feeding-rate marker"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "carcass highlight"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "hagfish",
+                "sleeper shark"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p3.hagfish",
+                  "unit_label": "hagfish",
+                  "source_target": "hagfish"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p3.sleeper_shark",
+                  "unit_label": "sleeper shark",
+                  "source_target": "sleeper shark"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "hagfish",
+              "sleeper shark"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p3.hagfish",
+                "unit_kind": "target",
+                "label": "hagfish",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.sleeper_shark",
+                "unit_kind": "target",
+                "label": "sleeper shark",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Stage two — the enrichment opportunists",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Stage two — the enrichment opportunists.",
+          "source_span": "4. Page 4 | Stage two — the enrichment opportunists: Explain that once the flesh is gone, the enrichment-opportunist stage begins, as organic-rich sediments and exposed bone draw dense colonies of small opportunistic invertebrates onto and around the remains. A visible Continue control advances the colonization through its stages, each advance keeping the earlier settlers visible while the newly arrived community and a running count of colonized zones update together, so readers watch the barren bones fill with life step by step.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Stage two — the enrichment opportunists",
+              "Explain that once the flesh is gone",
+              "enrichment-opportunist stage begins",
+              "as organic-rich sediments",
+              "exposed bone draw dense colonies of small opportunistic invertebrates onto",
+              "around the remains"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "colonization progression: The Continue control advances the colonization through its stages, keeping earlier settlers visible while the new community and colonized-zone count update together.",
+          "source_span": "A visible Continue control advances the colonization through its stages, each advance keeping the earlier settlers visible while the newly arrived community and a running count of colonized zones update together, so readers watch the barren bones fill with life step by step.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 4 area related to colonization progression",
+            "target_objects": [
+              "Continue",
+              "newly arrived community",
+              "running count of colonized zones",
+              "colonization progression"
+            ],
+            "trigger_targets": [
+              "Continue"
+            ],
+            "response_targets": [
+              "newly arrived community",
+              "running count of colonized zones"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The Continue control advances the colonization through its stages, keeping earlier settlers visible while the new community and colonized-zone count update together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Continue"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 0,
+              "operations": [],
+              "initial_observation_unit_ids": [
+                "p4.colonization"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "colonization"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.colonization",
+                "unit_kind": "step",
+                "label": "colonization",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Life in and around the bones",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Life in and around the bones.",
+          "source_span": "5. Page 5 | Life in and around the bones: Show that late bone-associated communities include Osedax, the \"zombie worms,\" which extend root-like tissue into bone and rely on symbiotic bacteria to obtain nutrition despite having no mouth or gut. Distinguish this from the broader sulfophilic community that develops as decomposition of bone organic matter supports sulfide-based chemosynthesis. Clicking a colonized bone section opens a cutaway that reveals the worm's root-like tissue and symbiotic bacteria, switching the label from the external worm to its internal bone-feeding system, so readers understand the two related but distinct parts of the late community.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Life in and around the bones",
+              "Show that late bone-associated communities include Osedax",
+              "\"zombie worms",
+              "\" which extend root-like tissue into bone",
+              "rely on symbiotic bacteria to obtain nutrition despite having no mouth",
+              "gut",
+              "Distinguish this from the broader sulfophilic community that develops as decomposition of bone organic matter supports sulfide-based chemosynthesis"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "colonized bone section cutaway: Clicking the bone section opens a cutaway revealing root-like tissue and symbiotic bacteria and switches the label from the external worm to its internal bone-feeding system.",
+          "source_span": "Clicking a colonized bone section opens a cutaway that reveals the worm's root-like tissue and symbiotic bacteria, switching the label from the external worm to its internal bone-feeding system, so readers understand the two related but distinct parts of the late community.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 5 area related to colonized bone section cutaway",
+            "target_objects": [
+              "colonized bone section",
+              "cutaway reveal",
+              "label switch",
+              "colonized bone section cutaway"
+            ],
+            "trigger_targets": [
+              "colonized bone section"
+            ],
+            "response_targets": [
+              "cutaway reveal",
+              "label switch"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Clicking the bone section opens a cutaway revealing root-like tissue and symbiotic bacteria and switches the label from the external worm to its internal bone-feeding system.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "colonized bone section"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.bone_section",
+                  "unit_label": "colonized bone section",
+                  "source_target": "colonized bone section"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "external worm",
+              "internal bone-feeding system"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.bone_section",
+                "unit_kind": "target",
+                "label": "colonized bone section",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Fifty years in one skeleton",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Fifty years in one skeleton.",
+          "source_span": "6. Page 6 | Fifty years in one skeleton: Present the whole arc as a single timeline where one skeleton can sustain a localized ecosystem for as long as 50 years, without ever compressing the true decades-long pace. A time slider running from the fresh carcass to roughly year 50 lets the reader scrub through three labelled checkpoints — the mobile-scavenger stage, the enrichment-opportunist stage, and the sulfophilic stage — and at each checkpoint the skeleton's condition (fleshy carcass, stripped bones, worm-colonized bone reef), the dominant organisms named on screen, and the stage caption all change together, so the reader feels the sheer span of the transformation.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Fifty years in one skeleton",
+              "Present the whole arc as a single timeline where one skeleton can sustain a localized ecosystem for as long as 50 years",
+              "ever compressing the true decades-long pace"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "50-year time slider: Each of the three labelled checkpoints is reachable and updates the skeleton's condition, the named dominant organisms, and the stage caption together.",
+          "source_span": "A time slider running from the fresh carcass to roughly year 50 lets the reader scrub through three labelled checkpoints — the mobile-scavenger stage, the enrichment-opportunist stage, and the sulfophilic stage — and at each checkpoint the skeleton's condition (fleshy carcass, stripped bones, worm-colonized bone reef), the dominant organisms named on screen, and the stage caption all change together, so the reader feels the sheer span of the transformation.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 6 area related to 50-year time slider",
+            "target_objects": [
+              "50-year time slider",
+              "skeleton's condition",
+              "dominant organisms named",
+              "stage caption"
+            ],
+            "trigger_targets": [
+              "50-year time slider"
+            ],
+            "response_targets": [
+              "skeleton's condition",
+              "dominant organisms named",
+              "stage caption"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Each of the three labelled checkpoints is reachable and updates the skeleton's condition, the named dominant organisms, and the stage caption together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "elapsed time across the 50-year succession",
+            "declared_checkpoints": [
+              "mobile-scavenger stage",
+              "enrichment-opportunist stage",
+              "sulfophilic stage"
+            ],
+            "linked_state_targets": [
+              "skeleton's condition",
+              "dominant organisms named",
+              "stage caption"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "mobile-scavenger stage",
+                "enrichment-opportunist stage",
+                "sulfophilic stage"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.mobile_scavenger",
+                  "unit_label": "mobile-scavenger stage",
+                  "source_target": "elapsed time across the 50-year succession",
+                  "checkpoint": "mobile-scavenger stage"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.enrichment_opportunist",
+                  "unit_label": "enrichment-opportunist stage",
+                  "source_target": "elapsed time across the 50-year succession",
+                  "checkpoint": "enrichment-opportunist stage"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.sulfophilic",
+                  "unit_label": "sulfophilic stage",
+                  "source_target": "elapsed time across the 50-year succession",
+                  "checkpoint": "sulfophilic stage"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "mobile-scavenger stage",
+              "enrichment-opportunist stage",
+              "sulfophilic stage"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6.mobile_scavenger",
+                "unit_kind": "checkpoint",
+                "label": "mobile-scavenger stage",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.enrichment_opportunist",
+                "unit_kind": "checkpoint",
+                "label": "enrichment-opportunist stage",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.sulfophilic",
+                "unit_kind": "checkpoint",
+                "label": "sulfophilic stage",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Reflection — an oasis in the dark",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Reflection — an oasis in the dark.",
+          "source_span": "7. Page 7 | Reflection — an oasis in the dark: Use the line \"A death that becomes a decades-long feast\" to draw the arc together, pairing the barren surrounding seabed with the crowded life the skeleton now supports; the two views settle side by side so the contrast reads at a glance.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Reflection — an oasis in the dark",
+              "Use the line \"A death that becomes a decades-long feast\" to draw the arc together",
+              "pairing the barren surrounding seabed with the crowded life the skeleton now supports"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | Closing",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | Closing.",
+          "source_span": "8. Page 8 | Closing: Close on the thought that somewhere in the dark right now, another leviathan is beginning its slow gift to the deep; the whale silhouette fades softly into the black and the depth gauge dims to rest, and cite the MBARI whale fall studies and the Smith & Baco succession review as sources.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | Closing",
+              "Close on the thought that somewhere in the dark right now",
+              "another leviathan is beginning its slow gift to the deep"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P1-CA1",
+      "page": 1,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "a faint whale silhouette sinks gently from the top and the marine snow drifts, then the title and silhouette hold still",
+      "object": "drifting marine snow",
+      "expected_motion": "Marine snow keeps drifting after the whale silhouette sinks in and the title and silhouette hold still.",
+      "semantic_purpose": "Establish the perpetual descent of organic matter that opens the deep-sea setting.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P1-HOOK"
+    },
+    {
+      "id": "P2-CA1",
+      "page": 2,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "marine snow keeps drifting past",
+      "object": "drifting marine snow",
+      "expected_motion": "Marine snow keeps drifting past throughout the descent while the pointer controls depth and darkness.",
+      "semantic_purpose": "Reinforce the ongoing descent through the lightless deep as the reader drives the depth.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P4-AN1",
+      "page": 4,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "A visible Continue control advances the colonization through its stages, each advance keeping the earlier settlers visible while the newly arrived community and a running count of colonized zones update together, so readers watch the barren bones fill with life step by step.",
+      "object": "colonization progression",
+      "expected_motion": "The Continue control advances the colonization through its stages, keeping earlier settlers visible while the new community and colonized-zone count update together.",
+      "semantic_purpose": "Show the barren bones filling with life step by step.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "As the reader moves the pointer downward across the page, the depth reading increases and the surrounding light fades toward pitch black while marine snow keeps drifting past, so the pointer position controls perceived depth and darkness and communicates how remote and lightless this world is.",
+      "object": "pointer-controlled depth and darkness",
+      "expected_feedback": "Moving the pointer downward drives the depth reading up and the surrounding light toward pitch black across the range.",
+      "semantic_purpose": "Communicate how remote and lightless the whale fall's world is.",
+      "strategy_id": "interaction.pointer_position_field",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK-2"
+    },
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hovering the hagfish and then the sleeper shark in turn updates a field-note panel, a feeding-rate marker, and a highlight on the part of the carcass each one consumes, so readers can compare how the two scavengers work on the body together.",
+      "object": "scavenger field-note comparison",
+      "expected_feedback": "Hovering each scavenger updates the field-note panel, feeding-rate marker, and carcass highlight for that animal.",
+      "semantic_purpose": "Let readers compare how the two scavengers work on the body.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Clicking a colonized bone section opens a cutaway that reveals the worm's root-like tissue and symbiotic bacteria, switching the label from the external worm to its internal bone-feeding system, so readers understand the two related but distinct parts of the late community.",
+      "object": "colonized bone section cutaway",
+      "expected_feedback": "Clicking the bone section opens a cutaway revealing root-like tissue and symbiotic bacteria and switches the label from the external worm to its internal bone-feeding system.",
+      "semantic_purpose": "Explain Osedax bone feeding while keeping it distinct from the broader sulfophilic community.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "A time slider running from the fresh carcass to roughly year 50 lets the reader scrub through three labelled checkpoints — the mobile-scavenger stage, the enrichment-opportunist stage, and the sulfophilic stage — and at each checkpoint the skeleton's condition (fleshy carcass, stripped bones, worm-colonized bone reef), the dominant organisms named on screen, and the stage caption all change together, so the reader feels the sheer span of the transformation.",
+      "object": "50-year time slider",
+      "expected_feedback": "Each of the three labelled checkpoints is reachable and updates the skeleton's condition, the named dominant organisms, and the stage caption together.",
+      "semantic_purpose": "Let the reader feel the decades-long span of the whole transformation.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

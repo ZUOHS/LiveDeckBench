@@ -1,0 +1,3046 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_p5_en_02",
+  "lang": "en",
+  "page_count": 9,
+  "difficulty_track": "spatial_3d",
+  "query_sha256": "7d2c14383c8bfbac82d5a4689810310cfd59c72d9644475413eaddc56d178ca0",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Use \"Mapping the Deep\" as the title with the subtitle \"Photogrammetry of a WWII Convoy Wreck,\"",
+        "identify this as a grant-defense presentation to the National Maritime Heritage Grant Review Committee"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "The cover titles the deck \"Mapping the Deep\" with the subtitle \"Photogrammetry of a WWII Convoy Wreck.\"",
+          "anchor_type": "entity",
+          "expected_observation": "Title and subtitle are visible together on the settled cover page.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"Mapping the Deep\" as the title with the subtitle \"Photogrammetry of a WWII Convoy Wreck,\"",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_context",
+          "page": 1,
+          "claim": "The deck is identified as a grant-defense presentation to the National Maritime Heritage Grant Review Committee.",
+          "anchor_type": "fact",
+          "expected_observation": "The cover states this is a grant-defense presentation to the named committee.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "identify this as a grant-defense presentation to the National Maritime Heritage Grant Review Committee",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_context": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "a WWII merchant shipwreck from the 1942 convoy routes has been located resting at 120 meters depth",
+        "this depth places it outside this project's standard-scuba boundary",
+        "this is an opportunity to document the site before it degrades further"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_find_depth",
+          "page": 2,
+          "claim": "A WWII merchant shipwreck from the 1942 convoy routes has been located resting at 120 meters depth.",
+          "anchor_type": "value",
+          "expected_observation": "The page states a located WWII merchant shipwreck from 1942 convoy routes resting at 120 meters.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a WWII merchant shipwreck from the 1942 convoy routes has been located resting at 120 meters depth",
+          "required_state_ids": [
+            "baseline",
+            "p2_marker_clicks:after:p2.wreck_position",
+            "p2_marker_clicks:after:p2.convoy_line",
+            "p2_marker_clicks:after:p2.depth_sounding"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_beyond_scuba",
+          "page": 2,
+          "claim": "The 120-meter depth places the wreck outside this project's standard-scuba boundary.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page notes the depth exceeds safe standard scuba limits.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this depth places it outside this project's standard-scuba boundary",
+          "required_state_ids": [
+            "baseline",
+            "p2_marker_clicks:after:p2.wreck_position",
+            "p2_marker_clicks:after:p2.convoy_line",
+            "p2_marker_clicks:after:p2.depth_sounding"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_first_chance",
+          "page": 2,
+          "claim": "This is an opportunity to document the site before it degrades further.",
+          "anchor_type": "fact",
+          "expected_observation": "A supporting line states that the project offers an opportunity to document the site before further degradation.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this is an opportunity to document the site before it degrades further",
+          "required_state_ids": [
+            "baseline",
+            "p2_marker_clicks:after:p2.wreck_position",
+            "p2_marker_clicks:after:p2.convoy_line",
+            "p2_marker_clicks:after:p2.depth_sounding"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_marker_clicks:after:p2.wreck_position",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.wreck_position",
+            "label": "the wreck's resting position"
+          },
+          {
+            "state_id": "p2_marker_clicks:after:p2.convoy_line",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.convoy_line",
+            "label": "the 1942 convoy-route line"
+          },
+          {
+            "state_id": "p2_marker_clicks:after:p2.depth_sounding",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.depth_sounding",
+            "label": "the 120-meter depth sounding"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_marker_clicks",
+            "page": 2,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_marker_clicks:after:p2.wreck_position",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.wreck_position",
+                "label": "the wreck's resting position"
+              },
+              {
+                "state_id": "p2_marker_clicks:after:p2.convoy_line",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.convoy_line",
+                "label": "the 1942 convoy-route line"
+              },
+              {
+                "state_id": "p2_marker_clicks:after:p2.depth_sounding",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.depth_sounding",
+                "label": "the 120-meter depth sounding"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_marker_clicks:after:p2.wreck_position",
+              "p2_marker_clicks:after:p2.convoy_line",
+              "p2_marker_clicks:after:p2.depth_sounding"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_marker_clicks:after:p2.wreck_position",
+          "p2_marker_clicks:after:p2.convoy_line",
+          "p2_marker_clicks:after:p2.depth_sounding"
+        ],
+        "anchor_bindings": {
+          "p2_find_depth": [
+            "baseline",
+            "p2_marker_clicks:after:p2.wreck_position",
+            "p2_marker_clicks:after:p2.convoy_line",
+            "p2_marker_clicks:after:p2.depth_sounding"
+          ],
+          "p2_beyond_scuba": [
+            "baseline",
+            "p2_marker_clicks:after:p2.wreck_position",
+            "p2_marker_clicks:after:p2.convoy_line",
+            "p2_marker_clicks:after:p2.depth_sounding"
+          ],
+          "p2_first_chance": [
+            "baseline",
+            "p2_marker_clicks:after:p2.wreck_position",
+            "p2_marker_clicks:after:p2.convoy_line",
+            "p2_marker_clicks:after:p2.depth_sounding"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "a vertical depth scale from the surface down to the 120-meter wreck",
+        "the project's standard-scuba boundary",
+        "so the committee sees exactly why an ROV is not optional but required"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_depth_scale",
+          "page": 3,
+          "claim": "A vertical depth scale runs from the surface down to the 120-meter wreck.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "A vertical depth scale spanning surface to 120 meters is visible.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a vertical depth scale from the surface down to the 120-meter wreck",
+          "required_state_ids": [
+            "baseline",
+            "p3_depth_slider:after:p3_depth_slider.u1",
+            "p3_depth_slider:after:p3_depth_slider.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_scuba_limit",
+          "page": 3,
+          "claim": "The page marks the project's planned standard-scuba boundary and distinguishes it from the 120-meter wreck depth where the plan requires an ROV.",
+          "anchor_type": "value",
+          "expected_observation": "The scale shows the project-specific scuba boundary and the 120-meter wreck without presenting a universal safe-depth limit.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the project's standard-scuba boundary",
+          "required_state_ids": [
+            "baseline",
+            "p3_depth_slider:after:p3_depth_slider.u2",
+            "p3_depth_slider:after:p3_depth_slider.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_rov_required",
+          "page": 3,
+          "claim": "An ROV is not optional but required to reach the wreck.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page concludes an ROV is required rather than optional.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "so the committee sees exactly why an ROV is not optional but required",
+          "required_state_ids": [
+            "baseline",
+            "p3_depth_slider:after:p3_depth_slider.u1",
+            "p3_depth_slider:after:p3_depth_slider.u2",
+            "p3_depth_slider:after:p3_depth_slider.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_depth_slider:after:p3_depth_slider.u1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_depth_slider.u1",
+            "label": "the surface"
+          },
+          {
+            "state_id": "p3_depth_slider:after:p3_depth_slider.u2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_depth_slider.u2",
+            "label": "the project's standard-scuba boundary"
+          },
+          {
+            "state_id": "p3_depth_slider:after:p3_depth_slider.u3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_depth_slider.u3",
+            "label": "the 120-meter wreck"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_depth_slider",
+            "page": 3,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_depth_slider:after:p3_depth_slider.u1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3_depth_slider.u1",
+                "label": "the surface"
+              },
+              {
+                "state_id": "p3_depth_slider:after:p3_depth_slider.u2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3_depth_slider.u2",
+                "label": "the project's standard-scuba boundary"
+              },
+              {
+                "state_id": "p3_depth_slider:after:p3_depth_slider.u3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3_depth_slider.u3",
+                "label": "the 120-meter wreck"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_depth_slider:after:p3_depth_slider.u1",
+              "p3_depth_slider:after:p3_depth_slider.u2",
+              "p3_depth_slider:after:p3_depth_slider.u3"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_depth_slider:after:p3_depth_slider.u1",
+          "p3_depth_slider:after:p3_depth_slider.u2",
+          "p3_depth_slider:after:p3_depth_slider.u3"
+        ],
+        "anchor_bindings": {
+          "p3_depth_scale": [
+            "baseline",
+            "p3_depth_slider:after:p3_depth_slider.u1",
+            "p3_depth_slider:after:p3_depth_slider.u3"
+          ],
+          "p3_scuba_limit": [
+            "baseline",
+            "p3_depth_slider:after:p3_depth_slider.u2",
+            "p3_depth_slider:after:p3_depth_slider.u3"
+          ],
+          "p3_rov_required": [
+            "baseline",
+            "p3_depth_slider:after:p3_depth_slider.u1",
+            "p3_depth_slider:after:p3_depth_slider.u2",
+            "p3_depth_slider:after:p3_depth_slider.u3"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the technique captures thousands of overlapping 2D photographs and reconstructs them into a highly accurate 3D model with millimeter-level resolution",
+        "why exhaustive overlapping coverage matters"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_technique",
+          "page": 4,
+          "claim": "Photogrammetry captures thousands of overlapping 2D photographs and reconstructs them into a highly accurate 3D model with millimeter-level resolution.",
+          "anchor_type": "fact",
+          "expected_observation": "The page explains overlapping 2D photos reconstructed into a millimeter-resolution 3D model.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the technique captures thousands of overlapping 2D photographs and reconstructs them into a highly accurate 3D model with millimeter-level resolution",
+          "required_state_ids": [
+            "baseline",
+            "p4_overlap_slider:after:p4.sparse",
+            "p4_overlap_slider:after:p4.moderate",
+            "p4_overlap_slider:after:p4.full"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_coverage_matters",
+          "page": 4,
+          "claim": "Exhaustive overlapping coverage is what makes a complete, accurate reconstruction possible.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page conveys why exhaustive overlapping coverage matters.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "why exhaustive overlapping coverage matters",
+          "required_state_ids": [
+            "baseline",
+            "p4_overlap_slider:after:p4.sparse",
+            "p4_overlap_slider:after:p4.moderate",
+            "p4_overlap_slider:after:p4.full"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_overlap_slider:after:p4.sparse",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.sparse",
+            "label": "sparse setting"
+          },
+          {
+            "state_id": "p4_overlap_slider:after:p4.moderate",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.moderate",
+            "label": "moderate setting"
+          },
+          {
+            "state_id": "p4_overlap_slider:after:p4.full",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.full",
+            "label": "full overlapping set"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_overlap_slider",
+            "page": 4,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_overlap_slider:after:p4.sparse",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.sparse",
+                "label": "sparse setting"
+              },
+              {
+                "state_id": "p4_overlap_slider:after:p4.moderate",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.moderate",
+                "label": "moderate setting"
+              },
+              {
+                "state_id": "p4_overlap_slider:after:p4.full",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.full",
+                "label": "full overlapping set"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_overlap_slider:after:p4.sparse",
+              "p4_overlap_slider:after:p4.moderate",
+              "p4_overlap_slider:after:p4.full"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_overlap_slider:after:p4.sparse",
+          "p4_overlap_slider:after:p4.moderate",
+          "p4_overlap_slider:after:p4.full"
+        ],
+        "anchor_bindings": {
+          "p4_technique": [
+            "baseline",
+            "p4_overlap_slider:after:p4.sparse",
+            "p4_overlap_slider:after:p4.moderate",
+            "p4_overlap_slider:after:p4.full"
+          ],
+          "p4_coverage_matters": [
+            "baseline",
+            "p4_overlap_slider:after:p4.sparse",
+            "p4_overlap_slider:after:p4.moderate",
+            "p4_overlap_slider:after:p4.full"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "a point-cloud reconstruction of a partial section of the wreck — hull plating, a deck feature, and cargo outlines",
+        "the funded output is a genuinely inspectable spatial model rather than a flat photograph"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_pointcloud",
+          "page": 5,
+          "claim": "The scene shows a point-cloud reconstruction of a partial wreck section with hull plating, a deck feature, and cargo outlines.",
+          "anchor_type": "entity",
+          "expected_observation": "A point-cloud wreck section with hull plating, deck feature, and cargo outlines is visible.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a point-cloud reconstruction of a partial section of the wreck — hull plating, a deck feature, and cargo outlines",
+          "required_state_ids": [
+            "baseline",
+            "p5_3d_orbit:after:p5.bow",
+            "p5_3d_orbit:after:p5.beam",
+            "p5_3d_orbit:after:p5.above"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_inspectable",
+          "page": 5,
+          "claim": "The funded output is a genuinely inspectable spatial model rather than a flat photograph.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page conveys the deliverable is an inspectable 3D model, not a flat image.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the funded output is a genuinely inspectable spatial model rather than a flat photograph",
+          "required_state_ids": [
+            "baseline",
+            "p5_3d_orbit:after:p5.bow",
+            "p5_3d_orbit:after:p5.beam",
+            "p5_3d_orbit:after:p5.above"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_3d_orbit:after:p5.bow",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.bow",
+            "label": "bow"
+          },
+          {
+            "state_id": "p5_3d_orbit:after:p5.beam",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.beam",
+            "label": "beam"
+          },
+          {
+            "state_id": "p5_3d_orbit:after:p5.above",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.above",
+            "label": "above"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_3d_orbit",
+            "page": 5,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_3d_orbit:after:p5.bow",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.bow",
+                "label": "bow"
+              },
+              {
+                "state_id": "p5_3d_orbit:after:p5.beam",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.beam",
+                "label": "beam"
+              },
+              {
+                "state_id": "p5_3d_orbit:after:p5.above",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.above",
+                "label": "above"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_3d_orbit:mid:p5.bow",
+              "p5_3d_orbit:after:p5.bow",
+              "p5_3d_orbit:mid:p5.beam",
+              "p5_3d_orbit:after:p5.beam",
+              "p5_3d_orbit:mid:p5.above",
+              "p5_3d_orbit:after:p5.above"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_3d_orbit:after:p5.bow",
+          "p5_3d_orbit:after:p5.beam",
+          "p5_3d_orbit:after:p5.above"
+        ],
+        "anchor_bindings": {
+          "p5_pointcloud": [
+            "baseline",
+            "p5_3d_orbit:after:p5.bow",
+            "p5_3d_orbit:after:p5.beam",
+            "p5_3d_orbit:after:p5.above"
+          ],
+          "p5_inspectable": [
+            "baseline",
+            "p5_3d_orbit:after:p5.bow",
+            "p5_3d_orbit:after:p5.beam",
+            "p5_3d_orbit:after:p5.above"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the ROV flying a systematic \"mowing the lawn\" pattern of parallel overlapping passes across the wreck",
+        "ending on a fully covered wreck that shows how the complete photo set is gathered"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_mowing_pattern",
+          "page": 6,
+          "claim": "The ROV flies a systematic \"mowing the lawn\" pattern of parallel overlapping passes across the wreck.",
+          "anchor_type": "entity",
+          "expected_observation": "A parallel overlapping-pass survey pattern over the wreck is shown.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the ROV flying a systematic \"mowing the lawn\" pattern of parallel overlapping passes across the wreck",
+          "required_state_ids": [
+            "baseline",
+            "p6_survey_passes:after:p6.one_pass",
+            "p6_survey_passes:after:p6.fully_covered"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_complete_set",
+          "page": 6,
+          "claim": "The passes end on a fully covered wreck, showing how the complete photo set is gathered.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The final state shows a fully covered wreck and the completed photo set.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "ending on a fully covered wreck that shows how the complete photo set is gathered",
+          "required_state_ids": [
+            "baseline",
+            "p6_survey_passes:after:p6.fully_covered"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_survey_passes:after:p6.one_pass",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.one_pass",
+            "label": "one pass"
+          },
+          {
+            "state_id": "p6_survey_passes:after:p6.fully_covered",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.fully_covered",
+            "label": "fully covered wreck"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_survey_passes",
+            "page": 6,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_survey_passes:after:p6.one_pass",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.one_pass",
+                "label": "one pass"
+              },
+              {
+                "state_id": "p6_survey_passes:after:p6.fully_covered",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.fully_covered",
+                "label": "fully covered wreck"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_survey_passes:after:p6.one_pass",
+              "p6_survey_passes:after:p6.fully_covered"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_survey_passes:after:p6.one_pass",
+          "p6_survey_passes:after:p6.fully_covered"
+        ],
+        "anchor_bindings": {
+          "p6_mowing_pattern": [
+            "baseline",
+            "p6_survey_passes:after:p6.one_pass",
+            "p6_survey_passes:after:p6.fully_covered"
+          ],
+          "p6_complete_set": [
+            "baseline",
+            "p6_survey_passes:after:p6.fully_covered"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the site is believed to hold unexploded ordnance and historical cargo from the 1942 convoy routes",
+        "a non-contact, photo-only survey becomes the reason the ROV approach is a way to reduce physical contact with the wreck while preserving a study record"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_hazards",
+          "page": 7,
+          "claim": "The site is believed to hold unexploded ordnance and historical cargo from the 1942 convoy routes.",
+          "anchor_type": "fact",
+          "expected_observation": "The transition states the site may hold unexploded ordnance and historical 1942 cargo.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the site is believed to hold unexploded ordnance and historical cargo from the 1942 convoy routes",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_noncontact",
+          "page": 7,
+          "claim": "A non-contact, photo-only survey is why the ROV approach is a way to reduce physical contact with the wreck while preserving a study record.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page frames the photo-only, non-contact survey as safe and responsible.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a non-contact, photo-only survey becomes the reason the ROV approach is a way to reduce physical contact with the wreck while preserving a study record",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p7_hazards": [
+            "baseline"
+          ],
+          "p7_noncontact": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the survey requires 4 days of ship time and the total request is $150,000",
+        "laid out as a funded expedition plan"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_hard_numbers",
+          "page": 8,
+          "claim": "The survey requires 4 days of ship time and the total request is $150,000.",
+          "anchor_type": "value",
+          "expected_observation": "Both the 4-day ship-time figure and the $150,000 total request are shown.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the survey requires 4 days of ship time and the total request is $150,000",
+          "required_state_ids": [
+            "baseline",
+            "p8_budget_hover:after:p8.ship_time",
+            "p8_budget_hover:after:p8.rov_ops",
+            "p8_budget_hover:after:p8.data_processing"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_expedition_plan",
+          "page": 8,
+          "claim": "The figures are laid out as a funded expedition plan.",
+          "anchor_type": "fact",
+          "expected_observation": "The numbers are presented as a funded expedition plan layout.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "laid out as a funded expedition plan",
+          "required_state_ids": [
+            "baseline",
+            "p8_budget_hover:after:p8.ship_time",
+            "p8_budget_hover:after:p8.rov_ops",
+            "p8_budget_hover:after:p8.data_processing"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_budget_hover:after:p8.ship_time",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.ship_time",
+            "label": "the ship-time entry"
+          },
+          {
+            "state_id": "p8_budget_hover:after:p8.rov_ops",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.rov_ops",
+            "label": "the ROV-operations entry"
+          },
+          {
+            "state_id": "p8_budget_hover:after:p8.data_processing",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.data_processing",
+            "label": "the data-processing entry"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_budget_hover",
+            "page": 8,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_budget_hover:after:p8.ship_time",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.ship_time",
+                "label": "the ship-time entry"
+              },
+              {
+                "state_id": "p8_budget_hover:after:p8.rov_ops",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.rov_ops",
+                "label": "the ROV-operations entry"
+              },
+              {
+                "state_id": "p8_budget_hover:after:p8.data_processing",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.data_processing",
+                "label": "the data-processing entry"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_budget_hover:after:p8.ship_time",
+              "p8_budget_hover:after:p8.rov_ops",
+              "p8_budget_hover:after:p8.data_processing"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_budget_hover:after:p8.ship_time",
+          "p8_budget_hover:after:p8.rov_ops",
+          "p8_budget_hover:after:p8.data_processing"
+        ],
+        "anchor_bindings": {
+          "p8_hard_numbers": [
+            "baseline",
+            "p8_budget_hover:after:p8.ship_time",
+            "p8_budget_hover:after:p8.rov_ops",
+            "p8_budget_hover:after:p8.data_processing"
+          ],
+          "p8_expedition_plan": [
+            "baseline",
+            "p8_budget_hover:after:p8.ship_time",
+            "p8_budget_hover:after:p8.rov_ops",
+            "p8_budget_hover:after:p8.data_processing"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "award the $150,000 grant to fund the ROV expedition and data processing",
+        "this delivers a millimeter-level 3D model of the site for future study"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_ask",
+          "page": 9,
+          "claim": "The closing asks the committee to award the $150,000 grant to fund the ROV expedition and data processing.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The closing states the specific $150,000 grant ask for the ROV expedition and data processing.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "award the $150,000 grant to fund the ROV expedition and data processing",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_record",
+          "page": 9,
+          "claim": "The expedition delivers a millimeter-level 3D model of the site for future study.",
+          "anchor_type": "fact",
+          "expected_observation": "The closing restates the permanent millimeter-resolution 3D record deliverable.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this delivers a millimeter-level 3D model of the site for future study",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_ask": [
+            "baseline"
+          ],
+          "p9_record": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_marker_clicks",
+      "origin_contract_id": "p2_marker_clicks",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "clicking each of three markers on the location chart in turn — the wreck's resting position, the 1942 convoy-route line, and the 120-meter depth sounding — reveals that marker's short identifying note and highlights it on the chart",
+      "target": "three markers on the location chart",
+      "carrier_scope": "content",
+      "semantic_variable": "selected location marker",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.wreck_position",
+          "unit_kind": "target",
+          "label": "the wreck's resting position",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "identifying note",
+            "chart highlight"
+          ]
+        },
+        {
+          "unit_id": "p2.convoy_line",
+          "unit_kind": "target",
+          "label": "the 1942 convoy-route line",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "identifying note",
+            "chart highlight"
+          ]
+        },
+        {
+          "unit_id": "p2.depth_sounding",
+          "unit_kind": "target",
+          "label": "the 120-meter depth sounding",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "identifying note",
+            "chart highlight"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "identifying note",
+        "chart highlight"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "identifying note",
+          "chart highlight"
+        ],
+        "per_unit": {
+          "p2.wreck_position": [
+            "identifying note",
+            "chart highlight"
+          ],
+          "p2.convoy_line": [
+            "identifying note",
+            "chart highlight"
+          ],
+          "p2.depth_sounding": [
+            "identifying note",
+            "chart highlight"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the three markers can be clicked to reveal its note and highlight on the chart."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.wreck_position",
+            "label": "the wreck's resting position"
+          },
+          {
+            "id": "p2.convoy_line",
+            "label": "the 1942 convoy-route line"
+          },
+          {
+            "id": "p2.depth_sounding",
+            "label": "the 120-meter depth sounding"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "identifying note"
+          },
+          {
+            "id": "channel-2",
+            "label": "chart highlight"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the three markers can be clicked to reveal its note and highlight on the chart."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the three markers can be clicked to reveal its note and highlight on the chart.",
+      "semantic_purpose": "Let the committee confirm what was found, when it sailed, and how deep it lies.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_marker_clicks",
+        "page": 2,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_marker_clicks:after:p2.wreck_position",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.wreck_position",
+            "label": "the wreck's resting position"
+          },
+          {
+            "state_id": "p2_marker_clicks:after:p2.convoy_line",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.convoy_line",
+            "label": "the 1942 convoy-route line"
+          },
+          {
+            "state_id": "p2_marker_clicks:after:p2.depth_sounding",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.depth_sounding",
+            "label": "the 120-meter depth sounding"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_marker_clicks:after:p2.wreck_position",
+          "p2_marker_clicks:after:p2.convoy_line",
+          "p2_marker_clicks:after:p2.depth_sounding"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_depth_slider",
+      "origin_contract_id": "p3_depth_slider",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "a slider the reviewer drags down the water column; stopping at the surface, at the project's standard-scuba boundary, and at the 120-meter wreck changes three things together — the feasibility label (inside the planned scuba boundary, beyond the planned scuba boundary, ROV required), the recommended method (scuba versus Remotely Operated Vehicle), and the highlighted band on the scale",
+      "target": "depth-column slider",
+      "carrier_scope": "content",
+      "semantic_variable": "depth in the water column",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p3_depth_slider.u1",
+          "unit_kind": "checkpoint",
+          "label": "the surface",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "feasibility label",
+            "recommended method",
+            "highlighted band"
+          ]
+        },
+        {
+          "unit_id": "p3_depth_slider.u2",
+          "unit_kind": "checkpoint",
+          "label": "the project's standard-scuba boundary",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "feasibility label",
+            "recommended method",
+            "highlighted band"
+          ]
+        },
+        {
+          "unit_id": "p3_depth_slider.u3",
+          "unit_kind": "checkpoint",
+          "label": "the 120-meter wreck",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "feasibility label",
+            "recommended method",
+            "highlighted band"
+          ]
+        }
+      ],
+      "required_states": [
+        "inside the planned scuba boundary",
+        "beyond the planned scuba boundary",
+        "ROV required"
+      ],
+      "required_response_channels": [
+        "feasibility label",
+        "recommended method",
+        "highlighted band"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "feasibility label",
+          "recommended method",
+          "highlighted band"
+        ],
+        "per_unit": {
+          "p3_depth_slider.u1": [
+            "feasibility label",
+            "recommended method",
+            "highlighted band"
+          ],
+          "p3_depth_slider.u2": [
+            "feasibility label",
+            "recommended method",
+            "highlighted band"
+          ],
+          "p3_depth_slider.u3": [
+            "feasibility label",
+            "recommended method",
+            "highlighted band"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All three depth stops display their linked feasibility label, recommended method, and highlighted band."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3_depth_slider.u1",
+            "label": "the surface"
+          },
+          {
+            "id": "p3_depth_slider.u2",
+            "label": "the project's standard-scuba boundary"
+          },
+          {
+            "id": "p3_depth_slider.u3",
+            "label": "the 120-meter wreck"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "inside the planned scuba boundary"
+          },
+          {
+            "id": "state-2",
+            "label": "beyond the planned scuba boundary"
+          },
+          {
+            "id": "state-3",
+            "label": "ROV required"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "feasibility label"
+          },
+          {
+            "id": "channel-2",
+            "label": "recommended method"
+          },
+          {
+            "id": "channel-3",
+            "label": "highlighted band"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All three depth stops display their linked feasibility label, recommended method, and highlighted band."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "All three depth stops display their linked feasibility label, recommended method, and highlighted band.",
+      "semantic_purpose": "Show why the project uses an ROV once the wreck lies beyond its stated standard-scuba boundary.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_depth_slider",
+        "page": 3,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_depth_slider:after:p3_depth_slider.u1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_depth_slider.u1",
+            "label": "the surface"
+          },
+          {
+            "state_id": "p3_depth_slider:after:p3_depth_slider.u2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_depth_slider.u2",
+            "label": "the project's standard-scuba boundary"
+          },
+          {
+            "state_id": "p3_depth_slider:after:p3_depth_slider.u3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_depth_slider.u3",
+            "label": "the 120-meter wreck"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_depth_slider:after:p3_depth_slider.u1",
+          "p3_depth_slider:after:p3_depth_slider.u2",
+          "p3_depth_slider:after:p3_depth_slider.u3"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_overlap_slider",
+      "origin_contract_id": "p4_overlap_slider",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "a slider for the number of overlapping photos captured; at a sparse setting the reconstructed hull shows gaps and coarse patches, at a moderate setting the surface fills in, and at the full overlapping set the model closes to a complete millimeter-resolution surface — the coverage map and the resolution readout update together",
+      "target": "overlapping-photos slider",
+      "carrier_scope": "content",
+      "semantic_variable": "number of overlapping photos captured",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p4.sparse",
+          "unit_kind": "checkpoint",
+          "label": "sparse setting",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "coverage map",
+            "resolution readout"
+          ]
+        },
+        {
+          "unit_id": "p4.moderate",
+          "unit_kind": "checkpoint",
+          "label": "moderate setting",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "coverage map",
+            "resolution readout"
+          ]
+        },
+        {
+          "unit_id": "p4.full",
+          "unit_kind": "checkpoint",
+          "label": "full overlapping set",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "coverage map",
+            "resolution readout"
+          ]
+        }
+      ],
+      "required_states": [
+        "sparse setting",
+        "moderate setting",
+        "full overlapping set"
+      ],
+      "required_response_channels": [
+        "coverage map",
+        "resolution readout"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "coverage map",
+          "resolution readout"
+        ],
+        "per_unit": {
+          "p4.sparse": [
+            "coverage map",
+            "resolution readout"
+          ],
+          "p4.moderate": [
+            "coverage map",
+            "resolution readout"
+          ],
+          "p4.full": [
+            "coverage map",
+            "resolution readout"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All three photo-count settings display their linked coverage map and resolution readout."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.sparse",
+            "label": "sparse setting"
+          },
+          {
+            "id": "p4.moderate",
+            "label": "moderate setting"
+          },
+          {
+            "id": "p4.full",
+            "label": "full overlapping set"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "sparse setting"
+          },
+          {
+            "id": "state-2",
+            "label": "moderate setting"
+          },
+          {
+            "id": "state-3",
+            "label": "full overlapping set"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "coverage map"
+          },
+          {
+            "id": "channel-2",
+            "label": "resolution readout"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All three photo-count settings display their linked coverage map and resolution readout."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "All three photo-count settings display their linked coverage map and resolution readout.",
+      "semantic_purpose": "Explain why exhaustive overlapping coverage yields a complete millimeter-resolution model.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_overlap_slider",
+        "page": 4,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_overlap_slider:after:p4.sparse",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.sparse",
+            "label": "sparse setting"
+          },
+          {
+            "state_id": "p4_overlap_slider:after:p4.moderate",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.moderate",
+            "label": "moderate setting"
+          },
+          {
+            "state_id": "p4_overlap_slider:after:p4.full",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.full",
+            "label": "full overlapping set"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_overlap_slider:after:p4.sparse",
+          "p4_overlap_slider:after:p4.moderate",
+          "p4_overlap_slider:after:p4.full"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_3d_orbit",
+      "origin_contract_id": "p5_3d_orbit",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "that the reviewer can drag to orbit around and view from bow, beam, and above; as the viewpoint turns, the labelled features and the depth-color shading stay legible",
+      "target": "point-cloud wreck reconstruction",
+      "carrier_scope": "spatial_scene",
+      "semantic_variable": "viewpoint around the wreck",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.bow",
+          "unit_kind": "checkpoint",
+          "label": "bow",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "labelled features",
+            "depth-color shading"
+          ]
+        },
+        {
+          "unit_id": "p5.beam",
+          "unit_kind": "checkpoint",
+          "label": "beam",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "labelled features",
+            "depth-color shading"
+          ]
+        },
+        {
+          "unit_id": "p5.above",
+          "unit_kind": "checkpoint",
+          "label": "above",
+          "ordinal": 3,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "labelled features",
+            "depth-color shading"
+          ]
+        }
+      ],
+      "required_states": [
+        "bow",
+        "beam",
+        "above"
+      ],
+      "required_response_channels": [
+        "labelled features",
+        "depth-color shading"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "labelled features",
+          "depth-color shading"
+        ],
+        "per_unit": {
+          "p5.bow": [
+            "labelled features",
+            "depth-color shading"
+          ],
+          "p5.beam": [
+            "labelled features",
+            "depth-color shading"
+          ],
+          "p5.above": [
+            "labelled features",
+            "depth-color shading"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The model can be orbited to bow, beam, and above views while features and shading stay legible."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.bow",
+            "label": "bow"
+          },
+          {
+            "id": "p5.beam",
+            "label": "beam"
+          },
+          {
+            "id": "p5.above",
+            "label": "above"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "bow"
+          },
+          {
+            "id": "state-2",
+            "label": "beam"
+          },
+          {
+            "id": "state-3",
+            "label": "above"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "labelled features"
+          },
+          {
+            "id": "channel-2",
+            "label": "depth-color shading"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The model can be orbited to bow, beam, and above views while features and shading stay legible."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "The model can be orbited to bow, beam, and above views while features and shading stay legible.",
+      "semantic_purpose": "Demonstrate the deliverable is an inspectable spatial model rather than a flat photograph.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_3d_orbit",
+        "page": 5,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_3d_orbit:mid:p5.bow",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.bow",
+            "label": "bow操作中"
+          },
+          {
+            "state_id": "p5_3d_orbit:after:p5.bow",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.bow",
+            "label": "bow"
+          },
+          {
+            "state_id": "p5_3d_orbit:mid:p5.beam",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.beam",
+            "label": "beam操作中"
+          },
+          {
+            "state_id": "p5_3d_orbit:after:p5.beam",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.beam",
+            "label": "beam"
+          },
+          {
+            "state_id": "p5_3d_orbit:mid:p5.above",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.above",
+            "label": "above操作中"
+          },
+          {
+            "state_id": "p5_3d_orbit:after:p5.above",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.above",
+            "label": "above"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_3d_orbit:mid:p5.bow",
+          "p5_3d_orbit:after:p5.bow",
+          "p5_3d_orbit:mid:p5.beam",
+          "p5_3d_orbit:after:p5.beam",
+          "p5_3d_orbit:mid:p5.above",
+          "p5_3d_orbit:after:p5.above"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_survey_passes",
+      "origin_contract_id": "p6_survey_passes",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "a Next control advances the ROV one pass at a time, and with each pass the flown track, the growing coverage footprint, and the count of captured photo strips update together, ending on a fully covered wreck",
+      "target": "ROV mowing-the-lawn survey passes",
+      "carrier_scope": "content",
+      "semantic_variable": "survey progress across passes",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p6.one_pass",
+          "unit_kind": "step",
+          "label": "one pass",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "flown track",
+            "coverage footprint",
+            "count of captured photo strips"
+          ]
+        },
+        {
+          "unit_id": "p6.fully_covered",
+          "unit_kind": "step",
+          "label": "fully covered wreck",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "flown track",
+            "coverage footprint",
+            "count of captured photo strips"
+          ]
+        }
+      ],
+      "required_states": [
+        "progressive passes",
+        "fully covered wreck"
+      ],
+      "required_response_channels": [
+        "flown track",
+        "coverage footprint",
+        "count of captured photo strips"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "flown track",
+          "coverage footprint",
+          "count of captured photo strips"
+        ],
+        "per_unit": {
+          "p6.one_pass": [
+            "flown track",
+            "coverage footprint",
+            "count of captured photo strips"
+          ],
+          "p6.fully_covered": [
+            "flown track",
+            "coverage footprint",
+            "count of captured photo strips"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Advancing pass by pass ends on a fully covered wreck with the complete photo set gathered."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.one_pass",
+            "label": "one pass"
+          },
+          {
+            "id": "p6.fully_covered",
+            "label": "fully covered wreck"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "progressive passes"
+          },
+          {
+            "id": "state-2",
+            "label": "fully covered wreck"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "flown track"
+          },
+          {
+            "id": "channel-2",
+            "label": "coverage footprint"
+          },
+          {
+            "id": "channel-3",
+            "label": "count of captured photo strips"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Advancing pass by pass ends on a fully covered wreck with the complete photo set gathered."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Advancing pass by pass ends on a fully covered wreck with the complete photo set gathered.",
+      "semantic_purpose": "Show how the complete photo set is systematically gathered.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_survey_passes",
+        "page": 6,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_survey_passes:after:p6.one_pass",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.one_pass",
+            "label": "one pass"
+          },
+          {
+            "state_id": "p6_survey_passes:after:p6.fully_covered",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.fully_covered",
+            "label": "fully covered wreck"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_survey_passes:after:p6.one_pass",
+          "p6_survey_passes:after:p6.fully_covered"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_budget_hover",
+      "origin_contract_id": "p8_budget_hover",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "hovering the ship-time entry, the ROV-operations entry, and the data-processing entry in turn reveals a short cost note and highlights that portion of the budget total",
+      "target": "budget entries",
+      "carrier_scope": "content",
+      "semantic_variable": "selected budget entry",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.ship_time",
+          "unit_kind": "target",
+          "label": "the ship-time entry",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "cost note",
+            "budget-total highlight"
+          ]
+        },
+        {
+          "unit_id": "p8.rov_ops",
+          "unit_kind": "target",
+          "label": "the ROV-operations entry",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "cost note",
+            "budget-total highlight"
+          ]
+        },
+        {
+          "unit_id": "p8.data_processing",
+          "unit_kind": "target",
+          "label": "the data-processing entry",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "cost note",
+            "budget-total highlight"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "cost note",
+        "budget-total highlight"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "cost note",
+          "budget-total highlight"
+        ],
+        "per_unit": {
+          "p8.ship_time": [
+            "cost note",
+            "budget-total highlight"
+          ],
+          "p8.rov_ops": [
+            "cost note",
+            "budget-total highlight"
+          ],
+          "p8.data_processing": [
+            "cost note",
+            "budget-total highlight"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the three budget entries reveals its cost note and highlights its portion of the total on hover."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.ship_time",
+            "label": "the ship-time entry"
+          },
+          {
+            "id": "p8.rov_ops",
+            "label": "the ROV-operations entry"
+          },
+          {
+            "id": "p8.data_processing",
+            "label": "the data-processing entry"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "cost note"
+          },
+          {
+            "id": "channel-2",
+            "label": "budget-total highlight"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the three budget entries reveals its cost note and highlights its portion of the total on hover."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the three budget entries reveals its cost note and highlights its portion of the total on hover.",
+      "semantic_purpose": "Let the committee trace where the grant funding goes.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_budget_hover",
+        "page": 8,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_budget_hover:after:p8.ship_time",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.ship_time",
+            "label": "the ship-time entry"
+          },
+          {
+            "state_id": "p8_budget_hover:after:p8.rov_ops",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.rov_ops",
+            "label": "the ROV-operations entry"
+          },
+          {
+            "state_id": "p8_budget_hover:after:p8.data_processing",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.data_processing",
+            "label": "the data-processing entry"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_budget_hover:after:p8.ship_time",
+          "p8_budget_hover:after:p8.rov_ops",
+          "p8_budget_hover:after:p8.data_processing"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_marker_clicks",
+      "page": 2,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_marker_clicks:after:p2.wreck_position",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.wreck_position",
+          "label": "the wreck's resting position"
+        },
+        {
+          "state_id": "p2_marker_clicks:after:p2.convoy_line",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.convoy_line",
+          "label": "the 1942 convoy-route line"
+        },
+        {
+          "state_id": "p2_marker_clicks:after:p2.depth_sounding",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.depth_sounding",
+          "label": "the 120-meter depth sounding"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_marker_clicks:after:p2.wreck_position",
+        "p2_marker_clicks:after:p2.convoy_line",
+        "p2_marker_clicks:after:p2.depth_sounding"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_depth_slider",
+      "page": 3,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_depth_slider:after:p3_depth_slider.u1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3_depth_slider.u1",
+          "label": "the surface"
+        },
+        {
+          "state_id": "p3_depth_slider:after:p3_depth_slider.u2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3_depth_slider.u2",
+          "label": "the project's standard-scuba boundary"
+        },
+        {
+          "state_id": "p3_depth_slider:after:p3_depth_slider.u3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3_depth_slider.u3",
+          "label": "the 120-meter wreck"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_depth_slider:after:p3_depth_slider.u1",
+        "p3_depth_slider:after:p3_depth_slider.u2",
+        "p3_depth_slider:after:p3_depth_slider.u3"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_overlap_slider",
+      "page": 4,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_overlap_slider:after:p4.sparse",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.sparse",
+          "label": "sparse setting"
+        },
+        {
+          "state_id": "p4_overlap_slider:after:p4.moderate",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.moderate",
+          "label": "moderate setting"
+        },
+        {
+          "state_id": "p4_overlap_slider:after:p4.full",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.full",
+          "label": "full overlapping set"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_overlap_slider:after:p4.sparse",
+        "p4_overlap_slider:after:p4.moderate",
+        "p4_overlap_slider:after:p4.full"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_3d_orbit",
+      "page": 5,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_3d_orbit:mid:p5.bow",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.bow",
+          "label": "bow操作中"
+        },
+        {
+          "state_id": "p5_3d_orbit:after:p5.bow",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.bow",
+          "label": "bow"
+        },
+        {
+          "state_id": "p5_3d_orbit:mid:p5.beam",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.beam",
+          "label": "beam操作中"
+        },
+        {
+          "state_id": "p5_3d_orbit:after:p5.beam",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.beam",
+          "label": "beam"
+        },
+        {
+          "state_id": "p5_3d_orbit:mid:p5.above",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.above",
+          "label": "above操作中"
+        },
+        {
+          "state_id": "p5_3d_orbit:after:p5.above",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.above",
+          "label": "above"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_3d_orbit:mid:p5.bow",
+        "p5_3d_orbit:after:p5.bow",
+        "p5_3d_orbit:mid:p5.beam",
+        "p5_3d_orbit:after:p5.beam",
+        "p5_3d_orbit:mid:p5.above",
+        "p5_3d_orbit:after:p5.above"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_survey_passes",
+      "page": 6,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_survey_passes:after:p6.one_pass",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.one_pass",
+          "label": "one pass"
+        },
+        {
+          "state_id": "p6_survey_passes:after:p6.fully_covered",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.fully_covered",
+          "label": "fully covered wreck"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_survey_passes:after:p6.one_pass",
+        "p6_survey_passes:after:p6.fully_covered"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_budget_hover",
+      "page": 8,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_budget_hover:after:p8.ship_time",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.ship_time",
+          "label": "the ship-time entry"
+        },
+        {
+          "state_id": "p8_budget_hover:after:p8.rov_ops",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.rov_ops",
+          "label": "the ROV-operations entry"
+        },
+        {
+          "state_id": "p8_budget_hover:after:p8.data_processing",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.data_processing",
+          "label": "the data-processing entry"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_budget_hover:after:p8.ship_time",
+        "p8_budget_hover:after:p8.rov_ops",
+        "p8_budget_hover:after:p8.data_processing"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "Use \"Mapping the Deep\" as the title with the subtitle \"Photogrammetry of a WWII Convoy Wreck,\"",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_context",
+      "page": 1,
+      "source_span": "identify this as a grant-defense presentation to the National Maritime Heritage Grant Review Committee",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_find_depth",
+      "page": 2,
+      "source_span": "a WWII merchant shipwreck from the 1942 convoy routes has been located resting at 120 meters depth",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_beyond_scuba",
+      "page": 2,
+      "source_span": "this depth places it outside this project's standard-scuba boundary",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_first_chance",
+      "page": 2,
+      "source_span": "this is an opportunity to document the site before it degrades further",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_depth_scale",
+      "page": 3,
+      "source_span": "a vertical depth scale from the surface down to the 120-meter wreck",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_scuba_limit",
+      "page": 3,
+      "source_span": "the project's standard-scuba boundary",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_rov_required",
+      "page": 3,
+      "source_span": "so the committee sees exactly why an ROV is not optional but required",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_technique",
+      "page": 4,
+      "source_span": "the technique captures thousands of overlapping 2D photographs and reconstructs them into a highly accurate 3D model with millimeter-level resolution",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_coverage_matters",
+      "page": 4,
+      "source_span": "why exhaustive overlapping coverage matters",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_pointcloud",
+      "page": 5,
+      "source_span": "a point-cloud reconstruction of a partial section of the wreck — hull plating, a deck feature, and cargo outlines",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_inspectable",
+      "page": 5,
+      "source_span": "the funded output is a genuinely inspectable spatial model rather than a flat photograph",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_mowing_pattern",
+      "page": 6,
+      "source_span": "the ROV flying a systematic \"mowing the lawn\" pattern of parallel overlapping passes across the wreck",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_complete_set",
+      "page": 6,
+      "source_span": "ending on a fully covered wreck that shows how the complete photo set is gathered",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_hazards",
+      "page": 7,
+      "source_span": "the site is believed to hold unexploded ordnance and historical cargo from the 1942 convoy routes",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_noncontact",
+      "page": 7,
+      "source_span": "a non-contact, photo-only survey becomes the reason the ROV approach is a way to reduce physical contact with the wreck while preserving a study record",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_hard_numbers",
+      "page": 8,
+      "source_span": "the survey requires 4 days of ship time and the total request is $150,000",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_expedition_plan",
+      "page": 8,
+      "source_span": "laid out as a funded expedition plan",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_ask",
+      "page": 9,
+      "source_span": "award the $150,000 grant to fund the ROV expedition and data processing",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_record",
+      "page": 9,
+      "source_span": "this delivers a millimeter-level 3D model of the site for future study",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_marker_clicks",
+      "page": 2,
+      "source_span": "clicking each of three markers on the location chart in turn — the wreck's resting position, the 1942 convoy-route line, and the 120-meter depth sounding — reveals that marker's short identifying note and highlights it on the chart",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_marker_clicks"
+    },
+    {
+      "requirement_id": "p3_depth_slider",
+      "page": 3,
+      "source_span": "a slider the reviewer drags down the water column; stopping at the surface, at the project's standard-scuba boundary, and at the 120-meter wreck changes three things together — the feasibility label (inside the planned scuba boundary, beyond the planned scuba boundary, ROV required), the recommended method (scuba versus Remotely Operated Vehicle), and the highlighted band on the scale",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_depth_slider"
+    },
+    {
+      "requirement_id": "p4_overlap_slider",
+      "page": 4,
+      "source_span": "a slider for the number of overlapping photos captured; at a sparse setting the reconstructed hull shows gaps and coarse patches, at a moderate setting the surface fills in, and at the full overlapping set the model closes to a complete millimeter-resolution surface — the coverage map and the resolution readout update together",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_overlap_slider"
+    },
+    {
+      "requirement_id": "p5_3d_orbit",
+      "page": 5,
+      "source_span": "that the reviewer can drag to orbit around and view from bow, beam, and above; as the viewpoint turns, the labelled features and the depth-color shading stay legible",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_3d_orbit"
+    },
+    {
+      "requirement_id": "p6_survey_passes",
+      "page": 6,
+      "source_span": "a Next control advances the ROV one pass at a time, and with each pass the flown track, the growing coverage footprint, and the count of captured photo strips update together, ending on a fully covered wreck",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_survey_passes"
+    },
+    {
+      "requirement_id": "p8_budget_hover",
+      "page": 8,
+      "source_span": "hovering the ship-time entry, the ROV-operations entry, and the data-processing entry in turn reveals a short cost note and highlights that portion of the budget total",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_budget_hover"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_marker_clicks",
+        "page": 2,
+        "source_span": "clicking each of three markers on the location chart in turn — the wreck's resting position, the 1942 convoy-route line, and the 120-meter depth sounding — reveals that marker's short identifying note and highlights it on the chart",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_marker_clicks"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_depth_slider",
+        "page": 3,
+        "source_span": "a slider the reviewer drags down the water column; stopping at the surface, at the project's standard-scuba boundary, and at the 120-meter wreck changes three things together — the feasibility label (inside the planned scuba boundary, beyond the planned scuba boundary, ROV required), the recommended method (scuba versus Remotely Operated Vehicle), and the highlighted band on the scale",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_depth_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_overlap_slider",
+        "page": 4,
+        "source_span": "a slider for the number of overlapping photos captured; at a sparse setting the reconstructed hull shows gaps and coarse patches, at a moderate setting the surface fills in, and at the full overlapping set the model closes to a complete millimeter-resolution surface — the coverage map and the resolution readout update together",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_overlap_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_3d_orbit",
+        "page": 5,
+        "source_span": "that the reviewer can drag to orbit around and view from bow, beam, and above; as the viewpoint turns, the labelled features and the depth-color shading stay legible",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_3d_orbit"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_survey_passes",
+        "page": 6,
+        "source_span": "a Next control advances the ROV one pass at a time, and with each pass the flown track, the growing coverage footprint, and the count of captured photo strips update together, ending on a fully covered wreck",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_survey_passes"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_budget_hover",
+        "page": 8,
+        "source_span": "hovering the ship-time entry, the ROV-operations entry, and the data-processing entry in turn reveals a short cost note and highlights that portion of the budget total",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_budget_hover"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "89b002de0218ff6da162e50b7507c7720221f4ed02d87ad414e167ef8cf6284a"
+}

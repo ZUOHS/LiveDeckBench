@@ -1,0 +1,4532 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_n3_zh_01",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "hard_2d",
+  "query_sha256": "447b979774988216348a0b114efe1b10e2f7efd961aa207997d4d1eea3feeb0a",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "主标题“方框里长出字”",
+        "副标题写明这是开源字形协作项目的年末线上发布会暨待复核条目共修回顾。"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "封面主标题为“方框里长出字”",
+          "anchor_type": "entity",
+          "expected_observation": "封面居中显示主标题“方框里长出字”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "主标题“方框里长出字”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_subtitle",
+          "page": 1,
+          "claim": "副标题写明这是开源字形协作项目的年末线上发布会暨待复核条目共修回顾",
+          "anchor_type": "fact",
+          "expected_observation": "封面副标题说明本次为开源字形协作项目的年末线上发布会暨待复核条目共修回顾。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "副标题写明这是开源字形协作项目的年末线上发布会暨待复核条目共修回顾。",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_subtitle": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并排给出“字符 / 编码 / 字形”三张卡片",
+        "字符是文本处理中被编码的抽象单位",
+        "字形是这个字符在具体字体或书写环境里的视觉表现",
+        "二者不是永远一一对应的"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_three_cards",
+          "page": 2,
+          "claim": "并排给出“字符 / 编码 / 字形”三张卡片",
+          "anchor_type": "visual_structure",
+          "expected_observation": "页面并排出现字符、编码、字形三张卡片。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并排给出“字符 / 编码 / 字形”三张卡片",
+          "required_state_ids": [
+            "baseline",
+            "p2_card_hover_switch:after:p2.character",
+            "p2_card_hover_switch:after:p2.encoding",
+            "p2_card_hover_switch:after:p2.glyph"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_character_def",
+          "page": 2,
+          "claim": "字符是文本处理中被编码的抽象单位",
+          "anchor_type": "fact",
+          "expected_observation": "卡片说明字符是文本处理中被编码的抽象单位。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "字符是文本处理中被编码的抽象单位",
+          "required_state_ids": [
+            "baseline",
+            "p2_card_hover_switch:after:p2.character",
+            "p2_card_hover_switch:after:p2.encoding"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_glyph_def",
+          "page": 2,
+          "claim": "字形是该字符在具体字体或书写环境里的视觉表现",
+          "anchor_type": "fact",
+          "expected_observation": "卡片说明字形是字符在具体字体或书写环境里的视觉表现。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "字形是这个字符在具体字体或书写环境里的视觉表现",
+          "required_state_ids": [
+            "baseline",
+            "p2_card_hover_switch:after:p2.character",
+            "p2_card_hover_switch:after:p2.glyph"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_not_one_to_one",
+          "page": 2,
+          "claim": "字符与字形不是永远一一对应的",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明字符与字形二者不是永远一一对应。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "二者不是永远一一对应的",
+          "required_state_ids": [
+            "baseline",
+            "p2_card_hover_switch:after:p2.character",
+            "p2_card_hover_switch:after:p2.glyph"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_card_hover_switch:after:p2.character",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.character",
+            "label": "字符"
+          },
+          {
+            "state_id": "p2_card_hover_switch:after:p2.encoding",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.encoding",
+            "label": "编码"
+          },
+          {
+            "state_id": "p2_card_hover_switch:after:p2.glyph",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.glyph",
+            "label": "字形"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_card_hover_switch",
+            "page": 2,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_card_hover_switch:after:p2.character",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.character",
+                "label": "字符"
+              },
+              {
+                "state_id": "p2_card_hover_switch:after:p2.encoding",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.encoding",
+                "label": "编码"
+              },
+              {
+                "state_id": "p2_card_hover_switch:after:p2.glyph",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.glyph",
+                "label": "字形"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_card_hover_switch:after:p2.character",
+              "p2_card_hover_switch:after:p2.encoding",
+              "p2_card_hover_switch:after:p2.glyph"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_card_hover_switch:after:p2.character",
+          "p2_card_hover_switch:after:p2.encoding",
+          "p2_card_hover_switch:after:p2.glyph"
+        ],
+        "anchor_bindings": {
+          "p2_three_cards": [
+            "baseline",
+            "p2_card_hover_switch:after:p2.character",
+            "p2_card_hover_switch:after:p2.encoding",
+            "p2_card_hover_switch:after:p2.glyph"
+          ],
+          "p2_character_def": [
+            "baseline",
+            "p2_card_hover_switch:after:p2.character",
+            "p2_card_hover_switch:after:p2.encoding"
+          ],
+          "p2_glyph_def": [
+            "baseline",
+            "p2_card_hover_switch:after:p2.character",
+            "p2_card_hover_switch:after:p2.glyph"
+          ],
+          "p2_not_one_to_one": [
+            "baseline",
+            "p2_card_hover_switch:after:p2.character",
+            "p2_card_hover_switch:after:p2.glyph"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "96 名贡献者、围绕 1080 个目标字形条目、提交了 3240 条修订记录",
+        "全年办了 12 次社区复核夜、有 28 名贡献者完成了本年度自己的第一个并入条目",
+        "补充说明这些都是本项目的内部示例数据。"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_key_counts",
+          "page": 3,
+          "claim": "示例数据：96 名贡献者、围绕 1080 个目标字形条目、提交了 3240 条修订记录",
+          "anchor_type": "value",
+          "expected_observation": "计数块显示 96 名贡献者、1080 个目标字形条目与 3240 条修订记录。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "96 名贡献者、围绕 1080 个目标字形条目、提交了 3240 条修订记录",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_community_counts",
+          "page": 3,
+          "claim": "示例数据：全年办了 12 次社区复核夜、28 名贡献者完成了本年度自己的第一个并入条目",
+          "anchor_type": "value",
+          "expected_observation": "计数块显示 12 次社区复核夜与 28 名贡献者完成本年度第一个并入条目。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "全年办了 12 次社区复核夜、有 28 名贡献者完成了本年度自己的第一个并入条目",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_sample_disclaimer",
+          "page": 3,
+          "claim": "这些数字都是本项目的内部示例数据",
+          "anchor_type": "fact",
+          "expected_observation": "页面补充说明这些都是本项目的内部示例数据。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "补充说明这些都是本项目的内部示例数据。",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p3_key_counts": [
+            "baseline"
+          ],
+          "p3_community_counts": [
+            "baseline"
+          ],
+          "p3_sample_disclaimer": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "让 1080 个空白方框像一条河从页顶持续缓缓流下，按互斥归类汇入四条支流并显示计数",
+        "部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161",
+        "按互斥归类汇入四条支流"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_four_streams",
+          "page": 4,
+          "claim": "1080 个条目按互斥归类汇入四条任务支流",
+          "anchor_type": "visual_structure",
+          "expected_observation": "1080 个方框像河流从页顶流下并汇入四条支流。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "让 1080 个空白方框像一条河从页顶持续缓缓流下，按互斥归类汇入四条支流并显示计数",
+          "required_state_ids": [
+            "baseline",
+            "p4_stream_focus:after:p4c.proportion",
+            "p4_stream_focus:return:p4c.proportion",
+            "p4_stream_focus:after:p4c.stroke",
+            "p4_stream_focus:return:p4c.stroke",
+            "p4_stream_focus:after:p4c.source",
+            "p4_stream_focus:return:p4c.source",
+            "p4_stream_focus:after:p4c.dependency",
+            "p4_stream_focus:return:p4c.dependency"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_task_counts",
+          "page": 4,
+          "claim": "四类任务计数：部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161",
+          "anchor_type": "value",
+          "expected_observation": "四条支流分别显示 412、286、221、161 的计数。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161",
+          "required_state_ids": [
+            "baseline",
+            "p4_stream_focus:after:p4c.proportion",
+            "p4_stream_focus:after:p4c.stroke",
+            "p4_stream_focus:after:p4c.source",
+            "p4_stream_focus:after:p4c.dependency"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p4_mutually_exclusive",
+          "page": 4,
+          "claim": "四类任务是互斥归类",
+          "anchor_type": "relationship",
+          "expected_observation": "条目按互斥方式归入四类任务，不重复计入。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "按互斥归类汇入四条支流",
+          "required_state_ids": [
+            "baseline",
+            "p4_stream_focus:after:p4c.proportion",
+            "p4_stream_focus:return:p4c.proportion",
+            "p4_stream_focus:after:p4c.stroke",
+            "p4_stream_focus:return:p4c.stroke",
+            "p4_stream_focus:after:p4c.source",
+            "p4_stream_focus:return:p4c.source",
+            "p4_stream_focus:after:p4c.dependency",
+            "p4_stream_focus:return:p4c.dependency"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_stream_focus:after:p4c.proportion",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4c.proportion",
+            "label": "部件比例或对齐 412"
+          },
+          {
+            "state_id": "p4_stream_focus:return:p4c.proportion",
+            "role": "return",
+            "required": true,
+            "unit_id": "p4c.proportion",
+            "label": "部件比例或对齐 412再次触发后的返回状态"
+          },
+          {
+            "state_id": "p4_stream_focus:after:p4c.stroke",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4c.stroke",
+            "label": "笔形清理 286"
+          },
+          {
+            "state_id": "p4_stream_focus:return:p4c.stroke",
+            "role": "return",
+            "required": true,
+            "unit_id": "p4c.stroke",
+            "label": "笔形清理 286再次触发后的返回状态"
+          },
+          {
+            "state_id": "p4_stream_focus:after:p4c.source",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4c.source",
+            "label": "来源与参考核对 221"
+          },
+          {
+            "state_id": "p4_stream_focus:return:p4c.source",
+            "role": "return",
+            "required": true,
+            "unit_id": "p4c.source",
+            "label": "来源与参考核对 221再次触发后的返回状态"
+          },
+          {
+            "state_id": "p4_stream_focus:after:p4c.dependency",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4c.dependency",
+            "label": "依赖关系清理 161"
+          },
+          {
+            "state_id": "p4_stream_focus:return:p4c.dependency",
+            "role": "return",
+            "required": true,
+            "unit_id": "p4c.dependency",
+            "label": "依赖关系清理 161再次触发后的返回状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_river_flow",
+            "page": 4,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_river_flow:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_stream_focus",
+            "page": 4,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_stream_focus:after:p4c.proportion",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4c.proportion",
+                "label": "部件比例或对齐 412"
+              },
+              {
+                "state_id": "p4_stream_focus:return:p4c.proportion",
+                "role": "return",
+                "required": true,
+                "unit_id": "p4c.proportion",
+                "label": "部件比例或对齐 412再次触发后的返回状态"
+              },
+              {
+                "state_id": "p4_stream_focus:after:p4c.stroke",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4c.stroke",
+                "label": "笔形清理 286"
+              },
+              {
+                "state_id": "p4_stream_focus:return:p4c.stroke",
+                "role": "return",
+                "required": true,
+                "unit_id": "p4c.stroke",
+                "label": "笔形清理 286再次触发后的返回状态"
+              },
+              {
+                "state_id": "p4_stream_focus:after:p4c.source",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4c.source",
+                "label": "来源与参考核对 221"
+              },
+              {
+                "state_id": "p4_stream_focus:return:p4c.source",
+                "role": "return",
+                "required": true,
+                "unit_id": "p4c.source",
+                "label": "来源与参考核对 221再次触发后的返回状态"
+              },
+              {
+                "state_id": "p4_stream_focus:after:p4c.dependency",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4c.dependency",
+                "label": "依赖关系清理 161"
+              },
+              {
+                "state_id": "p4_stream_focus:return:p4c.dependency",
+                "role": "return",
+                "required": true,
+                "unit_id": "p4c.dependency",
+                "label": "依赖关系清理 161再次触发后的返回状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_stream_focus:after:p4c.proportion",
+              "p4_stream_focus:return:p4c.proportion",
+              "p4_stream_focus:after:p4c.stroke",
+              "p4_stream_focus:return:p4c.stroke",
+              "p4_stream_focus:after:p4c.source",
+              "p4_stream_focus:return:p4c.source",
+              "p4_stream_focus:after:p4c.dependency",
+              "p4_stream_focus:return:p4c.dependency"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_stream_focus:after:p4c.proportion",
+          "p4_stream_focus:return:p4c.proportion",
+          "p4_stream_focus:after:p4c.stroke",
+          "p4_stream_focus:return:p4c.stroke",
+          "p4_stream_focus:after:p4c.source",
+          "p4_stream_focus:return:p4c.source",
+          "p4_stream_focus:after:p4c.dependency",
+          "p4_stream_focus:return:p4c.dependency"
+        ],
+        "anchor_bindings": {
+          "p4_four_streams": [
+            "baseline",
+            "p4_stream_focus:after:p4c.proportion",
+            "p4_stream_focus:return:p4c.proportion",
+            "p4_stream_focus:after:p4c.stroke",
+            "p4_stream_focus:return:p4c.stroke",
+            "p4_stream_focus:after:p4c.source",
+            "p4_stream_focus:return:p4c.source",
+            "p4_stream_focus:after:p4c.dependency",
+            "p4_stream_focus:return:p4c.dependency"
+          ],
+          "p4_task_counts": [
+            "baseline",
+            "p4_stream_focus:after:p4c.proportion",
+            "p4_stream_focus:after:p4c.stroke",
+            "p4_stream_focus:after:p4c.source",
+            "p4_stream_focus:after:p4c.dependency"
+          ],
+          "p4_mutually_exclusive": [
+            "baseline",
+            "p4_stream_focus:after:p4c.proportion",
+            "p4_stream_focus:return:p4c.proportion",
+            "p4_stream_focus:after:p4c.stroke",
+            "p4_stream_focus:return:p4c.stroke",
+            "p4_stream_focus:after:p4c.source",
+            "p4_stream_focus:return:p4c.source",
+            "p4_stream_focus:after:p4c.dependency",
+            "p4_stream_focus:return:p4c.dependency"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "五个阶段——参考来源核对 → 部件或依赖草拟 → KAGE 编辑 → 同伴复核 → 项目字体预览",
+        "以示例条目 G-042 为例（编号仅用于演示）",
+        "请注明这只是本项目对该条目的流程，并不代表 GlyphWiki 对所有条目都采用同一套审核制度。"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_five_stages",
+          "page": 5,
+          "claim": "条目的五个阶段：参考来源核对→部件或依赖草拟→KAGE 编辑→同伴复核→项目字体预览",
+          "anchor_type": "sequence",
+          "expected_observation": "流程带按顺序呈现五个阶段名称。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "五个阶段——参考来源核对 → 部件或依赖草拟 → KAGE 编辑 → 同伴复核 → 项目字体预览",
+          "required_state_ids": [
+            "baseline",
+            "p5_stage_stepper:after:p5.s1",
+            "p5_stage_stepper:after:p5.s2",
+            "p5_stage_stepper:after:p5.s3",
+            "p5_stage_stepper:after:p5.s4",
+            "p5_stage_stepper:after:p5.s5"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p5_g042",
+          "page": 5,
+          "claim": "以示例条目 G-042 为例，编号仅用于演示",
+          "anchor_type": "entity",
+          "expected_observation": "页面出现示例条目 G-042 并注明编号仅用于演示。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "以示例条目 G-042 为例（编号仅用于演示）",
+          "required_state_ids": [
+            "baseline",
+            "p5_stage_stepper:after:p5.s1",
+            "p5_stage_stepper:after:p5.s2",
+            "p5_stage_stepper:after:p5.s3",
+            "p5_stage_stepper:after:p5.s4",
+            "p5_stage_stepper:after:p5.s5"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_disclaimer",
+          "page": 5,
+          "claim": "该流程只是本项目对该条目的流程，不代表 GlyphWiki 对所有条目采用同一套审核制度",
+          "anchor_type": "fact",
+          "expected_observation": "页面注明这只是本项目流程，不代表 GlyphWiki 统一审核制度。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "请注明这只是本项目对该条目的流程，并不代表 GlyphWiki 对所有条目都采用同一套审核制度。",
+          "required_state_ids": [
+            "baseline",
+            "p5_stage_stepper:after:p5.s1",
+            "p5_stage_stepper:after:p5.s2",
+            "p5_stage_stepper:after:p5.s3",
+            "p5_stage_stepper:after:p5.s4",
+            "p5_stage_stepper:after:p5.s5"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s1",
+            "label": "参考来源核对"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s2",
+            "label": "部件或依赖草拟"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s3",
+            "label": "KAGE 编辑"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s4",
+            "label": "同伴复核"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s5",
+            "label": "项目字体预览"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_stage_stepper",
+            "page": 5,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_stage_stepper:after:p5.s1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.s1",
+                "label": "参考来源核对"
+              },
+              {
+                "state_id": "p5_stage_stepper:after:p5.s2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.s2",
+                "label": "部件或依赖草拟"
+              },
+              {
+                "state_id": "p5_stage_stepper:after:p5.s3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.s3",
+                "label": "KAGE 编辑"
+              },
+              {
+                "state_id": "p5_stage_stepper:after:p5.s4",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.s4",
+                "label": "同伴复核"
+              },
+              {
+                "state_id": "p5_stage_stepper:after:p5.s5",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.s5",
+                "label": "项目字体预览"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_stage_stepper:after:p5.s1",
+              "p5_stage_stepper:after:p5.s2",
+              "p5_stage_stepper:after:p5.s3",
+              "p5_stage_stepper:after:p5.s4",
+              "p5_stage_stepper:after:p5.s5"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_stage_stepper:after:p5.s1",
+          "p5_stage_stepper:after:p5.s2",
+          "p5_stage_stepper:after:p5.s3",
+          "p5_stage_stepper:after:p5.s4",
+          "p5_stage_stepper:after:p5.s5"
+        ],
+        "anchor_bindings": {
+          "p5_five_stages": [
+            "baseline",
+            "p5_stage_stepper:after:p5.s1",
+            "p5_stage_stepper:after:p5.s2",
+            "p5_stage_stepper:after:p5.s3",
+            "p5_stage_stepper:after:p5.s4",
+            "p5_stage_stepper:after:p5.s5"
+          ],
+          "p5_g042": [
+            "baseline",
+            "p5_stage_stepper:after:p5.s1",
+            "p5_stage_stepper:after:p5.s2",
+            "p5_stage_stepper:after:p5.s3",
+            "p5_stage_stepper:after:p5.s4",
+            "p5_stage_stepper:after:p5.s5"
+          ],
+          "p5_disclaimer": [
+            "baseline",
+            "p5_stage_stepper:after:p5.s1",
+            "p5_stage_stepper:after:p5.s2",
+            "p5_stage_stepper:after:p5.s3",
+            "p5_stage_stepper:after:p5.s4",
+            "p5_stage_stepper:after:p5.s5"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 5,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "请注明这只是本项目对该条目的流程，并不代表 GlyphWiki 对所有条目都采用同一套审核制度。",
+          "source_span": "请注明这只是本项目对该条目的流程，并不代表 GlyphWiki 对所有条目都采用同一套审核制度。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "展示一个示例字形的部件树",
+        "说明表意文字描述可以用左右、上下、包围等空间关系表达部件之间的组合",
+        "但这种描述只说关系、不能单独规定最终的轮廓、笔形和比例"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_component_tree",
+          "page": 6,
+          "claim": "展示一个示例字形的部件树",
+          "anchor_type": "visual_structure",
+          "expected_observation": "页面出现示例字形的部件树结构。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "展示一个示例字形的部件树",
+          "required_state_ids": [
+            "baseline",
+            "p6_expand_node:after:p6.node",
+            "p6_relation_views:after:p6.leftright",
+            "p6_relation_views:after:p6.topbottom",
+            "p6_relation_views:after:p6.enclose"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_ids_relations",
+          "page": 6,
+          "claim": "表意文字描述可用左右、上下、包围等空间关系表达部件之间的组合",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明可用左右、上下、包围等空间关系描述部件组合。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明表意文字描述可以用左右、上下、包围等空间关系表达部件之间的组合",
+          "required_state_ids": [
+            "baseline",
+            "p6_relation_views:after:p6.leftright",
+            "p6_relation_views:after:p6.topbottom",
+            "p6_relation_views:after:p6.enclose"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p6_desc_limit",
+          "page": 6,
+          "claim": "这种描述只说关系，不能单独规定最终轮廓、笔形和比例",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明描述只表达关系，无法单独规定最终轮廓、笔形和比例。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "但这种描述只说关系、不能单独规定最终的轮廓、笔形和比例",
+          "required_state_ids": [
+            "baseline",
+            "p6_expand_node:after:p6.node",
+            "p6_relation_views:after:p6.leftright",
+            "p6_relation_views:after:p6.topbottom",
+            "p6_relation_views:after:p6.enclose"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_expand_node:after:p6.node",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.node",
+            "label": "部件节点"
+          },
+          {
+            "state_id": "p6_relation_views:after:p6.leftright",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.leftright",
+            "label": "左右"
+          },
+          {
+            "state_id": "p6_relation_views:after:p6.topbottom",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.topbottom",
+            "label": "上下"
+          },
+          {
+            "state_id": "p6_relation_views:after:p6.enclose",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.enclose",
+            "label": "包围"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_expand_node",
+            "page": 6,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_expand_node:after:p6.node",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.node",
+                "label": "部件节点"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_expand_node:after:p6.node"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_relation_views",
+            "page": 6,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_relation_views:after:p6.leftright",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.leftright",
+                "label": "左右"
+              },
+              {
+                "state_id": "p6_relation_views:after:p6.topbottom",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.topbottom",
+                "label": "上下"
+              },
+              {
+                "state_id": "p6_relation_views:after:p6.enclose",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.enclose",
+                "label": "包围"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_relation_views:after:p6.leftright",
+              "p6_relation_views:after:p6.topbottom",
+              "p6_relation_views:after:p6.enclose"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_expand_node:after:p6.node",
+          "p6_relation_views:after:p6.leftright",
+          "p6_relation_views:after:p6.topbottom",
+          "p6_relation_views:after:p6.enclose"
+        ],
+        "anchor_bindings": {
+          "p6_component_tree": [
+            "baseline",
+            "p6_expand_node:after:p6.node",
+            "p6_relation_views:after:p6.leftright",
+            "p6_relation_views:after:p6.topbottom",
+            "p6_relation_views:after:p6.enclose"
+          ],
+          "p6_ids_relations": [
+            "baseline",
+            "p6_relation_views:after:p6.leftright",
+            "p6_relation_views:after:p6.topbottom",
+            "p6_relation_views:after:p6.enclose"
+          ],
+          "p6_desc_limit": [
+            "baseline",
+            "p6_expand_node:after:p6.node",
+            "p6_relation_views:after:p6.leftright",
+            "p6_relation_views:after:p6.topbottom",
+            "p6_relation_views:after:p6.enclose"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "至少标出“初稿”“被退回”“再修订”三个具名检查点",
+        "取一个示例条目",
+        "让人直观看到一条退回意见如何改变了部件位置或笔形"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_checkpoints",
+          "page": 7,
+          "claim": "修订至少标出“初稿”“被退回”“再修订”三个具名检查点",
+          "anchor_type": "sequence",
+          "expected_observation": "修订过程标出初稿、被退回、再修订三个具名检查点。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "至少标出“初稿”“被退回”“再修订”三个具名检查点",
+          "required_state_ids": [
+            "baseline",
+            "p7_revision_slider:after:p7.draft",
+            "p7_revision_slider:after:p7.returned",
+            "p7_revision_slider:after:p7.revised"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p7_example_entry",
+          "page": 7,
+          "claim": "取一个示例条目来呈现修订往返",
+          "anchor_type": "entity",
+          "expected_observation": "页面以一个示例条目展示历次修订。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "取一个示例条目",
+          "required_state_ids": [
+            "baseline",
+            "p7_revision_slider:after:p7.draft",
+            "p7_revision_slider:after:p7.returned",
+            "p7_revision_slider:after:p7.revised"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_review_iteration",
+          "page": 7,
+          "claim": "一条退回意见如何改变了部件位置或笔形",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面让人看到退回意见如何改变部件位置或笔形。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "让人直观看到一条退回意见如何改变了部件位置或笔形",
+          "required_state_ids": [
+            "baseline",
+            "p7_revision_slider:after:p7.draft",
+            "p7_revision_slider:after:p7.returned",
+            "p7_revision_slider:after:p7.revised"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_revision_slider:after:p7.draft",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.draft",
+            "label": "初稿"
+          },
+          {
+            "state_id": "p7_revision_slider:after:p7.returned",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.returned",
+            "label": "被退回"
+          },
+          {
+            "state_id": "p7_revision_slider:after:p7.revised",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.revised",
+            "label": "再修订"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_revision_slider",
+            "page": 7,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_revision_slider:after:p7.draft",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.draft",
+                "label": "初稿"
+              },
+              {
+                "state_id": "p7_revision_slider:after:p7.returned",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.returned",
+                "label": "被退回"
+              },
+              {
+                "state_id": "p7_revision_slider:after:p7.revised",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.revised",
+                "label": "再修订"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_revision_slider:after:p7.draft",
+              "p7_revision_slider:after:p7.returned",
+              "p7_revision_slider:after:p7.revised"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_revision_slider:after:p7.draft",
+          "p7_revision_slider:after:p7.returned",
+          "p7_revision_slider:after:p7.revised"
+        ],
+        "anchor_bindings": {
+          "p7_checkpoints": [
+            "baseline",
+            "p7_revision_slider:after:p7.draft",
+            "p7_revision_slider:after:p7.returned",
+            "p7_revision_slider:after:p7.revised"
+          ],
+          "p7_example_entry": [
+            "baseline",
+            "p7_revision_slider:after:p7.draft",
+            "p7_revision_slider:after:p7.returned",
+            "p7_revision_slider:after:p7.revised"
+          ],
+          "p7_review_iteration": [
+            "baseline",
+            "p7_revision_slider:after:p7.draft",
+            "p7_revision_slider:after:p7.returned",
+            "p7_revision_slider:after:p7.revised"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "先显出 802 个并入项目发布版的条目、再标出 194 个退回修订、最后留下 84 个仍在开放复核的方框，三种状态各自计数并停在可读的完成态",
+        "在 802 个已并入条目中，511 个复用了至少一个项目现有部件、291 个未记录现有部件复用",
+        "并说明这只是该项目的内部依赖记录，用来体现部件复用的价值。"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_three_outcomes",
+          "page": 8,
+          "claim": "年末三种去向：802 个并入项目发布版、194 个退回修订、84 个仍在开放复核",
+          "anchor_type": "value",
+          "expected_observation": "格纸呈现 802 并入、194 退回、84 开放复核三种状态并各自计数。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "先显出 802 个并入项目发布版的条目、再标出 194 个退回修订、最后留下 84 个仍在开放复核的方框，三种状态各自计数并停在可读的完成态",
+          "required_state_ids": [
+            "baseline",
+            "p8_year_timeline:stage:p8.merged",
+            "p8_year_timeline:stage:p8.returned",
+            "p8_year_timeline:stage:p8.open"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_reuse_split",
+          "page": 8,
+          "claim": "802 个已并入条目中，511 个复用了至少一个现有部件、291 个未记录现有部件复用",
+          "anchor_type": "value",
+          "expected_observation": "页面标出 511 复用现有部件、291 未记录复用的拆分。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "在 802 个已并入条目中，511 个复用了至少一个项目现有部件、291 个未记录现有部件复用",
+          "required_state_ids": [
+            "baseline",
+            "p8_year_timeline:stage:p8.merged",
+            "p8_year_timeline:stage:p8.returned",
+            "p8_year_timeline:stage:p8.open",
+            "p8_year_timeline:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_internal_note",
+          "page": 8,
+          "claim": "依赖记录只是该项目的内部依赖记录，用来体现部件复用的价值",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明这只是该项目内部依赖记录，用于体现部件复用价值。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并说明这只是该项目的内部依赖记录，用来体现部件复用的价值。",
+          "required_state_ids": [
+            "baseline",
+            "p8_year_timeline:stage:p8.merged",
+            "p8_year_timeline:stage:p8.returned",
+            "p8_year_timeline:stage:p8.open",
+            "p8_year_timeline:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_year_timeline:stage:p8.merged",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.merged",
+            "label": "802 个并入项目发布版的条目"
+          },
+          {
+            "state_id": "p8_year_timeline:stage:p8.returned",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.returned",
+            "label": "194 个退回修订"
+          },
+          {
+            "state_id": "p8_year_timeline:stage:p8.open",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.open",
+            "label": "84 个仍在开放复核的方框"
+          },
+          {
+            "state_id": "p8_year_timeline:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_year_timeline",
+            "page": 8,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_year_timeline:stage:p8.merged",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p8.merged",
+                "label": "802 个并入项目发布版的条目"
+              },
+              {
+                "state_id": "p8_year_timeline:stage:p8.returned",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p8.returned",
+                "label": "194 个退回修订"
+              },
+              {
+                "state_id": "p8_year_timeline:stage:p8.open",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p8.open",
+                "label": "84 个仍在开放复核的方框"
+              },
+              {
+                "state_id": "p8_year_timeline:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_year_timeline:stage:p8.merged",
+              "p8_year_timeline:stage:p8.returned",
+              "p8_year_timeline:stage:p8.open",
+              "p8_year_timeline:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_year_timeline:stage:p8.merged",
+          "p8_year_timeline:stage:p8.returned",
+          "p8_year_timeline:stage:p8.open",
+          "p8_year_timeline:settled"
+        ],
+        "anchor_bindings": {
+          "p8_three_outcomes": [
+            "baseline",
+            "p8_year_timeline:stage:p8.merged",
+            "p8_year_timeline:stage:p8.returned",
+            "p8_year_timeline:stage:p8.open"
+          ],
+          "p8_reuse_split": [
+            "baseline",
+            "p8_year_timeline:stage:p8.merged",
+            "p8_year_timeline:stage:p8.returned",
+            "p8_year_timeline:stage:p8.open",
+            "p8_year_timeline:settled"
+          ],
+          "p8_internal_note": [
+            "baseline",
+            "p8_year_timeline:stage:p8.merged",
+            "p8_year_timeline:stage:p8.returned",
+            "p8_year_timeline:stage:p8.open",
+            "p8_year_timeline:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "把仍处于开放复核的 84 个方框单独保留在格纸上，按“部件比例或对齐 / 笔形清理 / 来源与参考核对 / 依赖关系清理”四类分组",
+        "用一句“这些方框还等着有人来把字长满”收束全篇"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_84_grouped",
+          "page": 9,
+          "claim": "把 84 个开放复核方框单独保留并按四类分组",
+          "anchor_type": "visual_structure",
+          "expected_observation": "84 个开放复核方框单独保留在格纸上并按部件比例或对齐、笔形清理、来源与参考核对、依赖关系清理四类分组。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "把仍处于开放复核的 84 个方框单独保留在格纸上，按“部件比例或对齐 / 笔形清理 / 来源与参考核对 / 依赖关系清理”四类分组",
+          "required_state_ids": [
+            "baseline",
+            "p9_claim_categories:after:p9.proportion",
+            "p9_claim_categories:after:p9.stroke",
+            "p9_claim_categories:after:p9.source",
+            "p9_claim_categories:after:p9.dependency"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p9_closing",
+          "page": 9,
+          "claim": "以“这些方框还等着有人来把字长满”收束全篇",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面用“这些方框还等着有人来把字长满”作结。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用一句“这些方框还等着有人来把字长满”收束全篇",
+          "required_state_ids": [
+            "baseline",
+            "p9_claim_categories:after:p9.proportion",
+            "p9_claim_categories:after:p9.stroke",
+            "p9_claim_categories:after:p9.source",
+            "p9_claim_categories:after:p9.dependency"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_claim_categories:after:p9.proportion",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.proportion",
+            "label": "部件比例或对齐"
+          },
+          {
+            "state_id": "p9_claim_categories:after:p9.stroke",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.stroke",
+            "label": "笔形清理"
+          },
+          {
+            "state_id": "p9_claim_categories:after:p9.source",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.source",
+            "label": "来源与参考核对"
+          },
+          {
+            "state_id": "p9_claim_categories:after:p9.dependency",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.dependency",
+            "label": "依赖关系清理"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p9_claim_categories",
+            "page": 9,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p9_claim_categories:after:p9.proportion",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.proportion",
+                "label": "部件比例或对齐"
+              },
+              {
+                "state_id": "p9_claim_categories:after:p9.stroke",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.stroke",
+                "label": "笔形清理"
+              },
+              {
+                "state_id": "p9_claim_categories:after:p9.source",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.source",
+                "label": "来源与参考核对"
+              },
+              {
+                "state_id": "p9_claim_categories:after:p9.dependency",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.dependency",
+                "label": "依赖关系清理"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p9_claim_categories:after:p9.proportion",
+              "p9_claim_categories:after:p9.stroke",
+              "p9_claim_categories:after:p9.source",
+              "p9_claim_categories:after:p9.dependency"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p9_claim_categories:after:p9.proportion",
+          "p9_claim_categories:after:p9.stroke",
+          "p9_claim_categories:after:p9.source",
+          "p9_claim_categories:after:p9.dependency"
+        ],
+        "anchor_bindings": {
+          "p9_84_grouped": [
+            "baseline",
+            "p9_claim_categories:after:p9.proportion",
+            "p9_claim_categories:after:p9.stroke",
+            "p9_claim_categories:after:p9.source",
+            "p9_claim_categories:after:p9.dependency"
+          ],
+          "p9_closing": [
+            "baseline",
+            "p9_claim_categories:after:p9.proportion",
+            "p9_claim_categories:after:p9.stroke",
+            "p9_claim_categories:after:p9.source",
+            "p9_claim_categories:after:p9.dependency"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_card_hover_switch",
+      "origin_contract_id": "p2_card_hover_switch",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "悬停三张卡片中的任意一张时，右侧的示意方框、举例说明与一句“容易误会的点”一起切换到该项",
+      "target": "字符/编码/字形三张卡片",
+      "carrier_scope": "content",
+      "semantic_variable": "当前查看的概念项",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.character",
+          "unit_kind": "target",
+          "label": "字符",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示意方框",
+            "举例说明",
+            "容易误会的点"
+          ]
+        },
+        {
+          "unit_id": "p2.encoding",
+          "unit_kind": "target",
+          "label": "编码",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示意方框",
+            "举例说明",
+            "容易误会的点"
+          ]
+        },
+        {
+          "unit_id": "p2.glyph",
+          "unit_kind": "target",
+          "label": "字形",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示意方框",
+            "举例说明",
+            "容易误会的点"
+          ]
+        }
+      ],
+      "required_states": [
+        "字符",
+        "编码",
+        "字形"
+      ],
+      "required_response_channels": [
+        "示意方框",
+        "举例说明",
+        "容易误会的点"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "示意方框",
+          "举例说明",
+          "容易误会的点"
+        ],
+        "per_unit": {
+          "p2.character": [
+            "示意方框",
+            "举例说明",
+            "容易误会的点"
+          ],
+          "p2.encoding": [
+            "示意方框",
+            "举例说明",
+            "容易误会的点"
+          ],
+          "p2.glyph": [
+            "示意方框",
+            "举例说明",
+            "容易误会的点"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "悬停任一张卡片时右侧三处内容同步切换到该项，三张卡片均可切换。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.character",
+            "label": "字符"
+          },
+          {
+            "id": "p2.encoding",
+            "label": "编码"
+          },
+          {
+            "id": "p2.glyph",
+            "label": "字形"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "字符"
+          },
+          {
+            "id": "state-2",
+            "label": "编码"
+          },
+          {
+            "id": "state-3",
+            "label": "字形"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "示意方框"
+          },
+          {
+            "id": "channel-2",
+            "label": "举例说明"
+          },
+          {
+            "id": "channel-3",
+            "label": "容易误会的点"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "悬停任一张卡片时右侧三处内容同步切换到该项，三张卡片均可切换。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "悬停任一张卡片时右侧三处内容同步切换到该项，三张卡片均可切换。",
+      "semantic_purpose": "帮助区分字符、编码与字形三个概念及其易混点。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_card_hover_switch",
+        "page": 2,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_card_hover_switch:after:p2.character",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.character",
+            "label": "字符"
+          },
+          {
+            "state_id": "p2_card_hover_switch:after:p2.encoding",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.encoding",
+            "label": "编码"
+          },
+          {
+            "state_id": "p2_card_hover_switch:after:p2.glyph",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.glyph",
+            "label": "字形"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_card_hover_switch:after:p2.character",
+          "p2_card_hover_switch:after:p2.encoding",
+          "p2_card_hover_switch:after:p2.glyph"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_river_flow",
+      "origin_contract_id": "p4_river_flow",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让 1080 个空白方框像一条河从页顶持续缓缓流下，按互斥归类汇入四条支流并显示计数——部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161；河流的流动是持续的。",
+      "target": "1080 个方框组成的河流",
+      "carrier_scope": "content",
+      "semantic_variable": "条目在四类任务中的分布",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p4.stream_proportion",
+          "unit_kind": "target",
+          "label": "部件比例或对齐 412",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "支流计数"
+          ]
+        },
+        {
+          "unit_id": "p4.stream_stroke",
+          "unit_kind": "target",
+          "label": "笔形清理 286",
+          "ordinal": 2,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "支流计数"
+          ]
+        },
+        {
+          "unit_id": "p4.stream_source",
+          "unit_kind": "target",
+          "label": "来源与参考核对 221",
+          "ordinal": 3,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "支流计数"
+          ]
+        },
+        {
+          "unit_id": "p4.stream_dependency",
+          "unit_kind": "target",
+          "label": "依赖关系清理 161",
+          "ordinal": 4,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "支流计数"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "支流计数"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "支流计数"
+        ],
+        "per_unit": {
+          "p4.stream_proportion": [
+            "支流计数"
+          ],
+          "p4.stream_stroke": [
+            "支流计数"
+          ],
+          "p4.stream_source": [
+            "支流计数"
+          ],
+          "p4.stream_dependency": [
+            "支流计数"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "河流持续从页顶流下并汇入四条支流，各支流显示对应计数。"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.stream_proportion",
+            "label": "部件比例或对齐 412"
+          },
+          {
+            "id": "p4.stream_stroke",
+            "label": "笔形清理 286"
+          },
+          {
+            "id": "p4.stream_source",
+            "label": "来源与参考核对 221"
+          },
+          {
+            "id": "p4.stream_dependency",
+            "label": "依赖关系清理 161"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "支流计数"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "河流持续从页顶流下并汇入四条支流，各支流显示对应计数。"
+          }
+        ]
+      },
+      "completion_condition": "河流持续从页顶流下并汇入四条支流，各支流显示对应计数。",
+      "semantic_purpose": "展示 1080 个条目如何持续分流到四类任务。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_river_flow",
+        "page": 4,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_river_flow:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p4.stream_proportion",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_river_flow:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_stream_focus",
+      "origin_contract_id": "p4_stream_focus",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击任意一条支流时，只保留该类方框继续流动、其余淡出，并在下方给出这一类“具体在处理什么”的一句解释，再次点击可恢复四条并流。",
+      "target": "任务支流",
+      "carrier_scope": "content",
+      "semantic_variable": "当前聚焦的任务类别",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p4c.proportion",
+          "unit_kind": "target",
+          "label": "部件比例或对齐 412",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "只保留该类方框流动其余淡出",
+            "该类具体在处理什么的解释"
+          ]
+        },
+        {
+          "unit_id": "p4c.stroke",
+          "unit_kind": "target",
+          "label": "笔形清理 286",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "只保留该类方框流动其余淡出",
+            "该类具体在处理什么的解释"
+          ]
+        },
+        {
+          "unit_id": "p4c.source",
+          "unit_kind": "target",
+          "label": "来源与参考核对 221",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "只保留该类方框流动其余淡出",
+            "该类具体在处理什么的解释"
+          ]
+        },
+        {
+          "unit_id": "p4c.dependency",
+          "unit_kind": "target",
+          "label": "依赖关系清理 161",
+          "ordinal": 4,
+          "trigger": "click",
+          "expected_response_channels": [
+            "只保留该类方框流动其余淡出",
+            "该类具体在处理什么的解释"
+          ]
+        }
+      ],
+      "required_states": [
+        "单类聚焦",
+        "四条并流"
+      ],
+      "required_response_channels": [
+        "只保留该类方框流动其余淡出",
+        "该类具体在处理什么的解释"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "只保留该类方框流动其余淡出",
+          "该类具体在处理什么的解释"
+        ],
+        "per_unit": {
+          "p4c.proportion": [
+            "只保留该类方框流动其余淡出",
+            "该类具体在处理什么的解释"
+          ],
+          "p4c.stroke": [
+            "只保留该类方框流动其余淡出",
+            "该类具体在处理什么的解释"
+          ],
+          "p4c.source": [
+            "只保留该类方框流动其余淡出",
+            "该类具体在处理什么的解释"
+          ],
+          "p4c.dependency": [
+            "只保留该类方框流动其余淡出",
+            "该类具体在处理什么的解释"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击任一支流可聚焦该类并显示解释，再次点击恢复四条并流。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4c.proportion",
+            "label": "部件比例或对齐 412"
+          },
+          {
+            "id": "p4c.stroke",
+            "label": "笔形清理 286"
+          },
+          {
+            "id": "p4c.source",
+            "label": "来源与参考核对 221"
+          },
+          {
+            "id": "p4c.dependency",
+            "label": "依赖关系清理 161"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "单类聚焦"
+          },
+          {
+            "id": "state-2",
+            "label": "四条并流"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "只保留该类方框流动其余淡出"
+          },
+          {
+            "id": "channel-2",
+            "label": "该类具体在处理什么的解释"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击任一支流可聚焦该类并显示解释，再次点击恢复四条并流。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击任一支流可聚焦该类并显示解释，再次点击恢复四条并流。",
+      "semantic_purpose": "解释每一类任务具体在处理什么。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_stream_focus",
+        "page": 4,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_stream_focus:after:p4c.proportion",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4c.proportion",
+            "label": "部件比例或对齐 412"
+          },
+          {
+            "state_id": "p4_stream_focus:return:p4c.proportion",
+            "role": "return",
+            "required": true,
+            "unit_id": "p4c.proportion",
+            "label": "部件比例或对齐 412再次触发后的返回状态"
+          },
+          {
+            "state_id": "p4_stream_focus:after:p4c.stroke",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4c.stroke",
+            "label": "笔形清理 286"
+          },
+          {
+            "state_id": "p4_stream_focus:return:p4c.stroke",
+            "role": "return",
+            "required": true,
+            "unit_id": "p4c.stroke",
+            "label": "笔形清理 286再次触发后的返回状态"
+          },
+          {
+            "state_id": "p4_stream_focus:after:p4c.source",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4c.source",
+            "label": "来源与参考核对 221"
+          },
+          {
+            "state_id": "p4_stream_focus:return:p4c.source",
+            "role": "return",
+            "required": true,
+            "unit_id": "p4c.source",
+            "label": "来源与参考核对 221再次触发后的返回状态"
+          },
+          {
+            "state_id": "p4_stream_focus:after:p4c.dependency",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4c.dependency",
+            "label": "依赖关系清理 161"
+          },
+          {
+            "state_id": "p4_stream_focus:return:p4c.dependency",
+            "role": "return",
+            "required": true,
+            "unit_id": "p4c.dependency",
+            "label": "依赖关系清理 161再次触发后的返回状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_stream_focus:after:p4c.proportion",
+          "p4_stream_focus:return:p4c.proportion",
+          "p4_stream_focus:after:p4c.stroke",
+          "p4_stream_focus:return:p4c.stroke",
+          "p4_stream_focus:after:p4c.source",
+          "p4_stream_focus:return:p4c.source",
+          "p4_stream_focus:after:p4c.dependency",
+          "p4_stream_focus:return:p4c.dependency"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_stage_stepper",
+      "origin_contract_id": "p5_stage_stepper",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "由我点击“下一步”手动逐步推进它的五个阶段——参考来源核对 → 部件或依赖草拟 → KAGE 编辑 → 同伴复核 → 项目字体预览。每推进一步，中央方框里就多长出对应阶段的成果（先是引用来源标签，再是拆出的部件草稿，直到最后显出可预览字形），已完成阶段留在流程带上高亮，当前步骤和“已走到第几步”同步更新。",
+      "target": "示例条目 G-042 的成长流程",
+      "carrier_scope": "content",
+      "semantic_variable": "当前所处阶段",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p5.s1",
+          "unit_kind": "step",
+          "label": "参考来源核对",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ]
+        },
+        {
+          "unit_id": "p5.s2",
+          "unit_kind": "step",
+          "label": "部件或依赖草拟",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ]
+        },
+        {
+          "unit_id": "p5.s3",
+          "unit_kind": "step",
+          "label": "KAGE 编辑",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ]
+        },
+        {
+          "unit_id": "p5.s4",
+          "unit_kind": "step",
+          "label": "同伴复核",
+          "ordinal": 4,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ]
+        },
+        {
+          "unit_id": "p5.s5",
+          "unit_kind": "step",
+          "label": "项目字体预览",
+          "ordinal": 5,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ]
+        }
+      ],
+      "required_states": [
+        "参考来源核对",
+        "部件或依赖草拟",
+        "KAGE 编辑",
+        "同伴复核",
+        "项目字体预览"
+      ],
+      "required_response_channels": [
+        "中央方框成果",
+        "流程带高亮",
+        "当前步骤与已走到第几步读数"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "中央方框成果",
+          "流程带高亮",
+          "当前步骤与已走到第几步读数"
+        ],
+        "per_unit": {
+          "p5.s1": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ],
+          "p5.s2": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ],
+          "p5.s3": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ],
+          "p5.s4": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ],
+          "p5.s5": [
+            "中央方框成果",
+            "流程带高亮",
+            "当前步骤与已走到第几步读数"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击下一步逐阶推进直到最后显出可预览字形，已完成阶段留在流程带高亮。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.s1",
+            "label": "参考来源核对"
+          },
+          {
+            "id": "p5.s2",
+            "label": "部件或依赖草拟"
+          },
+          {
+            "id": "p5.s3",
+            "label": "KAGE 编辑"
+          },
+          {
+            "id": "p5.s4",
+            "label": "同伴复核"
+          },
+          {
+            "id": "p5.s5",
+            "label": "项目字体预览"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "参考来源核对"
+          },
+          {
+            "id": "state-2",
+            "label": "部件或依赖草拟"
+          },
+          {
+            "id": "state-3",
+            "label": "KAGE 编辑"
+          },
+          {
+            "id": "state-4",
+            "label": "同伴复核"
+          },
+          {
+            "id": "state-5",
+            "label": "项目字体预览"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "中央方框成果"
+          },
+          {
+            "id": "channel-2",
+            "label": "流程带高亮"
+          },
+          {
+            "id": "channel-3",
+            "label": "当前步骤与已走到第几步读数"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击下一步逐阶推进直到最后显出可预览字形，已完成阶段留在流程带高亮。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击下一步逐阶推进直到最后显出可预览字形，已完成阶段留在流程带高亮。",
+      "semantic_purpose": "展示一个条目从参考来源到发布预览逐步长成的协作过程。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_stage_stepper",
+        "page": 5,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s1",
+            "label": "参考来源核对"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s2",
+            "label": "部件或依赖草拟"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s3",
+            "label": "KAGE 编辑"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s4",
+            "label": "同伴复核"
+          },
+          {
+            "state_id": "p5_stage_stepper:after:p5.s5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.s5",
+            "label": "项目字体预览"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_stage_stepper:after:p5.s1",
+          "p5_stage_stepper:after:p5.s2",
+          "p5_stage_stepper:after:p5.s3",
+          "p5_stage_stepper:after:p5.s4",
+          "p5_stage_stepper:after:p5.s5"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_expand_node",
+      "origin_contract_id": "p6_expand_node",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击树上的任一部件节点可将它继续展开",
+      "target": "部件树节点",
+      "carrier_scope": "content",
+      "semantic_variable": "被展开的部件节点",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p6.node",
+          "unit_kind": "target",
+          "label": "部件节点",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "节点继续展开"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "节点继续展开"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "节点继续展开"
+        ],
+        "per_unit": {
+          "p6.node": [
+            "节点继续展开"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击任一部件节点可将其继续展开。"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.node",
+            "label": "部件节点"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "节点继续展开"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击任一部件节点可将其继续展开。"
+          }
+        ]
+      },
+      "completion_condition": "点击任一部件节点可将其继续展开。",
+      "semantic_purpose": "展示部件如何进一步拆分组合。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_expand_node",
+        "page": 6,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_expand_node:after:p6.node",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.node",
+            "label": "部件节点"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_expand_node:after:p6.node"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_relation_views",
+      "origin_contract_id": "p6_relation_views",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "并且提供“左右 / 上下 / 包围”三个关系视图切换：切换时部件的排布方式、每个部件旁的关系标注、以及页面下方“这一步还需要人来定什么”的提示这三处同时改变，让听众看清描述关系与最终字形之间的距离。",
+      "target": "关系视图切换",
+      "carrier_scope": "content",
+      "semantic_variable": "当前关系视图",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.leftright",
+          "unit_kind": "target",
+          "label": "左右",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "部件的排布方式",
+            "每个部件旁的关系标注",
+            "这一步还需要人来定什么的提示"
+          ]
+        },
+        {
+          "unit_id": "p6.topbottom",
+          "unit_kind": "target",
+          "label": "上下",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "部件的排布方式",
+            "每个部件旁的关系标注",
+            "这一步还需要人来定什么的提示"
+          ]
+        },
+        {
+          "unit_id": "p6.enclose",
+          "unit_kind": "target",
+          "label": "包围",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "部件的排布方式",
+            "每个部件旁的关系标注",
+            "这一步还需要人来定什么的提示"
+          ]
+        }
+      ],
+      "required_states": [
+        "左右",
+        "上下",
+        "包围"
+      ],
+      "required_response_channels": [
+        "部件的排布方式",
+        "每个部件旁的关系标注",
+        "这一步还需要人来定什么的提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "部件的排布方式",
+          "每个部件旁的关系标注",
+          "这一步还需要人来定什么的提示"
+        ],
+        "per_unit": {
+          "p6.leftright": [
+            "部件的排布方式",
+            "每个部件旁的关系标注",
+            "这一步还需要人来定什么的提示"
+          ],
+          "p6.topbottom": [
+            "部件的排布方式",
+            "每个部件旁的关系标注",
+            "这一步还需要人来定什么的提示"
+          ],
+          "p6.enclose": [
+            "部件的排布方式",
+            "每个部件旁的关系标注",
+            "这一步还需要人来定什么的提示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三个关系视图都能切换，且部件排布、关系标注与下方提示三处同步改变。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.leftright",
+            "label": "左右"
+          },
+          {
+            "id": "p6.topbottom",
+            "label": "上下"
+          },
+          {
+            "id": "p6.enclose",
+            "label": "包围"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "左右"
+          },
+          {
+            "id": "state-2",
+            "label": "上下"
+          },
+          {
+            "id": "state-3",
+            "label": "包围"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "部件的排布方式"
+          },
+          {
+            "id": "channel-2",
+            "label": "每个部件旁的关系标注"
+          },
+          {
+            "id": "channel-3",
+            "label": "这一步还需要人来定什么的提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三个关系视图都能切换，且部件排布、关系标注与下方提示三处同步改变。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三个关系视图都能切换，且部件排布、关系标注与下方提示三处同步改变。",
+      "semantic_purpose": "让听众看清描述关系与最终字形之间仍有需要人来决定的距离。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_relation_views",
+        "page": 6,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_relation_views:after:p6.leftright",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.leftright",
+            "label": "左右"
+          },
+          {
+            "state_id": "p6_relation_views:after:p6.topbottom",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.topbottom",
+            "label": "上下"
+          },
+          {
+            "state_id": "p6_relation_views:after:p6.enclose",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.enclose",
+            "label": "包围"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_relation_views:after:p6.leftright",
+          "p6_relation_views:after:p6.topbottom",
+          "p6_relation_views:after:p6.enclose"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_revision_slider",
+      "origin_contract_id": "p7_revision_slider",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "用一条修订滑杆在它的历次修订之间前后拖动，至少标出“初稿”“被退回”“再修订”三个具名检查点。滑杆停到某个检查点时，中央字形的部件位置或笔形随之改变、旁边显示该次的复核意见、顶部的“第几版 / 共几版”读数同步更新，让人直观看到一条退回意见如何改变了部件位置或笔形。",
+      "target": "修订滑杆",
+      "carrier_scope": "content",
+      "semantic_variable": "当前所处的修订版本",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p7.draft",
+          "unit_kind": "checkpoint",
+          "label": "初稿",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "中央字形的部件位置或笔形",
+            "该次的复核意见",
+            "第几版/共几版读数"
+          ]
+        },
+        {
+          "unit_id": "p7.returned",
+          "unit_kind": "checkpoint",
+          "label": "被退回",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "中央字形的部件位置或笔形",
+            "该次的复核意见",
+            "第几版/共几版读数"
+          ]
+        },
+        {
+          "unit_id": "p7.revised",
+          "unit_kind": "checkpoint",
+          "label": "再修订",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "中央字形的部件位置或笔形",
+            "该次的复核意见",
+            "第几版/共几版读数"
+          ]
+        }
+      ],
+      "required_states": [
+        "初稿",
+        "被退回",
+        "再修订"
+      ],
+      "required_response_channels": [
+        "中央字形的部件位置或笔形",
+        "该次的复核意见",
+        "第几版/共几版读数"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "中央字形的部件位置或笔形",
+          "该次的复核意见",
+          "第几版/共几版读数"
+        ],
+        "per_unit": {
+          "p7.draft": [
+            "中央字形的部件位置或笔形",
+            "该次的复核意见",
+            "第几版/共几版读数"
+          ],
+          "p7.returned": [
+            "中央字形的部件位置或笔形",
+            "该次的复核意见",
+            "第几版/共几版读数"
+          ],
+          "p7.revised": [
+            "中央字形的部件位置或笔形",
+            "该次的复核意见",
+            "第几版/共几版读数"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "滑杆停到三个具名检查点时，字形、复核意见与版本读数同步更新。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.draft",
+            "label": "初稿"
+          },
+          {
+            "id": "p7.returned",
+            "label": "被退回"
+          },
+          {
+            "id": "p7.revised",
+            "label": "再修订"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "初稿"
+          },
+          {
+            "id": "state-2",
+            "label": "被退回"
+          },
+          {
+            "id": "state-3",
+            "label": "再修订"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "中央字形的部件位置或笔形"
+          },
+          {
+            "id": "channel-2",
+            "label": "该次的复核意见"
+          },
+          {
+            "id": "channel-3",
+            "label": "第几版/共几版读数"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "滑杆停到三个具名检查点时，字形、复核意见与版本读数同步更新。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "滑杆停到三个具名检查点时，字形、复核意见与版本读数同步更新。",
+      "semantic_purpose": "让人看到一条退回意见如何改变了部件位置或笔形。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_revision_slider",
+        "page": 7,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_revision_slider:after:p7.draft",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.draft",
+            "label": "初稿"
+          },
+          {
+            "state_id": "p7_revision_slider:after:p7.returned",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.returned",
+            "label": "被退回"
+          },
+          {
+            "state_id": "p7_revision_slider:after:p7.revised",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.revised",
+            "label": "再修订"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_revision_slider:after:p7.draft",
+          "p7_revision_slider:after:p7.returned",
+          "p7_revision_slider:after:p7.revised"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_year_timeline",
+      "origin_contract_id": "p8_year_timeline",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "进入本页后，按年度时间线自动分阶段把结果铺满格纸——先显出 802 个并入项目发布版的条目、再标出 194 个退回修订、最后留下 84 个仍在开放复核的方框，三种状态各自计数并停在可读的完成态。",
+      "target": "年度时间线的三种状态方框",
+      "carrier_scope": "content",
+      "semantic_variable": "年末条目状态",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.merged",
+          "unit_kind": "step",
+          "label": "802 个并入项目发布版的条目",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "铺满格纸的方框",
+            "状态计数"
+          ]
+        },
+        {
+          "unit_id": "p8.returned",
+          "unit_kind": "step",
+          "label": "194 个退回修订",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "铺满格纸的方框",
+            "状态计数"
+          ]
+        },
+        {
+          "unit_id": "p8.open",
+          "unit_kind": "step",
+          "label": "84 个仍在开放复核的方框",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "铺满格纸的方框",
+            "状态计数"
+          ]
+        }
+      ],
+      "required_states": [
+        "802 个并入",
+        "194 个退回修订",
+        "84 个开放复核"
+      ],
+      "required_response_channels": [
+        "铺满格纸的方框",
+        "状态计数"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "铺满格纸的方框",
+          "状态计数"
+        ],
+        "per_unit": {
+          "p8.merged": [
+            "铺满格纸的方框",
+            "状态计数"
+          ],
+          "p8.returned": [
+            "铺满格纸的方框",
+            "状态计数"
+          ],
+          "p8.open": [
+            "铺满格纸的方框",
+            "状态计数"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "按时间线依次显出三种状态并各自计数，最终停在可读的完成态。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.merged",
+            "label": "802 个并入项目发布版的条目"
+          },
+          {
+            "id": "p8.returned",
+            "label": "194 个退回修订"
+          },
+          {
+            "id": "p8.open",
+            "label": "84 个仍在开放复核的方框"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "802 个并入"
+          },
+          {
+            "id": "state-2",
+            "label": "194 个退回修订"
+          },
+          {
+            "id": "state-3",
+            "label": "84 个开放复核"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "铺满格纸的方框"
+          },
+          {
+            "id": "channel-2",
+            "label": "状态计数"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "按时间线依次显出三种状态并各自计数，最终停在可读的完成态。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "按时间线依次显出三种状态并各自计数，最终停在可读的完成态。",
+      "semantic_purpose": "展示年末条目在三种去向之间的分布。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_year_timeline",
+        "page": 8,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_year_timeline:stage:p8.merged",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.merged",
+            "label": "802 个并入项目发布版的条目"
+          },
+          {
+            "state_id": "p8_year_timeline:stage:p8.returned",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.returned",
+            "label": "194 个退回修订"
+          },
+          {
+            "state_id": "p8_year_timeline:stage:p8.open",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.open",
+            "label": "84 个仍在开放复核的方框"
+          },
+          {
+            "state_id": "p8_year_timeline:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_year_timeline:stage:p8.merged",
+          "p8_year_timeline:stage:p8.returned",
+          "p8_year_timeline:stage:p8.open",
+          "p8_year_timeline:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p9_claim_categories",
+      "origin_contract_id": "p9_claim_categories",
+      "contract_role": "equal",
+      "page": 9,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击某一类时，对应的一批空白方框亮起并显示“可认领”的入口与该类需要做的事，作为面向听众的下一年度共修邀请；",
+      "target": "四类开放复核分组",
+      "carrier_scope": "content",
+      "semantic_variable": "当前认领的任务类别",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p9.proportion",
+          "unit_kind": "target",
+          "label": "部件比例或对齐",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "对应一批空白方框亮起",
+            "可认领的入口",
+            "该类需要做的事"
+          ]
+        },
+        {
+          "unit_id": "p9.stroke",
+          "unit_kind": "target",
+          "label": "笔形清理",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "对应一批空白方框亮起",
+            "可认领的入口",
+            "该类需要做的事"
+          ]
+        },
+        {
+          "unit_id": "p9.source",
+          "unit_kind": "target",
+          "label": "来源与参考核对",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "对应一批空白方框亮起",
+            "可认领的入口",
+            "该类需要做的事"
+          ]
+        },
+        {
+          "unit_id": "p9.dependency",
+          "unit_kind": "target",
+          "label": "依赖关系清理",
+          "ordinal": 4,
+          "trigger": "click",
+          "expected_response_channels": [
+            "对应一批空白方框亮起",
+            "可认领的入口",
+            "该类需要做的事"
+          ]
+        }
+      ],
+      "required_states": [
+        "部件比例或对齐",
+        "笔形清理",
+        "来源与参考核对",
+        "依赖关系清理"
+      ],
+      "required_response_channels": [
+        "对应一批空白方框亮起",
+        "可认领的入口",
+        "该类需要做的事"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "对应一批空白方框亮起",
+          "可认领的入口",
+          "该类需要做的事"
+        ],
+        "per_unit": {
+          "p9.proportion": [
+            "对应一批空白方框亮起",
+            "可认领的入口",
+            "该类需要做的事"
+          ],
+          "p9.stroke": [
+            "对应一批空白方框亮起",
+            "可认领的入口",
+            "该类需要做的事"
+          ],
+          "p9.source": [
+            "对应一批空白方框亮起",
+            "可认领的入口",
+            "该类需要做的事"
+          ],
+          "p9.dependency": [
+            "对应一批空白方框亮起",
+            "可认领的入口",
+            "该类需要做的事"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击任一类别都能点亮对应方框并显示可认领入口与该类待办。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p9.proportion",
+            "label": "部件比例或对齐"
+          },
+          {
+            "id": "p9.stroke",
+            "label": "笔形清理"
+          },
+          {
+            "id": "p9.source",
+            "label": "来源与参考核对"
+          },
+          {
+            "id": "p9.dependency",
+            "label": "依赖关系清理"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "部件比例或对齐"
+          },
+          {
+            "id": "state-2",
+            "label": "笔形清理"
+          },
+          {
+            "id": "state-3",
+            "label": "来源与参考核对"
+          },
+          {
+            "id": "state-4",
+            "label": "依赖关系清理"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "对应一批空白方框亮起"
+          },
+          {
+            "id": "channel-2",
+            "label": "可认领的入口"
+          },
+          {
+            "id": "channel-3",
+            "label": "该类需要做的事"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击任一类别都能点亮对应方框并显示可认领入口与该类待办。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击任一类别都能点亮对应方框并显示可认领入口与该类待办。",
+      "semantic_purpose": "面向听众发出按类别参与下一年度共修的邀请。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p9_claim_categories",
+        "page": 9,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_claim_categories:after:p9.proportion",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.proportion",
+            "label": "部件比例或对齐"
+          },
+          {
+            "state_id": "p9_claim_categories:after:p9.stroke",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.stroke",
+            "label": "笔形清理"
+          },
+          {
+            "state_id": "p9_claim_categories:after:p9.source",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.source",
+            "label": "来源与参考核对"
+          },
+          {
+            "state_id": "p9_claim_categories:after:p9.dependency",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.dependency",
+            "label": "依赖关系清理"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p9_claim_categories:after:p9.proportion",
+          "p9_claim_categories:after:p9.stroke",
+          "p9_claim_categories:after:p9.source",
+          "p9_claim_categories:after:p9.dependency"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_card_hover_switch",
+      "page": 2,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_card_hover_switch:after:p2.character",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.character",
+          "label": "字符"
+        },
+        {
+          "state_id": "p2_card_hover_switch:after:p2.encoding",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.encoding",
+          "label": "编码"
+        },
+        {
+          "state_id": "p2_card_hover_switch:after:p2.glyph",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.glyph",
+          "label": "字形"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_card_hover_switch:after:p2.character",
+        "p2_card_hover_switch:after:p2.encoding",
+        "p2_card_hover_switch:after:p2.glyph"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_river_flow",
+      "page": 4,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_river_flow:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p4.stream_proportion",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_river_flow:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_stream_focus",
+      "page": 4,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_stream_focus:after:p4c.proportion",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4c.proportion",
+          "label": "部件比例或对齐 412"
+        },
+        {
+          "state_id": "p4_stream_focus:return:p4c.proportion",
+          "role": "return",
+          "required": true,
+          "unit_id": "p4c.proportion",
+          "label": "部件比例或对齐 412再次触发后的返回状态"
+        },
+        {
+          "state_id": "p4_stream_focus:after:p4c.stroke",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4c.stroke",
+          "label": "笔形清理 286"
+        },
+        {
+          "state_id": "p4_stream_focus:return:p4c.stroke",
+          "role": "return",
+          "required": true,
+          "unit_id": "p4c.stroke",
+          "label": "笔形清理 286再次触发后的返回状态"
+        },
+        {
+          "state_id": "p4_stream_focus:after:p4c.source",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4c.source",
+          "label": "来源与参考核对 221"
+        },
+        {
+          "state_id": "p4_stream_focus:return:p4c.source",
+          "role": "return",
+          "required": true,
+          "unit_id": "p4c.source",
+          "label": "来源与参考核对 221再次触发后的返回状态"
+        },
+        {
+          "state_id": "p4_stream_focus:after:p4c.dependency",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4c.dependency",
+          "label": "依赖关系清理 161"
+        },
+        {
+          "state_id": "p4_stream_focus:return:p4c.dependency",
+          "role": "return",
+          "required": true,
+          "unit_id": "p4c.dependency",
+          "label": "依赖关系清理 161再次触发后的返回状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_stream_focus:after:p4c.proportion",
+        "p4_stream_focus:return:p4c.proportion",
+        "p4_stream_focus:after:p4c.stroke",
+        "p4_stream_focus:return:p4c.stroke",
+        "p4_stream_focus:after:p4c.source",
+        "p4_stream_focus:return:p4c.source",
+        "p4_stream_focus:after:p4c.dependency",
+        "p4_stream_focus:return:p4c.dependency"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_stage_stepper",
+      "page": 5,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_stage_stepper:after:p5.s1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.s1",
+          "label": "参考来源核对"
+        },
+        {
+          "state_id": "p5_stage_stepper:after:p5.s2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.s2",
+          "label": "部件或依赖草拟"
+        },
+        {
+          "state_id": "p5_stage_stepper:after:p5.s3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.s3",
+          "label": "KAGE 编辑"
+        },
+        {
+          "state_id": "p5_stage_stepper:after:p5.s4",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.s4",
+          "label": "同伴复核"
+        },
+        {
+          "state_id": "p5_stage_stepper:after:p5.s5",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.s5",
+          "label": "项目字体预览"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_stage_stepper:after:p5.s1",
+        "p5_stage_stepper:after:p5.s2",
+        "p5_stage_stepper:after:p5.s3",
+        "p5_stage_stepper:after:p5.s4",
+        "p5_stage_stepper:after:p5.s5"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_expand_node",
+      "page": 6,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_expand_node:after:p6.node",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.node",
+          "label": "部件节点"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_expand_node:after:p6.node"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_relation_views",
+      "page": 6,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_relation_views:after:p6.leftright",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.leftright",
+          "label": "左右"
+        },
+        {
+          "state_id": "p6_relation_views:after:p6.topbottom",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.topbottom",
+          "label": "上下"
+        },
+        {
+          "state_id": "p6_relation_views:after:p6.enclose",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.enclose",
+          "label": "包围"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_relation_views:after:p6.leftright",
+        "p6_relation_views:after:p6.topbottom",
+        "p6_relation_views:after:p6.enclose"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_revision_slider",
+      "page": 7,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_revision_slider:after:p7.draft",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.draft",
+          "label": "初稿"
+        },
+        {
+          "state_id": "p7_revision_slider:after:p7.returned",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.returned",
+          "label": "被退回"
+        },
+        {
+          "state_id": "p7_revision_slider:after:p7.revised",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.revised",
+          "label": "再修订"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_revision_slider:after:p7.draft",
+        "p7_revision_slider:after:p7.returned",
+        "p7_revision_slider:after:p7.revised"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_year_timeline",
+      "page": 8,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_year_timeline:stage:p8.merged",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p8.merged",
+          "label": "802 个并入项目发布版的条目"
+        },
+        {
+          "state_id": "p8_year_timeline:stage:p8.returned",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p8.returned",
+          "label": "194 个退回修订"
+        },
+        {
+          "state_id": "p8_year_timeline:stage:p8.open",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p8.open",
+          "label": "84 个仍在开放复核的方框"
+        },
+        {
+          "state_id": "p8_year_timeline:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_year_timeline:stage:p8.merged",
+        "p8_year_timeline:stage:p8.returned",
+        "p8_year_timeline:stage:p8.open",
+        "p8_year_timeline:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p9_claim_categories",
+      "page": 9,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p9_claim_categories:after:p9.proportion",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.proportion",
+          "label": "部件比例或对齐"
+        },
+        {
+          "state_id": "p9_claim_categories:after:p9.stroke",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.stroke",
+          "label": "笔形清理"
+        },
+        {
+          "state_id": "p9_claim_categories:after:p9.source",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.source",
+          "label": "来源与参考核对"
+        },
+        {
+          "state_id": "p9_claim_categories:after:p9.dependency",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.dependency",
+          "label": "依赖关系清理"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p9_claim_categories:after:p9.proportion",
+        "p9_claim_categories:after:p9.stroke",
+        "p9_claim_categories:after:p9.source",
+        "p9_claim_categories:after:p9.dependency"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "主标题“方框里长出字”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_subtitle",
+      "page": 1,
+      "source_span": "副标题写明这是开源字形协作项目的年末线上发布会暨待复核条目共修回顾。",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_three_cards",
+      "page": 2,
+      "source_span": "并排给出“字符 / 编码 / 字形”三张卡片",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_character_def",
+      "page": 2,
+      "source_span": "字符是文本处理中被编码的抽象单位",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_glyph_def",
+      "page": 2,
+      "source_span": "字形是这个字符在具体字体或书写环境里的视觉表现",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_not_one_to_one",
+      "page": 2,
+      "source_span": "二者不是永远一一对应的",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_key_counts",
+      "page": 3,
+      "source_span": "96 名贡献者、围绕 1080 个目标字形条目、提交了 3240 条修订记录",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_community_counts",
+      "page": 3,
+      "source_span": "全年办了 12 次社区复核夜、有 28 名贡献者完成了本年度自己的第一个并入条目",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_sample_disclaimer",
+      "page": 3,
+      "source_span": "补充说明这些都是本项目的内部示例数据。",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_four_streams",
+      "page": 4,
+      "source_span": "让 1080 个空白方框像一条河从页顶持续缓缓流下，按互斥归类汇入四条支流并显示计数",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_task_counts",
+      "page": 4,
+      "source_span": "部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_mutually_exclusive",
+      "page": 4,
+      "source_span": "按互斥归类汇入四条支流",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_five_stages",
+      "page": 5,
+      "source_span": "五个阶段——参考来源核对 → 部件或依赖草拟 → KAGE 编辑 → 同伴复核 → 项目字体预览",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_g042",
+      "page": 5,
+      "source_span": "以示例条目 G-042 为例（编号仅用于演示）",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_disclaimer",
+      "page": 5,
+      "source_span": "请注明这只是本项目对该条目的流程，并不代表 GlyphWiki 对所有条目都采用同一套审核制度。",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_component_tree",
+      "page": 6,
+      "source_span": "展示一个示例字形的部件树",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_ids_relations",
+      "page": 6,
+      "source_span": "说明表意文字描述可以用左右、上下、包围等空间关系表达部件之间的组合",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_desc_limit",
+      "page": 6,
+      "source_span": "但这种描述只说关系、不能单独规定最终的轮廓、笔形和比例",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_checkpoints",
+      "page": 7,
+      "source_span": "至少标出“初稿”“被退回”“再修订”三个具名检查点",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_example_entry",
+      "page": 7,
+      "source_span": "取一个示例条目",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_review_iteration",
+      "page": 7,
+      "source_span": "让人直观看到一条退回意见如何改变了部件位置或笔形",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_three_outcomes",
+      "page": 8,
+      "source_span": "先显出 802 个并入项目发布版的条目、再标出 194 个退回修订、最后留下 84 个仍在开放复核的方框，三种状态各自计数并停在可读的完成态",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_reuse_split",
+      "page": 8,
+      "source_span": "在 802 个已并入条目中，511 个复用了至少一个项目现有部件、291 个未记录现有部件复用",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_internal_note",
+      "page": 8,
+      "source_span": "并说明这只是该项目的内部依赖记录，用来体现部件复用的价值。",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_84_grouped",
+      "page": 9,
+      "source_span": "把仍处于开放复核的 84 个方框单独保留在格纸上，按“部件比例或对齐 / 笔形清理 / 来源与参考核对 / 依赖关系清理”四类分组",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_closing",
+      "page": 9,
+      "source_span": "用一句“这些方框还等着有人来把字长满”收束全篇",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 5,
+      "source_span": "请注明这只是本项目对该条目的流程，并不代表 GlyphWiki 对所有条目都采用同一套审核制度。",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 6,
+      "source_span": "第 6 页｜部件是怎么拼起来的：展示一个示例字形的部件树，说明表意文字描述可以用左右、上下、包围等空间关系表达部件之间的组合，但这种描述只说关系、不能单独规定最终的轮廓、笔形和比例。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_relation_views"
+    },
+    {
+      "requirement_id": "constraint-3",
+      "page": 9,
+      "source_span": "整体请做成一张正在使用的字形工作台格纸的样子：米白底、墨黑笔画、一种朱红作为唯一强调色，空白方格从封面贯穿到结尾作为统一线索，动画只用来表达方框被参考、部件与修订逐步填满，以及条目在队列和状态之间的流动，不要套用暗底冷光的通用风格。",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "p2_card_hover_switch",
+      "page": 2,
+      "source_span": "悬停三张卡片中的任意一张时，右侧的示意方框、举例说明与一句“容易误会的点”一起切换到该项",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_card_hover_switch"
+    },
+    {
+      "requirement_id": "p4_river_flow",
+      "page": 4,
+      "source_span": "让 1080 个空白方框像一条河从页顶持续缓缓流下，按互斥归类汇入四条支流并显示计数——部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161；河流的流动是持续的。",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_river_flow"
+    },
+    {
+      "requirement_id": "p4_stream_focus",
+      "page": 4,
+      "source_span": "点击任意一条支流时，只保留该类方框继续流动、其余淡出，并在下方给出这一类“具体在处理什么”的一句解释，再次点击可恢复四条并流。",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_stream_focus"
+    },
+    {
+      "requirement_id": "p5_stage_stepper",
+      "page": 5,
+      "source_span": "由我点击“下一步”手动逐步推进它的五个阶段——参考来源核对 → 部件或依赖草拟 → KAGE 编辑 → 同伴复核 → 项目字体预览。每推进一步，中央方框里就多长出对应阶段的成果（先是引用来源标签，再是拆出的部件草稿，直到最后显出可预览字形），已完成阶段留在流程带上高亮，当前步骤和“已走到第几步”同步更新。",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_stage_stepper"
+    },
+    {
+      "requirement_id": "p6_expand_node",
+      "page": 6,
+      "source_span": "点击树上的任一部件节点可将它继续展开",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_expand_node"
+    },
+    {
+      "requirement_id": "p6_relation_views",
+      "page": 6,
+      "source_span": "并且提供“左右 / 上下 / 包围”三个关系视图切换：切换时部件的排布方式、每个部件旁的关系标注、以及页面下方“这一步还需要人来定什么”的提示这三处同时改变，让听众看清描述关系与最终字形之间的距离。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_relation_views"
+    },
+    {
+      "requirement_id": "p7_revision_slider",
+      "page": 7,
+      "source_span": "用一条修订滑杆在它的历次修订之间前后拖动，至少标出“初稿”“被退回”“再修订”三个具名检查点。滑杆停到某个检查点时，中央字形的部件位置或笔形随之改变、旁边显示该次的复核意见、顶部的“第几版 / 共几版”读数同步更新，让人直观看到一条退回意见如何改变了部件位置或笔形。",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_revision_slider"
+    },
+    {
+      "requirement_id": "p8_year_timeline",
+      "page": 8,
+      "source_span": "进入本页后，按年度时间线自动分阶段把结果铺满格纸——先显出 802 个并入项目发布版的条目、再标出 194 个退回修订、最后留下 84 个仍在开放复核的方框，三种状态各自计数并停在可读的完成态。",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_year_timeline"
+    },
+    {
+      "requirement_id": "p9_claim_categories",
+      "page": 9,
+      "source_span": "点击某一类时，对应的一批空白方框亮起并显示“可认领”的入口与该类需要做的事，作为面向听众的下一年度共修邀请；",
+      "owner": "declared_dynamic",
+      "owner_id": "p9_claim_categories"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_card_hover_switch",
+        "page": 2,
+        "source_span": "悬停三张卡片中的任意一张时，右侧的示意方框、举例说明与一句“容易误会的点”一起切换到该项",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_card_hover_switch"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_river_flow",
+        "page": 4,
+        "source_span": "让 1080 个空白方框像一条河从页顶持续缓缓流下，按互斥归类汇入四条支流并显示计数——部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161；河流的流动是持续的。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_river_flow"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_stream_focus",
+        "page": 4,
+        "source_span": "点击任意一条支流时，只保留该类方框继续流动、其余淡出，并在下方给出这一类“具体在处理什么”的一句解释，再次点击可恢复四条并流。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_stream_focus"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_stage_stepper",
+        "page": 5,
+        "source_span": "由我点击“下一步”手动逐步推进它的五个阶段——参考来源核对 → 部件或依赖草拟 → KAGE 编辑 → 同伴复核 → 项目字体预览。每推进一步，中央方框里就多长出对应阶段的成果（先是引用来源标签，再是拆出的部件草稿，直到最后显出可预览字形），已完成阶段留在流程带上高亮，当前步骤和“已走到第几步”同步更新。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_stage_stepper"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_relation_views",
+        "page": 6,
+        "source_span": "并且提供“左右 / 上下 / 包围”三个关系视图切换：切换时部件的排布方式、每个部件旁的关系标注、以及页面下方“这一步还需要人来定什么”的提示这三处同时改变，让听众看清描述关系与最终字形之间的距离。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_relation_views"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_expand_node",
+        "page": 6,
+        "source_span": "点击树上的任一部件节点可将它继续展开",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_expand_node"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_revision_slider",
+        "page": 7,
+        "source_span": "用一条修订滑杆在它的历次修订之间前后拖动，至少标出“初稿”“被退回”“再修订”三个具名检查点。滑杆停到某个检查点时，中央字形的部件位置或笔形随之改变、旁边显示该次的复核意见、顶部的“第几版 / 共几版”读数同步更新，让人直观看到一条退回意见如何改变了部件位置或笔形。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_revision_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_year_timeline",
+        "page": 8,
+        "source_span": "进入本页后，按年度时间线自动分阶段把结果铺满格纸——先显出 802 个并入项目发布版的条目、再标出 194 个退回修订、最后留下 84 个仍在开放复核的方框，三种状态各自计数并停在可读的完成态。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_year_timeline"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p9_claim_categories",
+        "page": 9,
+        "source_span": "点击某一类时，对应的一批空白方框亮起并显示“可认领”的入口与该类需要做的事，作为面向听众的下一年度共修邀请；",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p9_claim_categories"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "c43a5ff73d12c10ad7524c9f1ef44c686ff1521c3eb5bdf3237e6175c6295f21"
+}

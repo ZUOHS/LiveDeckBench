@@ -1,0 +1,1047 @@
+{
+  "case_id": "qbv3_p3_en_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"ClearApproach: Winter Medevac Readiness\" as the title and identify this as a capital-planning proposal for the hospital board and Chief of Emergency Medicine; light snow drifts down over a rooftop helipad marked with the aviation \"H\", then the snow eases and the title holds still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"ClearApproach",
+              "Winter Medevac Readiness\" as the title",
+              "identify this as a capital-planning proposal for the hospital board",
+              "Chief of Emergency Medicine"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | The winter risk on the rooftop",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | The winter risk on the rooftop.",
+          "source_span": "2. Page 2 | The winter risk on the rooftop: State plainly that manual snow removal on an elevated helipad is dangerous for the staff sent out to clear it and that it delays critical medevac flights when minutes matter. Hovering the three hazard points in turn — a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock — updates a short hazard note, flips the pad's readiness indicator, and highlights that point, so the board can weigh all three risks together.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | The winter risk on the rooftop",
+              "State plainly that manual snow removal on an elevated helipad is dangerous for the staff sent out to clear it",
+              "that it delays critical medevac flights when minutes matter"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "three rooftop hazard points: Each of the three hazard points can be hovered and updates its linked hazard note, readiness indicator, and highlight.",
+          "source_span": "Hovering the three hazard points in turn — a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock — updates a short hazard note, flips the pad's readiness indicator, and highlights that point, so the board can weigh all three risks together.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 2 area related to three rooftop hazard points",
+            "target_objects": [
+              "a worker at the exposed pad edge",
+              "the snow-covered \"H\" marking",
+              "the delayed-arrival clock",
+              "short hazard note",
+              "readiness indicator",
+              "point highlight",
+              "three rooftop hazard points"
+            ],
+            "trigger_targets": [
+              "a worker at the exposed pad edge",
+              "the snow-covered \"H\" marking",
+              "the delayed-arrival clock"
+            ],
+            "response_targets": [
+              "short hazard note",
+              "readiness indicator",
+              "point highlight"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the three hazard points can be hovered and updates its linked hazard note, readiness indicator, and highlight.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "a worker at the exposed pad edge",
+              "the snow-covered \"H\" marking",
+              "the delayed-arrival clock"
+            ],
+            "explanation_targets": [
+              "short hazard note",
+              "readiness indicator"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "point highlight"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "a worker at the exposed pad edge",
+                "the snow-covered \"H\" marking",
+                "the delayed-arrival clock"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p2.worker",
+                  "unit_label": "a worker at the exposed pad edge",
+                  "source_target": "a worker at the exposed pad edge"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p2.hmark",
+                  "unit_label": "the snow-covered \"H\" marking",
+                  "source_target": "the snow-covered \"H\" marking"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p2.clock",
+                  "unit_label": "the delayed-arrival clock",
+                  "source_target": "the delayed-arrival clock"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "worker-at-pad-edge hazard active",
+              "snow-covered H marking hazard active",
+              "delayed-arrival clock hazard active"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p2.worker",
+                "unit_kind": "target",
+                "label": "a worker at the exposed pad edge",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p2.hmark",
+                "unit_kind": "target",
+                "label": "the snow-covered \"H\" marking",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p2.clock",
+                "unit_kind": "target",
+                "label": "the delayed-arrival clock",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | Why chemicals are not the answer",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | Why chemicals are not the answer.",
+          "source_span": "3. Page 3 | Why chemicals are not the answer: Explain that chemical de-icers can corrode the aluminum airframes of the helicopters we depend on, which is why we rule them out for this surface. Clicking between \"chemical de-icer applied\" and \"no chemical contact\" switches the airframe surface between a corroded and a clean condition, making the trade-off visible at a glance.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | Why chemicals are not the answer",
+              "Explain that chemical de-icers can corrode the aluminum airframes of the helicopters we depend on",
+              "which is why we rule them out for this surface"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "airframe surface: Both toggle states are reachable and show their corroded or clean airframe condition.",
+          "source_span": "Clicking between \"chemical de-icer applied\" and \"no chemical contact\" switches the airframe surface between a corroded and a clean condition, making the trade-off visible at a glance.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 3 area related to airframe surface",
+            "target_objects": [
+              "chemical de-icer applied",
+              "no chemical contact",
+              "airframe surface condition",
+              "airframe surface"
+            ],
+            "trigger_targets": [
+              "chemical de-icer applied",
+              "no chemical contact"
+            ],
+            "response_targets": [
+              "airframe surface condition"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Both toggle states are reachable and show their corroded or clean airframe condition.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "chemical de-icer applied",
+                "no chemical contact"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.applied",
+                  "unit_label": "chemical de-icer applied",
+                  "source_target": "chemical de-icer applied"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.nocontact",
+                  "unit_label": "no chemical contact",
+                  "source_target": "no chemical contact"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "corroded",
+              "clean"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p3.applied",
+                "unit_kind": "checkpoint",
+                "label": "chemical de-icer applied",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3.nocontact",
+                "unit_kind": "checkpoint",
+                "label": "no chemical contact",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | The current design guidance",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | The current design guidance.",
+          "source_span": "4. Page 4 | The current design guidance: Note that the active FAA Advisory Circular 150/5390-2D provides heliport design standards and says a heliport exposed to winter weather should be designed around the snow- and ice-control methods and equipment that will be used. Use that guidance to bridge from the winter problem to the proposed heated-pad approach, without presenting the proposal as an FAA mandate or guarantee of an always-clear surface.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | The current design guidance",
+              "Note that the active FAA Advisory Circular 150",
+              "5390-2D provides heliport design standards",
+              "says a heliport exposed to winter weather should be designed around the snow-",
+              "ice-control methods",
+              "equipment that will be used",
+              "Use that guidance to bridge from the winter problem to the proposed heated-pad approach",
+              "presenting the proposal as an FAA mandate",
+              "guarantee of an always-clear surface"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Inside the pad — a 3D cutaway",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Inside the pad — a 3D cutaway.",
+          "source_span": "5. Page 5 | Inside the pad — a 3D cutaway: Build an operable real-time Three.js scene of the concrete landing pad, showing the PEX tubing embedded directly in the concrete with heated glycol pumped through it and a warm-to-cool heat gradient rising toward the surface. Dragging to orbit and tilt the viewpoint reveals the tubing layout and the heat distribution from different angles, and the routing of the loops and the gradient from the tubing up to the pad surface must stay legible as the view changes, so the board understands exactly how heat reaches the snow.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Inside the pad — a 3D cutaway"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "heated glycol flow and rising heat gradient: Glycol flow and the warm-to-cool gradient rising toward the surface continue while the page is active.",
+          "source_span": "Build an operable real-time Three.js scene of the concrete landing pad, showing the PEX tubing embedded directly in the concrete with heated glycol pumped through it and a warm-to-cool heat gradient rising toward the surface.",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 5 area related to heated glycol flow and rising heat gradient",
+            "target_objects": [
+              "heat gradient",
+              "glycol flow",
+              "heated glycol flow and rising heat gradient"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "heat gradient",
+              "glycol flow"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "Glycol flow and the warm-to-cool gradient rising toward the surface continue while the page is active.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "heat gradient",
+                "glycol flow"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "Glycol flow and the warm-to-cool gradient rising toward the surface continue while the page is active."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "heat distribution in the pad",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.gradient",
+                "unit_kind": "target",
+                "label": "heat gradient",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "concrete landing pad cutaway scene: Orbiting and tilting the viewpoint keeps the loop routing and heat gradient from tubing to surface legible from different angles.",
+          "source_span": "Dragging to orbit and tilt the viewpoint reveals the tubing layout and the heat distribution from different angles, and the routing of the loops and the gradient from the tubing up to the pad surface must stay legible as the view changes, so the board understands exactly how heat reaches the snow.",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 5 area related to concrete landing pad cutaway scene",
+            "target_objects": [
+              "orbit",
+              "tilt",
+              "tubing layout",
+              "heat distribution",
+              "concrete landing pad cutaway scene"
+            ],
+            "trigger_targets": [
+              "orbit",
+              "tilt"
+            ],
+            "response_targets": [
+              "tubing layout",
+              "heat distribution"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "Orbiting and tilting the viewpoint keeps the loop routing and heat gradient from tubing to surface legible from different angles.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "orbit",
+                "tilt"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5.orbit",
+                  "unit_label": "orbit",
+                  "source_target": "concrete landing pad cutaway scene",
+                  "destination_target": "orbit"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p5.tilt",
+                  "unit_label": "tilt",
+                  "source_target": "concrete landing pad cutaway scene",
+                  "destination_target": "tilt"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "orbited viewpoint",
+              "tilted viewpoint"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p5.orbit",
+                "unit_kind": "target",
+                "label": "orbit",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "concrete landing pad cutaway scene",
+                "destination_target": "orbit"
+              },
+              {
+                "unit_id": "p5.tilt",
+                "unit_kind": "target",
+                "label": "tilt",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "concrete landing pad cutaway scene",
+                "destination_target": "tilt"
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | How fast it clears",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | How fast it clears.",
+          "source_span": "6. Page 6 | How fast it clears: Present the melting performance, anchored on the illustrative figure that the system melts snow at a rate of 1 inch per hour at a -10°C ambient temperature. A slider moves between three named elapsed-time checkpoints — 0 hours, 1 hour, and 3 hours — while ambient temperature stays fixed at -10°C and the illustrative starting snow depth is stated as 3 inches; at each checkpoint, elapsed time, remaining snow depth, and pad status update together. Label this as an illustrative calculation that can be reproduced from the stated 1 inch per hour rate.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | How fast it clears",
+              "Present the melting performance",
+              "anchored on the illustrative figure that the system melts snow at a rate of 1 inch per hour at a -10°C ambient temperature"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "elapsed-time slider: All three elapsed-time checkpoints update remaining snow depth and pad status from the stated illustrative inputs.",
+          "source_span": "A slider moves between three named elapsed-time checkpoints — 0 hours, 1 hour, and 3 hours — while ambient temperature stays fixed at -10°C and the illustrative starting snow depth is stated as 3 inches; at each checkpoint, elapsed time, remaining snow depth, and pad status update together. Label this as an illustrative calculation that can be reproduced from the stated 1 inch per hour rate.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 6 area related to elapsed-time slider",
+            "target_objects": [
+              "elapsed-time slider",
+              "elapsed time",
+              "remaining snow depth",
+              "pad status"
+            ],
+            "trigger_targets": [
+              "elapsed-time slider"
+            ],
+            "response_targets": [
+              "elapsed time",
+              "remaining snow depth",
+              "pad status"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "All three elapsed-time checkpoints update remaining snow depth and pad status from the stated illustrative inputs.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "elapsed time at fixed -10°C",
+            "declared_checkpoints": [
+              "0 hours",
+              "1 hour",
+              "3 hours"
+            ],
+            "linked_state_targets": [
+              "elapsed time",
+              "remaining snow depth",
+              "pad status"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "0 hours",
+                "1 hour",
+                "3 hours"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6_temp_slider.u1",
+                  "unit_label": "0 hours",
+                  "source_target": "elapsed time at fixed -10°C",
+                  "checkpoint": "0 hours"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6_temp_slider.u2",
+                  "unit_label": "1 hour",
+                  "source_target": "elapsed time at fixed -10°C",
+                  "checkpoint": "1 hour"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6_temp_slider.u3",
+                  "unit_label": "3 hours",
+                  "source_target": "elapsed time at fixed -10°C",
+                  "checkpoint": "3 hours"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "0 hours",
+              "1 hour",
+              "3 hours"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6_temp_slider.u1",
+                "unit_kind": "checkpoint",
+                "label": "0 hours",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6_temp_slider.u2",
+                "unit_kind": "checkpoint",
+                "label": "1 hour",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6_temp_slider.u3",
+                "unit_kind": "checkpoint",
+                "label": "3 hours",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Medevac readiness, side by side",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Medevac readiness, side by side.",
+          "source_span": "7. Page 7 | Medevac readiness, side by side: Compare a manual-shoveling response against the heated pad for an incoming medevac flight. A visible Next control steps through the arrival stages; each advance moves the shared arrival clock, updates the pad status in both the manual lane and the heated lane, and marks which lane is flight-ready at that moment, so the growing delay of manual clearing versus the earlier readiness of the heated pad accumulates stage by stage and stays on screen.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Medevac readiness, side by side",
+              "Compare a manual-shoveling response against the heated pad for an incoming medevac flight"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "medevac arrival timeline across manual and heated lanes: Each Next advance moves the shared clock, updates both lane statuses, marks the flight-ready lane, and the accumulated contrast stays on screen.",
+          "source_span": "A visible Next control steps through the arrival stages; each advance moves the shared arrival clock, updates the pad status in both the manual lane and the heated lane, and marks which lane is flight-ready at that moment, so the growing delay of manual clearing versus the earlier readiness of the heated pad accumulates stage by stage and stays on screen.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 7 area related to medevac arrival timeline across manual and heated lanes",
+            "target_objects": [
+              "Next",
+              "shared arrival clock",
+              "manual lane pad status",
+              "heated lane pad status",
+              "flight-ready lane marker",
+              "medevac arrival timeline across manual and heated lanes"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "shared arrival clock",
+              "manual lane pad status",
+              "heated lane pad status",
+              "flight-ready lane marker"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "Each Next advance moves the shared clock, updates both lane statuses, marks the flight-ready lane, and the accumulated contrast stays on screen.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 0,
+              "operations": [],
+              "initial_observation_unit_ids": [
+                "p7.stages"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "the arrival stages"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.stages",
+                "unit_kind": "step",
+                "label": "the arrival stages",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | The decision before winter",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | The decision before winter.",
+          "source_span": "8. Page 8 | The decision before winter: Frame the choice the board faces now — approve the capital expenditure to support more reliable winter medevac access, or carry the risk of delayed flights and staff exposure through another season. Keep this page to that clear contrast.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | The decision before winter",
+              "Frame the choice the board faces now — approve the capital expenditure to support more reliable winter medevac access",
+              "carry the risk of delayed flights",
+              "staff exposure through another season",
+              "this page to that clear contrast"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing / The ask",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing / The ask.",
+          "source_span": "9. Page 9 | Closing / The ask: Close with a direct request to approve installation of the radiant heating system before winter, resolving on a clean, clear \"H\" pad in a ready state.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing / The ask",
+              "Close with a direct request to approve installation of the radiant heating system before winter",
+              "resolving on a clean",
+              "clear \"H\" pad in a ready state"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P5-CA1",
+      "page": 5,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "Build an operable real-time Three.js scene of the concrete landing pad, showing the PEX tubing embedded directly in the concrete with heated glycol pumped through it and a warm-to-cool heat gradient rising toward the surface.",
+      "object": "heated glycol flow and rising heat gradient",
+      "expected_motion": "Glycol flow and the warm-to-cool gradient rising toward the surface continue while the page is active.",
+      "semantic_purpose": "Convey that heat continuously spreads from the tubing up through the pad.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P7-AN1",
+      "page": 7,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "A visible Next control steps through the arrival stages; each advance moves the shared arrival clock, updates the pad status in both the manual lane and the heated lane, and marks which lane is flight-ready at that moment, so the growing delay of manual clearing versus the earlier readiness of the heated pad accumulates stage by stage and stays on screen.",
+      "object": "medevac arrival timeline across manual and heated lanes",
+      "expected_motion": "Each Next advance moves the shared clock, updates both lane statuses, marks the flight-ready lane, and the accumulated contrast stays on screen.",
+      "semantic_purpose": "Show the growing manual delay against the heated pad's immediate readiness.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hovering the three hazard points in turn — a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock — updates a short hazard note, flips the pad's readiness indicator, and highlights that point, so the board can weigh all three risks together.",
+      "object": "three rooftop hazard points",
+      "expected_feedback": "Each of the three hazard points can be hovered and updates its linked hazard note, readiness indicator, and highlight.",
+      "semantic_purpose": "Let the board weigh all three winter-rooftop risks together.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Clicking between \"chemical de-icer applied\" and \"no chemical contact\" switches the airframe surface between a corroded and a clean condition, making the trade-off visible at a glance.",
+      "object": "airframe surface",
+      "expected_feedback": "Both toggle states are reachable and show their corroded or clean airframe condition.",
+      "semantic_purpose": "Make the corrosion trade-off of chemical de-icers visible at a glance.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Dragging to orbit and tilt the viewpoint reveals the tubing layout and the heat distribution from different angles, and the routing of the loops and the gradient from the tubing up to the pad surface must stay legible as the view changes, so the board understands exactly how heat reaches the snow.",
+      "object": "concrete landing pad cutaway scene",
+      "expected_feedback": "Orbiting and tilting the viewpoint keeps the loop routing and heat gradient from tubing to surface legible from different angles.",
+      "semantic_purpose": "Show the board exactly how heat reaches the snow through the embedded tubing.",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK-2"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "A slider moves between three named elapsed-time checkpoints — 0 hours, 1 hour, and 3 hours — while ambient temperature stays fixed at -10°C and the illustrative starting snow depth is stated as 3 inches; at each checkpoint, elapsed time, remaining snow depth, and pad status update together. Label this as an illustrative calculation that can be reproduced from the stated 1 inch per hour rate.",
+      "object": "elapsed-time slider",
+      "expected_feedback": "All three elapsed-time checkpoints update remaining snow depth and pad status from the stated illustrative inputs.",
+      "semantic_purpose": "Make the stated 1 inch per hour example reproducible without inventing a temperature-response curve.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

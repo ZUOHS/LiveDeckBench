@@ -1,0 +1,1645 @@
+{
+  "case_id": "qbv3_p1_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜为什么药盒上要有盲文",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜设备由哪几部分组成",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "五个组件",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "悬停任一组件时，该组件高亮、右侧同步显示它在整条复核链路中的作用与它交给下一环节的东西，让听众看清五个部件如何衔接。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜一次复核走哪几步",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "六步复核流程",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "由讲者点击“下一步”手动逐步推进，每点一次前进一步，当前步骤高亮、已完成步骤保留为已确认状态，右侧“已产出的中间结果”随之累加，最终停在“导出复核记录”的完成态。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜盲文在折盒的哪个面",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "展开图上的面板",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "点击展开图上任一面板时，该面板对应的盲文单元区域放大到侧栏，并显示它对应的批准文本片段，帮助听众建立“折盒哪一面 → 哪一段盲文”的对应关系。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜文本差异和形态异常要分开看",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "比对界面的演示样本与视图",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "选择其中任一类样本、并在三种视图间切换时，界面同时更新三处反馈：被判定的差异类型标签、六点图上被标红的点位、以及表面轮廓上被圈出的异常区域，让听众直观区分“文本层面的错”与“压印形态层面的问题”。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜凸点为什么要立体地看",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "盲文压印凸点三维模型",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "观众可用鼠标拖动旋转视角、俯视与侧视自由切换；视角变化时凸点的高低起伏与排列关系始终保持可辨认，用来解释为什么压印形态复核需要空间观察，而平面截图不足以判断凸起是否成形。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G3",
+      "page": 7,
+      "label_zh": "剖切高度滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "此外在场景旁提供一根“剖切高度”滑杆，拖动它可让一道水平截面在“点顶”与“基面”两个标定检查点之间上下移动；每到达一个检查点，侧栏的截面轮廓图与该高度处的凸起直径读数同步更新，帮助听众判断凸起是否真正成形，而不只是看着有点。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-H2-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK-2"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜批次状态怎么随判定变化",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "待复核盒与批次状态",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "观众逐个点击待复核盒完成人工判定，每个盒可在待审、隔离、放行三种状态间被指派；每次判定后，对应批次的待复核计数、三色状态分布条与该盒的状态标记同步更新，让人看清人工判定如何驱动批次状态流转。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G3",
+      "page": 8,
+      "label_zh": "待审盒上的橙色标记",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "与此同时，仍处“待审”状态的盒子上的橙色标记会持续缓慢脉动，用节律提示还有多少盒等待判定；每完成一次放行或隔离，正在脉动的橙色标记数量随之实时减少，直到某批全部处理完毕后脉动停止。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK-2"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜适用边界与下一步",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“点阵复核台”，副标题写明这是一款面向药品折盒产线的盲文压印校验辅助设备、在医药包装展新品发布会上首发；页面中央放一枚放大的六点盲文单元，标题落定后六个点位轻轻亮起一次即静止，不做其他密集内容。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“点阵复核台”",
+              "副标题写明这是一款面向药品折盒产线的盲文压印校验辅助设备",
+              "在医药包装展新品发布会上首发"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜为什么药盒上要有盲文",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜为什么药盒上要有盲文」要求的内容。",
+          "source_span": "2. 第 2 页｜为什么药盒上要有盲文：说明欧盟药品法规要求药品名称在外包装上以盲文表示，而具体语言、豁免与实施方式仍应依据适用法规及主管机构解释；同时说明 ISO 17351:2013 为药品包装盲文提供了要求与指南，可作为质量流程的参考框架。补充一句：本设备是质量人员的检查辅助工具，不替代盲文语言校对与法规放行。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜为什么药盒上要有盲文",
+              "说明欧盟药品法规要求药品名称在外包装上以盲文表示",
+              "而具体语言",
+              "豁免与实施方式仍应依据适用法规及主管机构解释"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜设备由哪几部分组成",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜设备由哪几部分组成」要求的内容。",
+          "source_span": "3. 第 3 页｜设备由哪几部分组成：并列呈现五个组件——折盒定位台、表面轮廓采集头、批准稿导入模块、逐单元差异界面、人工放行报告，各配一句职责说明。悬停任一组件时，该组件高亮、右侧同步显示它在整条复核链路中的作用与它交给下一环节的东西，让听众看清五个部件如何衔接。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜设备由哪几部分组成",
+              "并列呈现五个组件——折盒定位台",
+              "表面轮廓采集头",
+              "批准稿导入模块",
+              "逐单元差异界面",
+              "人工放行报告",
+              "各配一句职责说明"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "五个组件：五个组件均可被悬停并显示其在复核链路中的作用与交付下一环节的东西。",
+          "source_span": "悬停任一组件时，该组件高亮、右侧同步显示它在整条复核链路中的作用与它交给下一环节的东西，让听众看清五个部件如何衔接。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 3 页与「五个组件」相关的主体区域",
+            "target_objects": [
+              "折盒定位台",
+              "表面轮廓采集头",
+              "批准稿导入模块",
+              "逐单元差异界面",
+              "人工放行报告",
+              "组件高亮",
+              "在整条复核链路中的作用",
+              "交给下一环节的东西",
+              "五个组件"
+            ],
+            "trigger_targets": [
+              "折盒定位台",
+              "表面轮廓采集头",
+              "批准稿导入模块",
+              "逐单元差异界面",
+              "人工放行报告"
+            ],
+            "response_targets": [
+              "组件高亮",
+              "在整条复核链路中的作用",
+              "交给下一环节的东西"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "五个组件均可被悬停并显示其在复核链路中的作用与交付下一环节的东西。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "折盒定位台",
+              "表面轮廓采集头",
+              "批准稿导入模块",
+              "逐单元差异界面",
+              "人工放行报告"
+            ],
+            "explanation_targets": [
+              "在整条复核链路中的作用",
+              "交给下一环节的东西"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "组件高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "折盒定位台",
+                "表面轮廓采集头",
+                "批准稿导入模块",
+                "逐单元差异界面",
+                "人工放行报告"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p3.pos_table",
+                  "unit_label": "折盒定位台",
+                  "source_target": "折盒定位台"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p3.profile_head",
+                  "unit_label": "表面轮廓采集头",
+                  "source_target": "表面轮廓采集头"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p3.import_module",
+                  "unit_label": "批准稿导入模块",
+                  "source_target": "批准稿导入模块"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p3.diff_ui",
+                  "unit_label": "逐单元差异界面",
+                  "source_target": "逐单元差异界面"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "hover",
+                  "unit_id": "p3.release_report",
+                  "unit_label": "人工放行报告",
+                  "source_target": "人工放行报告"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "组件高亮"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.pos_table",
+                "unit_kind": "target",
+                "label": "折盒定位台",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.profile_head",
+                "unit_kind": "target",
+                "label": "表面轮廓采集头",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.import_module",
+                "unit_kind": "target",
+                "label": "批准稿导入模块",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.diff_ui",
+                "unit_kind": "target",
+                "label": "逐单元差异界面",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.release_report",
+                "unit_kind": "target",
+                "label": "人工放行报告",
+                "ordinal": 5,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜一次复核走哪几步",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜一次复核走哪几步」要求的内容。",
+          "source_span": "4. 第 4 页｜一次复核走哪几步：把演示流程按顺序拆成六步——导入批准稿、定位折盒面板、采集压印、分离检查文本差异与形态异常、人工判定放行或隔离、导出复核记录。由讲者点击“下一步”手动逐步推进，每点一次前进一步，当前步骤高亮、已完成步骤保留为已确认状态，右侧“已产出的中间结果”随之累加，最终停在“导出复核记录”的完成态。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜一次复核走哪几步",
+              "把演示流程按顺序拆成六步——导入批准稿",
+              "定位折盒面板",
+              "采集压印",
+              "分离检查文本差异与形态异常",
+              "人工判定放行或隔离",
+              "导出复核记录"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "六步复核流程：讲者逐步推进六个步骤，最终停在“导出复核记录”的完成态。",
+          "source_span": "由讲者点击“下一步”手动逐步推进，每点一次前进一步，当前步骤高亮、已完成步骤保留为已确认状态，右侧“已产出的中间结果”随之累加，最终停在“导出复核记录”的完成态。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 4 页与「六步复核流程」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "已产出的中间结果",
+              "六步复核流程"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "已产出的中间结果"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "讲者逐步推进六个步骤，最终停在“导出复核记录”的完成态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.step2",
+                  "unit_label": "定位折盒面板",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.step3",
+                  "unit_label": "采集压印",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4.step4",
+                  "unit_label": "分离检查文本差异与形态异常",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p4.step5",
+                  "unit_label": "人工判定放行或隔离",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p4.step6",
+                  "unit_label": "导出复核记录",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p4.step1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "导入批准稿",
+              "定位折盒面板",
+              "采集压印",
+              "分离检查文本差异与形态异常",
+              "人工判定放行或隔离",
+              "导出复核记录"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.step1",
+                "unit_kind": "step",
+                "label": "导入批准稿",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.step2",
+                "unit_kind": "step",
+                "label": "定位折盒面板",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.step3",
+                "unit_kind": "step",
+                "label": "采集压印",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.step4",
+                "unit_kind": "step",
+                "label": "分离检查文本差异与形态异常",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.step5",
+                "unit_kind": "step",
+                "label": "人工判定放行或隔离",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.step6",
+                "unit_kind": "step",
+                "label": "导出复核记录",
+                "ordinal": 6,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜盲文在折盒的哪个面",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜盲文在折盒的哪个面」要求的内容。",
+          "source_span": "5. 第 5 页｜盲文在折盒的哪个面：给出一张折盒平面展开图，标出承载药品名称盲文的面板位置。点击展开图上任一面板时，该面板对应的盲文单元区域放大到侧栏，并显示它对应的批准文本片段，帮助听众建立“折盒哪一面 → 哪一段盲文”的对应关系。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜盲文在折盒的哪个面",
+              "给出一张折盒平面展开图",
+              "标出承载药品名称盲文的面板位置"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "展开图上的面板：点击任一面板后，侧栏放大对应盲文单元区域并显示对应批准文本片段。",
+          "source_span": "点击展开图上任一面板时，该面板对应的盲文单元区域放大到侧栏，并显示它对应的批准文本片段，帮助听众建立“折盒哪一面 → 哪一段盲文”的对应关系。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 5 页与「展开图上的面板」相关的主体区域",
+            "target_objects": [
+              "面板",
+              "盲文单元区域放大到侧栏",
+              "对应的批准文本片段",
+              "展开图上的面板"
+            ],
+            "trigger_targets": [
+              "面板"
+            ],
+            "response_targets": [
+              "盲文单元区域放大到侧栏",
+              "对应的批准文本片段"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击任一面板后，侧栏放大对应盲文单元区域并显示对应批准文本片段。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "面板"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.panel",
+                  "unit_label": "面板",
+                  "source_target": "面板"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "点击任一面板后，侧栏放大对应盲文单元区域并显示对应批准文本片段。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.panel",
+                "unit_kind": "target",
+                "label": "面板",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜文本差异和形态异常要分开看",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜文本差异和形态异常要分开看」要求的内容。",
+          "source_span": "6. 第 6 页｜文本差异和形态异常要分开看：这是核心比对界面，同一枚单元可在三种视图间切换——批准文本、六点点位组合、压印表面轮廓。提供漏点、多点、单元错位、疑似压印不足四类人工构造的演示样本作为可选目标（并注明这些样本仅用于解释界面状态，不代表真实缺陷分布）。选择其中任一类样本、并在三种视图间切换时，界面同时更新三处反馈：被判定的差异类型标签、六点图上被标红的点位、以及表面轮廓上被圈出的异常区域，让听众直观区分“文本层面的错”与“压印形态层面的问题”。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜文本差异和形态异常要分开看",
+              "这是核心比对界面",
+              "同一枚单元可在三种视图间切换——批准文本",
+              "六点点位组合",
+              "压印表面轮廓",
+              "提供漏点",
+              "多点",
+              "单元错位",
+              "疑似压印不足四类人工构造的演示样本作为可选目标（并注明这些样本仅用于解释界面状态",
+              "不代表真实缺陷分布）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "比对界面的演示样本与视图：选择任一类样本并在三种视图间切换时，三处反馈同步更新。",
+          "source_span": "选择其中任一类样本、并在三种视图间切换时，界面同时更新三处反馈：被判定的差异类型标签、六点图上被标红的点位、以及表面轮廓上被圈出的异常区域，让听众直观区分“文本层面的错”与“压印形态层面的问题”。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 6 页与「比对界面的演示样本与视图」相关的主体区域",
+            "target_objects": [
+              "漏点",
+              "多点",
+              "单元错位",
+              "疑似压印不足",
+              "被判定的差异类型标签",
+              "六点图上被标红的点位",
+              "表面轮廓上被圈出的异常区域",
+              "比对界面的演示样本与视图"
+            ],
+            "trigger_targets": [
+              "漏点",
+              "多点",
+              "单元错位",
+              "疑似压印不足"
+            ],
+            "response_targets": [
+              "被判定的差异类型标签",
+              "六点图上被标红的点位",
+              "表面轮廓上被圈出的异常区域"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "选择任一类样本并在三种视图间切换时，三处反馈同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "漏点",
+                "多点",
+                "单元错位",
+                "疑似压印不足"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.missing_dot",
+                  "unit_label": "漏点",
+                  "source_target": "漏点"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.extra_dot",
+                  "unit_label": "多点",
+                  "source_target": "多点"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p6.misalign",
+                  "unit_label": "单元错位",
+                  "source_target": "单元错位"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p6.underpress",
+                  "unit_label": "疑似压印不足",
+                  "source_target": "疑似压印不足"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "批准文本",
+              "六点点位组合",
+              "压印表面轮廓"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.missing_dot",
+                "unit_kind": "target",
+                "label": "漏点",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.extra_dot",
+                "unit_kind": "target",
+                "label": "多点",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.misalign",
+                "unit_kind": "target",
+                "label": "单元错位",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.underpress",
+                "unit_kind": "target",
+                "label": "疑似压印不足",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜凸点为什么要立体地看",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜凸点为什么要立体地看」要求的内容。",
+          "source_span": "7. 第 7 页｜凸点为什么要立体地看：用 Three.js 实时构建一个可操作的三维场景，呈现一小片盲文压印表面的凸点局部模型。观众可用鼠标拖动旋转视角、俯视与侧视自由切换；视角变化时凸点的高低起伏与排列关系始终保持可辨认，用来解释为什么压印形态复核需要空间观察，而平面截图不足以判断凸起是否成形。此外在场景旁提供一根“剖切高度”滑杆，拖动它可让一道水平截面在“点顶”与“基面”两个标定检查点之间上下移动；每到达一个检查点，侧栏的截面轮廓图与该高度处的凸起直径读数同步更新，帮助听众判断凸起是否真正成形，而不只是看着有点。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜凸点为什么要立体地看",
+              "用 Three",
+              "js 实时构建一个可操作的三维场景",
+              "呈现一小片盲文压印表面的凸点局部模型"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "盲文压印凸点三维模型：可拖动旋转在俯视与侧视间自由切换，视角变化时凸点高低起伏与排列关系始终可辨认。",
+          "source_span": "观众可用鼠标拖动旋转视角、俯视与侧视自由切换；视角变化时凸点的高低起伏与排列关系始终保持可辨认，用来解释为什么压印形态复核需要空间观察，而平面截图不足以判断凸起是否成形。",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 7 页与「盲文压印凸点三维模型」相关的主体区域",
+            "target_objects": [
+              "盲文压印凸点三维模型",
+              "凸点的高低起伏与排列关系"
+            ],
+            "trigger_targets": [
+              "盲文压印凸点三维模型"
+            ],
+            "response_targets": [
+              "凸点的高低起伏与排列关系"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "可拖动旋转在俯视与侧视间自由切换，视角变化时凸点高低起伏与排列关系始终可辨认。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "盲文压印凸点三维模型"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.top_view",
+                  "unit_label": "俯视",
+                  "source_target": "盲文压印凸点三维模型",
+                  "destination_target": "俯视"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.side_view",
+                  "unit_label": "侧视",
+                  "source_target": "盲文压印凸点三维模型",
+                  "destination_target": "侧视"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "俯视",
+              "侧视"
+            ],
+            "declared_checkpoints": [
+              "俯视",
+              "侧视"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.top_view",
+                "unit_kind": "checkpoint",
+                "label": "俯视",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "盲文压印凸点三维模型",
+                "destination_target": "俯视"
+              },
+              {
+                "unit_id": "p7.side_view",
+                "unit_kind": "checkpoint",
+                "label": "侧视",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "盲文压印凸点三维模型",
+                "destination_target": "侧视"
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        },
+        {
+          "id": "P7-H2-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "剖切高度滑杆：水平截面在点顶与基面两个检查点间移动，每到达一个检查点截面轮廓图与凸起直径读数同步更新。",
+          "source_span": "此外在场景旁提供一根“剖切高度”滑杆，拖动它可让一道水平截面在“点顶”与“基面”两个标定检查点之间上下移动；每到达一个检查点，侧栏的截面轮廓图与该高度处的凸起直径读数同步更新，帮助听众判断凸起是否真正成形，而不只是看着有点。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 7 页与「剖切高度滑杆」相关的主体区域",
+            "target_objects": [
+              "剖切高度滑杆",
+              "截面轮廓图",
+              "凸起直径读数"
+            ],
+            "trigger_targets": [
+              "剖切高度滑杆"
+            ],
+            "response_targets": [
+              "截面轮廓图",
+              "凸起直径读数"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "水平截面在点顶与基面两个检查点间移动，每到达一个检查点截面轮廓图与凸起直径读数同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "剖切高度",
+            "declared_checkpoints": [
+              "点顶",
+              "基面"
+            ],
+            "linked_state_targets": [
+              "截面轮廓图",
+              "凸起直径读数"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "点顶",
+                "基面"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.tip",
+                  "unit_label": "点顶",
+                  "source_target": "剖切高度",
+                  "checkpoint": "点顶"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.base",
+                  "unit_label": "基面",
+                  "source_target": "剖切高度",
+                  "checkpoint": "基面"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "点顶",
+              "基面"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.tip",
+                "unit_kind": "checkpoint",
+                "label": "点顶",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p7.base",
+                "unit_kind": "checkpoint",
+                "label": "基面",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜批次状态怎么随判定变化",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜批次状态怎么随判定变化」要求的内容。",
+          "source_span": "8. 第 8 页｜批次状态怎么随判定变化：展示三批演示批次 A、B、C，每批 20 个演示盒，待复核盒数依次为 0、4、2（明确标注这些是本次演示使用的示例数据，不代表设备性能或行业水平）。观众逐个点击待复核盒完成人工判定，每个盒可在待审、隔离、放行三种状态间被指派；每次判定后，对应批次的待复核计数、三色状态分布条与该盒的状态标记同步更新，让人看清人工判定如何驱动批次状态流转。与此同时，仍处“待审”状态的盒子上的橙色标记会持续缓慢脉动，用节律提示还有多少盒等待判定；每完成一次放行或隔离，正在脉动的橙色标记数量随之实时减少，直到某批全部处理完毕后脉动停止。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜批次状态怎么随判定变化",
+              "展示三批演示批次 A",
+              "每批 20 个演示盒",
+              "待复核盒数依次为 0",
+              "2（明确标注这些是本次演示使用的示例数据",
+              "不代表设备性能或行业水平）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "待复核盒与批次状态：逐个点击待复核盒完成判定，每次判定后对应批次计数、状态分布条与该盒状态标记同步更新。",
+          "source_span": "观众逐个点击待复核盒完成人工判定，每个盒可在待审、隔离、放行三种状态间被指派；每次判定后，对应批次的待复核计数、三色状态分布条与该盒的状态标记同步更新，让人看清人工判定如何驱动批次状态流转。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 8 页与「待复核盒与批次状态」相关的主体区域",
+            "target_objects": [
+              "A",
+              "B",
+              "C",
+              "对应批次的待复核计数",
+              "三色状态分布条",
+              "该盒的状态标记",
+              "待复核盒与批次状态"
+            ],
+            "trigger_targets": [
+              "A",
+              "B",
+              "C"
+            ],
+            "response_targets": [
+              "对应批次的待复核计数",
+              "三色状态分布条",
+              "该盒的状态标记"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "逐个点击待复核盒完成判定，每次判定后对应批次计数、状态分布条与该盒状态标记同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "A",
+                "B",
+                "C"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8.batchA",
+                  "unit_label": "A",
+                  "source_target": "A"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8.batchB",
+                  "unit_label": "B",
+                  "source_target": "B"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p8.batchC",
+                  "unit_label": "C",
+                  "source_target": "C"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "待审",
+              "隔离",
+              "放行"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.batchA",
+                "unit_kind": "target",
+                "label": "A",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.batchB",
+                "unit_kind": "target",
+                "label": "B",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.batchC",
+                "unit_kind": "target",
+                "label": "C",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P8-HOOK"
+        },
+        {
+          "id": "P8-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "待审盒上的橙色标记：待审盒橙色标记持续缓慢脉动，每次放行或隔离后脉动数量实时减少，某批全部处理完毕后脉动停止。",
+          "source_span": "与此同时，仍处“待审”状态的盒子上的橙色标记会持续缓慢脉动，用节律提示还有多少盒等待判定；每完成一次放行或隔离，正在脉动的橙色标记数量随之实时减少，直到某批全部处理完毕后脉动停止。",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 8 页与「待审盒上的橙色标记」相关的主体区域",
+            "target_objects": [
+              "正在脉动的橙色标记数量",
+              "待审盒上的橙色标记"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "正在脉动的橙色标记数量"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "待审盒橙色标记持续缓慢脉动，每次放行或隔离后脉动数量实时减少，某批全部处理完毕后脉动停止。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "正在脉动的橙色标记数量"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "待审盒橙色标记持续缓慢脉动，每次放行或隔离后脉动数量实时减少，某批全部处理完毕后脉动停止。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "待判定盒数量",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.orange_mark",
+                "unit_kind": "target",
+                "label": "橙色标记",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G3",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P8-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜适用边界与下一步",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜适用边界与下一步」要求的内容。",
+          "source_span": "9. 第 9 页｜适用边界与下一步：用一句话收束——点阵复核台是质量人员的检查辅助工具，不替代盲文语言校对、法规放行、工艺验证或最终人工判断；并给出行动入口：欢迎申请样盒测试或采购评估。此页保持轻量，只留这两条清楚信息。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜适用边界与下一步",
+              "用一句话收束——点阵复核台是质量人员的检查辅助工具",
+              "不替代盲文语言校对",
+              "法规放行",
+              "工艺验证或最终人工判断"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

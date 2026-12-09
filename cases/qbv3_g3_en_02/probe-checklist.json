@@ -1,0 +1,1248 @@
+{
+  "case_id": "qbv3_g3_en_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"Center the Light: Setting Köhler Illumination\" as the title and identify this as the supervised brightfield induction for first-time users of an adjustable transmitted-light microscope; a small warm circle of light grows gently at center, then the title and circle hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"Center the Light",
+              "Setting Köhler Illumination\" as the title",
+              "identify this as the supervised brightfield induction for first-time users of an adjustable transmitted-light microscope"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Two diaphragms, two jobs",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Two diaphragms, two jobs.",
+          "source_span": "2. Page 2 | Two diaphragms, two jobs: Establish that the field diaphragm and the aperture diaphragm do different optical jobs and are not interchangeable brightness controls — the field diaphragm shapes the lit area conjugate with the specimen, while the aperture diaphragm sits in a plane conjugate with the light source and governs the cone of illumination. Note that this whole procedure assumes a compatible microscope that actually has both adjustable diaphragms. Hovering the lamp, the field-diaphragm plane, and the aperture-diaphragm plane in turn highlights that stage on the optical-path ribbon and swaps in its role note, so learners can distinguish all three planes and see which one is conjugate with the specimen versus the source.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Two diaphragms, two jobs",
+              "Establish that the field diaphragm",
+              "aperture diaphragm do different optical jobs",
+              "are not interchangeable brightness controls — the field diaphragm shapes the lit area conjugate with the specimen",
+              "while the aperture diaphragm sits in a plane conjugate with the light source",
+              "governs the cone of illumination",
+              "Note that this whole procedure assumes a compatible microscope that actually has both adjustable diaphragms"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "optical-path ribbon planes (lamp, field-diaphragm plane, aperture-diaphragm plane): Each of the three planes can be hovered to highlight its ribbon stage and show its role note.",
+          "source_span": "Hovering the lamp, the field-diaphragm plane, and the aperture-diaphragm plane in turn highlights that stage on the optical-path ribbon and swaps in its role note, so learners can distinguish all three planes and see which one is conjugate with the specimen versus the source.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 2 area related to optical-path ribbon planes (lamp, field-diaphragm plane, aperture-diaphragm plane)",
+            "target_objects": [
+              "lamp",
+              "field-diaphragm plane",
+              "aperture-diaphragm plane",
+              "optical-path ribbon stage highlight",
+              "role note",
+              "optical-path ribbon planes (lamp, field-diaphragm plane, aperture-diaphragm plane)"
+            ],
+            "trigger_targets": [
+              "lamp",
+              "field-diaphragm plane",
+              "aperture-diaphragm plane"
+            ],
+            "response_targets": [
+              "optical-path ribbon stage highlight",
+              "role note"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the three planes can be hovered to highlight its ribbon stage and show its role note.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "lamp",
+              "field-diaphragm plane",
+              "aperture-diaphragm plane"
+            ],
+            "explanation_targets": [
+              "role note"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "optical-path ribbon stage highlight"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "lamp",
+                "field-diaphragm plane",
+                "aperture-diaphragm plane"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p2.lamp",
+                  "unit_label": "lamp",
+                  "source_target": "lamp"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p2.field_plane",
+                  "unit_label": "field-diaphragm plane",
+                  "source_target": "field-diaphragm plane"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p2.aperture_plane",
+                  "unit_label": "aperture-diaphragm plane",
+                  "source_target": "aperture-diaphragm plane"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "lamp highlighted",
+              "field-diaphragm plane highlighted",
+              "aperture-diaphragm plane highlighted"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.lamp",
+                "unit_kind": "target",
+                "label": "lamp",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p2.field_plane",
+                "unit_kind": "target",
+                "label": "field-diaphragm plane",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p2.aperture_plane",
+                "unit_kind": "target",
+                "label": "aperture-diaphragm plane",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The ordered sequence",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The ordered sequence.",
+          "source_span": "3. Page 3 | The ordered sequence: Present the alignment sequence for a compatible microscope as an ordered trail — focus the specimen, close the field diaphragm, focus and center its image with the condenser, open the field diaphragm to the appropriate boundary, then set the aperture diaphragm. A Next control advances through these five steps one at a time; each advance names the control being adjusted and the field appearance it should produce, completed steps stay marked as done, and the current step and the running checklist update together so the correct order is unmistakable.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The ordered sequence",
+              "Present the alignment sequence for a compatible microscope as an ordered trail — focus the specimen",
+              "close the field diaphragm",
+              "focus",
+              "center its image with the condenser",
+              "open the field diaphragm to the appropriate boundary",
+              "set the aperture diaphragm"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "five-step alignment trail: The Next control advances through all five steps, keeping completed steps marked and updating the current step and checklist together.",
+          "source_span": "A Next control advances through these five steps one at a time; each advance names the control being adjusted and the field appearance it should produce, completed steps stay marked as done, and the current step and the running checklist update together so the correct order is unmistakable.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 3 area related to five-step alignment trail",
+            "target_objects": [
+              "Next",
+              "named control being adjusted",
+              "field appearance",
+              "running checklist",
+              "five-step alignment trail"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "named control being adjusted",
+              "field appearance",
+              "running checklist"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The Next control advances through all five steps, keeping completed steps marked and updating the current step and checklist together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.s2",
+                  "unit_label": "close the field diaphragm",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.s3",
+                  "unit_label": "focus and center its image with the condenser",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3.s4",
+                  "unit_label": "open the field diaphragm to the appropriate boundary",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p3.s5",
+                  "unit_label": "set the aperture diaphragm",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p3.s1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "focus the specimen",
+              "close the field diaphragm",
+              "focus and center its image with the condenser",
+              "open the field diaphragm to the appropriate boundary",
+              "set the aperture diaphragm"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.s1",
+                "unit_kind": "step",
+                "label": "focus the specimen",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s2",
+                "unit_kind": "step",
+                "label": "close the field diaphragm",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s3",
+                "unit_kind": "step",
+                "label": "focus and center its image with the condenser",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s4",
+                "unit_kind": "step",
+                "label": "open the field diaphragm to the appropriate boundary",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s5",
+                "unit_kind": "step",
+                "label": "set the aperture diaphragm",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Focus, then close down the field",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Focus, then close down the field.",
+          "source_span": "4. Page 4 | Focus, then close down the field: Show the opening stages in action — the field view resolves from a blurred specimen to a sharply focused specimen, then the field diaphragm closes to leave a small bright polygon of light in a dark surround that reveals its edge. The staged view starts when the page opens, passes through these two named stages, keeps the focused state visible, and stops on the closed-down bright polygon that the next step will center.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Focus, then close down the field",
+              "Show the opening stages in action — the field view resolves from a blurred specimen to a sharply focused specimen",
+              "the field diaphragm closes to leave a small bright polygon of light in a dark surround that reveals its edge"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "staged field view: The staged view starts on page open, passes through the focus and close stages, and stops on the closed-down bright polygon.",
+          "source_span": "The staged view starts when the page opens, passes through these two named stages, keeps the focused state visible, and stops on the closed-down bright polygon that the next step will center.",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 4 area related to staged field view",
+            "target_objects": [
+              "field view",
+              "staged field view"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "field view"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "The staged view starts on page open, passes through the focus and close stages, and stops on the closed-down bright polygon.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "field view"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "a blurred specimen",
+              "a sharply focused specimen",
+              "closed-down bright polygon"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.focus",
+                "unit_kind": "step",
+                "label": "a sharply focused specimen",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.polygon",
+                "unit_kind": "step",
+                "label": "closed-down bright polygon",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Center it with the condenser",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Center it with the condenser.",
+          "source_span": "5. Page 5 | Center it with the condenser: Explain that the closed field-diaphragm image is centered and sharpened using the condenser centering and focus adjustments, not by moving the specimen. Drag the on-screen condenser centering handles to move the bright polygon toward the middle; the polygon slides across the field while the centered-versus-offset indicator and the edge-sharpness readout update together, so learners see when the field image is both centered and crisply focused.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Center it with the condenser",
+              "Explain that the closed field-diaphragm image is centered",
+              "sharpened using the condenser centering",
+              "focus adjustments",
+              "not by moving the specimen"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "bright polygon moved by condenser centering handles: Dragging the handles slides the polygon toward the middle while the centering indicator and edge-sharpness readout update together.",
+          "source_span": "Drag the on-screen condenser centering handles to move the bright polygon toward the middle; the polygon slides across the field while the centered-versus-offset indicator and the edge-sharpness readout update together, so learners see when the field image is both centered and crisply focused.",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 5 area related to bright polygon moved by condenser centering handles",
+            "target_objects": [
+              "condenser centering handles",
+              "centered-versus-offset indicator",
+              "edge-sharpness readout",
+              "bright polygon moved by condenser centering handles"
+            ],
+            "trigger_targets": [
+              "condenser centering handles"
+            ],
+            "response_targets": [
+              "centered-versus-offset indicator",
+              "edge-sharpness readout"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "Dragging the handles slides the polygon toward the middle while the centering indicator and edge-sharpness readout update together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "condenser centering handles"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5.handles",
+                  "unit_label": "condenser centering handles",
+                  "source_target": "bright polygon moved by condenser centering handles",
+                  "destination_target": "condenser centering handles"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "offset",
+              "centered"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.handles",
+                "unit_kind": "target",
+                "label": "condenser centering handles",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "bright polygon moved by condenser centering handles",
+                "destination_target": "condenser centering handles"
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Open the field, then set the aperture",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Open the field, then set the aperture.",
+          "source_span": "6. Page 6 | Open the field, then set the aperture: State that the field diaphragm is then opened just to the edge of the visible field, and that the aperture diaphragm is set afterward to balance resolution and contrast for the specimen at hand rather than to any fixed universal percentage. A slider moves the aperture diaphragm between narrow and wide; at the narrow checkpoint the specimen shows higher contrast and greater depth with softer detail, and at the wide checkpoint it shows finer resolution with lower contrast, while the aperture-plane disc diagram opens and closes alongside — reinforcing that this control shapes the illumination cone, not overall brightness.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Open the field, then set the aperture",
+              "State that the field diaphragm is then opened just to the edge of the visible field",
+              "that the aperture diaphragm is set afterward to balance resolution",
+              "contrast for the specimen at hand rather than to any fixed universal percentage"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "aperture diaphragm slider: Both narrow and wide checkpoints are reachable and show their linked specimen appearance and disc-diagram state.",
+          "source_span": "A slider moves the aperture diaphragm between narrow and wide; at the narrow checkpoint the specimen shows higher contrast and greater depth with softer detail, and at the wide checkpoint it shows finer resolution with lower contrast, while the aperture-plane disc diagram opens and closes alongside — reinforcing that this control shapes the illumination cone, not overall brightness.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 6 area related to aperture diaphragm slider",
+            "target_objects": [
+              "aperture diaphragm slider",
+              "specimen appearance",
+              "aperture-plane disc diagram"
+            ],
+            "trigger_targets": [
+              "aperture diaphragm slider"
+            ],
+            "response_targets": [
+              "specimen appearance",
+              "aperture-plane disc diagram"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Both narrow and wide checkpoints are reachable and show their linked specimen appearance and disc-diagram state.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "aperture diaphragm opening",
+            "declared_checkpoints": [
+              "narrow",
+              "wide"
+            ],
+            "linked_state_targets": [
+              "specimen appearance",
+              "aperture-plane disc diagram"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "narrow",
+                "wide"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.narrow",
+                  "unit_label": "narrow",
+                  "source_target": "aperture diaphragm opening",
+                  "checkpoint": "narrow"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.wide",
+                  "unit_label": "wide",
+                  "source_target": "aperture diaphragm opening",
+                  "checkpoint": "wide"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "narrow",
+              "wide"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.narrow",
+                "unit_kind": "checkpoint",
+                "label": "narrow",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.wide",
+                "unit_kind": "checkpoint",
+                "label": "wide",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Diagnose an uneven field",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Diagnose an uneven field.",
+          "source_span": "7. Page 7 | Diagnose an uneven field: Offer a troubleshooting panel with three field states drawn from real practice — off-center illumination, an unfocused field-diaphragm edge, and a correctly even field. Clicking each state reveals its diagnosis and the specific corrective adjustment (re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed), and both the written diagnosis and the highlighted control on the optical-path ribbon change together, so learners can match a defect they see to the right fix.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Diagnose an uneven field",
+              "Offer a troubleshooting panel with three field states drawn from real practice — off-center illumination",
+              "unfocused field-diaphragm edge",
+              "correctly even field"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "troubleshooting field states: Clicking each of the three states reveals its diagnosis and changes the written diagnosis and the highlighted ribbon control together.",
+          "source_span": "Clicking each state reveals its diagnosis and the specific corrective adjustment (re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed), and both the written diagnosis and the highlighted control on the optical-path ribbon change together, so learners can match a defect they see to the right fix.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 7 area related to troubleshooting field states",
+            "target_objects": [
+              "off-center illumination",
+              "an unfocused field-diaphragm edge",
+              "a correctly even field",
+              "written diagnosis",
+              "highlighted control on the optical-path ribbon",
+              "troubleshooting field states"
+            ],
+            "trigger_targets": [
+              "off-center illumination",
+              "an unfocused field-diaphragm edge",
+              "a correctly even field"
+            ],
+            "response_targets": [
+              "written diagnosis",
+              "highlighted control on the optical-path ribbon"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Clicking each of the three states reveals its diagnosis and changes the written diagnosis and the highlighted ribbon control together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "off-center illumination",
+                "an unfocused field-diaphragm edge",
+                "a correctly even field"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.offcenter",
+                  "unit_label": "off-center illumination",
+                  "source_target": "off-center illumination"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.unfocused_edge",
+                  "unit_label": "an unfocused field-diaphragm edge",
+                  "source_target": "an unfocused field-diaphragm edge"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7.even_field",
+                  "unit_label": "a correctly even field",
+                  "source_target": "a correctly even field"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "off-center illumination",
+              "an unfocused field-diaphragm edge",
+              "a correctly even field"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.offcenter",
+                "unit_kind": "target",
+                "label": "off-center illumination",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.unfocused_edge",
+                "unit_kind": "target",
+                "label": "an unfocused field-diaphragm edge",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.even_field",
+                "unit_kind": "target",
+                "label": "a correctly even field",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | After changing the objective",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | After changing the objective.",
+          "source_span": "8. Page 8 | After changing the objective: Make clear which settings must be revisited when the objective is swapped — the field-diaphragm framing, the condenser focus and centering, and the aperture setting for the new lens — while noting this sequence is for brightfield and should not be carried unchanged into fluorescence, phase, or darkfield, and that sealed lamps are never realigned by the user. Clicking each affected setting on a reversible step trail marks it as \"revisit\" and shows why it shifts with magnification, so the restore routine is explicit.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | After changing the objective",
+              "clear which settings must be revisited when the objective is swapped — the field-diaphragm framing",
+              "condenser focus",
+              "centering",
+              "aperture setting for the new lens — while noting this sequence is for brightfield",
+              "should not be carried unchanged into fluorescence",
+              "phase",
+              "darkfield",
+              "that sealed lamps are never realigned by the user"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "reversible step trail of affected settings: Clicking each affected setting marks it as \"revisit\" and shows why it shifts with magnification.",
+          "source_span": "Clicking each affected setting on a reversible step trail marks it as \"revisit\" and shows why it shifts with magnification, so the restore routine is explicit.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 8 area related to reversible step trail of affected settings",
+            "target_objects": [
+              "the field-diaphragm framing",
+              "the condenser focus and centering",
+              "the aperture setting for the new lens",
+              "revisit marker",
+              "explanation of why it shifts with magnification",
+              "reversible step trail of affected settings"
+            ],
+            "trigger_targets": [
+              "the field-diaphragm framing",
+              "the condenser focus and centering",
+              "the aperture setting for the new lens"
+            ],
+            "response_targets": [
+              "revisit marker",
+              "explanation of why it shifts with magnification"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Clicking each affected setting marks it as \"revisit\" and shows why it shifts with magnification.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "the field-diaphragm framing",
+                "the condenser focus and centering",
+                "the aperture setting for the new lens"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8.framing",
+                  "unit_label": "the field-diaphragm framing",
+                  "source_target": "the field-diaphragm framing"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8.condenser",
+                  "unit_label": "the condenser focus and centering",
+                  "source_target": "the condenser focus and centering"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p8.aperture",
+                  "unit_label": "the aperture setting for the new lens",
+                  "source_target": "the aperture setting for the new lens"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "revisit"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.framing",
+                "unit_kind": "target",
+                "label": "the field-diaphragm framing",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.condenser",
+                "unit_kind": "target",
+                "label": "the condenser focus and centering",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.aperture",
+                "unit_kind": "target",
+                "label": "the aperture setting for the new lens",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing recap",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing recap.",
+          "source_span": "9. Page 9 | Closing recap: Close by restating the five-step order and the distinct roles of the two diaphragms as a takeaway the learner can carry back to their own scope; the optical-path ribbon settles into a single even, well-lit field.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing recap",
+              "Close by restating the five-step order",
+              "distinct roles of the two diaphragms as a takeaway the learner can carry back to their own scope"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "A Next control advances through these five steps one at a time; each advance names the control being adjusted and the field appearance it should produce, completed steps stay marked as done, and the current step and the running checklist update together so the correct order is unmistakable.",
+      "object": "five-step alignment trail",
+      "expected_motion": "The Next control advances through all five steps, keeping completed steps marked and updating the current step and checklist together.",
+      "semantic_purpose": "Make the correct ordered alignment sequence unmistakable.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-AN1",
+      "page": 4,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "The staged view starts when the page opens, passes through these two named stages, keeps the focused state visible, and stops on the closed-down bright polygon that the next step will center.",
+      "object": "staged field view",
+      "expected_motion": "The staged view starts on page open, passes through the focus and close stages, and stops on the closed-down bright polygon.",
+      "semantic_purpose": "Show the opening focus-then-close stages that produce the polygon the next step will center.",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hovering the lamp, the field-diaphragm plane, and the aperture-diaphragm plane in turn highlights that stage on the optical-path ribbon and swaps in its role note, so learners can distinguish all three planes and see which one is conjugate with the specimen versus the source.",
+      "object": "optical-path ribbon planes (lamp, field-diaphragm plane, aperture-diaphragm plane)",
+      "expected_feedback": "Each of the three planes can be hovered to highlight its ribbon stage and show its role note.",
+      "semantic_purpose": "Help learners distinguish the three planes and which is conjugate with the specimen versus the source.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Drag the on-screen condenser centering handles to move the bright polygon toward the middle; the polygon slides across the field while the centered-versus-offset indicator and the edge-sharpness readout update together, so learners see when the field image is both centered and crisply focused.",
+      "object": "bright polygon moved by condenser centering handles",
+      "expected_feedback": "Dragging the handles slides the polygon toward the middle while the centering indicator and edge-sharpness readout update together.",
+      "semantic_purpose": "Let learners see when the field image is both centered and crisply focused via the condenser.",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "A slider moves the aperture diaphragm between narrow and wide; at the narrow checkpoint the specimen shows higher contrast and greater depth with softer detail, and at the wide checkpoint it shows finer resolution with lower contrast, while the aperture-plane disc diagram opens and closes alongside — reinforcing that this control shapes the illumination cone, not overall brightness.",
+      "object": "aperture diaphragm slider",
+      "expected_feedback": "Both narrow and wide checkpoints are reachable and show their linked specimen appearance and disc-diagram state.",
+      "semantic_purpose": "Reinforce that the aperture control shapes the illumination cone, trading resolution against contrast, not overall brightness.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Clicking each state reveals its diagnosis and the specific corrective adjustment (re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed), and both the written diagnosis and the highlighted control on the optical-path ribbon change together, so learners can match a defect they see to the right fix.",
+      "object": "troubleshooting field states",
+      "expected_feedback": "Clicking each of the three states reveals its diagnosis and changes the written diagnosis and the highlighted ribbon control together.",
+      "semantic_purpose": "Help learners match a defect they see to the right corrective fix.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Clicking each affected setting on a reversible step trail marks it as \"revisit\" and shows why it shifts with magnification, so the restore routine is explicit.",
+      "object": "reversible step trail of affected settings",
+      "expected_feedback": "Clicking each affected setting marks it as \"revisit\" and shows why it shifts with magnification.",
+      "semantic_purpose": "Make explicit which settings must be restored after an objective change.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

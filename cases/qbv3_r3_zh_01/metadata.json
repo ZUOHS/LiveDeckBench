@@ -1,0 +1,716 @@
+{
+  "case_id": "qbv3_r3_zh_01",
+  "lang": "zh",
+  "language": "zh",
+  "qid": "qbv3_r3_zh_01",
+  "title": "公式复制断裂的审计优先级价值——基于依赖图的验证汇报",
+  "domain_l1": "R",
+  "domain_l1_name": "供决策 / Report",
+  "domain_l2": "R3",
+  "domain_l2_name": "学术汇报（答辩/组会/学术会议）",
+  "format_type": "fixed_page_outline",
+  "detail_profile": null,
+  "page_count": 9,
+  "page_count_stated": "explicit",
+  "temperature_policy": 0,
+  "evaluation_language_policy": "zh_query_zh_checklist_zh_judge",
+  "motion_tone": "整体像一台正在使用的电子表格审计工作台：浅灰底、细网格线的单元格区，蓝色依赖连线与橙色审计标记贯穿全册；招牌页集中在依赖图与信号切换两处，动画只表达依赖流向、队列重排、风险脉冲与真值揭示等状态变化，其余页保持信息密度与可读性优先。",
+  "motion_tone_contract": false,
+  "page_outline": [
+    "第 1 页｜封面/开场",
+    "第 2 页｜问题与检测边界",
+    "第 3 页｜规范化与公式家族",
+    "第 4 页｜跨工作表依赖图",
+    "第 5 页｜候选信号切换与审计队列",
+    "第 6 页｜有限审计预算下的基线比较",
+    "第 7 页｜真值揭示与混淆矩阵",
+    "第 8 页｜结构证据与语义证据的不一致",
+    "第 9 页｜结论与边界"
+  ],
+  "page_outline_source_spans": [
+    "1. 第 1 页｜封面/开场：主标题“公式复制断裂的审计优先级价值”，副标题点明这是“基于依赖图的验证汇报——方法论文投稿前组会评审”，再用一句核心问题“结构差异能否变成可解释的审计排序，而不是被全部误报为错误？”建立预期；标题与副标题轻入场后保持静止，背景只留一层淡淡的单元格网格。",
+    "2. 第 2 页｜问题与检测边界：并列列出电子表格错误的五种类型——错误引用、遗漏范围、复制后未更新的公式、硬编码常量、业务逻辑错误，并明确指出结构检测只能覆盖其中一部分；补一句本方法定位是“提示风险优先级”，不是“证明工作簿正确”。五种类型按顺序自动逐条亮起、已亮起的保留，最后停在完整列表，并用不同底色区分“结构可见”与“需业务语义判断”两类，帮助评审人先看清方法的能力边界。",
+    "3. 第 3 页｜规范化与公式家族：说明把公式转换为相对引用等规范化形式，可以识别位置不同但结构相似的公式家族，而同一区域内公式模式的突然变化可作为审计候选信号——但也可能来自小计、边界条件或合法业务例外。让评审人点击网格中任一异常候选单元格：点击后同步展开它的规范化公式、所属公式家族的其他成员，以及该家族里“模式一致”与“模式断裂”的成员分布，让人直接看到断裂是相对家族而言、而非孤立判定。",
+    "4. 第 4 页｜跨工作表依赖图：用含 Input、Rates、Calc、Summary 四张工作表的示例工作簿（公式数量、植入异常数与审计耗时均标注为示例数据）画出跨表依赖图，说明依赖图能表示单元格与工作表之间的引用关系，并观察异常单元格的上游来源与下游影响范围。依赖连线上有一层持续的方向脉冲，表示引用由上游流向下游；当鼠标依次悬停 Input、Rates、Calc、Summary 或某个异常节点时，其上游链路、下游受影响单元格与跨表跳转数量一起高亮并给出读数，让评审人比较不同节点的波及范围。",
+    "5. 第 5 页｜候选信号切换与审计队列：设置“复制断裂、依赖异常、硬编码常量”三个可点选的候选信号。点选不同信号时，右侧审计队列的排序、每条候选的解释标签，以及被纳入队列的“合法例外”标注三处同时更新——例如切到硬编码常量会把若干边界条件当作候选、切到依赖异常会重排跨表节点；请让评审人看清没有任何单一信号能同时压低误报又不漏检，气味只是风险提示、不是错误证明。此外，队列顶部的高风险候选带有持续的风险脉冲，脉冲的节奏与强度随该候选的风险等级变化，入场后持续可见，帮助评审人一眼锁定当前排序里最应优先复核的条目。",
+    "6. 第 6 页｜有限审计预算下的基线比较：强调验证要设审计名额（预算）而不是任意统计阈值，这里的审计预算，就是评审人最多愿意逐条复核多少个候选；拖动“审计名额”滑杆在 10 条、20 条、30 条三个检查点之间切换，比较本方法排序与随机顺序基线在同一预算下暴露的有效异常条数；每到一个检查点，两条方法的命中曲线、前若干条中的有效异常数与所需审计时间一起更新。页面同时标注评价将综合准确率相关指标、前若干条有效异常、审计时间与评审者之间的一致性。",
+    "7. 第 7 页｜真值揭示与混淆矩阵：说明验证需明确真值建立方式与训练/测试隔离。这里的混淆矩阵，就是把正确命中、漏掉、误报和正确排除各有多少列成四格；一致率表示评审判断与既定真值有多大比例相同。先隐藏真值，让评委对三到四个候选各自判断是“真实错误”还是“合法例外”；由讲者点击“揭示下一条”逐条推进，每揭示一条就展示该条的标注依据（业务语义说明），并同步累计更新混淆矩阵的四格数字与当前一致率，让评审人体会人工判断与标注真值之间的差距从何而来。",
+    "8. 第 8 页｜结构证据与语义证据的不一致：针对同一个候选单元格，并排给出三类意见——算法解释、业务注释、独立评审意见。点击切换这三个面板时，中间的结论条同步显示“三方是否一致”，并高亮出现分歧的位置；用一个结构上明显断裂却在业务上完全合法的例子，说明最终判断必须结合业务语义与人工复核，结构证据不能单独定案。",
+    "9. 第 9 页｜结论与边界：用一句话收束研究结论应限定为“可能提高审计优先级排序”，不能宣称系统证明工作簿正确；并分列两点待评审确认——人工植入错误与自然工作簿中的真实错误须分开报告、不可直接外推，以及隐藏工作表、命名区域、外部链接与宏等未纳入分析的结构须显式声明。三条要点静态排布，末尾留一句“请评审判断：扩展实验、修改问题定义，还是停止投稿？”作为决策入口。"
+  ],
+  "dynamic_hooks": [
+    {
+      "page": 1,
+      "hook_role": "light",
+      "hook_type": "entry_animation",
+      "query_visibility": "implicit_effect",
+      "object": "第 1 页主要内容",
+      "trigger": "page-enter",
+      "trigger_targets": [],
+      "response_targets": [],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "observable_change": "主要内容清楚、稳定地进入最终状态",
+      "semantic_purpose": "提供基础页面入场",
+      "severity": "minor",
+      "source_span": null,
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "target-1",
+          "unit_kind": "target",
+          "label": "第 1 页主要内容",
+          "ordinal": 1,
+          "trigger": "page-enter",
+          "expected_response_channels": [
+            "visibility"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "hook_role": "light",
+      "hook_type": "process_motion",
+      "query_visibility": "explicit_contract",
+      "object": "五种错误类型列表",
+      "trigger": "auto-staged",
+      "trigger_targets": [],
+      "response_targets": [
+        "类型条亮起",
+        "底色分类"
+      ],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "declared_states": [
+        "错误引用",
+        "遗漏范围",
+        "复制后未更新的公式",
+        "硬编码常量",
+        "业务逻辑错误"
+      ],
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p2.type1",
+          "unit_kind": "step",
+          "label": "错误引用",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p2.type2",
+          "unit_kind": "step",
+          "label": "遗漏范围",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p2.type3",
+          "unit_kind": "step",
+          "label": "复制后未更新的公式",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p2.type4",
+          "unit_kind": "step",
+          "label": "硬编码常量",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p2.type5",
+          "unit_kind": "step",
+          "label": "业务逻辑错误",
+          "ordinal": 5,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        }
+      ],
+      "observable_change": "五种类型按顺序全部亮起并保留，最后停在带两类底色的完整列表。",
+      "semantic_purpose": "让评审人看清结构检测能覆盖的错误类型及方法的能力边界。",
+      "carrier_scope": "content",
+      "severity": "critical",
+      "source_span": "五种类型按顺序自动逐条亮起、已亮起的保留，最后停在完整列表，并用不同底色区分“结构可见”与“需业务语义判断”两类，帮助评审人先看清方法的能力边界。",
+      "compatibility_origin_contract_id": "p2_error_types_stage"
+    },
+    {
+      "page": 3,
+      "hook_role": "light",
+      "hook_type": "interaction",
+      "query_visibility": "explicit_contract",
+      "object": "异常候选单元格",
+      "trigger": "click",
+      "trigger_targets": [
+        "异常候选单元格"
+      ],
+      "response_targets": [
+        "规范化公式",
+        "所属公式家族的其他成员",
+        "模式一致与模式断裂的成员分布"
+      ],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "declared_states": [
+        "模式一致",
+        "模式断裂"
+      ],
+      "unit_quantifier": "any",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p3.candidate",
+          "unit_kind": "target",
+          "label": "异常候选单元格",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        }
+      ],
+      "observable_change": "点击任一候选单元格后同步展开其规范化公式、家族成员及模式一致与断裂分布。",
+      "semantic_purpose": "让人看到断裂是相对公式家族而言、而非孤立判定。",
+      "carrier_scope": "content",
+      "severity": "critical",
+      "source_span": "让评审人点击网格中任一异常候选单元格：点击后同步展开它的规范化公式、所属公式家族的其他成员，以及该家族里“模式一致”与“模式断裂”的成员分布，让人直接看到断裂是相对家族而言、而非孤立判定。",
+      "compatibility_origin_contract_id": "p3_candidate_click"
+    },
+    {
+      "page": 4,
+      "hook_role": "light",
+      "hook_type": "sustained_semantic",
+      "query_visibility": "explicit_contract",
+      "object": "依赖连线方向脉冲",
+      "trigger": "auto-loop",
+      "trigger_targets": [],
+      "response_targets": [
+        "方向脉冲"
+      ],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "declared_states": [
+        "依赖连线上持续显示由上游流向下游的方向脉冲。"
+      ],
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p4.pulse",
+          "unit_kind": "target",
+          "label": "方向脉冲",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "local_motion_or_transition"
+          ]
+        }
+      ],
+      "observable_change": "依赖连线上持续显示由上游流向下游的方向脉冲。",
+      "semantic_purpose": "表示引用由上游流向下游。",
+      "carrier_scope": "content",
+      "severity": "critical",
+      "source_span": "依赖连线上有一层持续的方向脉冲，表示引用由上游流向下游",
+      "compatibility_origin_contract_id": "p4_direction_pulse",
+      "semantic_variable": "引用方向"
+    },
+    {
+      "page": 4,
+      "hook_role": "light",
+      "hook_type": "interaction",
+      "query_visibility": "explicit_contract",
+      "object": "依赖图节点",
+      "trigger": "hover",
+      "trigger_targets": [
+        "Input",
+        "Rates",
+        "Calc",
+        "Summary",
+        "异常节点"
+      ],
+      "response_targets": [
+        "上游链路",
+        "下游受影响单元格",
+        "跨表跳转数量"
+      ],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "declared_states": [
+        "依次悬停各节点均高亮其上游链路、下游受影响单元格并给出跨表跳转读数。"
+      ],
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p4.input",
+          "unit_kind": "target",
+          "label": "Input",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "numeric_value",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.rates",
+          "unit_kind": "target",
+          "label": "Rates",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "numeric_value",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.calc",
+          "unit_kind": "target",
+          "label": "Calc",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "numeric_value",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.summary",
+          "unit_kind": "target",
+          "label": "Summary",
+          "ordinal": 4,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "numeric_value",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.anomaly",
+          "unit_kind": "target",
+          "label": "异常节点",
+          "ordinal": 5,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "numeric_value",
+            "visual_highlight"
+          ]
+        }
+      ],
+      "observable_change": "依次悬停各节点均高亮其上游链路、下游受影响单元格并给出跨表跳转读数。",
+      "semantic_purpose": "让评审人比较不同节点的波及范围。",
+      "carrier_scope": "content",
+      "severity": "critical",
+      "source_span": "当鼠标依次悬停 Input、Rates、Calc、Summary 或某个异常节点时，其上游链路、下游受影响单元格与跨表跳转数量一起高亮并给出读数，让评审人比较不同节点的波及范围。",
+      "compatibility_origin_contract_id": "p4_node_hover"
+    },
+    {
+      "page": 5,
+      "hook_role": "light",
+      "hook_type": "sustained_semantic",
+      "query_visibility": "explicit_contract",
+      "object": "高风险候选风险脉冲",
+      "trigger": "auto-loop",
+      "trigger_targets": [],
+      "response_targets": [
+        "脉冲的节奏与强度"
+      ],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "declared_states": [
+        "队列顶部高风险候选入场后持续显示节奏与强度随风险等级变化的脉冲。"
+      ],
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p5.riskpulse",
+          "unit_kind": "target",
+          "label": "风险脉冲",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "local_motion_or_transition"
+          ]
+        }
+      ],
+      "observable_change": "队列顶部高风险候选入场后持续显示节奏与强度随风险等级变化的脉冲。",
+      "semantic_purpose": "帮助评审人一眼锁定当前排序里最应优先复核的条目。",
+      "carrier_scope": "foreground",
+      "severity": "critical",
+      "source_span": "队列顶部的高风险候选带有持续的风险脉冲，脉冲的节奏与强度随该候选的风险等级变化，入场后持续可见",
+      "compatibility_origin_contract_id": "p5_risk_pulse",
+      "semantic_variable": "候选的风险等级"
+    },
+    {
+      "page": 5,
+      "hook_role": "light",
+      "hook_type": "interaction",
+      "query_visibility": "explicit_contract",
+      "object": "候选信号选择",
+      "trigger": "click",
+      "trigger_targets": [
+        "复制断裂",
+        "依赖异常",
+        "硬编码常量"
+      ],
+      "response_targets": [
+        "审计队列的排序",
+        "每条候选的解释标签",
+        "合法例外标注"
+      ],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "declared_states": [
+        "复制断裂",
+        "依赖异常",
+        "硬编码常量"
+      ],
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.copybreak",
+          "unit_kind": "target",
+          "label": "复制断裂",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p5.depanomaly",
+          "unit_kind": "target",
+          "label": "依赖异常",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p5.hardcoded",
+          "unit_kind": "target",
+          "label": "硬编码常量",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        }
+      ],
+      "observable_change": "点选每个信号时审计队列排序、解释标签与合法例外标注三处同时更新。",
+      "semantic_purpose": "让评审人看清没有单一信号能同时压低误报又不漏检。",
+      "carrier_scope": "content",
+      "severity": "critical",
+      "source_span": "点选不同信号时，右侧审计队列的排序、每条候选的解释标签，以及被纳入队列的“合法例外”标注三处同时更新——例如切到硬编码常量会把若干边界条件当作候选、切到依赖异常会重排跨表节点",
+      "compatibility_origin_contract_id": "p5_signal_switch"
+    },
+    {
+      "page": 6,
+      "hook_role": "light",
+      "hook_type": "interaction",
+      "query_visibility": "explicit_contract",
+      "object": "审计名额滑杆",
+      "trigger": "slider",
+      "trigger_targets": [
+        "审计名额滑杆"
+      ],
+      "response_targets": [
+        "两条方法的命中曲线",
+        "前若干条中的有效异常数",
+        "所需审计时间"
+      ],
+      "controlled_variable": "审计名额预算",
+      "declared_checkpoints": [
+        "10 条",
+        "20 条",
+        "30 条"
+      ],
+      "declared_states": [
+        "10 条",
+        "20 条",
+        "30 条"
+      ],
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.q10",
+          "unit_kind": "checkpoint",
+          "label": "10 条",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "chart_or_map_state"
+          ]
+        },
+        {
+          "unit_id": "p6.q20",
+          "unit_kind": "checkpoint",
+          "label": "20 条",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "chart_or_map_state"
+          ]
+        },
+        {
+          "unit_id": "p6.q30",
+          "unit_kind": "checkpoint",
+          "label": "30 条",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "chart_or_map_state"
+          ]
+        }
+      ],
+      "observable_change": "三个检查点都能到达，并各自更新两方法命中曲线、有效异常数与审计时间。",
+      "semantic_purpose": "在同一预算下比较本方法排序与随机基线暴露的有效异常。",
+      "carrier_scope": "content",
+      "severity": "critical",
+      "source_span": "拖动“审计名额”滑杆在 10 条、20 条、30 条三个检查点之间切换，比较本方法排序与随机顺序基线在同一预算下暴露的有效异常条数；每到一个检查点，两条方法的命中曲线、前若干条中的有效异常数与所需审计时间一起更新。",
+      "compatibility_origin_contract_id": "p6_budget_slider"
+    },
+    {
+      "page": 7,
+      "hook_role": "light",
+      "hook_type": "process_motion",
+      "query_visibility": "explicit_contract",
+      "object": "候选真值揭示",
+      "trigger": "manual-step",
+      "trigger_targets": [
+        "讲者点"
+      ],
+      "response_targets": [
+        "标注依据",
+        "混淆矩阵的四格数字",
+        "当前一致率"
+      ],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "declared_states": [
+        "揭示下一条"
+      ],
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p7.revealnext",
+          "unit_kind": "step",
+          "label": "揭示下一条",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        }
+      ],
+      "observable_change": "讲者逐条点击“揭示下一条”，每揭示一条即展示标注依据并累计更新混淆矩阵四格与一致率。",
+      "semantic_purpose": "让评审人体会人工判断与标注真值之间的差距从何而来。",
+      "carrier_scope": "content",
+      "severity": "critical",
+      "source_span": "由讲者点击“揭示下一条”逐条推进，每揭示一条就展示该条的标注依据（业务语义说明），并同步累计更新混淆矩阵的四格数字与当前一致率，让评审人体会人工判断与标注真值之间的差距从何而来。",
+      "compatibility_origin_contract_id": "p7_reveal_step",
+      "control_family": "presenter_manual_step"
+    },
+    {
+      "page": 8,
+      "hook_role": "light",
+      "hook_type": "interaction",
+      "query_visibility": "explicit_contract",
+      "object": "三类意见面板",
+      "trigger": "click",
+      "trigger_targets": [
+        "算法解释",
+        "业务注释",
+        "独立评审意见"
+      ],
+      "response_targets": [
+        "结论条三方是否一致",
+        "分歧位置高亮"
+      ],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "declared_states": [
+        "算法解释",
+        "业务注释",
+        "独立评审意见"
+      ],
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.algo",
+          "unit_kind": "target",
+          "label": "算法解释",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p8.business",
+          "unit_kind": "target",
+          "label": "业务注释",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p8.review",
+          "unit_kind": "target",
+          "label": "独立评审意见",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        }
+      ],
+      "observable_change": "切换三个面板时结论条同步显示三方是否一致并高亮分歧位置。",
+      "semantic_purpose": "说明结构证据不能单独定案，判断需结合业务语义与人工复核。",
+      "carrier_scope": "content",
+      "severity": "critical",
+      "source_span": "点击切换这三个面板时，中间的结论条同步显示“三方是否一致”，并高亮出现分歧的位置",
+      "compatibility_origin_contract_id": "p8_panel_switch"
+    },
+    {
+      "page": 9,
+      "hook_role": "light",
+      "hook_type": "entry_animation",
+      "query_visibility": "implicit_effect",
+      "object": "第 9 页主要内容",
+      "trigger": "page-enter",
+      "trigger_targets": [],
+      "response_targets": [],
+      "controlled_variable": null,
+      "declared_checkpoints": [],
+      "observable_change": "主要内容清楚、稳定地进入最终状态",
+      "semantic_purpose": "提供基础页面入场",
+      "severity": "minor",
+      "source_span": null,
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "target-1",
+          "unit_kind": "target",
+          "label": "第 9 页主要内容",
+          "ordinal": 1,
+          "trigger": "page-enter",
+          "expected_response_channels": [
+            "visibility"
+          ]
+        }
+      ]
+    }
+  ],
+  "strong_anchors": [],
+  "light_hooks": [
+    {
+      "id": "H1",
+      "page": 1,
+      "type": "entry_animation",
+      "source_span": null,
+      "expected_observation": "主要内容清楚、稳定地进入最终状态"
+    },
+    {
+      "id": "H2",
+      "page": 2,
+      "type": "process_motion",
+      "source_span": "五种类型按顺序自动逐条亮起、已亮起的保留，最后停在完整列表，并用不同底色区分“结构可见”与“需业务语义判断”两类，帮助评审人先看清方法的能力边界。",
+      "expected_observation": "五种类型按顺序全部亮起并保留，最后停在带两类底色的完整列表。"
+    },
+    {
+      "id": "H3",
+      "page": 3,
+      "type": "interaction",
+      "source_span": "让评审人点击网格中任一异常候选单元格：点击后同步展开它的规范化公式、所属公式家族的其他成员，以及该家族里“模式一致”与“模式断裂”的成员分布，让人直接看到断裂是相对家族而言、而非孤立判定。",
+      "expected_observation": "点击任一候选单元格后同步展开其规范化公式、家族成员及模式一致与断裂分布。"
+    },
+    {
+      "id": "H4",
+      "page": 4,
+      "type": "sustained_semantic",
+      "source_span": "依赖连线上有一层持续的方向脉冲，表示引用由上游流向下游",
+      "expected_observation": "依赖连线上持续显示由上游流向下游的方向脉冲。"
+    },
+    {
+      "id": "H5",
+      "page": 4,
+      "type": "interaction",
+      "source_span": "当鼠标依次悬停 Input、Rates、Calc、Summary 或某个异常节点时，其上游链路、下游受影响单元格与跨表跳转数量一起高亮并给出读数，让评审人比较不同节点的波及范围。",
+      "expected_observation": "依次悬停各节点均高亮其上游链路、下游受影响单元格并给出跨表跳转读数。"
+    },
+    {
+      "id": "H6",
+      "page": 5,
+      "type": "sustained_semantic",
+      "source_span": "队列顶部的高风险候选带有持续的风险脉冲，脉冲的节奏与强度随该候选的风险等级变化，入场后持续可见",
+      "expected_observation": "队列顶部高风险候选入场后持续显示节奏与强度随风险等级变化的脉冲。"
+    },
+    {
+      "id": "H7",
+      "page": 5,
+      "type": "interaction",
+      "source_span": "点选不同信号时，右侧审计队列的排序、每条候选的解释标签，以及被纳入队列的“合法例外”标注三处同时更新——例如切到硬编码常量会把若干边界条件当作候选、切到依赖异常会重排跨表节点",
+      "expected_observation": "点选每个信号时审计队列排序、解释标签与合法例外标注三处同时更新。"
+    },
+    {
+      "id": "H8",
+      "page": 6,
+      "type": "interaction",
+      "source_span": "拖动“审计名额”滑杆在 10 条、20 条、30 条三个检查点之间切换，比较本方法排序与随机顺序基线在同一预算下暴露的有效异常条数；每到一个检查点，两条方法的命中曲线、前若干条中的有效异常数与所需审计时间一起更新。",
+      "expected_observation": "三个检查点都能到达，并各自更新两方法命中曲线、有效异常数与审计时间。"
+    },
+    {
+      "id": "H9",
+      "page": 7,
+      "type": "process_motion",
+      "source_span": "由讲者点击“揭示下一条”逐条推进，每揭示一条就展示该条的标注依据（业务语义说明），并同步累计更新混淆矩阵的四格数字与当前一致率，让评审人体会人工判断与标注真值之间的差距从何而来。",
+      "expected_observation": "讲者逐条点击“揭示下一条”，每揭示一条即展示标注依据并累计更新混淆矩阵四格与一致率。"
+    },
+    {
+      "id": "H10",
+      "page": 8,
+      "type": "interaction",
+      "source_span": "点击切换这三个面板时，中间的结论条同步显示“三方是否一致”，并高亮出现分歧的位置",
+      "expected_observation": "切换三个面板时结论条同步显示三方是否一致并高亮分歧位置。"
+    },
+    {
+      "id": "H11",
+      "page": 9,
+      "type": "entry_animation",
+      "source_span": null,
+      "expected_observation": "主要内容清楚、稳定地进入最终状态"
+    }
+  ],
+  "prompt_contract_points": [],
+  "explicit_page_constraints": [],
+  "special_track": null,
+  "score_subdimensions": [],
+  "negative_constraints": []
+}

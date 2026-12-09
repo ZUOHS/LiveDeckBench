@@ -1,0 +1,2924 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_n1_en_01",
+  "lang": "en",
+  "page_count": 9,
+  "difficulty_track": "hard_2d",
+  "query_sha256": "a929c61c5432ecb62b3025066989db2a97a00baa003c73e1bd33bcb1dd4ee84c",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "a subtitle noting this is a festival talk about the leap second"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_subject",
+          "page": 1,
+          "claim": "The deck is a festival talk about the leap second.",
+          "anchor_type": "fact",
+          "expected_observation": "The cover identifies the leap second as the talk's subject via its subtitle.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a subtitle noting this is a festival talk about the leap second",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_subject": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "UTC runs on steady atomic timekeeping",
+        "UT1 reflects the Earth's actual rotation",
+        "so the two describe time in different ways"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_utc_atomic",
+          "page": 2,
+          "claim": "UTC runs on steady atomic timekeeping.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states that UTC is based on uniform atomic timekeeping.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "UTC runs on steady atomic timekeeping",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_ut1_rotation",
+          "page": 2,
+          "claim": "UT1 reflects the Earth's actual rotation.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states that UT1 tracks the Earth's real rotation.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "UT1 reflects the Earth's actual rotation",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_two_ways",
+          "page": 2,
+          "claim": "UTC and UT1 describe time in two different ways.",
+          "anchor_type": "comparison",
+          "expected_observation": "The page contrasts the two timescales as different descriptions of time.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "so the two describe time in different ways",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_two_timelines",
+            "page": 2,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_two_timelines:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p2_utc_atomic": [
+            "baseline"
+          ],
+          "p2_ut1_rotation": [
+            "baseline"
+          ],
+          "p2_two_ways": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the International Earth Rotation and Reference Systems Service tracks the growing difference between UT1 and UTC and decides when a correction is needed",
+        "so they feel the difference accumulate rather than jump",
+        "the note about whether the gap is approaching the allowed limit"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_iers_role",
+          "page": 3,
+          "claim": "The International Earth Rotation and Reference Systems Service tracks the growing difference between UT1 and UTC and decides when a correction is needed.",
+          "anchor_type": "fact",
+          "expected_observation": "The page names IERS as the body monitoring the UT1–UTC gap and deciding on corrections.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the International Earth Rotation and Reference Systems Service tracks the growing difference between UT1 and UTC and decides when a correction is needed",
+          "required_state_ids": [
+            "baseline",
+            "p3_year_slider:after:p3_year_slider.u1",
+            "p3_year_slider:after:p3_year_slider.u2",
+            "p3_year_slider:after:p3_year_slider.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_gap_accumulates",
+          "page": 3,
+          "claim": "The UT1–UTC difference accumulates gradually rather than jumping.",
+          "anchor_type": "relationship",
+          "expected_observation": "Score only whether the selected years, displayed UT1–UTC values, marker positions, and trend description are mutually consistent on the page; do not validate unstated historical values against an external series.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "so they feel the difference accumulate rather than jump",
+          "required_state_ids": [
+            "baseline",
+            "p3_year_slider:after:p3_year_slider.u1",
+            "p3_year_slider:after:p3_year_slider.u2",
+            "p3_year_slider:after:p3_year_slider.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_allowed_limit",
+          "page": 3,
+          "claim": "There is an allowed limit that the UT1–UTC gap can approach.",
+          "anchor_type": "fact",
+          "expected_observation": "Score only whether the page explicitly states the limit it uses and whether the approaching-limit note agrees with its own displayed value and scale; do not supply or verify an absent external threshold.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the note about whether the gap is approaching the allowed limit",
+          "required_state_ids": [
+            "baseline",
+            "p3_year_slider:after:p3_year_slider.u1",
+            "p3_year_slider:after:p3_year_slider.u2",
+            "p3_year_slider:after:p3_year_slider.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_year_slider:after:p3_year_slider.u1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_year_slider.u1",
+            "label": "the first shown year"
+          },
+          {
+            "state_id": "p3_year_slider:after:p3_year_slider.u2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_year_slider.u2",
+            "label": "a middle year"
+          },
+          {
+            "state_id": "p3_year_slider:after:p3_year_slider.u3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_year_slider.u3",
+            "label": "the latest shown year"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_year_slider",
+            "page": 3,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_year_slider:after:p3_year_slider.u1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3_year_slider.u1",
+                "label": "the first shown year"
+              },
+              {
+                "state_id": "p3_year_slider:after:p3_year_slider.u2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3_year_slider.u2",
+                "label": "a middle year"
+              },
+              {
+                "state_id": "p3_year_slider:after:p3_year_slider.u3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3_year_slider.u3",
+                "label": "the latest shown year"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_year_slider:after:p3_year_slider.u1",
+              "p3_year_slider:after:p3_year_slider.u2",
+              "p3_year_slider:after:p3_year_slider.u3"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_year_slider:after:p3_year_slider.u1",
+          "p3_year_slider:after:p3_year_slider.u2",
+          "p3_year_slider:after:p3_year_slider.u3"
+        ],
+        "anchor_bindings": {
+          "p3_iers_role": [
+            "baseline",
+            "p3_year_slider:after:p3_year_slider.u1",
+            "p3_year_slider:after:p3_year_slider.u2",
+            "p3_year_slider:after:p3_year_slider.u3"
+          ],
+          "p3_gap_accumulates": [
+            "baseline",
+            "p3_year_slider:after:p3_year_slider.u1",
+            "p3_year_slider:after:p3_year_slider.u2",
+            "p3_year_slider:after:p3_year_slider.u3"
+          ],
+          "p3_allowed_limit": [
+            "baseline",
+            "p3_year_slider:after:p3_year_slider.u1",
+            "p3_year_slider:after:p3_year_slider.u2",
+            "p3_year_slider:after:p3_year_slider.u3"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "IERS announces each leap-second decision through its Bulletin C",
+        "from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_bulletin_c",
+          "page": 4,
+          "claim": "IERS announces each leap-second decision through its Bulletin C.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states that leap-second decisions are announced via Bulletin C.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "IERS announces each leap-second decision through its Bulletin C",
+          "required_state_ids": [
+            "baseline",
+            "p4_announcement_chain:after:p4.measurement",
+            "p4_announcement_chain:after:p4.iers",
+            "p4_announcement_chain:after:p4.standards",
+            "p4_announcement_chain:after:p4.civil"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_chain",
+          "page": 4,
+          "claim": "The announcement travels from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays.",
+          "anchor_type": "sequence",
+          "expected_observation": "The four ordered stages of the announcement chain are shown in order.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays",
+          "required_state_ids": [
+            "baseline",
+            "p4_announcement_chain:after:p4.measurement",
+            "p4_announcement_chain:after:p4.iers",
+            "p4_announcement_chain:after:p4.standards",
+            "p4_announcement_chain:after:p4.civil"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_announcement_chain:after:p4.measurement",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.measurement",
+            "label": "earth-rotation measurement"
+          },
+          {
+            "state_id": "p4_announcement_chain:after:p4.iers",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.iers",
+            "label": "the IERS decision and Bulletin C"
+          },
+          {
+            "state_id": "p4_announcement_chain:after:p4.standards",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.standards",
+            "label": "standards and laboratories"
+          },
+          {
+            "state_id": "p4_announcement_chain:after:p4.civil",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.civil",
+            "label": "civil clock displays"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_announcement_chain",
+            "page": 4,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_announcement_chain:after:p4.measurement",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.measurement",
+                "label": "earth-rotation measurement"
+              },
+              {
+                "state_id": "p4_announcement_chain:after:p4.iers",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.iers",
+                "label": "the IERS decision and Bulletin C"
+              },
+              {
+                "state_id": "p4_announcement_chain:after:p4.standards",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.standards",
+                "label": "standards and laboratories"
+              },
+              {
+                "state_id": "p4_announcement_chain:after:p4.civil",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.civil",
+                "label": "civil clock displays"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_announcement_chain:after:p4.measurement",
+              "p4_announcement_chain:after:p4.iers",
+              "p4_announcement_chain:after:p4.standards",
+              "p4_announcement_chain:after:p4.civil"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_announcement_chain:after:p4.measurement",
+          "p4_announcement_chain:after:p4.iers",
+          "p4_announcement_chain:after:p4.standards",
+          "p4_announcement_chain:after:p4.civil"
+        ],
+        "anchor_bindings": {
+          "p4_bulletin_c": [
+            "baseline",
+            "p4_announcement_chain:after:p4.measurement",
+            "p4_announcement_chain:after:p4.iers",
+            "p4_announcement_chain:after:p4.standards",
+            "p4_announcement_chain:after:p4.civil"
+          ],
+          "p4_chain": [
+            "baseline",
+            "p4_announcement_chain:after:p4.measurement",
+            "p4_announcement_chain:after:p4.iers",
+            "p4_announcement_chain:after:p4.standards",
+            "p4_announcement_chain:after:p4.civil"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "under ITU-R Recommendation TF.460-6 a positive leap second may be inserted only at the end of June or the end of December",
+        "it is written as the unusual reading 23:59:60",
+        "the two permitted insertion windows"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_rule",
+          "page": 5,
+          "claim": "Under ITU-R Recommendation TF.460-6 a positive leap second may be inserted only at the end of June or the end of December.",
+          "anchor_type": "fact",
+          "expected_observation": "The page cites TF.460-6 and the two permitted insertion windows.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "under ITU-R Recommendation TF.460-6 a positive leap second may be inserted only at the end of June or the end of December",
+          "required_state_ids": [
+            "baseline",
+            "p5_insertion_windows:after:p5.june",
+            "p5_insertion_windows:after:p5.december"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p5_notation",
+          "page": 5,
+          "claim": "A positive leap second is written as the unusual reading 23:59:60.",
+          "anchor_type": "value",
+          "expected_observation": "The page shows the 23:59:60 notation.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "it is written as the unusual reading 23:59:60",
+          "required_state_ids": [
+            "baseline",
+            "p5_insertion_windows:after:p5.june",
+            "p5_insertion_windows:after:p5.december"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_two_windows",
+          "page": 5,
+          "claim": "There are two permitted insertion windows.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "The two permitted insertion windows are presented for selection.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the two permitted insertion windows",
+          "required_state_ids": [
+            "baseline",
+            "p5_insertion_windows:after:p5.june",
+            "p5_insertion_windows:after:p5.december"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_insertion_windows:after:p5.june",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.june",
+            "label": "end of June"
+          },
+          {
+            "state_id": "p5_insertion_windows:after:p5.december",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.december",
+            "label": "end of December"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_insertion_windows",
+            "page": 5,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_insertion_windows:after:p5.june",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.june",
+                "label": "end of June"
+              },
+              {
+                "state_id": "p5_insertion_windows:after:p5.december",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.december",
+                "label": "end of December"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_insertion_windows:after:p5.june",
+              "p5_insertion_windows:after:p5.december"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_insertion_windows:after:p5.june",
+          "p5_insertion_windows:after:p5.december"
+        ],
+        "anchor_bindings": {
+          "p5_rule": [
+            "baseline",
+            "p5_insertion_windows:after:p5.june",
+            "p5_insertion_windows:after:p5.december"
+          ],
+          "p5_notation": [
+            "baseline",
+            "p5_insertion_windows:after:p5.june",
+            "p5_insertion_windows:after:p5.december"
+          ],
+          "p5_two_windows": [
+            "baseline",
+            "p5_insertion_windows:after:p5.june",
+            "p5_insertion_windows:after:p5.december"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "automatically step the clock through 23:59:59, then the inserted 23:59:60, then 00:00:00",
+        "the ordinary minute that was, for once, one second longer"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_sequence",
+          "page": 6,
+          "claim": "At midnight the clock steps through 23:59:59, then the inserted 23:59:60, then 00:00:00.",
+          "anchor_type": "sequence",
+          "expected_observation": "The three clock readings are shown in order ending on 00:00:00.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "automatically step the clock through 23:59:59, then the inserted 23:59:60, then 00:00:00",
+          "required_state_ids": [
+            "baseline",
+            "p6_midnight_clock:stage:p6.s59",
+            "p6_midnight_clock:stage:p6.s60",
+            "p6_midnight_clock:stage:p6.s00"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p6_longer_minute",
+          "page": 6,
+          "claim": "This ordinary minute was, for once, one second longer.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page conveys that the minute contained an extra second.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the ordinary minute that was, for once, one second longer",
+          "required_state_ids": [
+            "baseline",
+            "p6_midnight_clock:stage:p6.s59",
+            "p6_midnight_clock:stage:p6.s60",
+            "p6_midnight_clock:stage:p6.s00",
+            "p6_midnight_clock:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_midnight_clock:stage:p6.s59",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s59",
+            "label": "23:59:59"
+          },
+          {
+            "state_id": "p6_midnight_clock:stage:p6.s60",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s60",
+            "label": "23:59:60"
+          },
+          {
+            "state_id": "p6_midnight_clock:stage:p6.s00",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s00",
+            "label": "00:00:00"
+          },
+          {
+            "state_id": "p6_midnight_clock:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_midnight_clock",
+            "page": 6,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_midnight_clock:stage:p6.s59",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.s59",
+                "label": "23:59:59"
+              },
+              {
+                "state_id": "p6_midnight_clock:stage:p6.s60",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.s60",
+                "label": "23:59:60"
+              },
+              {
+                "state_id": "p6_midnight_clock:stage:p6.s00",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.s00",
+                "label": "00:00:00"
+              },
+              {
+                "state_id": "p6_midnight_clock:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_midnight_clock:stage:p6.s59",
+              "p6_midnight_clock:stage:p6.s60",
+              "p6_midnight_clock:stage:p6.s00",
+              "p6_midnight_clock:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_midnight_clock:stage:p6.s59",
+          "p6_midnight_clock:stage:p6.s60",
+          "p6_midnight_clock:stage:p6.s00",
+          "p6_midnight_clock:settled"
+        ],
+        "anchor_bindings": {
+          "p6_sequence": [
+            "baseline",
+            "p6_midnight_clock:stage:p6.s59",
+            "p6_midnight_clock:stage:p6.s60",
+            "p6_midnight_clock:stage:p6.s00"
+          ],
+          "p6_longer_minute": [
+            "baseline",
+            "p6_midnight_clock:stage:p6.s59",
+            "p6_midnight_clock:stage:p6.s60",
+            "p6_midnight_clock:stage:p6.s00",
+            "p6_midnight_clock:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "this inserted UTC second is a single global instant even though local clocks read different times and sometimes different dates",
+        "so the reader sees one instant expressed as many local readings"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_single_instant",
+          "page": 7,
+          "claim": "The inserted UTC second is a single global instant even though local clocks read different times and sometimes different dates.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states the inserted second is one shared instant across differing local readings.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this inserted UTC second is a single global instant even though local clocks read different times and sometimes different dates",
+          "required_state_ids": [
+            "baseline",
+            "p7_local_clocks:after:p7.clock1"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_many_readings",
+          "page": 7,
+          "claim": "One instant is expressed as many local readings.",
+          "anchor_type": "relationship",
+          "expected_observation": "Different regional clocks show the same shared UTC moment as varied local readings.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "so the reader sees one instant expressed as many local readings",
+          "required_state_ids": [
+            "baseline",
+            "p7_local_clocks:after:p7.clock1"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_local_clocks:after:p7.clock1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.clock1",
+            "label": "three local clock faces"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_local_clocks",
+            "page": 7,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_local_clocks:after:p7.clock1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.clock1",
+                "label": "three local clock faces"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_local_clocks:after:p7.clock1"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_local_clocks:after:p7.clock1"
+        ],
+        "anchor_bindings": {
+          "p7_single_instant": [
+            "baseline",
+            "p7_local_clocks:after:p7.clock1"
+          ],
+          "p7_many_readings": [
+            "baseline",
+            "p7_local_clocks:after:p7.clock1"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the most recent positive leap second listed by IERS occurred on 31 December 2016",
+        "so the audience sees how rare and irregular these corrections actually are, not a yearly event"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_recent",
+          "page": 8,
+          "claim": "The most recent positive leap second listed by IERS occurred on 31 December 2016.",
+          "anchor_type": "value",
+          "expected_observation": "The page records 31 December 2016 as the latest positive leap second.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the most recent positive leap second listed by IERS occurred on 31 December 2016",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_rare",
+          "page": 8,
+          "claim": "Leap-second corrections are rare and irregular, not a yearly event.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The running history shows insertions as infrequent and irregular.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "so the audience sees how rare and irregular these corrections actually are, not a yearly event",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p8_recent": [
+            "baseline"
+          ],
+          "p8_rare": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "a 2022 CGPM resolution calls for changing the permitted UT1–UTC difference by or before 2035",
+        "no date for any final leap second is settled"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_cgpm",
+          "page": 9,
+          "claim": "A 2022 CGPM resolution calls for changing the permitted UT1–UTC difference by or before 2035.",
+          "anchor_type": "fact",
+          "expected_observation": "The closing page cites the 2022 CGPM resolution and the by-or-before-2035 aim.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a 2022 CGPM resolution calls for changing the permitted UT1–UTC difference by or before 2035",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_no_date",
+          "page": 9,
+          "claim": "No date for any final leap second is settled.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states no final leap-second date is confirmed.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "no date for any final leap second is settled",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_cgpm": [
+            "baseline"
+          ],
+          "p9_no_date": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_two_timelines",
+      "origin_contract_id": "p2_two_timelines",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "run two parallel timelines side by side where the atomic strand advances in perfectly even steps while the rotational strand keeps drifting slightly ahead and behind, so viewers see the uniform clock and the uneven planet pulling apart as a sustained contrast",
+      "target": "two parallel timelines (atomic and rotational strands)",
+      "carrier_scope": "content",
+      "semantic_variable": "divergence between the uniform atomic clock and the uneven Earth rotation",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p2.atomic",
+          "unit_kind": "target",
+          "label": "atomic strand",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "local_motion_or_transition"
+          ]
+        },
+        {
+          "unit_id": "p2.rotational",
+          "unit_kind": "target",
+          "label": "rotational strand",
+          "ordinal": 2,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "local_motion_or_transition"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "atomic strand advance in even steps",
+        "rotational strand drift ahead and behind"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "atomic strand advance in even steps",
+          "rotational strand drift ahead and behind"
+        ],
+        "per_unit": {
+          "p2.atomic": [
+            "local_motion_or_transition"
+          ],
+          "p2.rotational": [
+            "local_motion_or_transition"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Both strands keep moving while the page is active, showing the uniform clock and the uneven planet pulling apart."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.atomic",
+            "label": "atomic strand"
+          },
+          {
+            "id": "p2.rotational",
+            "label": "rotational strand"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "atomic strand advance in even steps"
+          },
+          {
+            "id": "channel-2",
+            "label": "rotational strand drift ahead and behind"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Both strands keep moving while the page is active, showing the uniform clock and the uneven planet pulling apart."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Both strands keep moving while the page is active, showing the uniform clock and the uneven planet pulling apart.",
+      "semantic_purpose": "Show the atomic timescale and the rotational timescale drifting apart as a sustained contrast.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_two_timelines",
+        "page": 2,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_two_timelines:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p2.atomic",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_two_timelines:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_year_slider",
+      "origin_contract_id": "p3_year_slider",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "let the reader drag a year slider across the record, and at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year — and the displayed UT1–UTC difference, the marker's position along the timeline, and the note about whether the gap is approaching the allowed limit all update together, so they feel the difference accumulate rather than jump",
+      "target": "year slider",
+      "carrier_scope": "content",
+      "semantic_variable": "UT1–UTC difference across the record of years",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p3_year_slider.u1",
+          "unit_kind": "checkpoint",
+          "label": "the first shown year",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p3_year_slider.u2",
+          "unit_kind": "checkpoint",
+          "label": "a middle year",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p3_year_slider.u3",
+          "unit_kind": "checkpoint",
+          "label": "the latest shown year",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "the displayed UT1–UTC difference",
+        "the marker's position along the timeline",
+        "the note about whether the gap is approaching the allowed limit"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "the displayed UT1–UTC difference",
+          "the marker's position along the timeline",
+          "the note about whether the gap is approaching the allowed limit"
+        ],
+        "per_unit": {
+          "p3_year_slider.u1": [
+            "semantic_text"
+          ],
+          "p3_year_slider.u2": [
+            "semantic_text"
+          ],
+          "p3_year_slider.u3": [
+            "semantic_text"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Dragging the slider across the record updates the difference, marker position, and limit note together at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3_year_slider.u1",
+            "label": "the first shown year"
+          },
+          {
+            "id": "p3_year_slider.u2",
+            "label": "a middle year"
+          },
+          {
+            "id": "p3_year_slider.u3",
+            "label": "the latest shown year"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "the displayed UT1–UTC difference"
+          },
+          {
+            "id": "channel-2",
+            "label": "the marker's position along the timeline"
+          },
+          {
+            "id": "channel-3",
+            "label": "the note about whether the gap is approaching the allowed limit"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Dragging the slider across the record updates the difference, marker position, and limit note together at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Dragging the slider across the record updates the difference, marker position, and limit note together at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year.",
+      "semantic_purpose": "Let viewers feel the UT1–UTC difference accumulate rather than jump.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_year_slider",
+        "page": 3,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_year_slider:after:p3_year_slider.u1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_year_slider.u1",
+            "label": "the first shown year"
+          },
+          {
+            "state_id": "p3_year_slider:after:p3_year_slider.u2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_year_slider.u2",
+            "label": "a middle year"
+          },
+          {
+            "state_id": "p3_year_slider:after:p3_year_slider.u3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3_year_slider.u3",
+            "label": "the latest shown year"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_year_slider:after:p3_year_slider.u1",
+          "p3_year_slider:after:p3_year_slider.u2",
+          "p3_year_slider:after:p3_year_slider.u3"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_announcement_chain",
+      "origin_contract_id": "p4_announcement_chain",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "provide a visible Next control that walks the announcement through a chain of stages — from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays — where each advance reveals the current stage, keeps every earlier stage visible on the page, and updates a short label describing what that stage does with the notice",
+      "target": "the leap-second announcement chain of stages",
+      "carrier_scope": "content",
+      "semantic_variable": "propagation stage of the leap-second announcement",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p4.measurement",
+          "unit_kind": "step",
+          "label": "earth-rotation measurement",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p4.iers",
+          "unit_kind": "step",
+          "label": "the IERS decision and Bulletin C",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p4.standards",
+          "unit_kind": "step",
+          "label": "standards and laboratories",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p4.civil",
+          "unit_kind": "step",
+          "label": "civil clock displays",
+          "ordinal": 4,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        }
+      ],
+      "required_states": [
+        "earth-rotation measurement",
+        "the IERS decision and Bulletin C",
+        "standards and laboratories",
+        "civil clock displays"
+      ],
+      "required_response_channels": [
+        "current stage reveal",
+        "short label describing what the stage does",
+        "earlier stages remain visible"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "current stage reveal",
+          "short label describing what the stage does",
+          "earlier stages remain visible"
+        ],
+        "per_unit": {
+          "p4.measurement": [
+            "process_state"
+          ],
+          "p4.iers": [
+            "process_state"
+          ],
+          "p4.standards": [
+            "process_state"
+          ],
+          "p4.civil": [
+            "process_state"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The Next control advances through all four stages, keeping earlier stages visible, ending at civil clock displays."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.measurement",
+            "label": "earth-rotation measurement"
+          },
+          {
+            "id": "p4.iers",
+            "label": "the IERS decision and Bulletin C"
+          },
+          {
+            "id": "p4.standards",
+            "label": "standards and laboratories"
+          },
+          {
+            "id": "p4.civil",
+            "label": "civil clock displays"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "earth-rotation measurement"
+          },
+          {
+            "id": "state-2",
+            "label": "the IERS decision and Bulletin C"
+          },
+          {
+            "id": "state-3",
+            "label": "standards and laboratories"
+          },
+          {
+            "id": "state-4",
+            "label": "civil clock displays"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "current stage reveal"
+          },
+          {
+            "id": "channel-2",
+            "label": "short label describing what the stage does"
+          },
+          {
+            "id": "channel-3",
+            "label": "earlier stages remain visible"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The Next control advances through all four stages, keeping earlier stages visible, ending at civil clock displays."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "The Next control advances through all four stages, keeping earlier stages visible, ending at civil clock displays.",
+      "semantic_purpose": "Show how a leap-second announcement travels from earth-rotation measurement to civil clocks.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_announcement_chain",
+        "page": 4,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_announcement_chain:after:p4.measurement",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.measurement",
+            "label": "earth-rotation measurement"
+          },
+          {
+            "state_id": "p4_announcement_chain:after:p4.iers",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.iers",
+            "label": "the IERS decision and Bulletin C"
+          },
+          {
+            "state_id": "p4_announcement_chain:after:p4.standards",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.standards",
+            "label": "standards and laboratories"
+          },
+          {
+            "state_id": "p4_announcement_chain:after:p4.civil",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.civil",
+            "label": "civil clock displays"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_announcement_chain:after:p4.measurement",
+          "p4_announcement_chain:after:p4.iers",
+          "p4_announcement_chain:after:p4.standards",
+          "p4_announcement_chain:after:p4.civil"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_insertion_windows",
+      "origin_contract_id": "p5_insertion_windows",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "let the viewer click each of the two permitted insertion windows in turn, and for whichever is selected the deck shows that window highlighted on the year, the exact 23:59:60 notation, and a one-line explanation of why an extra second is added there",
+      "target": "the two permitted insertion windows",
+      "carrier_scope": "content",
+      "semantic_variable": "selected permitted insertion window",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p5.june",
+          "unit_kind": "target",
+          "label": "end of June",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.december",
+          "unit_kind": "target",
+          "label": "end of December",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        }
+      ],
+      "required_states": [
+        "end of June",
+        "end of December"
+      ],
+      "required_response_channels": [
+        "window highlighted on the year",
+        "the exact 23:59:60 notation",
+        "one-line explanation of why an extra second is added"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "window highlighted on the year",
+          "the exact 23:59:60 notation",
+          "one-line explanation of why an extra second is added"
+        ],
+        "per_unit": {
+          "p5.june": [
+            "semantic_text",
+            "visual_highlight"
+          ],
+          "p5.december": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the two windows can be selected, showing its year highlight, the 23:59:60 notation, and its explanation."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.june",
+            "label": "end of June"
+          },
+          {
+            "id": "p5.december",
+            "label": "end of December"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "end of June"
+          },
+          {
+            "id": "state-2",
+            "label": "end of December"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "window highlighted on the year"
+          },
+          {
+            "id": "channel-2",
+            "label": "the exact 23:59:60 notation"
+          },
+          {
+            "id": "channel-3",
+            "label": "one-line explanation of why an extra second is added"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the two windows can be selected, showing its year highlight, the 23:59:60 notation, and its explanation."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the two windows can be selected, showing its year highlight, the 23:59:60 notation, and its explanation.",
+      "semantic_purpose": "Explain the two permitted insertion windows and why an extra second is added there.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_insertion_windows",
+        "page": 5,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_insertion_windows:after:p5.june",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.june",
+            "label": "end of June"
+          },
+          {
+            "state_id": "p5_insertion_windows:after:p5.december",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.december",
+            "label": "end of December"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_insertion_windows:after:p5.june",
+          "p5_insertion_windows:after:p5.december"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_midnight_clock",
+      "origin_contract_id": "p6_midnight_clock",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "automatically step the clock through 23:59:59, then the inserted 23:59:60, then 00:00:00, holding each reading long enough to read, keeping the completed readings stacked in view, and coming to rest on 00:00:00",
+      "target": "the midnight clock reading",
+      "carrier_scope": "content",
+      "semantic_variable": "clock reading through the inserted second",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.s59",
+          "unit_kind": "step",
+          "label": "23:59:59",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p6.s60",
+          "unit_kind": "step",
+          "label": "23:59:60",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p6.s00",
+          "unit_kind": "step",
+          "label": "00:00:00",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        }
+      ],
+      "required_states": [
+        "23:59:59",
+        "23:59:60",
+        "00:00:00"
+      ],
+      "required_response_channels": [
+        "clock reading",
+        "stacked completed readings"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "clock reading",
+          "stacked completed readings"
+        ],
+        "per_unit": {
+          "p6.s59": [
+            "process_state"
+          ],
+          "p6.s60": [
+            "process_state"
+          ],
+          "p6.s00": [
+            "process_state"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The clock steps through all three readings, keeps them stacked, and comes to rest on 00:00:00."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.s59",
+            "label": "23:59:59"
+          },
+          {
+            "id": "p6.s60",
+            "label": "23:59:60"
+          },
+          {
+            "id": "p6.s00",
+            "label": "00:00:00"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "23:59:59"
+          },
+          {
+            "id": "state-2",
+            "label": "23:59:60"
+          },
+          {
+            "id": "state-3",
+            "label": "00:00:00"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "clock reading"
+          },
+          {
+            "id": "channel-2",
+            "label": "stacked completed readings"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The clock steps through all three readings, keeps them stacked, and comes to rest on 00:00:00."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "The clock steps through all three readings, keeps them stacked, and comes to rest on 00:00:00.",
+      "semantic_purpose": "Show the ordinary minute that was one second longer at midnight.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_midnight_clock",
+        "page": 6,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_midnight_clock:stage:p6.s59",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s59",
+            "label": "23:59:59"
+          },
+          {
+            "state_id": "p6_midnight_clock:stage:p6.s60",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s60",
+            "label": "23:59:60"
+          },
+          {
+            "state_id": "p6_midnight_clock:stage:p6.s00",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s00",
+            "label": "00:00:00"
+          },
+          {
+            "state_id": "p6_midnight_clock:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_midnight_clock:stage:p6.s59",
+          "p6_midnight_clock:stage:p6.s60",
+          "p6_midnight_clock:stage:p6.s00",
+          "p6_midnight_clock:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_local_clocks",
+      "origin_contract_id": "p7_local_clocks",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "let the viewer hover three local clock faces, each visibly labelled with a different region, in turn, and for each one the local time shown, the local date, and a highlight tying it back to the same shared UTC moment change together, so the reader sees one instant expressed as many local readings",
+      "target": "local clock faces",
+      "carrier_scope": "content",
+      "semantic_variable": "local clock reading for the shared UTC instant",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p7.clock1.1",
+          "unit_kind": "target",
+          "label": "three local clock faces 1",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p7.clock1.2",
+          "unit_kind": "target",
+          "label": "three local clock faces 2",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p7.clock1.3",
+          "unit_kind": "target",
+          "label": "three local clock faces 3",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        }
+      ],
+      "required_states": [
+        "a local clock face from one region",
+        "a local clock face from another region",
+        "a local clock face from a third region"
+      ],
+      "required_response_channels": [
+        "the local time shown",
+        "the local date",
+        "a highlight tying it back to the same shared UTC moment"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "the local time shown",
+          "the local date",
+          "a highlight tying it back to the same shared UTC moment"
+        ],
+        "per_unit": {
+          "p7.clock1.1": [
+            "visual_highlight"
+          ],
+          "p7.clock1.2": [
+            "visual_highlight"
+          ],
+          "p7.clock1.3": [
+            "visual_highlight"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Hovering each of the several local clock faces updates its local time, local date, and shared-UTC highlight together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.clock1.1",
+            "label": "three local clock faces 1"
+          },
+          {
+            "id": "p7.clock1.2",
+            "label": "three local clock faces 2"
+          },
+          {
+            "id": "p7.clock1.3",
+            "label": "three local clock faces 3"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "a local clock face from one region"
+          },
+          {
+            "id": "state-2",
+            "label": "a local clock face from another region"
+          },
+          {
+            "id": "state-3",
+            "label": "a local clock face from a third region"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "the local time shown"
+          },
+          {
+            "id": "channel-2",
+            "label": "the local date"
+          },
+          {
+            "id": "channel-3",
+            "label": "a highlight tying it back to the same shared UTC moment"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Hovering each of the several local clock faces updates its local time, local date, and shared-UTC highlight together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Hovering each of the several local clock faces updates its local time, local date, and shared-UTC highlight together.",
+      "semantic_purpose": "Show one instant expressed as many local readings across regions.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_local_clocks",
+        "page": 7,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_local_clocks:after:p7.clock1.1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.clock1.1",
+            "label": "three local clock faces 1"
+          },
+          {
+            "state_id": "p7_local_clocks:after:p7.clock1.2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.clock1.2",
+            "label": "three local clock faces 2"
+          },
+          {
+            "state_id": "p7_local_clocks:after:p7.clock1.3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.clock1.3",
+            "label": "three local clock faces 3"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_local_clocks:after:p7.clock1.1",
+          "p7_local_clocks:after:p7.clock1.2",
+          "p7_local_clocks:after:p7.clock1.3"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_two_timelines",
+      "page": 2,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_two_timelines:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p2.atomic",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_two_timelines:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_year_slider",
+      "page": 3,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_year_slider:after:p3_year_slider.u1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3_year_slider.u1",
+          "label": "the first shown year"
+        },
+        {
+          "state_id": "p3_year_slider:after:p3_year_slider.u2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3_year_slider.u2",
+          "label": "a middle year"
+        },
+        {
+          "state_id": "p3_year_slider:after:p3_year_slider.u3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3_year_slider.u3",
+          "label": "the latest shown year"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_year_slider:after:p3_year_slider.u1",
+        "p3_year_slider:after:p3_year_slider.u2",
+        "p3_year_slider:after:p3_year_slider.u3"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_announcement_chain",
+      "page": 4,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_announcement_chain:after:p4.measurement",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.measurement",
+          "label": "earth-rotation measurement"
+        },
+        {
+          "state_id": "p4_announcement_chain:after:p4.iers",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.iers",
+          "label": "the IERS decision and Bulletin C"
+        },
+        {
+          "state_id": "p4_announcement_chain:after:p4.standards",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.standards",
+          "label": "standards and laboratories"
+        },
+        {
+          "state_id": "p4_announcement_chain:after:p4.civil",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.civil",
+          "label": "civil clock displays"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_announcement_chain:after:p4.measurement",
+        "p4_announcement_chain:after:p4.iers",
+        "p4_announcement_chain:after:p4.standards",
+        "p4_announcement_chain:after:p4.civil"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_insertion_windows",
+      "page": 5,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_insertion_windows:after:p5.june",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.june",
+          "label": "end of June"
+        },
+        {
+          "state_id": "p5_insertion_windows:after:p5.december",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.december",
+          "label": "end of December"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_insertion_windows:after:p5.june",
+        "p5_insertion_windows:after:p5.december"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_midnight_clock",
+      "page": 6,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_midnight_clock:stage:p6.s59",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.s59",
+          "label": "23:59:59"
+        },
+        {
+          "state_id": "p6_midnight_clock:stage:p6.s60",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.s60",
+          "label": "23:59:60"
+        },
+        {
+          "state_id": "p6_midnight_clock:stage:p6.s00",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.s00",
+          "label": "00:00:00"
+        },
+        {
+          "state_id": "p6_midnight_clock:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_midnight_clock:stage:p6.s59",
+        "p6_midnight_clock:stage:p6.s60",
+        "p6_midnight_clock:stage:p6.s00",
+        "p6_midnight_clock:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_local_clocks",
+      "page": 7,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_local_clocks:after:p7.clock1.1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.clock1.1",
+          "label": "three local clock faces 1"
+        },
+        {
+          "state_id": "p7_local_clocks:after:p7.clock1.2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.clock1.2",
+          "label": "three local clock faces 2"
+        },
+        {
+          "state_id": "p7_local_clocks:after:p7.clock1.3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.clock1.3",
+          "label": "three local clock faces 3"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_local_clocks:after:p7.clock1.1",
+        "p7_local_clocks:after:p7.clock1.2",
+        "p7_local_clocks:after:p7.clock1.3"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_subject",
+      "page": 1,
+      "source_span": "a subtitle noting this is a festival talk about the leap second",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_utc_atomic",
+      "page": 2,
+      "source_span": "UTC runs on steady atomic timekeeping",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_ut1_rotation",
+      "page": 2,
+      "source_span": "UT1 reflects the Earth's actual rotation",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_two_ways",
+      "page": 2,
+      "source_span": "so the two describe time in different ways",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_iers_role",
+      "page": 3,
+      "source_span": "the International Earth Rotation and Reference Systems Service tracks the growing difference between UT1 and UTC and decides when a correction is needed",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_gap_accumulates",
+      "page": 3,
+      "source_span": "so they feel the difference accumulate rather than jump",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_allowed_limit",
+      "page": 3,
+      "source_span": "the note about whether the gap is approaching the allowed limit",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_bulletin_c",
+      "page": 4,
+      "source_span": "IERS announces each leap-second decision through its Bulletin C",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_chain",
+      "page": 4,
+      "source_span": "from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_rule",
+      "page": 5,
+      "source_span": "under ITU-R Recommendation TF.460-6 a positive leap second may be inserted only at the end of June or the end of December",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_notation",
+      "page": 5,
+      "source_span": "it is written as the unusual reading 23:59:60",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_two_windows",
+      "page": 5,
+      "source_span": "the two permitted insertion windows",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_sequence",
+      "page": 6,
+      "source_span": "automatically step the clock through 23:59:59, then the inserted 23:59:60, then 00:00:00",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_longer_minute",
+      "page": 6,
+      "source_span": "the ordinary minute that was, for once, one second longer",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_single_instant",
+      "page": 7,
+      "source_span": "this inserted UTC second is a single global instant even though local clocks read different times and sometimes different dates",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_many_readings",
+      "page": 7,
+      "source_span": "so the reader sees one instant expressed as many local readings",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_recent",
+      "page": 8,
+      "source_span": "the most recent positive leap second listed by IERS occurred on 31 December 2016",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_rare",
+      "page": 8,
+      "source_span": "so the audience sees how rare and irregular these corrections actually are, not a yearly event",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_cgpm",
+      "page": 9,
+      "source_span": "a 2022 CGPM resolution calls for changing the permitted UT1–UTC difference by or before 2035",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_no_date",
+      "page": 9,
+      "source_span": "no date for any final leap second is settled",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_two_timelines",
+      "page": 2,
+      "source_span": "run two parallel timelines side by side where the atomic strand advances in perfectly even steps while the rotational strand keeps drifting slightly ahead and behind, so viewers see the uniform clock and the uneven planet pulling apart as a sustained contrast",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_two_timelines"
+    },
+    {
+      "requirement_id": "p3_year_slider",
+      "page": 3,
+      "source_span": "let the reader drag a year slider across the record, and at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year — and the displayed UT1–UTC difference, the marker's position along the timeline, and the note about whether the gap is approaching the allowed limit all update together, so they feel the difference accumulate rather than jump",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_year_slider"
+    },
+    {
+      "requirement_id": "p4_announcement_chain",
+      "page": 4,
+      "source_span": "provide a visible Next control that walks the announcement through a chain of stages — from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays — where each advance reveals the current stage, keeps every earlier stage visible on the page, and updates a short label describing what that stage does with the notice",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_announcement_chain"
+    },
+    {
+      "requirement_id": "p5_insertion_windows",
+      "page": 5,
+      "source_span": "let the viewer click each of the two permitted insertion windows in turn, and for whichever is selected the deck shows that window highlighted on the year, the exact 23:59:60 notation, and a one-line explanation of why an extra second is added there",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_insertion_windows"
+    },
+    {
+      "requirement_id": "p6_midnight_clock",
+      "page": 6,
+      "source_span": "automatically step the clock through 23:59:59, then the inserted 23:59:60, then 00:00:00, holding each reading long enough to read, keeping the completed readings stacked in view, and coming to rest on 00:00:00",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_midnight_clock"
+    },
+    {
+      "requirement_id": "p7_local_clocks",
+      "page": 7,
+      "source_span": "let the viewer hover three local clock faces, each visibly labelled with a different region, in turn, and for each one the local time shown, the local date, and a highlight tying it back to the same shared UTC moment change together, so the reader sees one instant expressed as many local readings",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_local_clocks"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_two_timelines",
+        "page": 2,
+        "source_span": "run two parallel timelines side by side where the atomic strand advances in perfectly even steps while the rotational strand keeps drifting slightly ahead and behind, so viewers see the uniform clock and the uneven planet pulling apart as a sustained contrast",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_two_timelines"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_year_slider",
+        "page": 3,
+        "source_span": "let the reader drag a year slider across the record, and at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year — and the displayed UT1–UTC difference, the marker's position along the timeline, and the note about whether the gap is approaching the allowed limit all update together, so they feel the difference accumulate rather than jump",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_year_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_announcement_chain",
+        "page": 4,
+        "source_span": "provide a visible Next control that walks the announcement through a chain of stages — from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays — where each advance reveals the current stage, keeps every earlier stage visible on the page, and updates a short label describing what that stage does with the notice",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_announcement_chain"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_insertion_windows",
+        "page": 5,
+        "source_span": "let the viewer click each of the two permitted insertion windows in turn, and for whichever is selected the deck shows that window highlighted on the year, the exact 23:59:60 notation, and a one-line explanation of why an extra second is added there",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_insertion_windows"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_midnight_clock",
+        "page": 6,
+        "source_span": "automatically step the clock through 23:59:59, then the inserted 23:59:60, then 00:00:00, holding each reading long enough to read, keeping the completed readings stacked in view, and coming to rest on 00:00:00",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_midnight_clock"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_local_clocks",
+        "page": 7,
+        "source_span": "let the viewer hover three local clock faces, each visibly labelled with a different region, in turn, and for each one the local time shown, the local date, and a highlight tying it back to the same shared UTC moment change together, so the reader sees one instant expressed as many local readings",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_local_clocks"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "selection_closure_adapter_version": "hard_selection_adapter_v3_exact_selection_closure",
+  "plan_sha256": "68e6678ed2394d6a7477f5e61c09486ce1a11e14df8043e00dee07fa610a9d67"
+}

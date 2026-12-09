@@ -1,0 +1,1156 @@
+{
+  "case_id": "qbv3_p2_en_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"OrbitGuard: Algorithmic Underwriting for LEO\" as the title with the subtitle \"Pricing collision risk for the commercial satellite era,\" and identify this as a Series A pitch at the Insurtech Innovation Summit; a single satellite arc traces gently across the orbital field, then the title and arc hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"OrbitGuard",
+              "Algorithmic Underwriting for LEO\" as the title with the subtitle \"Pricing collision risk for the commercial satellite era",
+              "identify this as a Series A pitch at the Insurtech Innovation Summit"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Why orbit is getting crowded",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Why orbit is getting crowded.",
+          "source_span": "2. Page 2 | Why orbit is getting crowded: State that the number of active satellites in LEO has grown exponentially, driven mainly by commercial mega-constellations, and that this crowding is the root of the new insurable risk. Moving the pointer left to right across three labelled eras — sparse early orbits, an expansion era, and today’s dense shells — scrubs to each era and updates a readout of that era's name and its active-satellite density together, so investors can inspect the growth at any point along the curve.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Why orbit is getting crowded",
+              "State that the number of active satellites in LEO has grown exponentially",
+              "driven mainly by commercial mega-constellations",
+              "that this crowding is the root of the new insurable risk",
+              "Moving the pointer left to right across three labelled eras — sparse early orbits",
+              "expansion era",
+              "today’s dense shells — scrubs to each era",
+              "updates a readout of that era's name",
+              "its active-satellite density together",
+              "so investors can inspect the growth at any point along the curve"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.mousemove_scene",
+          "check": "timeline scrubber: Moving the pointer across the timeline scrubs to an era and updates the era name and density readout together.",
+          "source_span": "2. Page 2 | Why orbit is getting crowded: State that the number of active satellites in LEO has grown exponentially, driven mainly by commercial mega-constellations, and that this crowding is the root of the new insurable risk. Moving the pointer left to right across three labelled eras — sparse early orbits, an expansion era, and today’s dense shells — scrubs to each era and updates a readout of that era's name and its active-satellite density together, so investors can inspect the growth at any point along the curve.",
+          "structured": {
+            "strategy_id": "interaction.pointer_position_field",
+            "location": "Page 2 area related to timeline scrubber",
+            "target_objects": [
+              "sparse early orbits",
+              "an expansion era",
+              "today’s dense shells",
+              "era name readout",
+              "active-satellite density readout",
+              "timeline scrubber"
+            ],
+            "trigger_targets": [
+              "sparse early orbits",
+              "an expansion era",
+              "today’s dense shells"
+            ],
+            "response_targets": [
+              "era name readout",
+              "active-satellite density readout"
+            ],
+            "trigger": "move_pointer_over_declared_surface",
+            "expected_observation": "Moving the pointer across the timeline scrubs to an era and updates the era name and density readout together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "move_pointer_over_surface",
+              "targets": [
+                "sparse early orbits",
+                "an expansion era",
+                "today’s dense shells"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "mousemove",
+                  "unit_id": "p2_timeline_scrub.u1",
+                  "unit_label": "sparse early orbits",
+                  "source_target": "sparse early orbits"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "mousemove",
+                  "unit_id": "p2_timeline_scrub.u2",
+                  "unit_label": "an expansion era",
+                  "source_target": "an expansion era"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "mousemove",
+                  "unit_id": "p2_timeline_scrub.u3",
+                  "unit_label": "today’s dense shells",
+                  "source_target": "today’s dense shells"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "any scrubbed era"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p2_timeline_scrub.u1",
+                "unit_kind": "checkpoint",
+                "label": "sparse early orbits",
+                "ordinal": 1,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              },
+              {
+                "unit_id": "p2_timeline_scrub.u2",
+                "unit_kind": "checkpoint",
+                "label": "an expansion era",
+                "ordinal": 2,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              },
+              {
+                "unit_id": "p2_timeline_scrub.u3",
+                "unit_kind": "checkpoint",
+                "label": "today’s dense shells",
+                "ordinal": 3,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | Kessler Syndrome, explained",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | Kessler Syndrome, explained.",
+          "source_span": "3. Page 3 | Kessler Syndrome, explained: Explain that Kessler Syndrome is the theoretical scenario in which one collision triggers a cascade of debris that causes further collisions, and note why this tail risk is exactly what underwriters fear. The page opens and advances through named stages — a single collision, the first debris field, then the runaway cascade — with each completed stage staying visible as fragments multiply, ending on a stabilized \"cascade risk\" state that the audience can read.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | Kessler Syndrome, explained",
+              "Explain that Kessler Syndrome is the theoretical scenario in which one collision triggers a cascade of debris that causes further collisions",
+              "note why this tail risk is exactly what underwriters fear"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "Kessler cascade stages: Stages advance with each completed stage staying visible and end on a stabilized readable \"cascade risk\" state.",
+          "source_span": "The page opens and advances through named stages — a single collision, the first debris field, then the runaway cascade — with each completed stage staying visible as fragments multiply, ending on a stabilized \"cascade risk\" state that the audience can read",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 3 area related to Kessler cascade stages",
+            "target_objects": [
+              "visible stage",
+              "debris fragments",
+              "Kessler cascade stages"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "visible stage",
+              "debris fragments"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "Stages advance with each completed stage staying visible and end on a stabilized readable \"cascade risk\" state.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "visible stage",
+                "debris fragments"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "a single collision",
+              "the first debris field",
+              "the runaway cascade",
+              "cascade risk"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p3.single_collision",
+                "unit_kind": "step",
+                "label": "a single collision",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.first_debris",
+                "unit_kind": "step",
+                "label": "the first debris field",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.runaway_cascade",
+                "unit_kind": "step",
+                "label": "the runaway cascade",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.cascade_risk",
+                "unit_kind": "step",
+                "label": "cascade risk",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Risk heatmap of LEO altitudes",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Risk heatmap of LEO altitudes.",
+          "source_span": "4. Page 4 | Risk heatmap of LEO altitudes: Show orbital altitude as one input in an illustrative pricing model, without asserting a universal risk band or a fixed premium direction. Drag the altitude slider across three labelled bands — a low-congestion orbit, a more-congested orbit, and a higher-orbit scenario; the illustrative premium factor, the highlighted orbital shell, and the congestion note update together, so investors see how the selected scenario assumptions affect pricing.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Risk heatmap of LEO altitudes",
+              "Show orbital altitude as one input in an illustrative pricing model",
+              "asserting a universal risk band",
+              "fixed premium direction"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "altitude slider: Each of the three labelled scenarios is reachable and updates the illustrative premium factor, highlighted shell, and congestion note together.",
+          "source_span": "Drag the altitude slider across three labelled bands — a low-congestion orbit, a more-congested orbit, and a higher-orbit scenario; the illustrative premium factor, the highlighted orbital shell, and the congestion note update together, so investors see how the selected scenario assumptions affect pricing",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 4 area related to altitude slider",
+            "target_objects": [
+              "altitude slider",
+              "illustrative premium factor",
+              "highlighted orbital shell",
+              "congestion note"
+            ],
+            "trigger_targets": [
+              "altitude slider"
+            ],
+            "response_targets": [
+              "illustrative premium factor",
+              "highlighted orbital shell",
+              "congestion note"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Each of the three labelled scenarios is reachable and updates the illustrative premium factor, highlighted shell, and congestion note together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "selected orbital altitude band",
+            "declared_checkpoints": [
+              "a low-congestion orbit",
+              "a more-congested orbit",
+              "a higher-orbit scenario"
+            ],
+            "linked_state_targets": [
+              "illustrative premium factor",
+              "highlighted orbital shell",
+              "congestion note"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "a low-congestion orbit",
+                "a more-congested orbit",
+                "a higher-orbit scenario"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4_altitude_slider.u1",
+                  "unit_label": "a low-congestion orbit",
+                  "source_target": "selected orbital altitude band",
+                  "checkpoint": "a low-congestion orbit"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4_altitude_slider.u2",
+                  "unit_label": "a more-congested orbit",
+                  "source_target": "selected orbital altitude band",
+                  "checkpoint": "a more-congested orbit"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p4_altitude_slider.u3",
+                  "unit_label": "a higher-orbit scenario",
+                  "source_target": "selected orbital altitude band",
+                  "checkpoint": "a higher-orbit scenario"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "a low-congestion orbit",
+              "a more-congested orbit",
+              "a higher-orbit scenario"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p4_altitude_slider.u1",
+                "unit_kind": "checkpoint",
+                "label": "a low-congestion orbit",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4_altitude_slider.u2",
+                "unit_kind": "checkpoint",
+                "label": "a more-congested orbit",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4_altitude_slider.u3",
+                "unit_kind": "checkpoint",
+                "label": "a higher-orbit scenario",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | How OrbitGuard prices a policy",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | How OrbitGuard prices a policy.",
+          "source_span": "5. Page 5 | How OrbitGuard prices a policy: Explain that OrbitGuard ingests public space situational awareness (SSA) data and uses orbital altitude and satellite maneuverability as pricing inputs without assuming that either input always raises or lowers the premium. Click each of the two pricing inputs — orbital altitude and satellite maneuverability — to reveal how that factor enters the current illustrative scenario, with the running premium factor and its plain-language explanation updating on each click.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | How OrbitGuard prices a policy",
+              "Explain that OrbitGuard ingests public space situational awareness (SSA) data",
+              "uses orbital altitude",
+              "satellite maneuverability as pricing inputs without assuming that either input always raises",
+              "lowers the premium"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "pricing input factors: Clicking each input shows how it enters the current illustrative scenario, with the running factor and explanation updating without imposing a universal direction.",
+          "source_span": "Click each of the two pricing inputs — orbital altitude and satellite maneuverability — to reveal how that factor enters the current illustrative scenario, with the running premium factor and its plain-language explanation updating on each click",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 5 area related to pricing input factors",
+            "target_objects": [
+              "orbital altitude",
+              "satellite maneuverability",
+              "running premium factor",
+              "plain-language explanation",
+              "pricing input factors"
+            ],
+            "trigger_targets": [
+              "orbital altitude",
+              "satellite maneuverability"
+            ],
+            "response_targets": [
+              "running premium factor",
+              "plain-language explanation"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Clicking each input shows how it enters the current illustrative scenario, with the running factor and explanation updating without imposing a universal direction.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "orbital altitude",
+                "satellite maneuverability"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.orbital_altitude",
+                  "unit_label": "orbital altitude",
+                  "source_target": "orbital altitude"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.maneuverability",
+                  "unit_label": "satellite maneuverability",
+                  "source_target": "satellite maneuverability"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "orbital altitude",
+              "satellite maneuverability"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p5.orbital_altitude",
+                "unit_kind": "target",
+                "label": "orbital altitude",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.maneuverability",
+                "unit_kind": "target",
+                "label": "satellite maneuverability",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Dynamic repricing in action",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Dynamic repricing in action.",
+          "source_span": "6. Page 6 | Dynamic repricing in action: Show how a live collision warning flows through to a premium adjustment, without ever claiming OrbitGuard removes any debris. Use a Next control to step through the flow — a fresh collision warning arrives from SSA data, the affected policy is flagged, and the premium is repriced — with the current step and the running premium value updating together at each advance so the mechanism is unmistakable.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Dynamic repricing in action",
+              "Show how a live collision warning flows through to a premium adjustment",
+              "ever claiming OrbitGuard removes any debris"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "dynamic repricing flow: Next control advances through all three steps with the current step and running premium value updating together.",
+          "source_span": "Use a Next control to step through the flow — a fresh collision warning arrives from SSA data, the affected policy is flagged, and the premium is repriced — with the current step and the running premium value updating together at each advance so the mechanism is unmistakable",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 6 area related to dynamic repricing flow",
+            "target_objects": [
+              "Next",
+              "current step",
+              "running premium value",
+              "dynamic repricing flow"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "current step",
+              "running premium value"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "Next control advances through all three steps with the current step and running premium value updating together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.policy_flagged",
+                  "unit_label": "the affected policy is flagged",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.premium_repriced",
+                  "unit_label": "the premium is repriced",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p6.warning_arrives"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "a fresh collision warning arrives from SSA data",
+              "the affected policy is flagged",
+              "the premium is repriced"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6.warning_arrives",
+                "unit_kind": "step",
+                "label": "a fresh collision warning arrives from SSA data",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.policy_flagged",
+                "unit_kind": "step",
+                "label": "the affected policy is flagged",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.premium_repriced",
+                "unit_kind": "step",
+                "label": "the premium is repriced",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Traction today",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Traction today.",
+          "source_span": "7. Page 7 | Traction today: State that OrbitGuard is currently tracking more than 35,000 debris objects and already prices policies for 4 commercial satellite operators. Hover each of the four operator markers in turn; which pricing inputs are present or missing for that illustrative operator, and its coverage-status note switch together so the audience can compare four illustrative input profiles.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Traction today",
+              "State that OrbitGuard is currently tracking more than 35",
+              "000 debris objects",
+              "already prices policies for 4 commercial satellite operators"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "operator markers: Hovering each of the four operator markers switches its available or missing pricing inputs and its coverage-status note together.",
+          "source_span": "Hover each of the four operator markers in turn; which pricing inputs are present or missing for that illustrative operator, and its coverage-status note switch together so the audience can compare four illustrative input profiles",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 7 area related to operator markers",
+            "target_objects": [
+              "four operator markers 1",
+              "four operator markers 2",
+              "four operator markers 3",
+              "four operator markers 4",
+              "pricing inputs present or missing",
+              "coverage-status note",
+              "operator markers"
+            ],
+            "trigger_targets": [
+              "four operator markers 1",
+              "four operator markers 2",
+              "four operator markers 3",
+              "four operator markers 4"
+            ],
+            "response_targets": [
+              "pricing inputs present or missing",
+              "coverage-status note"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Hovering each of the four operator markers switches its available or missing pricing inputs and its coverage-status note together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "four operator markers 1",
+              "four operator markers 2",
+              "four operator markers 3",
+              "four operator markers 4"
+            ],
+            "explanation_targets": [
+              "pricing inputs present or missing",
+              "coverage-status note"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "four operator markers 1",
+                "four operator markers 2",
+                "four operator markers 3",
+                "four operator markers 4"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p7.operator_1.1",
+                  "unit_label": "four operator markers 1",
+                  "source_target": "four operator markers 1"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p7.operator_1.2",
+                  "unit_label": "four operator markers 2",
+                  "source_target": "four operator markers 2"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p7.operator_1.3",
+                  "unit_label": "four operator markers 3",
+                  "source_target": "four operator markers 3"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p7.operator_1.4",
+                  "unit_label": "four operator markers 4",
+                  "source_target": "four operator markers 4"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "operator 1",
+              "operator 2",
+              "operator 3",
+              "operator 4"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p7.operator_1.1",
+                "unit_kind": "target",
+                "label": "four operator markers 1",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.operator_1.2",
+                "unit_kind": "target",
+                "label": "four operator markers 2",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.operator_1.3",
+                "unit_kind": "target",
+                "label": "four operator markers 3",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.operator_1.4",
+                "unit_kind": "target",
+                "label": "four operator markers 4",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | The ask and use of funds",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | The ask and use of funds.",
+          "source_span": "8. Page 8 | The ask and use of funds: State plainly that we are raising $8M, with the capital directed at expanding the actuarial data science team and securing backing from a major reinsurer, and pair each use with the milestone it unlocks. Keep this to two clear commitments so the number and its purpose stay front and center.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | The ask and use of funds",
+              "State plainly that we are raising $8M",
+              "the capital directed at expanding the actuarial data science team",
+              "securing backing from a major reinsurer",
+              "pair each use with the milestone it unlocks",
+              "this to two clear commitments so the number",
+              "its purpose stay front",
+              "center"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing.",
+          "source_span": "9. Page 9 | Closing: Close with \"Underwrite the orbit before the cascade\" and an invitation to talk with reinsurance partners after the session; the orbital field steadies into a single calm shell behind the line.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing",
+              "Close with \"Underwrite the orbit before the cascade\"",
+              "invitation to talk with reinsurance partners after the session"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "The page opens and advances through named stages — a single collision, the first debris field, then the runaway cascade — with each completed stage staying visible as fragments multiply, ending on a stabilized \"cascade risk\" state that the audience can read",
+      "object": "Kessler cascade stages",
+      "expected_motion": "Stages advance with each completed stage staying visible and end on a stabilized readable \"cascade risk\" state.",
+      "semantic_purpose": "Explain how one collision escalates into a runaway debris cascade.",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P6-AN1",
+      "page": 6,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "Use a Next control to step through the flow — a fresh collision warning arrives from SSA data, the affected policy is flagged, and the premium is repriced — with the current step and the running premium value updating together at each advance so the mechanism is unmistakable",
+      "object": "dynamic repricing flow",
+      "expected_motion": "Next control advances through all three steps with the current step and running premium value updating together.",
+      "semantic_purpose": "Make the warning-to-reprice mechanism unmistakable.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "2. Page 2 | Why orbit is getting crowded: State that the number of active satellites in LEO has grown exponentially, driven mainly by commercial mega-constellations, and that this crowding is the root of the new insurable risk. Moving the pointer left to right across three labelled eras — sparse early orbits, an expansion era, and today’s dense shells — scrubs to each era and updates a readout of that era's name and its active-satellite density together, so investors can inspect the growth at any point along the curve.",
+      "object": "timeline scrubber",
+      "expected_feedback": "Moving the pointer across the timeline scrubs to an era and updates the era name and density readout together.",
+      "semantic_purpose": "Let investors inspect satellite density at any point along the growth curve.",
+      "strategy_id": "interaction.pointer_position_field",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Drag the altitude slider across three labelled bands — a low-congestion orbit, a more-congested orbit, and a higher-orbit scenario; the illustrative premium factor, the highlighted orbital shell, and the congestion note update together, so investors see how the selected scenario assumptions affect pricing",
+      "object": "altitude slider",
+      "expected_feedback": "Each of the three labelled scenarios is reachable and updates the illustrative premium factor, highlighted shell, and congestion note together.",
+      "semantic_purpose": "Show how the selected scenario assumptions affect pricing.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Click each of the two pricing inputs — orbital altitude and satellite maneuverability — to reveal how that factor enters the current illustrative scenario, with the running premium factor and its plain-language explanation updating on each click",
+      "object": "pricing input factors",
+      "expected_feedback": "Clicking each input shows how it enters the current illustrative scenario, with the running factor and explanation updating without imposing a universal direction.",
+      "semantic_purpose": "Explain how each input participates in the current scenario rather than asserting a universal premium direction.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hover each of the four operator markers in turn; which pricing inputs are present or missing for that illustrative operator, and its coverage-status note switch together so the audience can compare four illustrative input profiles",
+      "object": "operator markers",
+      "expected_feedback": "Hovering each of the four operator markers switches its available or missing pricing inputs and its coverage-status note together.",
+      "semantic_purpose": "Let the audience compare four illustrative input profiles.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

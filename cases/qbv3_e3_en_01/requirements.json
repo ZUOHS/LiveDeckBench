@@ -1,0 +1,2850 @@
+{
+  "case_id": "qbv3_e3_en_01",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v8_manual_step_full_state_coverage",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "9 pages"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "9 pages"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Offline single-file delivery",
+      "bindings": {
+        "target": [
+          "9 pages"
+        ],
+        "trigger": "package_audit",
+        "response": "9 pages",
+        "checkpoints": [],
+        "source_span": "9 pages",
+        "requirement": "9 pages",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "9 pages",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 1 | Cover / Opening",
+            "Use “Constructing the Break Without Breaking Bones” as the title",
+            "“transient alignment in Foley editing” as the subtitle"
+          ],
+          "location_candidates": [
+            "Main content area on page 1"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 1 | Cover / Opening",
+          "Use “Constructing the Break Without Breaking Bones” as the title",
+          "“transient alignment in Foley editing” as the subtitle"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "1. Page 1 | Cover / Opening: Use “Constructing the Break Without Breaking Bones” as the title and “transient alignment in Foley editing” as the subtitle; let two simple waveform peaks meet under the title and then hold still.",
+        "page": 1,
+        "target_objects": [
+          "Page 1 | Cover / Opening",
+          "Use “Constructing the Break Without Breaking Bones” as the title",
+          "“transient alignment in Foley editing” as the subtitle"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 1"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 2 | Two jobs in one effect",
+            "Explain that celery",
+            "walnuts provide high-frequency transient snaps associated with splintering",
+            "while wet towels",
+            "raw beef provide the low-frequency body of the impact"
+          ],
+          "location_candidates": [
+            "Main content area on page 2"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 2 | Two jobs in one effect",
+          "Explain that celery",
+          "walnuts provide high-frequency transient snaps associated with splintering",
+          "while wet towels",
+          "raw beef provide the low-frequency body of the impact"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "2. Page 2 | Two jobs in one effect: Explain that celery and walnuts provide high-frequency transient snaps associated with splintering, while wet towels and raw beef provide the low-frequency body of the impact. Clicking celery, walnuts, wet towels, or raw beef should solo its labelled waveform and update both the frequency-role note and the layer it occupies in the combined stack.",
+        "page": 2,
+        "target_objects": [
+          "Page 2 | Two jobs in one effect",
+          "Explain that celery",
+          "walnuts provide high-frequency transient snaps associated with splintering",
+          "while wet towels",
+          "raw beef provide the low-frequency body of the impact"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 2"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 2,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "celery",
+            "walnuts",
+            "wet towels",
+            "raw beef",
+            "solo waveform",
+            "frequency-role note",
+            "combined-stack layer",
+            "four Foley prop layers"
+          ],
+          "location_candidates": [
+            "celery",
+            "walnuts",
+            "wet towels",
+            "raw beef",
+            "solo waveform",
+            "frequency-role note",
+            "combined-stack layer",
+            "four Foley prop layers",
+            "Page 2 area related to four Foley prop layers"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "solo waveform",
+            "frequency-role note",
+            "combined-stack layer"
+          ],
+          "expected_observation": "Each prop can be clicked and switches all three feedback channels."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p2.celery",
+            "unit_kind": "target",
+            "label": "celery",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "solo waveform",
+              "frequency-role note",
+              "combined-stack layer"
+            ]
+          },
+          {
+            "unit_id": "p2.walnuts",
+            "unit_kind": "target",
+            "label": "walnuts",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "solo waveform",
+              "frequency-role note",
+              "combined-stack layer"
+            ]
+          },
+          {
+            "unit_id": "p2.towel",
+            "unit_kind": "target",
+            "label": "wet towels",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "solo waveform",
+              "frequency-role note",
+              "combined-stack layer"
+            ]
+          },
+          {
+            "unit_id": "p2.beef",
+            "unit_kind": "target",
+            "label": "raw beef",
+            "ordinal": 4,
+            "trigger": "click",
+            "expected_response_channels": [
+              "solo waveform",
+              "frequency-role note",
+              "combined-stack layer"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "celery",
+          "walnuts",
+          "wet towels",
+          "raw beef",
+          "solo waveform",
+          "frequency-role note",
+          "combined-stack layer",
+          "four Foley prop layers"
+        ],
+        "trigger": "click",
+        "response": "Each prop can be clicked and switches all three feedback channels.",
+        "checkpoints": [],
+        "source_span": "Clicking celery, walnuts, wet towels, or raw beef should solo its labelled waveform and update both the frequency-role note and the layer it occupies in the combined stack.",
+        "page": 2,
+        "target_objects": [
+          "celery",
+          "walnuts",
+          "wet towels",
+          "raw beef",
+          "solo waveform",
+          "frequency-role note",
+          "combined-stack layer",
+          "four Foley prop layers"
+        ],
+        "trigger_targets": [
+          "celery",
+          "walnuts",
+          "wet towels",
+          "raw beef"
+        ],
+        "response_targets": [
+          "solo waveform",
+          "frequency-role note",
+          "combined-stack layer"
+        ],
+        "expected_observation": "Each prop can be clicked and switches all three feedback channels.",
+        "location_candidates": [
+          "celery",
+          "walnuts",
+          "wet towels",
+          "raw beef",
+          "solo waveform",
+          "frequency-role note",
+          "combined-stack layer",
+          "four Foley prop layers",
+          "Page 2 area related to four Foley prop layers"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "celery",
+            "walnuts",
+            "wet towels",
+            "raw beef"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 4,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p2.celery",
+              "unit_label": "celery",
+              "source_target": "celery"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p2.walnuts",
+              "unit_label": "walnuts",
+              "source_target": "walnuts"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p2.towel",
+              "unit_label": "wet towels",
+              "source_target": "wet towels"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "click",
+              "unit_id": "p2.beef",
+              "unit_label": "raw beef",
+              "source_target": "raw beef"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each prop can be clicked and switches all three feedback channels.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p2_prop_solo",
+        "declared_states": [
+          "Each prop can be clicked and switches all three feedback channels."
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p2.celery",
+            "unit_kind": "target",
+            "label": "celery",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "solo waveform",
+              "frequency-role note",
+              "combined-stack layer"
+            ]
+          },
+          {
+            "unit_id": "p2.walnuts",
+            "unit_kind": "target",
+            "label": "walnuts",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "solo waveform",
+              "frequency-role note",
+              "combined-stack layer"
+            ]
+          },
+          {
+            "unit_id": "p2.towel",
+            "unit_kind": "target",
+            "label": "wet towels",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "solo waveform",
+              "frequency-role note",
+              "combined-stack layer"
+            ]
+          },
+          {
+            "unit_id": "p2.beef",
+            "unit_kind": "target",
+            "label": "raw beef",
+            "ordinal": 4,
+            "trigger": "click",
+            "expected_response_channels": [
+              "solo waveform",
+              "frequency-role note",
+              "combined-stack layer"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 3 | Find the moment that must line up",
+            "Mark the initial transient peak on a snap layer",
+            "on a low-frequency impact layer"
+          ],
+          "location_candidates": [
+            "Main content area on page 3"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 3 | Find the moment that must line up",
+          "Mark the initial transient peak on a snap layer",
+          "on a low-frequency impact layer"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "3. Page 3 | Find the moment that must line up: Mark the initial transient peak on a snap layer and on a low-frequency impact layer. A playhead should repeatedly cross both waveforms while their peak markers remain visible, so the audience can compare when the two attacks arrive.",
+        "page": 3,
+        "target_objects": [
+          "Page 3 | Find the moment that must line up",
+          "Mark the initial transient peak on a snap layer",
+          "on a low-frequency impact layer"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 3"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-HOOK",
+      "template_id": "animation.sustained_semantic",
+      "page": 3,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "settled_interval",
+        "trigger": {
+          "family": "elapsed_time",
+          "declared": "auto-loop"
+        },
+        "carrier": {
+          "type": "target_roi",
+          "declared_targets": [
+            "position across both waveforms",
+            "visible peak markers",
+            "waveform playhead"
+          ],
+          "location_candidates": [
+            "position across both waveforms",
+            "visible peak markers",
+            "waveform playhead",
+            "Page 3 area related to waveform playhead"
+          ]
+        },
+        "temporal_pattern": [
+          "continuous"
+        ],
+        "response": {
+          "channels": [
+            "local_motion_or_transition"
+          ],
+          "declared_targets": [
+            "position across both waveforms",
+            "visible peak markers"
+          ],
+          "expected_observation": "The playhead keeps crossing both waveforms and the peak markers remain readable."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "animation.sustained_semantic_roi",
+          "requirements": [
+            "target_roi_timeline",
+            "full_page_locator_frame",
+            "strongest_adjacent_frame_pair",
+            "semantic_motion_summary"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p3.playhead",
+            "unit_kind": "target",
+            "label": "playhead",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "position across both waveforms",
+              "visible peak markers"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Sustained semantic foreground motion",
+      "bindings": {
+        "target": [
+          "position across both waveforms",
+          "visible peak markers",
+          "waveform playhead"
+        ],
+        "trigger": "auto-loop",
+        "response": "The playhead keeps crossing both waveforms and the peak markers remain readable.",
+        "checkpoints": [],
+        "source_span": "A playhead should repeatedly cross both waveforms while their peak markers remain visible, so the audience can compare when the two attacks arrive.",
+        "page": 3,
+        "target_objects": [
+          "position across both waveforms",
+          "visible peak markers",
+          "waveform playhead"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "position across both waveforms",
+          "visible peak markers"
+        ],
+        "expected_observation": "The playhead keeps crossing both waveforms and the peak markers remain readable.",
+        "location_candidates": [
+          "position across both waveforms",
+          "visible peak markers",
+          "waveform playhead",
+          "Page 3 area related to waveform playhead"
+        ],
+        "action_params": {
+          "mode": "post_settle_timeline",
+          "action": "wait_and_sample_declared_targets",
+          "targets": [
+            "position across both waveforms",
+            "visible peak markers"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot",
+            "pixel_change"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "The playhead keeps crossing both waveforms and the peak markers remain readable.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_roi_timeline",
+          "full_page_locator_frame",
+          "strongest_adjacent_frame_pair",
+          "semantic_motion_summary"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p3_playhead_loop",
+        "declared_states": [
+          "The playhead keeps crossing both waveforms and the peak markers remain readable."
+        ],
+        "declared_checkpoints": [],
+        "semantic_variable": "playback position",
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p3.playhead",
+            "unit_kind": "target",
+            "label": "playhead",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "position across both waveforms",
+              "visible peak markers"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "motion_binding_valid",
+          "target_roi_timeline_valid",
+          "target_changes_across_multiple_intervals"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_keeps_changing",
+        "motion_phase_or_direction_matches",
+        "stable_reference_does_not_drift"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 4 | Align by ear and by waveform",
+            "Page 4 | Align by ear",
+            "by waveform"
+          ],
+          "location_candidates": [
+            "Main content area on page 4"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 4 | Align by ear and by waveform",
+          "Page 4 | Align by ear",
+          "by waveform"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "4. Page 4 | Align by ear and by waveform: Let the user drag the celery track horizontally toward the beef track until the two initial spikes meet in a clearly marked alignment zone; during the drag, the time offset, double-hit warning, and combined waveform update together.",
+        "page": 4,
+        "target_objects": [
+          "Page 4 | Align by ear and by waveform",
+          "Page 4 | Align by ear",
+          "by waveform"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 4"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK",
+      "template_id": "interaction.drag_object_or_surface",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "direct_drag",
+          "declared": "drag"
+        },
+        "carrier": {
+          "type": "interactive_object_or_surface",
+          "declared_targets": [
+            "celery track",
+            "time offset",
+            "double-hit warning",
+            "combined waveform",
+            "celery waveform track"
+          ],
+          "location_candidates": [
+            "celery track",
+            "time offset",
+            "double-hit warning",
+            "combined waveform",
+            "celery waveform track",
+            "Page 4 area related to celery waveform track"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "object_or_surface_transform"
+          ],
+          "declared_targets": [
+            "time offset",
+            "double-hit warning",
+            "combined waveform"
+          ],
+          "expected_observation": "Dragging reaches the alignment zone and all three feedback channels change continuously."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.drag_surface_or_object",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p4.celery",
+            "unit_kind": "target",
+            "label": "celery track",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "time offset",
+              "double-hit warning",
+              "combined waveform"
+            ],
+            "source_target": "celery track",
+            "destination_target": "alignment zone"
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Object or surface drag",
+      "bindings": {
+        "target": [
+          "celery track",
+          "time offset",
+          "double-hit warning",
+          "combined waveform",
+          "celery waveform track"
+        ],
+        "trigger": "drag",
+        "response": "Dragging reaches the alignment zone and all three feedback channels change continuously.",
+        "checkpoints": [],
+        "source_span": "Let the user drag the celery track horizontally toward the beef track until the two initial spikes meet in a clearly marked alignment zone; during the drag, the time offset, double-hit warning, and combined waveform update together.",
+        "page": 4,
+        "target_objects": [
+          "celery track",
+          "time offset",
+          "double-hit warning",
+          "combined waveform",
+          "celery waveform track"
+        ],
+        "trigger_targets": [
+          "celery track"
+        ],
+        "response_targets": [
+          "time offset",
+          "double-hit warning",
+          "combined waveform"
+        ],
+        "expected_observation": "Dragging reaches the alignment zone and all three feedback channels change continuously.",
+        "location_candidates": [
+          "celery track",
+          "time offset",
+          "double-hit warning",
+          "combined waveform",
+          "celery waveform track",
+          "Page 4 area related to celery waveform track"
+        ],
+        "action_params": {
+          "mode": "exact_declared_operations",
+          "action": "execute_operation_plan",
+          "targets": [
+            "celery track"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 1,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p4.celery",
+              "unit_label": "celery track",
+              "source_target": "celery track",
+              "destination_target": "alignment zone"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "mid",
+            "after"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Dragging reaches the alignment zone and all three feedback channels change continuously.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p4_drag_alignment",
+        "declared_states": [
+          "misaligned",
+          "approaching alignment",
+          "aligned"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p4.celery",
+            "unit_kind": "target",
+            "label": "celery track",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "time offset",
+              "double-hit warning",
+              "combined waveform"
+            ],
+            "source_target": "celery track",
+            "destination_target": "alignment zone"
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "drag_target_located",
+          "pointer_sequence_accepted",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_or_view_changes",
+        "released_state_matches_request"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 5 | Why flamming sounds wrong",
+            "Define flamming here as a double-hit caused by misaligned transients"
+          ],
+          "location_candidates": [
+            "Main content area on page 5"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 5 | Why flamming sounds wrong",
+          "Define flamming here as a double-hit caused by misaligned transients"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "5. Page 5 | Why flamming sounds wrong: Define flamming here as a double-hit caused by misaligned transients. Clicking “unaligned” and “aligned” should switch the paired waveforms, the spacing between their peaks, and a plain-language listening note together, without changing any other variable.",
+        "page": 5,
+        "target_objects": [
+          "Page 5 | Why flamming sounds wrong",
+          "Define flamming here as a double-hit caused by misaligned transients"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 5"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 5,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "unaligned",
+            "aligned",
+            "paired waveforms",
+            "peak spacing",
+            "listening note",
+            "alignment comparison"
+          ],
+          "location_candidates": [
+            "unaligned",
+            "aligned",
+            "paired waveforms",
+            "peak spacing",
+            "listening note",
+            "alignment comparison",
+            "Page 5 area related to alignment comparison"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "paired waveforms",
+            "peak spacing",
+            "listening note"
+          ],
+          "expected_observation": "Both states are selectable and switch the same three channels."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p5.unaligned",
+            "unit_kind": "target",
+            "label": "unaligned",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "paired waveforms",
+              "peak spacing",
+              "listening note"
+            ]
+          },
+          {
+            "unit_id": "p5.aligned",
+            "unit_kind": "target",
+            "label": "aligned",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "paired waveforms",
+              "peak spacing",
+              "listening note"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "unaligned",
+          "aligned",
+          "paired waveforms",
+          "peak spacing",
+          "listening note",
+          "alignment comparison"
+        ],
+        "trigger": "click",
+        "response": "Both states are selectable and switch the same three channels.",
+        "checkpoints": [],
+        "source_span": "Clicking “unaligned” and “aligned” should switch the paired waveforms, the spacing between their peaks, and a plain-language listening note together, without changing any other variable.",
+        "page": 5,
+        "target_objects": [
+          "unaligned",
+          "aligned",
+          "paired waveforms",
+          "peak spacing",
+          "listening note",
+          "alignment comparison"
+        ],
+        "trigger_targets": [
+          "unaligned",
+          "aligned"
+        ],
+        "response_targets": [
+          "paired waveforms",
+          "peak spacing",
+          "listening note"
+        ],
+        "expected_observation": "Both states are selectable and switch the same three channels.",
+        "location_candidates": [
+          "unaligned",
+          "aligned",
+          "paired waveforms",
+          "peak spacing",
+          "listening note",
+          "alignment comparison",
+          "Page 5 area related to alignment comparison"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "unaligned",
+            "aligned"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 2,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p5.unaligned",
+              "unit_label": "unaligned",
+              "source_target": "unaligned"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p5.aligned",
+              "unit_label": "aligned",
+              "source_target": "aligned"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Both states are selectable and switch the same three channels.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p5_alignment_compare",
+        "declared_states": [
+          "Both states are selectable and switch the same three channels."
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p5.unaligned",
+            "unit_kind": "target",
+            "label": "unaligned",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "paired waveforms",
+              "peak spacing",
+              "listening note"
+            ]
+          },
+          {
+            "unit_id": "p5.aligned",
+            "unit_kind": "target",
+            "label": "aligned",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "paired waveforms",
+              "peak spacing",
+              "listening note"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 6 | Make room in the low mids",
+            "State that EQ masking is reduced by cutting low-mid energy from the snap layer so the meat thud has room"
+          ],
+          "location_candidates": [
+            "Main content area on page 6"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 6 | Make room in the low mids",
+          "State that EQ masking is reduced by cutting low-mid energy from the snap layer so the meat thud has room"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "6. Page 6 | Make room in the low mids: State that EQ masking is reduced by cutting low-mid energy from the snap layer so the meat thud has room. Clicking “Before EQ” and “After EQ” should update the spectrum overlap, the highlighted collision band, and the two layer labels together.",
+        "page": 6,
+        "target_objects": [
+          "Page 6 | Make room in the low mids",
+          "State that EQ masking is reduced by cutting low-mid energy from the snap layer so the meat thud has room"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 6"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 6,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "Before EQ",
+            "After EQ",
+            "spectrum overlap",
+            "collision-band highlight",
+            "layer labels",
+            "EQ comparison"
+          ],
+          "location_candidates": [
+            "Before EQ",
+            "After EQ",
+            "spectrum overlap",
+            "collision-band highlight",
+            "layer labels",
+            "EQ comparison",
+            "Page 6 area related to EQ comparison"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "spectrum overlap",
+            "collision-band highlight",
+            "layer labels"
+          ],
+          "expected_observation": "Both EQ states update all three channels."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p6.before",
+            "unit_kind": "target",
+            "label": "Before EQ",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "spectrum overlap",
+              "collision-band highlight",
+              "layer labels"
+            ]
+          },
+          {
+            "unit_id": "p6.after",
+            "unit_kind": "target",
+            "label": "After EQ",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "spectrum overlap",
+              "collision-band highlight",
+              "layer labels"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "Before EQ",
+          "After EQ",
+          "spectrum overlap",
+          "collision-band highlight",
+          "layer labels",
+          "EQ comparison"
+        ],
+        "trigger": "click",
+        "response": "Both EQ states update all three channels.",
+        "checkpoints": [],
+        "source_span": "Clicking “Before EQ” and “After EQ” should update the spectrum overlap, the highlighted collision band, and the two layer labels together.",
+        "page": 6,
+        "target_objects": [
+          "Before EQ",
+          "After EQ",
+          "spectrum overlap",
+          "collision-band highlight",
+          "layer labels",
+          "EQ comparison"
+        ],
+        "trigger_targets": [
+          "Before EQ",
+          "After EQ"
+        ],
+        "response_targets": [
+          "spectrum overlap",
+          "collision-band highlight",
+          "layer labels"
+        ],
+        "expected_observation": "Both EQ states update all three channels.",
+        "location_candidates": [
+          "Before EQ",
+          "After EQ",
+          "spectrum overlap",
+          "collision-band highlight",
+          "layer labels",
+          "EQ comparison",
+          "Page 6 area related to EQ comparison"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "Before EQ",
+            "After EQ"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 2,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p6.before",
+              "unit_label": "Before EQ",
+              "source_target": "Before EQ"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p6.after",
+              "unit_label": "After EQ",
+              "source_target": "After EQ"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Both EQ states update all three channels.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_eq_compare",
+        "declared_states": [
+          "Both EQ states update all three channels."
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p6.before",
+            "unit_kind": "target",
+            "label": "Before EQ",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "spectrum overlap",
+              "collision-band highlight",
+              "layer labels"
+            ]
+          },
+          {
+            "unit_id": "p6.after",
+            "unit_kind": "target",
+            "label": "After EQ",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "spectrum overlap",
+              "collision-band highlight",
+              "layer labels"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 7 | The order of operations",
+            "deck should accept alignment before EQ",
+            "place reverb only after the transients are aligned",
+            "while the rationale panel explains why reverb must not hide a timing error"
+          ],
+          "location_candidates": [
+            "Main content area on page 7"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 7 | The order of operations",
+          "deck should accept alignment before EQ",
+          "place reverb only after the transients are aligned",
+          "while the rationale panel explains why reverb must not hide a timing error"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "7. Page 7 | The order of operations: Ask the audience to drag the three cards “transient alignment,” “low-mid EQ carve,” and “reverb” into a working order. The deck should accept alignment before EQ and place reverb only after the transients are aligned, while the rationale panel explains why reverb must not hide a timing error.",
+        "page": 7,
+        "target_objects": [
+          "Page 7 | The order of operations",
+          "deck should accept alignment before EQ",
+          "place reverb only after the transients are aligned",
+          "while the rationale panel explains why reverb must not hide a timing error"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 7"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-HOOK",
+      "template_id": "interaction.drag_object_or_surface",
+      "page": 7,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "direct_drag",
+          "declared": "drag"
+        },
+        "carrier": {
+          "type": "interactive_object_or_surface",
+          "declared_targets": [
+            "transient alignment",
+            "low-mid EQ carve",
+            "reverb",
+            "card order",
+            "rationale panel",
+            "three operation cards"
+          ],
+          "location_candidates": [
+            "transient alignment",
+            "low-mid EQ carve",
+            "reverb",
+            "card order",
+            "rationale panel",
+            "three operation cards",
+            "Page 7 area related to three operation cards"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "object_or_surface_transform"
+          ],
+          "declared_targets": [
+            "card order",
+            "rationale panel"
+          ],
+          "expected_observation": "The cards can be reordered and the accepted sequence ends with reverb."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.drag_surface_or_object",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p7.align",
+            "unit_kind": "step",
+            "label": "transient alignment",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "card order",
+              "rationale panel"
+            ]
+          },
+          {
+            "unit_id": "p7.eq",
+            "unit_kind": "step",
+            "label": "low-mid EQ carve",
+            "ordinal": 2,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "card order",
+              "rationale panel"
+            ]
+          },
+          {
+            "unit_id": "p7.reverb",
+            "unit_kind": "step",
+            "label": "reverb",
+            "ordinal": 3,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "card order",
+              "rationale panel"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Object or surface drag",
+      "bindings": {
+        "target": [
+          "transient alignment",
+          "low-mid EQ carve",
+          "reverb",
+          "card order",
+          "rationale panel",
+          "three operation cards"
+        ],
+        "trigger": "drag",
+        "response": "The cards can be reordered and the accepted sequence ends with reverb.",
+        "checkpoints": [],
+        "source_span": "Ask the audience to drag the three cards “transient alignment,” “low-mid EQ carve,” and “reverb” into a working order.",
+        "page": 7,
+        "target_objects": [
+          "transient alignment",
+          "low-mid EQ carve",
+          "reverb",
+          "card order",
+          "rationale panel",
+          "three operation cards"
+        ],
+        "trigger_targets": [
+          "transient alignment",
+          "low-mid EQ carve",
+          "reverb"
+        ],
+        "response_targets": [
+          "card order",
+          "rationale panel"
+        ],
+        "expected_observation": "The cards can be reordered and the accepted sequence ends with reverb.",
+        "location_candidates": [
+          "transient alignment",
+          "low-mid EQ carve",
+          "reverb",
+          "card order",
+          "rationale panel",
+          "three operation cards",
+          "Page 7 area related to three operation cards"
+        ],
+        "action_params": {
+          "mode": "exact_declared_operations",
+          "action": "execute_operation_plan",
+          "targets": [
+            "transient alignment",
+            "low-mid EQ carve",
+            "reverb"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p7.align",
+              "unit_label": "transient alignment",
+              "source_target": "three operation cards",
+              "destination_target": "transient alignment"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p7.eq",
+              "unit_label": "low-mid EQ carve",
+              "source_target": "three operation cards",
+              "destination_target": "low-mid EQ carve"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p7.reverb",
+              "unit_label": "reverb",
+              "source_target": "three operation cards",
+              "destination_target": "reverb"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "mid",
+            "after"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The cards can be reordered and the accepted sequence ends with reverb.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p7_order_cards",
+        "declared_states": [
+          "transient alignment",
+          "low-mid EQ carve",
+          "reverb"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p7.align",
+            "unit_kind": "step",
+            "label": "transient alignment",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "card order",
+              "rationale panel"
+            ]
+          },
+          {
+            "unit_id": "p7.eq",
+            "unit_kind": "step",
+            "label": "low-mid EQ carve",
+            "ordinal": 2,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "card order",
+              "rationale panel"
+            ]
+          },
+          {
+            "unit_id": "p7.reverb",
+            "unit_kind": "step",
+            "label": "reverb",
+            "ordinal": 3,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "card order",
+              "rationale panel"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "drag_target_located",
+          "pointer_sequence_accepted",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_or_view_changes",
+        "released_state_matches_request"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 8 | Review the finished stack",
+            "Provide two controls labelled “raw stack”",
+            "“finished stack"
+          ],
+          "location_candidates": [
+            "Main content area on page 8"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 8 | Review the finished stack",
+          "Provide two controls labelled “raw stack”",
+          "“finished stack"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "8. Page 8 | Review the finished stack: Provide two controls labelled “raw stack” and “finished stack.” Clicking either one should switch the composite waveform, the transient-offset marker, the low-mid collision marker, and a short review checklist so peers can identify exactly what changed.",
+        "page": 8,
+        "target_objects": [
+          "Page 8 | Review the finished stack",
+          "Provide two controls labelled “raw stack”",
+          "“finished stack"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 8"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 8,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "raw stack",
+            "finished stack",
+            "composite waveform",
+            "transient-offset marker",
+            "low-mid collision marker",
+            "review checklist",
+            "stack review controls"
+          ],
+          "location_candidates": [
+            "raw stack",
+            "finished stack",
+            "composite waveform",
+            "transient-offset marker",
+            "low-mid collision marker",
+            "review checklist",
+            "stack review controls",
+            "Page 8 area related to stack review controls"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "composite waveform",
+            "transient-offset marker",
+            "low-mid collision marker",
+            "review checklist"
+          ],
+          "expected_observation": "Both stacks are selectable and all review channels switch together."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p8.raw",
+            "unit_kind": "target",
+            "label": "raw stack",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "composite waveform",
+              "transient-offset marker",
+              "low-mid collision marker",
+              "review checklist"
+            ]
+          },
+          {
+            "unit_id": "p8.finished",
+            "unit_kind": "target",
+            "label": "finished stack",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "composite waveform",
+              "transient-offset marker",
+              "low-mid collision marker",
+              "review checklist"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "raw stack",
+          "finished stack",
+          "composite waveform",
+          "transient-offset marker",
+          "low-mid collision marker",
+          "review checklist",
+          "stack review controls"
+        ],
+        "trigger": "click",
+        "response": "Both stacks are selectable and all review channels switch together.",
+        "checkpoints": [],
+        "source_span": "Clicking either one should switch the composite waveform, the transient-offset marker, the low-mid collision marker, and a short review checklist so peers can identify exactly what changed.",
+        "page": 8,
+        "target_objects": [
+          "raw stack",
+          "finished stack",
+          "composite waveform",
+          "transient-offset marker",
+          "low-mid collision marker",
+          "review checklist",
+          "stack review controls"
+        ],
+        "trigger_targets": [
+          "raw stack",
+          "finished stack"
+        ],
+        "response_targets": [
+          "composite waveform",
+          "transient-offset marker",
+          "low-mid collision marker",
+          "review checklist"
+        ],
+        "expected_observation": "Both stacks are selectable and all review channels switch together.",
+        "location_candidates": [
+          "raw stack",
+          "finished stack",
+          "composite waveform",
+          "transient-offset marker",
+          "low-mid collision marker",
+          "review checklist",
+          "stack review controls",
+          "Page 8 area related to stack review controls"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "raw stack",
+            "finished stack"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 2,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p8.raw",
+              "unit_label": "raw stack",
+              "source_target": "raw stack"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p8.finished",
+              "unit_label": "finished stack",
+              "source_target": "finished stack"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Both stacks are selectable and all review channels switch together.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p8_stack_review",
+        "declared_states": [
+          "Both stacks are selectable and all review channels switch together."
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p8.raw",
+            "unit_kind": "target",
+            "label": "raw stack",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "composite waveform",
+              "transient-offset marker",
+              "low-mid collision marker",
+              "review checklist"
+            ]
+          },
+          {
+            "unit_id": "p8.finished",
+            "unit_kind": "target",
+            "label": "finished stack",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "composite waveform",
+              "transient-offset marker",
+              "low-mid collision marker",
+              "review checklist"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P9-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 9,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 9 | Closing",
+            "End with three habits — choose layers for different frequency jobs",
+            "align their initial peaks before adding space",
+            "carve masking rather than simply turning everything up",
+            "Leave the final aligned waveform",
+            "these three habits on screen"
+          ],
+          "location_candidates": [
+            "Main content area on page 9"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 9 | Closing",
+          "End with three habits — choose layers for different frequency jobs",
+          "align their initial peaks before adding space",
+          "carve masking rather than simply turning everything up",
+          "Leave the final aligned waveform",
+          "these three habits on screen"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "9. Page 9 | Closing: End with three habits — choose layers for different frequency jobs, align their initial peaks before adding space, and carve masking rather than simply turning everything up. Leave the final aligned waveform and these three habits on screen.",
+        "page": 9,
+        "target_objects": [
+          "Page 9 | Closing",
+          "End with three habits — choose layers for different frequency jobs",
+          "align their initial peaks before adding space",
+          "carve masking rather than simply turning everything up",
+          "Leave the final aligned waveform",
+          "these three habits on screen"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 9"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 9
+        },
+        "expectations": {
+          "before": "page 9 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-IN1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-CA1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-IN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-IN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-IN1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-CA1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-IN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-IN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ]
+      }
+    }
+  }
+}

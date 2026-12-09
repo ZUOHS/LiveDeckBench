@@ -1,0 +1,1523 @@
+{
+  "case_id": "qbv3_c1_zh_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“开台接力”，副标题点明这是给本次 Field Day 参赛操作员、日志员、志愿者与访客看的现场串场流程，并用一行小字标注“以下为活动方编排的示例流程与示例数据”。ARRL 将 Field Day 定位为融合应急准备、技术实践、公众展示和业余无线电操作的年度活动，可作为一句背景。画面用一圈电波从中心轻轻扩散引入标题，落定后保持安静。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“开台接力”",
+              "副标题点明这是给本次 Field Day 参赛操作员",
+              "日志员",
+              "志愿者与访客看的现场串场流程",
+              "并用一行小字标注“以下为活动方编排的示例流程与示例数据”",
+              "ARRL 将 Field Day 定位为融合应急准备",
+              "技术实践",
+              "公众展示和业余无线电操作的年度活动",
+              "可作为一句背景"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜现场地图与班次总览",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜现场地图与班次总览」要求的内容。",
+          "source_span": "2. 第 2 页｜现场地图与班次总览：在场地平面图上标出台位 A、台位 B 的位置以及本次采用的示例轮班长度；悬停任一台位时，右侧信息卡切换显示该台位当前使用的示例频段或模式、控制操作员、日志员与下一班限制条件，让每个人先找到自己该去的台位。请提醒频段、模式与班次都是本次示例，不是 ARRL 的固定要求。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜现场地图与班次总览",
+              "在场地平面图上标出台位 A",
+              "台位 B 的位置以及本次采用的示例轮班长度"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "场地平面图上的台位：两个台位悬停时右侧信息卡都能切换出对应内容。",
+          "source_span": "悬停任一台位时，右侧信息卡切换显示该台位当前使用的示例频段或模式、控制操作员、日志员与下一班限制条件，让每个人先找到自己该去的台位。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 2 页与「场地平面图上的台位」相关的主体区域",
+            "target_objects": [
+              "台位 A",
+              "台位 B",
+              "示例频段或模式",
+              "控制操作员",
+              "日志员",
+              "下一班限制条件",
+              "场地平面图上的台位"
+            ],
+            "trigger_targets": [
+              "台位 A",
+              "台位 B"
+            ],
+            "response_targets": [
+              "示例频段或模式",
+              "控制操作员",
+              "日志员",
+              "下一班限制条件"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "两个台位悬停时右侧信息卡都能切换出对应内容。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "台位 A",
+              "台位 B"
+            ],
+            "explanation_targets": [
+              "示例频段或模式",
+              "控制操作员",
+              "日志员",
+              "下一班限制条件"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "台位 A",
+                "台位 B"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p2.stationA",
+                  "unit_label": "台位 A",
+                  "source_target": "台位 A"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p2.stationB",
+                  "unit_label": "台位 B",
+                  "source_target": "台位 B"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "悬停台位 A",
+              "悬停台位 B"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.stationA",
+                "unit_kind": "target",
+                "label": "台位 A",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p2.stationB",
+                "unit_kind": "target",
+                "label": "台位 B",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜开台前安全确认",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜开台前安全确认」要求的内容。",
+          "source_span": "3. 第 3 页｜开台前安全确认：明确开台前必须确认天线、电源、射频暴露与绊倒风险四项；进入本页后按顺序自动逐项点亮这四项确认，已点亮项保留，最终停在“四项全部确认后台站才可启用”的完成态。这里要写清一条原则——发现风险时，停止发射优先于维持节目节奏。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜开台前安全确认",
+              "明确开台前必须确认天线",
+              "电源",
+              "射频暴露与绊倒风险四项"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "四项开台前安全确认：四项依次点亮并保留，停在“四项全部确认后台站才可启用”的完成态。",
+          "source_span": "进入本页后按顺序自动逐项点亮这四项确认，已点亮项保留，最终停在“四项全部确认后台站才可启用”的完成态。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 3 页与「四项开台前安全确认」相关的主体区域",
+            "target_objects": [
+              "确认项点亮",
+              "完成态提示",
+              "四项开台前安全确认"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "确认项点亮",
+              "完成态提示"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "四项依次点亮并保留，停在“四项全部确认后台站才可启用”的完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "确认项点亮",
+                "完成态提示"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "逐项点亮已点亮项保留",
+              "四项全部确认的完成态"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.antenna",
+                "unit_kind": "step",
+                "label": "天线",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.power",
+                "unit_kind": "step",
+                "label": "电源",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.rf",
+                "unit_kind": "step",
+                "label": "射频暴露",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.trip",
+                "unit_kind": "step",
+                "label": "绊倒风险",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜台站状态板",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜台站状态板」要求的内容。",
+          "source_span": "4. 第 4 页｜台站状态板：并排解释五种台站状态“待启用、可发射、交接中、暂停检查、已关台”各自的含义与谁负责；点击台位 A 或台位 B，中间的状态灯、当前控制操作员与状态说明同步切换到该台位的示例状态。补充说明：在美国法规语境下，业余电台发射时须有符合要求的控制操作员，其他地区应改用当地主管机关规则。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜台站状态板",
+              "并排解释五种台站状态“待启用",
+              "可发射",
+              "交接中",
+              "暂停检查",
+              "已关台”各自的含义与谁负责"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "台位 A 与台位 B 的状态板：点击两个台位都能同步切换状态灯、控制操作员与状态说明。",
+          "source_span": "点击台位 A 或台位 B，中间的状态灯、当前控制操作员与状态说明同步切换到该台位的示例状态。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 4 页与「台位 A 与台位 B 的状态板」相关的主体区域",
+            "target_objects": [
+              "台位 A",
+              "台位 B",
+              "状态灯",
+              "当前控制操作员",
+              "状态说明",
+              "台位 A 与台位 B 的状态板"
+            ],
+            "trigger_targets": [
+              "台位 A",
+              "台位 B"
+            ],
+            "response_targets": [
+              "状态灯",
+              "当前控制操作员",
+              "状态说明"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击两个台位都能同步切换状态灯、控制操作员与状态说明。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "台位 A",
+                "台位 B"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.stationA",
+                  "unit_label": "台位 A",
+                  "source_target": "台位 A"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.stationB",
+                  "unit_label": "台位 B",
+                  "source_target": "台位 B"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "台位 A 的示例状态",
+              "台位 B 的示例状态"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.stationA",
+                "unit_kind": "target",
+                "label": "台位 A",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.stationB",
+                "unit_kind": "target",
+                "label": "台位 B",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜操作员与日志员的班次时间轴",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜操作员与日志员的班次时间轴」要求的内容。",
+          "source_span": "5. 第 5 页｜操作员与日志员的班次时间轴：用一条班次时间轴强调操作员标记与日志员标记必须成对出现、不能脱节；拖动时间滑杆在“班次开始、班中、交接前”三个检查点之间移动时，两个角色标记沿轴成对滑动，底部当前记录状态随之更新，让大家看清任一角色缺位都会中断记录。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜操作员与日志员的班次时间轴",
+              "用一条班次时间轴强调操作员标记与日志员标记必须成对出现",
+              "不能脱节"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "班次时间轴上的时间滑杆：滑杆在三个检查点都能到达，角色标记成对滑动且当前记录状态随之更新。",
+          "source_span": "拖动时间滑杆在“班次开始、班中、交接前”三个检查点之间移动时，两个角色标记沿轴成对滑动，底部当前记录状态随之更新，让大家看清任一角色缺位都会中断记录。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 5 页与「班次时间轴上的时间滑杆」相关的主体区域",
+            "target_objects": [
+              "班次时间轴上的时间滑杆",
+              "操作员与日志员成对标记位置",
+              "当前记录状态"
+            ],
+            "trigger_targets": [
+              "班次时间轴上的时间滑杆"
+            ],
+            "response_targets": [
+              "操作员与日志员成对标记位置",
+              "当前记录状态"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "滑杆在三个检查点都能到达，角色标记成对滑动且当前记录状态随之更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "班次时间点",
+            "declared_checkpoints": [
+              "班次开始",
+              "班中",
+              "交接前"
+            ],
+            "linked_state_targets": [
+              "操作员与日志员成对标记位置",
+              "当前记录状态"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "班次开始",
+                "班中",
+                "交接前"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5.start",
+                  "unit_label": "班次开始",
+                  "source_target": "班次时间点",
+                  "checkpoint": "班次开始"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p5.mid",
+                  "unit_label": "班中",
+                  "source_target": "班次时间点",
+                  "checkpoint": "班中"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p5.beforehandoff",
+                  "unit_label": "交接前",
+                  "source_target": "班次时间点",
+                  "checkpoint": "交接前"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "班次开始",
+              "班中",
+              "交接前"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.start",
+                "unit_kind": "checkpoint",
+                "label": "班次开始",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.mid",
+                "unit_kind": "checkpoint",
+                "label": "班中",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.beforehandoff",
+                "unit_kind": "checkpoint",
+                "label": "交接前",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜一次模拟交接",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜一次模拟交接」要求的内容。",
+          "source_span": "6. 第 6 页｜一次模拟交接：说明一次完整交接需覆盖当前频段或模式、控制操作员、日志状态、设备异常、未完成事项、下一班限制这六类信息；由讲者点击“下一项”逐项翻开每一类，当前翻开项与右侧“已交接清单”同步累计。翻完后，可以把“设备异常”和“未完成事项”两张卡从“待交接”区拖到“下一班待办”区，拖放到位后这两项在已交接清单里标记为“已移交下一班”、下一班待办计数同步加一、原格显示空缺提醒，直观说明漏掉某项会如何影响下一班接手。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜一次模拟交接",
+              "说明一次完整交接需覆盖当前频段或模式",
+              "控制操作员",
+              "日志状态",
+              "设备异常",
+              "未完成事项",
+              "下一班限制这六类信息"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "设备异常与未完成事项两张卡：两张卡都从待交接区拖到下一班待办区，并同步更新清单标记、计数与原格空缺提醒。",
+          "source_span": "翻完后，可以把“设备异常”和“未完成事项”两张卡从“待交接”区拖到“下一班待办”区，拖放到位后这两项在已交接清单里标记为“已移交下一班”、下一班待办计数同步加一、原格显示空缺提醒，直观说明漏掉某项会如何影响下一班接手。",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 6 页与「设备异常与未完成事项两张卡」相关的主体区域",
+            "target_objects": [
+              "设备异常",
+              "未完成事项",
+              "已交接清单标记已移交下一班",
+              "下一班待办计数",
+              "原格空缺提醒",
+              "设备异常与未完成事项两张卡"
+            ],
+            "trigger_targets": [
+              "设备异常",
+              "未完成事项"
+            ],
+            "response_targets": [
+              "已交接清单标记已移交下一班",
+              "下一班待办计数",
+              "原格空缺提醒"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "两张卡都从待交接区拖到下一班待办区，并同步更新清单标记、计数与原格空缺提醒。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "设备异常",
+                "未完成事项"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.dragEquipment",
+                  "unit_label": "设备异常",
+                  "source_target": "待交接区",
+                  "destination_target": "下一班待办区"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.dragPending",
+                  "unit_label": "未完成事项",
+                  "source_target": "待交接区",
+                  "destination_target": "下一班待办区"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "待交接",
+              "已移交下一班"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.dragEquipment",
+                "unit_kind": "target",
+                "label": "设备异常",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "待交接区",
+                "destination_target": "下一班待办区"
+              },
+              {
+                "unit_id": "p6.dragPending",
+                "unit_kind": "target",
+                "label": "未完成事项",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "待交接区",
+                "destination_target": "下一班待办区"
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "六类交接信息卡：讲者点击“下一项”将六类信息逐项翻开，右侧已交接清单同步累计到全部覆盖。",
+          "source_span": "由讲者点击“下一项”逐项翻开每一类，当前翻开项与右侧“已交接清单”同步累计。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 6 页与「六类交接信息卡」相关的主体区域",
+            "target_objects": [
+              "讲者点",
+              "当前翻开项",
+              "已交接清单累计",
+              "六类交接信息卡"
+            ],
+            "trigger_targets": [
+              "讲者点"
+            ],
+            "response_targets": [
+              "当前翻开项",
+              "已交接清单累计"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "讲者点击“下一项”将六类信息逐项翻开，右侧已交接清单同步累计到全部覆盖。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "讲者点"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.operator",
+                  "unit_label": "控制操作员",
+                  "source_target": "讲者点"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.log",
+                  "unit_label": "日志状态",
+                  "source_target": "讲者点"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p6.equipment",
+                  "unit_label": "设备异常",
+                  "source_target": "讲者点"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p6.pending",
+                  "unit_label": "未完成事项",
+                  "source_target": "讲者点"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p6.nextlimit",
+                  "unit_label": "下一班限制",
+                  "source_target": "讲者点"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p6.band"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "当前频段或模式",
+              "控制操作员",
+              "日志状态",
+              "设备异常",
+              "未完成事项",
+              "下一班限制"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.band",
+                "unit_kind": "step",
+                "label": "当前频段或模式",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.operator",
+                "unit_kind": "step",
+                "label": "控制操作员",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.log",
+                "unit_kind": "step",
+                "label": "日志状态",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.equipment",
+                "unit_kind": "step",
+                "label": "设备异常",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.pending",
+                "unit_kind": "step",
+                "label": "未完成事项",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.nextlimit",
+                "unit_kind": "step",
+                "label": "下一班限制",
+                "ordinal": 6,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P6-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜现场判断卡",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜现场判断卡」要求的内容。",
+          "source_span": "7. 第 7 页｜现场判断卡：依次给出“访客请求发射”“天线区有人进入”“日志未保存”等现场情境卡；对每张卡可点击“继续、暂停检查、上报总控”三种处置之一，点击后该台位状态色、给操作员的提示文字和现场记录三处同时改变，帮助大家演练不同判断的后果。请强调：访客是否能在监督下体验通联，取决于所在地法规、控制操作员安排和主办方规则，不能假定所有访客都可独立发射；发现风险时以停止发射为先。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜现场判断卡",
+              "依次给出“访客请求发射”“天线区有人进入”“日志未保存”等现场情境卡"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "现场情境卡的处置选项：三种处置均可点击，且每次点击同步改变状态色、提示文字与现场记录。",
+          "source_span": "对每张卡可点击“继续、暂停检查、上报总控”三种处置之一，点击后该台位状态色、给操作员的提示文字和现场记录三处同时改变，帮助大家演练不同判断的后果。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 7 页与「现场情境卡的处置选项」相关的主体区域",
+            "target_objects": [
+              "继续",
+              "暂停检查",
+              "上报总控",
+              "台位状态色",
+              "给操作员的提示文字",
+              "现场记录",
+              "现场情境卡的处置选项"
+            ],
+            "trigger_targets": [
+              "继续",
+              "暂停检查",
+              "上报总控"
+            ],
+            "response_targets": [
+              "台位状态色",
+              "给操作员的提示文字",
+              "现场记录"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "三种处置均可点击，且每次点击同步改变状态色、提示文字与现场记录。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "继续",
+                "暂停检查",
+                "上报总控"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.continue",
+                  "unit_label": "继续",
+                  "source_target": "继续"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.pausecheck",
+                  "unit_label": "暂停检查",
+                  "source_target": "暂停检查"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7.report",
+                  "unit_label": "上报总控",
+                  "source_target": "上报总控"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "继续",
+              "暂停检查",
+              "上报总控"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.continue",
+                "unit_kind": "target",
+                "label": "继续",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.pausecheck",
+                "unit_kind": "target",
+                "label": "暂停检查",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.report",
+                "unit_kind": "target",
+                "label": "上报总控",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜访客体验与权限说明",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜访客体验与权限说明」要求的内容。",
+          "source_span": "8. 第 8 页｜访客体验与权限说明：对照两类访客路径——“可在控制操作员监督下并符合当地法规时体验通联”与“仅在旁观察与讲解”；悬停任一路径时，对应的条件、监督要求与注意事项高亮展开。同时明确一条边界：不得把这个临时业余电台说成已获官方应急通信授权或可替代公共安全通信系统。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜访客体验与权限说明",
+              "对照两类访客路径——“可在控制操作员监督下并符合当地法规时体验通联”与“仅在旁观察与讲解”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "两类访客路径：悬停两条路径都能高亮展开对应条件、监督要求与注意事项。",
+          "source_span": "悬停任一路径时，对应的条件、监督要求与注意事项高亮展开。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 8 页与「两类访客路径」相关的主体区域",
+            "target_objects": [
+              "可在控制操作员监督下并符合当地法规时体验通联",
+              "仅在旁观察与讲解",
+              "条件",
+              "监督要求",
+              "注意事项",
+              "两类访客路径"
+            ],
+            "trigger_targets": [
+              "可在控制操作员监督下并符合当地法规时体验通联",
+              "仅在旁观察与讲解"
+            ],
+            "response_targets": [
+              "条件",
+              "监督要求",
+              "注意事项"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停两条路径都能高亮展开对应条件、监督要求与注意事项。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "可在控制操作员监督下并符合当地法规时体验通联",
+              "仅在旁观察与讲解"
+            ],
+            "explanation_targets": [
+              "条件",
+              "监督要求",
+              "注意事项"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "可在控制操作员监督下并符合当地法规时体验通联",
+                "仅在旁观察与讲解"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p8.supervised",
+                  "unit_label": "可在控制操作员监督下并符合当地法规时体验通联",
+                  "source_target": "可在控制操作员监督下并符合当地法规时体验通联"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p8.observe",
+                  "unit_label": "仅在旁观察与讲解",
+                  "source_target": "仅在旁观察与讲解"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "监督下体验通联路径",
+              "旁观讲解路径"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.supervised",
+                "unit_kind": "target",
+                "label": "可在控制操作员监督下并符合当地法规时体验通联",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p8.observe",
+                "unit_kind": "target",
+                "label": "仅在旁观察与讲解",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜关台与场地复核",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜关台与场地复核」要求的内容。",
+          "source_span": "9. 第 9 页｜关台与场地复核：作为收束，说明收尾不只是宣布结束，还包括停止发射、保存日志、设备断电和临时场地复核四步；让台位 A、台位 B 在画面上依次熄灭，并把各自的复核项逐条汇入总控的场地复核清单，最终停在一张完成的收尾清单上。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜关台与场地复核",
+              "作为收束",
+              "说明收尾不只是宣布结束",
+              "还包括停止发射",
+              "保存日志",
+              "设备断电和临时场地复核四步"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "台位 A、台位 B 的关台与复核汇总：台位 A、台位 B 依次熄灭并将复核项汇入清单，最终停在一张完成的收尾清单。",
+          "source_span": "让台位 A、台位 B 在画面上依次熄灭，并把各自的复核项逐条汇入总控的场地复核清单，最终停在一张完成的收尾清单上。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 9 页与「台位 A、台位 B 的关台与复核汇总」相关的主体区域",
+            "target_objects": [
+              "台位熄灭",
+              "复核项汇入场地复核清单",
+              "台位 A、台位 B 的关台与复核汇总"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "台位熄灭",
+              "复核项汇入场地复核清单"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "台位 A、台位 B 依次熄灭并将复核项汇入清单，最终停在一张完成的收尾清单。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "台位熄灭",
+                "复核项汇入场地复核清单"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "台位依次熄灭",
+              "完成的收尾清单"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p9.stationA",
+                "unit_kind": "step",
+                "label": "台位 A",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.stationB",
+                "unit_kind": "step",
+                "label": "台位 B",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "进入本页后按顺序自动逐项点亮这四项确认，已点亮项保留，最终停在“四项全部确认后台站才可启用”的完成态。",
+      "object": "四项开台前安全确认",
+      "expected_motion": "四项依次点亮并保留，停在“四项全部确认后台站才可启用”的完成态。",
+      "semantic_purpose": "说明开台前必须逐项完成安全确认才能启用台站。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P6-AN1",
+      "page": 6,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "由讲者点击“下一项”逐项翻开每一类，当前翻开项与右侧“已交接清单”同步累计。",
+      "object": "六类交接信息卡",
+      "expected_motion": "讲者点击“下一项”将六类信息逐项翻开，右侧已交接清单同步累计到全部覆盖。",
+      "semantic_purpose": "展示一次完整交接需依次覆盖全部六类信息。",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK-2"
+    },
+    {
+      "id": "P9-AN1",
+      "page": 9,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "让台位 A、台位 B 在画面上依次熄灭，并把各自的复核项逐条汇入总控的场地复核清单，最终停在一张完成的收尾清单上。",
+      "object": "台位 A、台位 B 的关台与复核汇总",
+      "expected_motion": "台位 A、台位 B 依次熄灭并将复核项汇入清单，最终停在一张完成的收尾清单。",
+      "semantic_purpose": "展示关台收尾如何逐台完成并汇总为总控场地复核清单。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P9-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "悬停任一台位时，右侧信息卡切换显示该台位当前使用的示例频段或模式、控制操作员、日志员与下一班限制条件，让每个人先找到自己该去的台位。",
+      "object": "场地平面图上的台位",
+      "expected_feedback": "两个台位悬停时右侧信息卡都能切换出对应内容。",
+      "semantic_purpose": "帮助每个人找到自己该去的台位及其频段、角色与限制。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "点击台位 A 或台位 B，中间的状态灯、当前控制操作员与状态说明同步切换到该台位的示例状态。",
+      "object": "台位 A 与台位 B 的状态板",
+      "expected_feedback": "点击两个台位都能同步切换状态灯、控制操作员与状态说明。",
+      "semantic_purpose": "让观众看清每个台位当前处于哪种台站状态及负责人。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "拖动时间滑杆在“班次开始、班中、交接前”三个检查点之间移动时，两个角色标记沿轴成对滑动，底部当前记录状态随之更新，让大家看清任一角色缺位都会中断记录。",
+      "object": "班次时间轴上的时间滑杆",
+      "expected_feedback": "滑杆在三个检查点都能到达，角色标记成对滑动且当前记录状态随之更新。",
+      "semantic_purpose": "说明操作员与日志员标记须成对移动，任一缺位都会中断记录。",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "翻完后，可以把“设备异常”和“未完成事项”两张卡从“待交接”区拖到“下一班待办”区，拖放到位后这两项在已交接清单里标记为“已移交下一班”、下一班待办计数同步加一、原格显示空缺提醒，直观说明漏掉某项会如何影响下一班接手。",
+      "object": "设备异常与未完成事项两张卡",
+      "expected_feedback": "两张卡都从待交接区拖到下一班待办区，并同步更新清单标记、计数与原格空缺提醒。",
+      "semantic_purpose": "直观说明漏掉某项会如何影响下一班接手。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "对每张卡可点击“继续、暂停检查、上报总控”三种处置之一，点击后该台位状态色、给操作员的提示文字和现场记录三处同时改变，帮助大家演练不同判断的后果。",
+      "object": "现场情境卡的处置选项",
+      "expected_feedback": "三种处置均可点击，且每次点击同步改变状态色、提示文字与现场记录。",
+      "semantic_purpose": "帮助大家演练不同现场判断的后果。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "悬停任一路径时，对应的条件、监督要求与注意事项高亮展开。",
+      "object": "两类访客路径",
+      "expected_feedback": "悬停两条路径都能高亮展开对应条件、监督要求与注意事项。",
+      "semantic_purpose": "说明两类访客路径各自的条件与边界。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

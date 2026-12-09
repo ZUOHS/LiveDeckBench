@@ -1,0 +1,1441 @@
+{
+  "case_id": "qbv3_c1_zh_02",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜三天路线总览（横向长卷）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_zh": "三天日程卷轴",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "随后按住并向左右拖动可自由平移回看任一阶段；拖动时书页状态同样随位置连续变化，让学员一眼看懂三天是一条不可逆的递进过程，而不是彼此独立的排期。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜核心工序九步递进",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "工序链与‘下一步’按钮",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "设一个‘下一步’按钮由我手动逐步推进：每点一次就点亮当前这道工序并在旁边给出它的一句要点（如‘溜口’是先把书叶断口对齐粘合），已点亮的工序保留在链上，顶部的进度计数同步累加，帮学员记住每一步的位置与作用。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜特殊工具领取台",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "特殊工具图标",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "点击任一件工具时，中间区域弹出它的用途说明与使用示意（如竹起子用于挑开粘连书叶、排笔用于均匀刷浆），同时右侧的三天工序链上会高亮它对应的使用时段，两处反馈一起变化",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜打浆糊与稠度调节",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "熬糊流程条",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "先自动分阶段演示熬糊过程：‘去筋面粉调水’→‘小火熬煮、不停搅拌’→‘晾凉成糊’三个阶段按顺序依次播放，已完成阶段保留在流程条上，最后停在‘可用状态’的完成态。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G3",
+      "page": 5,
+      "label_zh": "纸张厚度滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "拖动滑杆到不同检查点时，屏幕上浆糊的稀稠示意、相对稀稠说明（偏稀、适中、偏稠）和适用工序提示同步更新，让学员理解为什么同一天里浆糊不能一次调到底；不要给出脱离纸张状态、面粉特性和现场试配的固定数字配方。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK-2"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜三天时段对照",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "三天时段对照列",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "悬停在某一天的列上时，该天的时段明细、需领工具与需要等待阴干的空档一起高亮并给出说明，未悬停的两天则淡出，方便逐天比较节奏差异。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜修复原则收束",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜开营收束",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 8 页",
+      "source_span": "8 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“从拆书到溜口”，副标题点明这是‘三天沉浸式古籍修复体验营·开营议程’，写清本次练习用的示例残卷是清代木刻本《康熙字典》散页（示例材料）；一页微微泛黄的纸张从页面中央轻轻舒展、标题落定后保持安静，不做密集内容。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“从拆书到溜口”",
+              "副标题点明这是‘三天沉浸式古籍修复体验营·开营议程’",
+              "写清本次练习用的示例残卷是清代木刻本《康熙字典》散页（示例材料）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜三天路线总览（横向长卷）",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜三天路线总览（横向长卷）」要求的内容。",
+          "source_span": "2. 第 2 页｜三天路线总览（横向长卷）：把三天日程做成一条可横向展开的卷轴，从左到右依次是第一天‘拆解与建档’、第二天‘配纸与补破’、第三天‘压平与装订’三个阶段。随后按住并向左右拖动可自由平移回看任一阶段；拖动时书页状态同样随位置连续变化，让学员一眼看懂三天是一条不可逆的递进过程，而不是彼此独立的排期。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜三天路线总览（横向长卷）",
+              "把三天日程做成一条可横向展开的卷轴",
+              "从左到右依次是第一天‘拆解与建档’",
+              "第二天‘配纸与补破’",
+              "第三天‘压平与装订’三个阶段"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "三天日程卷轴：按住向左右拖动可自由回看任一阶段，书页状态随位置连续变化。",
+          "source_span": "随后按住并向左右拖动可自由平移回看任一阶段；拖动时书页状态同样随位置连续变化，让学员一眼看懂三天是一条不可逆的递进过程，而不是彼此独立的排期。",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 2 页与「三天日程卷轴」相关的主体区域",
+            "target_objects": [
+              "拆解与建档",
+              "配纸与补破",
+              "压平与装订",
+              "书页状态",
+              "三天日程卷轴"
+            ],
+            "trigger_targets": [
+              "拆解与建档",
+              "配纸与补破",
+              "压平与装订"
+            ],
+            "response_targets": [
+              "书页状态"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "按住向左右拖动可自由回看任一阶段，书页状态随位置连续变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "拆解与建档",
+                "配纸与补破",
+                "压平与装订"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p2.drag_stage1",
+                  "unit_label": "拆解与建档",
+                  "source_target": "三天日程卷轴",
+                  "destination_target": "拆解与建档"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p2.drag_stage2",
+                  "unit_label": "配纸与补破",
+                  "source_target": "三天日程卷轴",
+                  "destination_target": "配纸与补破"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p2.drag_stage3",
+                  "unit_label": "压平与装订",
+                  "source_target": "三天日程卷轴",
+                  "destination_target": "压平与装订"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "破损絮化、书叶散乱",
+              "平整、折页、成册装订"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p2.drag_stage1",
+                "unit_kind": "target",
+                "label": "拆解与建档",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三天日程卷轴",
+                "destination_target": "拆解与建档"
+              },
+              {
+                "unit_id": "p2.drag_stage2",
+                "unit_kind": "target",
+                "label": "配纸与补破",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三天日程卷轴",
+                "destination_target": "配纸与补破"
+              },
+              {
+                "unit_id": "p2.drag_stage3",
+                "unit_kind": "target",
+                "label": "压平与装订",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三天日程卷轴",
+                "destination_target": "压平与装订"
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜核心工序九步递进",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜核心工序九步递进」要求的内容。",
+          "source_span": "3. 第 3 页｜核心工序九步递进：按标准顺序列出完整工序链——拍照建档、拆书、配纸、打浆糊、溜口、补破、压平、折页、装订，并说明这是遵循‘修旧如旧、最小干预’原则、由纸张物理特性决定的固定先后。设一个‘下一步’按钮由我手动逐步推进：每点一次就点亮当前这道工序并在旁边给出它的一句要点（如‘溜口’是先把书叶断口对齐粘合），已点亮的工序保留在链上，顶部的进度计数同步累加，帮学员记住每一步的位置与作用。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜核心工序九步递进",
+              "按标准顺序列出完整工序链——拍照建档",
+              "拆书",
+              "配纸",
+              "打浆糊",
+              "溜口",
+              "补破",
+              "压平",
+              "折页",
+              "装订"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "工序链与‘下一步’按钮：每点一次‘下一步’点亮下一道工序并给出要点，进度计数累加，直至九步全部点亮。",
+          "source_span": "设一个‘下一步’按钮由我手动逐步推进：每点一次就点亮当前这道工序并在旁边给出它的一句要点（如‘溜口’是先把书叶断口对齐粘合），已点亮的工序保留在链上，顶部的进度计数同步累加，帮学员记住每一步的位置与作用。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 3 页与「工序链与‘下一步’按钮」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "点亮当前工序",
+              "工序要点",
+              "进度计数",
+              "工序链与‘下一步’按钮"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "点亮当前工序",
+              "工序要点",
+              "进度计数"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "每点一次‘下一步’点亮下一道工序并给出要点，进度计数累加，直至九步全部点亮。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 8,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.s2",
+                  "unit_label": "拆书",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.s3",
+                  "unit_label": "配纸",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3.s4",
+                  "unit_label": "打浆糊",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p3.s5",
+                  "unit_label": "溜口",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p3.s6",
+                  "unit_label": "补破",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "click",
+                  "unit_id": "p3.s7",
+                  "unit_label": "压平",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-7",
+                  "ordinal": 7,
+                  "action": "click",
+                  "unit_id": "p3.s8",
+                  "unit_label": "折页",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-8",
+                  "ordinal": 8,
+                  "action": "click",
+                  "unit_id": "p3.s9",
+                  "unit_label": "装订",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p3.s1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "拍照建档",
+              "拆书",
+              "配纸",
+              "打浆糊",
+              "溜口",
+              "补破",
+              "压平",
+              "折页",
+              "装订"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 9,
+            "declared_units": [
+              {
+                "unit_id": "p3.s1",
+                "unit_kind": "step",
+                "label": "拍照建档",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s2",
+                "unit_kind": "step",
+                "label": "拆书",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s3",
+                "unit_kind": "step",
+                "label": "配纸",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s4",
+                "unit_kind": "step",
+                "label": "打浆糊",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s5",
+                "unit_kind": "step",
+                "label": "溜口",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s6",
+                "unit_kind": "step",
+                "label": "补破",
+                "ordinal": 6,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s7",
+                "unit_kind": "step",
+                "label": "压平",
+                "ordinal": 7,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s8",
+                "unit_kind": "step",
+                "label": "折页",
+                "ordinal": 8,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s9",
+                "unit_kind": "step",
+                "label": "装订",
+                "ordinal": 9,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜特殊工具领取台",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜特殊工具领取台」要求的内容。",
+          "source_span": "4. 第 4 页｜特殊工具领取台：并排展示本营需分阶段领取的特殊工具图标，至少包含竹起子、排笔、镊子、棕刷。点击任一件工具时，中间区域弹出它的用途说明与使用示意（如竹起子用于挑开粘连书叶、排笔用于均匀刷浆），同时右侧的三天工序链上会高亮它对应的使用时段，两处反馈一起变化；依次点击不同工具即可对照‘哪件工具在哪一步、哪一天用得上’，避免临场找不到该领的物料。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜特殊工具领取台",
+              "并排展示本营需分阶段领取的特殊工具图标",
+              "至少包含竹起子",
+              "排笔",
+              "镊子",
+              "棕刷"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "特殊工具图标：点击任一工具时中间区域弹出用途说明与使用示意，右侧工序链同步高亮其使用时段，两处一起变化。",
+          "source_span": "点击任一件工具时，中间区域弹出它的用途说明与使用示意（如竹起子用于挑开粘连书叶、排笔用于均匀刷浆），同时右侧的三天工序链上会高亮它对应的使用时段，两处反馈一起变化",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 4 页与「特殊工具图标」相关的主体区域",
+            "target_objects": [
+              "竹起子",
+              "排笔",
+              "镊子",
+              "棕刷",
+              "用途说明与使用示意",
+              "工序链高亮使用时段",
+              "特殊工具图标"
+            ],
+            "trigger_targets": [
+              "竹起子",
+              "排笔",
+              "镊子",
+              "棕刷"
+            ],
+            "response_targets": [
+              "用途说明与使用示意",
+              "工序链高亮使用时段"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击任一工具时中间区域弹出用途说明与使用示意，右侧工序链同步高亮其使用时段，两处一起变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "竹起子",
+                "排笔",
+                "镊子",
+                "棕刷"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.zhuqizi",
+                  "unit_label": "竹起子",
+                  "source_target": "竹起子"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.paibi",
+                  "unit_label": "排笔",
+                  "source_target": "排笔"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4.niezi",
+                  "unit_label": "镊子",
+                  "source_target": "镊子"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p4.zongshua",
+                  "unit_label": "棕刷",
+                  "source_target": "棕刷"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "未选中",
+              "选中并展开说明"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p4.zhuqizi",
+                "unit_kind": "target",
+                "label": "竹起子",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.paibi",
+                "unit_kind": "target",
+                "label": "排笔",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.niezi",
+                "unit_kind": "target",
+                "label": "镊子",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.zongshua",
+                "unit_kind": "target",
+                "label": "棕刷",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜打浆糊与稠度调节",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜打浆糊与稠度调节」要求的内容。",
+          "source_span": "5. 第 5 页｜打浆糊与稠度调节：说明浆糊必须用去筋面粉熬制，且要根据纸张厚薄调整稠度——这是等待与实操交错的关键节点。进入本页后，先自动分阶段演示熬糊过程：‘去筋面粉调水’→‘小火熬煮、不停搅拌’→‘晾凉成糊’三个阶段按顺序依次播放，已完成阶段保留在流程条上，最后停在‘可用状态’的完成态。再放一个‘纸张厚度’滑杆，从‘薄棉纸’经‘中等书叶’到‘厚皮纸’至少三个有名称的检查点；拖动滑杆到不同检查点时，屏幕上浆糊的稀稠示意、相对稀稠说明（偏稀、适中、偏稠）和适用工序提示同步更新，让学员理解为什么同一天里浆糊不能一次调到底；不要给出脱离纸张状态、面粉特性和现场试配的固定数字配方。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜打浆糊与稠度调节",
+              "说明浆糊必须用去筋面粉熬制",
+              "且要根据纸张厚薄调整稠度——这是等待与实操交错的关键节点",
+              "进入本页后",
+              "再放一个‘纸张厚度’滑杆",
+              "从‘薄棉纸’经‘中等书叶’到‘厚皮纸’至少三个有名称的检查点"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "熬糊流程条：三个阶段按顺序依次播放，已完成阶段保留在流程条上，最后停在‘可用状态’的完成态。",
+          "source_span": "先自动分阶段演示熬糊过程：‘去筋面粉调水’→‘小火熬煮、不停搅拌’→‘晾凉成糊’三个阶段按顺序依次播放，已完成阶段保留在流程条上，最后停在‘可用状态’的完成态。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 5 页与「熬糊流程条」相关的主体区域",
+            "target_objects": [
+              "流程条阶段状态",
+              "熬糊流程条"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "流程条阶段状态"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "三个阶段按顺序依次播放，已完成阶段保留在流程条上，最后停在‘可用状态’的完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "流程条阶段状态"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "去筋面粉调水",
+              "小火熬煮、不停搅拌",
+              "晾凉成糊",
+              "可用状态"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p5.mix",
+                "unit_kind": "step",
+                "label": "去筋面粉调水",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.boil",
+                "unit_kind": "step",
+                "label": "小火熬煮、不停搅拌",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.cool",
+                "unit_kind": "step",
+                "label": "晾凉成糊",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P5-HOOK"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "纸张厚度滑杆：拖动滑杆到三个有名称的检查点时，浆糊稀稠示意、相对稀稠说明和适用工序提示同步更新，且不虚构固定数字配方。",
+          "source_span": "拖动滑杆到不同检查点时，屏幕上浆糊的稀稠示意、相对稀稠说明（偏稀、适中、偏稠）和适用工序提示同步更新，让学员理解为什么同一天里浆糊不能一次调到底；不要给出脱离纸张状态、面粉特性和现场试配的固定数字配方。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 5 页与「纸张厚度滑杆」相关的主体区域",
+            "target_objects": [
+              "纸张厚度滑杆",
+              "浆糊稀稠示意",
+              "相对稀稠说明",
+              "适用工序提示"
+            ],
+            "trigger_targets": [
+              "纸张厚度滑杆"
+            ],
+            "response_targets": [
+              "浆糊稀稠示意",
+              "相对稀稠说明",
+              "适用工序提示"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "拖动滑杆到三个有名称的检查点时，浆糊稀稠示意、相对稀稠说明和适用工序提示同步更新，且不虚构固定数字配方。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "纸张厚度",
+            "declared_checkpoints": [
+              "薄棉纸",
+              "中等书叶",
+              "厚皮纸"
+            ],
+            "linked_state_targets": [
+              "浆糊稀稠示意",
+              "相对稀稠说明",
+              "适用工序提示"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "薄棉纸",
+                "中等书叶",
+                "厚皮纸"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5.thin",
+                  "unit_label": "薄棉纸",
+                  "source_target": "纸张厚度",
+                  "checkpoint": "薄棉纸"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p5.medium",
+                  "unit_label": "中等书叶",
+                  "source_target": "纸张厚度",
+                  "checkpoint": "中等书叶"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p5.thick",
+                  "unit_label": "厚皮纸",
+                  "source_target": "纸张厚度",
+                  "checkpoint": "厚皮纸"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "薄棉纸",
+              "中等书叶",
+              "厚皮纸"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p5.thin",
+                "unit_kind": "checkpoint",
+                "label": "薄棉纸",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value",
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.medium",
+                "unit_kind": "checkpoint",
+                "label": "中等书叶",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value",
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.thick",
+                "unit_kind": "checkpoint",
+                "label": "厚皮纸",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value",
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜三天时段对照",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜三天时段对照」要求的内容。",
+          "source_span": "6. 第 6 页｜三天时段对照：用三列并排呈现第一天、第二天、第三天各自的上午/下午时段安排与当天要交付的阶段成果（如第一天完成拍照建档与拆书、第三天完成折页与装订）。悬停在某一天的列上时，该天的时段明细、需领工具与需要等待阴干的空档一起高亮并给出说明，未悬停的两天则淡出，方便逐天比较节奏差异。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜三天时段对照",
+              "用三列并排呈现第一天",
+              "第二天",
+              "第三天各自的上午",
+              "下午时段安排与当天要交付的阶段成果（如第一天完成拍照建档与拆书",
+              "第三天完成折页与装订）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "三天时段对照列：悬停某天列时该天的时段明细、需领工具与需等待阴干空档一起高亮并说明，未悬停的两天淡出。",
+          "source_span": "悬停在某一天的列上时，该天的时段明细、需领工具与需要等待阴干的空档一起高亮并给出说明，未悬停的两天则淡出，方便逐天比较节奏差异。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 6 页与「三天时段对照列」相关的主体区域",
+            "target_objects": [
+              "第一天",
+              "第二天",
+              "第三天",
+              "时段明细",
+              "需领工具",
+              "需要等待阴干的空档",
+              "未悬停两天淡出",
+              "三天时段对照列"
+            ],
+            "trigger_targets": [
+              "第一天",
+              "第二天",
+              "第三天"
+            ],
+            "response_targets": [
+              "时段明细",
+              "需领工具",
+              "需要等待阴干的空档",
+              "未悬停两天淡出"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停某天列时该天的时段明细、需领工具与需等待阴干空档一起高亮并说明，未悬停的两天淡出。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "第一天",
+              "第二天",
+              "第三天"
+            ],
+            "explanation_targets": [
+              "时段明细",
+              "需领工具",
+              "需要等待阴干的空档",
+              "未悬停两天淡出"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "第一天",
+                "第二天",
+                "第三天"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p6.day1",
+                  "unit_label": "第一天",
+                  "source_target": "第一天"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p6.day2",
+                  "unit_label": "第二天",
+                  "source_target": "第二天"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p6.day3",
+                  "unit_label": "第三天",
+                  "source_target": "第三天"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "高亮当前天",
+              "其余两天淡出"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6.day1",
+                "unit_kind": "target",
+                "label": "第一天",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6.day2",
+                "unit_kind": "target",
+                "label": "第二天",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6.day3",
+                "unit_kind": "target",
+                "label": "第三天",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜修复原则收束",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜修复原则收束」要求的内容。",
+          "source_span": "7. 第 7 页｜修复原则收束：用一组‘修复前散乱残卷—修复后平整成册’的前后对照，强调全程坚持‘修旧如旧、最小干预’，明确说明我们不使用任何号称能瞬间修复的现代胶水或化学药剂，练习材料也只用示例散页而非珍贵孤本；对照图之间用一条淡淡的状态线连接，呼应全册那条从破损到装订的书页线索。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜修复原则收束",
+              "用一组‘修复前散乱残卷—修复后平整成册’的前后对照",
+              "强调全程坚持‘修旧如旧",
+              "最小干预’",
+              "明确说明我们不使用任何号称能瞬间修复的现代胶水或化学药剂",
+              "练习材料也只用示例散页而非珍贵孤本"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜开营收束",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜开营收束」要求的内容。",
+          "source_span": "8. 第 8 页｜开营收束：用一句‘三天之后，你手中的散叶将重新成册’收尾，回顾‘拆、洗、补、托、装’的主线，并留下一个待办入口——提示学员在第一天开始前先去工具台确认自己该领的排笔与竹起子，页面保持简洁安静。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜开营收束",
+              "用一句‘三天之后",
+              "你手中的散叶将重新成册’收尾",
+              "回顾‘拆",
+              "装’的主线",
+              "并留下一个待办入口——提示学员在第一天开始前先去工具台确认自己该领的排笔与竹起子",
+              "页面保持简洁安静"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

@@ -1,0 +1,3985 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_p3_zh_01",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "high_interaction",
+  "query_sha256": "beaa6a4dde6a40553d568641918f6481b42c473e42d37303cfd4cd7f2ae1003c",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "主标题“油还没堵，协作先到”，副标题点明这是给餐饮园区物业与租户看的 FOG 污染共管服务提案",
+        "用一句核心问题“一次堵塞，到底该谁负责、能不能提前发现？”建立预期"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "封面主标题“油还没堵，协作先到”，并点明这是给餐饮园区物业与租户的 FOG 污染共管服务提案",
+          "anchor_type": "entity",
+          "expected_observation": "封面出现主标题“油还没堵，协作先到”，副标题说明这是面向餐饮园区物业与租户的 FOG 污染共管服务提案。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "主标题“油还没堵，协作先到”，副标题点明这是给餐饮园区物业与租户看的 FOG 污染共管服务提案",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_core_question",
+          "page": 1,
+          "claim": "以核心问题“一次堵塞，到底该谁负责、能不能提前发现？”建立预期",
+          "anchor_type": "fact",
+          "expected_observation": "封面出现核心问题“一次堵塞，到底该谁负责、能不能提前发现？”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用一句核心问题“一次堵塞，到底该谁负责、能不能提前发现？”建立预期",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_core_question": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+          "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明 FOG 指餐饮加工和清洗中产生的脂肪、油和油脂",
+        "进入排水系统后会附着、积累并缩小有效过流空间",
+        "长期可促成堵塞、倒灌和污水溢流，但不能把每一次堵塞都归因于某一家餐厅"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_fog_definition",
+          "page": 2,
+          "claim": "FOG 指餐饮加工和清洗中产生的脂肪、油和油脂",
+          "anchor_type": "entity",
+          "expected_observation": "页面写明 FOG 指餐饮加工和清洗中产生的脂肪、油和油脂。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明 FOG 指餐饮加工和清洗中产生的脂肪、油和油脂",
+          "required_state_ids": [
+            "baseline",
+            "p2_fog_migration:stage:p2.stove",
+            "p2_fog_migration:stage:p2.sink",
+            "p2_fog_migration:stage:p2.separator",
+            "p2_fog_migration:stage:p2.pipe",
+            "p2_fog_migration:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_pipe_effect",
+          "page": 2,
+          "claim": "FOG 进入排水系统后会附着、积累并缩小有效过流空间",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明 FOG 进入排水系统后会附着、积累并缩小有效过流空间。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "进入排水系统后会附着、积累并缩小有效过流空间",
+          "required_state_ids": [
+            "baseline",
+            "p2_fog_migration:stage:p2.stove",
+            "p2_fog_migration:stage:p2.sink",
+            "p2_fog_migration:stage:p2.separator",
+            "p2_fog_migration:stage:p2.pipe",
+            "p2_fog_migration:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_consequence_caveat",
+          "page": 2,
+          "claim": "长期可促成堵塞、倒灌和污水溢流，但不能把每一次堵塞都归因于某一家餐厅",
+          "anchor_type": "fact",
+          "expected_observation": "页面写明长期后果为堵塞、倒灌和污水溢流，并注明不能把每次堵塞归因于单一餐厅。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "长期可促成堵塞、倒灌和污水溢流，但不能把每一次堵塞都归因于某一家餐厅",
+          "required_state_ids": [
+            "baseline",
+            "p2_fog_migration:stage:p2.stove",
+            "p2_fog_migration:stage:p2.sink",
+            "p2_fog_migration:stage:p2.separator",
+            "p2_fog_migration:stage:p2.pipe",
+            "p2_fog_migration:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_fog_migration:stage:p2.stove",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stove",
+            "label": "炒锅"
+          },
+          {
+            "state_id": "p2_fog_migration:stage:p2.sink",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.sink",
+            "label": "洗涤槽"
+          },
+          {
+            "state_id": "p2_fog_migration:stage:p2.separator",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.separator",
+            "label": "隔油设施"
+          },
+          {
+            "state_id": "p2_fog_migration:stage:p2.pipe",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.pipe",
+            "label": "公共管线"
+          },
+          {
+            "state_id": "p2_fog_migration:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_fog_migration",
+            "page": 2,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_fog_migration:stage:p2.stove",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.stove",
+                "label": "炒锅"
+              },
+              {
+                "state_id": "p2_fog_migration:stage:p2.sink",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.sink",
+                "label": "洗涤槽"
+              },
+              {
+                "state_id": "p2_fog_migration:stage:p2.separator",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.separator",
+                "label": "隔油设施"
+              },
+              {
+                "state_id": "p2_fog_migration:stage:p2.pipe",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.pipe",
+                "label": "公共管线"
+              },
+              {
+                "state_id": "p2_fog_migration:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_fog_migration:stage:p2.stove",
+              "p2_fog_migration:stage:p2.sink",
+              "p2_fog_migration:stage:p2.separator",
+              "p2_fog_migration:stage:p2.pipe",
+              "p2_fog_migration:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_fog_migration:stage:p2.stove",
+          "p2_fog_migration:stage:p2.sink",
+          "p2_fog_migration:stage:p2.separator",
+          "p2_fog_migration:stage:p2.pipe",
+          "p2_fog_migration:settled"
+        ],
+        "anchor_bindings": {
+          "p2_fog_definition": [
+            "baseline",
+            "p2_fog_migration:stage:p2.stove",
+            "p2_fog_migration:stage:p2.sink",
+            "p2_fog_migration:stage:p2.separator",
+            "p2_fog_migration:stage:p2.pipe",
+            "p2_fog_migration:settled"
+          ],
+          "p2_pipe_effect": [
+            "baseline",
+            "p2_fog_migration:stage:p2.stove",
+            "p2_fog_migration:stage:p2.sink",
+            "p2_fog_migration:stage:p2.separator",
+            "p2_fog_migration:stage:p2.pipe",
+            "p2_fog_migration:settled"
+          ],
+          "p2_consequence_caveat": [
+            "baseline",
+            "p2_fog_migration:stage:p2.stove",
+            "p2_fog_migration:stage:p2.sink",
+            "p2_fog_migration:stage:p2.separator",
+            "p2_fog_migration:stage:p2.pipe",
+            "p2_fog_migration:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+          "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并列给出四项源头控制做法——先刮除或干擦器皿残渣、使用滤网、分开收集废油、培训厨房人员不要把油脂倒入排水口",
+        "再补一句关键结论：隔油装置不能替代源头控制"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_source_controls",
+          "page": 3,
+          "claim": "四项源头控制做法：刮除或干擦残渣、使用滤网、分开收集废油、培训厨房人员不倒油脂入排水口",
+          "anchor_type": "sequence",
+          "expected_observation": "页面并列列出四项源头控制做法：先刮除或干擦器皿残渣、使用滤网、分开收集废油、培训厨房人员不要把油脂倒入排水口。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并列给出四项源头控制做法——先刮除或干擦器皿残渣、使用滤网、分开收集废油、培训厨房人员不要把油脂倒入排水口",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_grease_device_conclusion",
+          "page": 3,
+          "claim": "隔油装置不能替代源头控制",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面给出关键结论：隔油装置不能替代源头控制。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "再补一句关键结论：隔油装置不能替代源头控制",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_source_reduction_flow",
+            "page": 3,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_source_reduction_flow:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p3_source_controls": [
+            "baseline"
+          ],
+          "p3_grease_device_conclusion": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+          "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明隔油设施的效果受选型、安装、负荷、检查与维护状态共同影响",
+        "需要结合负荷和现场条件判断",
+        "给出一台隔油设施的示意剖面，标出进水、隔油腔、出水等几个可检查点"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_factors",
+          "page": 4,
+          "claim": "隔油设施效果受选型、安装、负荷、检查与维护状态共同影响",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明隔油设施效果受选型、安装、负荷、检查与维护状态共同影响。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明隔油设施的效果受选型、安装、负荷、检查与维护状态共同影响",
+          "required_state_ids": [
+            "baseline",
+            "p4_checkpoint_hover:after:p4.inlet",
+            "p4_checkpoint_hover:after:p4.chamber",
+            "p4_checkpoint_hover:after:p4.outlet"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_condition_judgment",
+          "page": 4,
+          "claim": "隔油设施效果需结合负荷和现场条件判断",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明需要结合负荷和现场条件判断隔油设施效果。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "需要结合负荷和现场条件判断",
+          "required_state_ids": [
+            "baseline",
+            "p4_checkpoint_hover:after:p4.inlet",
+            "p4_checkpoint_hover:after:p4.chamber",
+            "p4_checkpoint_hover:after:p4.outlet"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_section_checkpoints",
+          "page": 4,
+          "claim": "隔油设施示意剖面标出进水、隔油腔、出水等可检查点",
+          "anchor_type": "visual_structure",
+          "expected_observation": "页面显示一台隔油设施的示意剖面，标出进水、隔油腔、出水等几个可检查点。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "给出一台隔油设施的示意剖面，标出进水、隔油腔、出水等几个可检查点",
+          "required_state_ids": [
+            "baseline",
+            "p4_checkpoint_hover:after:p4.inlet",
+            "p4_checkpoint_hover:after:p4.chamber",
+            "p4_checkpoint_hover:after:p4.outlet"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_checkpoint_hover:after:p4.inlet",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.inlet",
+            "label": "进水"
+          },
+          {
+            "state_id": "p4_checkpoint_hover:after:p4.chamber",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.chamber",
+            "label": "隔油腔"
+          },
+          {
+            "state_id": "p4_checkpoint_hover:after:p4.outlet",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.outlet",
+            "label": "出水"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_checkpoint_hover",
+            "page": 4,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_checkpoint_hover:after:p4.inlet",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.inlet",
+                "label": "进水"
+              },
+              {
+                "state_id": "p4_checkpoint_hover:after:p4.chamber",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.chamber",
+                "label": "隔油腔"
+              },
+              {
+                "state_id": "p4_checkpoint_hover:after:p4.outlet",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.outlet",
+                "label": "出水"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_checkpoint_hover:after:p4.inlet",
+              "p4_checkpoint_hover:after:p4.chamber",
+              "p4_checkpoint_hover:after:p4.outlet"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_checkpoint_hover:after:p4.inlet",
+          "p4_checkpoint_hover:after:p4.chamber",
+          "p4_checkpoint_hover:after:p4.outlet"
+        ],
+        "anchor_bindings": {
+          "p4_factors": [
+            "baseline",
+            "p4_checkpoint_hover:after:p4.inlet",
+            "p4_checkpoint_hover:after:p4.chamber",
+            "p4_checkpoint_hover:after:p4.outlet"
+          ],
+          "p4_condition_judgment": [
+            "baseline",
+            "p4_checkpoint_hover:after:p4.inlet",
+            "p4_checkpoint_hover:after:p4.chamber",
+            "p4_checkpoint_hover:after:p4.outlet"
+          ],
+          "p4_section_checkpoints": [
+            "baseline",
+            "p4_checkpoint_hover:after:p4.inlet",
+            "p4_checkpoint_hover:after:p4.chamber",
+            "p4_checkpoint_hover:after:p4.outlet"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+          "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明责任矩阵可区分租户对厨房操作的责任、物业对公共管线和台账的责任、服务商对检查与清运记录的责任",
+        "把底部几张记录卡片（厨房自检表、公共管线台账、检查与交接凭证）拖到对应角色列"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_responsibility_matrix",
+          "page": 5,
+          "claim": "责任矩阵区分租户对厨房操作、物业对公共管线和台账、服务商对检查与清运记录的责任",
+          "anchor_type": "relationship",
+          "expected_observation": "页面呈现责任矩阵，区分租户、物业、服务商三方各自的责任范围。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明责任矩阵可区分租户对厨房操作的责任、物业对公共管线和台账的责任、服务商对检查与清运记录的责任",
+          "required_state_ids": [
+            "baseline",
+            "p5_role_switch:after:p5.tenant",
+            "p5_role_switch:after:p5.property",
+            "p5_role_switch:after:p5.provider"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p5_record_types",
+          "page": 5,
+          "claim": "三类留存记录：厨房自检表、公共管线台账、检查与交接凭证",
+          "anchor_type": "entity",
+          "expected_observation": "页面出现厨房自检表、公共管线台账、检查与交接凭证三张记录卡片。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "把底部几张记录卡片（厨房自检表、公共管线台账、检查与交接凭证）拖到对应角色列",
+          "required_state_ids": [
+            "baseline",
+            "p5_record_drag:after:p5.selfcheck",
+            "p5_record_drag:after:p5.pipeledger",
+            "p5_record_drag:after:p5.handover"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_record_drag:after:p5.selfcheck",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.selfcheck",
+            "label": "厨房自检表"
+          },
+          {
+            "state_id": "p5_record_drag:after:p5.pipeledger",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.pipeledger",
+            "label": "公共管线台账"
+          },
+          {
+            "state_id": "p5_record_drag:after:p5.handover",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.handover",
+            "label": "检查与交接凭证"
+          },
+          {
+            "state_id": "p5_role_switch:after:p5.tenant",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.tenant",
+            "label": "租户"
+          },
+          {
+            "state_id": "p5_role_switch:after:p5.property",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.property",
+            "label": "物业"
+          },
+          {
+            "state_id": "p5_role_switch:after:p5.provider",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.provider",
+            "label": "服务商"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_record_drag",
+            "page": 5,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_record_drag:after:p5.selfcheck",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.selfcheck",
+                "label": "厨房自检表"
+              },
+              {
+                "state_id": "p5_record_drag:after:p5.pipeledger",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.pipeledger",
+                "label": "公共管线台账"
+              },
+              {
+                "state_id": "p5_record_drag:after:p5.handover",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.handover",
+                "label": "检查与交接凭证"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_record_drag:mid:p5.selfcheck",
+              "p5_record_drag:after:p5.selfcheck",
+              "p5_record_drag:mid:p5.pipeledger",
+              "p5_record_drag:after:p5.pipeledger",
+              "p5_record_drag:mid:p5.handover",
+              "p5_record_drag:after:p5.handover"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_role_switch",
+            "page": 5,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_role_switch:after:p5.tenant",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.tenant",
+                "label": "租户"
+              },
+              {
+                "state_id": "p5_role_switch:after:p5.property",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.property",
+                "label": "物业"
+              },
+              {
+                "state_id": "p5_role_switch:after:p5.provider",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.provider",
+                "label": "服务商"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_role_switch:after:p5.tenant",
+              "p5_role_switch:after:p5.property",
+              "p5_role_switch:after:p5.provider"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_record_drag:after:p5.selfcheck",
+          "p5_record_drag:after:p5.pipeledger",
+          "p5_record_drag:after:p5.handover",
+          "p5_role_switch:after:p5.tenant",
+          "p5_role_switch:after:p5.property",
+          "p5_role_switch:after:p5.provider"
+        ],
+        "anchor_bindings": {
+          "p5_responsibility_matrix": [
+            "baseline",
+            "p5_role_switch:after:p5.tenant",
+            "p5_role_switch:after:p5.property",
+            "p5_role_switch:after:p5.provider"
+          ],
+          "p5_record_types": [
+            "baseline",
+            "p5_record_drag:after:p5.selfcheck",
+            "p5_record_drag:after:p5.pipeledger",
+            "p5_record_drag:after:p5.handover"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+          "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明服务流程把厨房自检、物业巡查、异常上报、清掏派单、承运交接、去向凭证和复盘连成一条链",
+        "并明确传感器读数只能作为检查线索、未经人工核实和设备校准不能表述为法定合规结论"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_service_chain",
+          "page": 6,
+          "claim": "服务流程把厨房自检、物业巡查、异常上报、清掏派单、承运交接、去向凭证和复盘连成一条链",
+          "anchor_type": "sequence",
+          "expected_observation": "页面展示由厨房自检、物业巡查、异常上报、清掏派单、承运交接、去向凭证和复盘连成的服务链。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明服务流程把厨房自检、物业巡查、异常上报、清掏派单、承运交接、去向凭证和复盘连成一条链",
+          "required_state_ids": [
+            "baseline",
+            "p6_action_choice:after:p6.dispatch",
+            "p6_action_choice:after:p6.verify",
+            "p6_action_choice:after:p6.record"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_sensor_caveat",
+          "page": 6,
+          "claim": "传感器读数只能作为检查线索，未经人工核实和设备校准不能表述为法定合规结论",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面写明传感器读数只能作为检查线索，未经人工核实和设备校准不得表述为法定合规结论。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并明确传感器读数只能作为检查线索、未经人工核实和设备校准不能表述为法定合规结论",
+          "required_state_ids": [
+            "baseline",
+            "p6_action_choice:after:p6.dispatch",
+            "p6_action_choice:after:p6.verify",
+            "p6_action_choice:after:p6.record"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_action_choice:after:p6.dispatch",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.dispatch",
+            "label": "先派单清掏"
+          },
+          {
+            "state_id": "p6_action_choice:after:p6.verify",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.verify",
+            "label": "先人工核实并校准设备"
+          },
+          {
+            "state_id": "p6_action_choice:after:p6.record",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.record",
+            "label": "补录缺失凭证"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_action_choice",
+            "page": 6,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_action_choice:after:p6.dispatch",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.dispatch",
+                "label": "先派单清掏"
+              },
+              {
+                "state_id": "p6_action_choice:after:p6.verify",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.verify",
+                "label": "先人工核实并校准设备"
+              },
+              {
+                "state_id": "p6_action_choice:after:p6.record",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.record",
+                "label": "补录缺失凭证"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_action_choice:after:p6.dispatch",
+              "p6_action_choice:after:p6.verify",
+              "p6_action_choice:after:p6.record"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_action_choice:after:p6.dispatch",
+          "p6_action_choice:after:p6.verify",
+          "p6_action_choice:after:p6.record"
+        ],
+        "anchor_bindings": {
+          "p6_service_chain": [
+            "baseline",
+            "p6_action_choice:after:p6.dispatch",
+            "p6_action_choice:after:p6.verify",
+            "p6_action_choice:after:p6.record"
+          ],
+          "p6_sensor_caveat": [
+            "baseline",
+            "p6_action_choice:after:p6.dispatch",
+            "p6_action_choice:after:p6.verify",
+            "p6_action_choice:after:p6.record"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+          "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明清掏周期和触发条件应依据设备、实际负荷、检查结果、制造商说明和当地监管要求确定，不能套用一个全球通用百分比",
+        "在“固定周期排程”“检查结果触发排程”“负荷高峰加密”三个有名称的检查点之间滑动"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_schedule_basis",
+          "page": 7,
+          "claim": "清掏周期和触发条件应依据设备、实际负荷、检查结果、制造商说明和当地监管要求确定，不能套用全球通用百分比",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明清掏周期与触发条件的确定依据，并注明不能套用一个全球通用百分比。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明清掏周期和触发条件应依据设备、实际负荷、检查结果、制造商说明和当地监管要求确定，不能套用一个全球通用百分比",
+          "required_state_ids": [
+            "baseline",
+            "p7_schedule_slider:after:p7.fixed",
+            "p7_schedule_slider:after:p7.inspection",
+            "p7_schedule_slider:after:p7.peak"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_strategy_options",
+          "page": 7,
+          "claim": "提供固定周期排程、检查结果触发排程、负荷高峰加密三种有名称的调度策略",
+          "anchor_type": "comparison",
+          "expected_observation": "页面提供“固定周期排程”“检查结果触发排程”“负荷高峰加密”三个有名称的调度策略供对比。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "在“固定周期排程”“检查结果触发排程”“负荷高峰加密”三个有名称的检查点之间滑动",
+          "required_state_ids": [
+            "baseline",
+            "p7_schedule_slider:after:p7.fixed",
+            "p7_schedule_slider:after:p7.inspection",
+            "p7_schedule_slider:after:p7.peak"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_schedule_slider:after:p7.fixed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.fixed",
+            "label": "固定周期排程"
+          },
+          {
+            "state_id": "p7_schedule_slider:after:p7.inspection",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.inspection",
+            "label": "检查结果触发排程"
+          },
+          {
+            "state_id": "p7_schedule_slider:after:p7.peak",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.peak",
+            "label": "负荷高峰加密"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_schedule_slider",
+            "page": 7,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_schedule_slider:after:p7.fixed",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.fixed",
+                "label": "固定周期排程"
+              },
+              {
+                "state_id": "p7_schedule_slider:after:p7.inspection",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.inspection",
+                "label": "检查结果触发排程"
+              },
+              {
+                "state_id": "p7_schedule_slider:after:p7.peak",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.peak",
+                "label": "负荷高峰加密"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_schedule_slider:after:p7.fixed",
+              "p7_schedule_slider:after:p7.inspection",
+              "p7_schedule_slider:after:p7.peak"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_schedule_slider:after:p7.fixed",
+          "p7_schedule_slider:after:p7.inspection",
+          "p7_schedule_slider:after:p7.peak"
+        ],
+        "anchor_bindings": {
+          "p7_schedule_basis": [
+            "baseline",
+            "p7_schedule_slider:after:p7.fixed",
+            "p7_schedule_slider:after:p7.inspection",
+            "p7_schedule_slider:after:p7.peak"
+          ],
+          "p7_strategy_options": [
+            "baseline",
+            "p7_schedule_slider:after:p7.fixed",
+            "p7_schedule_slider:after:p7.inspection",
+            "p7_schedule_slider:after:p7.peak"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+          "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。"
+        },
+        {
+          "constraint_id": "constraint-7",
+          "page": 7,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "第 7 页｜排程怎么定（滑杆对比）：说明清掏周期和触发条件应依据设备、实际负荷、检查结果、制造商说明和当地监管要求确定，不能套用一个全球通用百分比。",
+          "source_span": "第 7 页｜排程怎么定（滑杆对比）：说明清掏周期和触发条件应依据设备、实际负荷、检查结果、制造商说明和当地监管要求确定，不能套用一个全球通用百分比。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "每一步对应一个可核对状态——先看公共管线积油、再回到隔油设施检查记录、再回到源头操作与交接凭证",
+        "说明去向记录可证明交接链条，但废油收集不等于已完成合法资源化"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_trace_states",
+          "page": 8,
+          "claim": "回溯逐步核对：公共管线积油、隔油设施检查记录、源头操作与交接凭证",
+          "anchor_type": "sequence",
+          "expected_observation": "页面按反向顺序呈现公共管线积油、隔油设施检查记录、源头操作与交接凭证三个可核对状态。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "每一步对应一个可核对状态——先看公共管线积油、再回到隔油设施检查记录、再回到源头操作与交接凭证",
+          "required_state_ids": [
+            "baseline",
+            "p8_trace_stepback:after:p8.pipe",
+            "p8_trace_stepback:after:p8.separator",
+            "p8_trace_stepback:after:p8.source"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_trace_conclusion",
+          "page": 8,
+          "claim": "去向记录可证明交接链条，但废油收集不等于已完成合法资源化",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面写明去向记录可证明交接链条，但废油收集不等于已完成合法资源化。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明去向记录可证明交接链条，但废油收集不等于已完成合法资源化",
+          "required_state_ids": [
+            "baseline",
+            "p8_trace_stepback:after:p8.pipe",
+            "p8_trace_stepback:after:p8.separator",
+            "p8_trace_stepback:after:p8.source"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_trace_stepback:after:p8.pipe",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.pipe",
+            "label": "公共管线积油"
+          },
+          {
+            "state_id": "p8_trace_stepback:after:p8.separator",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.separator",
+            "label": "隔油设施检查记录"
+          },
+          {
+            "state_id": "p8_trace_stepback:after:p8.source",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.source",
+            "label": "源头操作与交接凭证"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_trace_stepback",
+            "page": 8,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_trace_stepback:after:p8.pipe",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.pipe",
+                "label": "公共管线积油"
+              },
+              {
+                "state_id": "p8_trace_stepback:after:p8.separator",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.separator",
+                "label": "隔油设施检查记录"
+              },
+              {
+                "state_id": "p8_trace_stepback:after:p8.source",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.source",
+                "label": "源头操作与交接凭证"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_trace_stepback:after:p8.pipe",
+              "p8_trace_stepback:after:p8.separator",
+              "p8_trace_stepback:after:p8.source"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_trace_stepback:after:p8.pipe",
+          "p8_trace_stepback:after:p8.separator",
+          "p8_trace_stepback:after:p8.source"
+        ],
+        "anchor_bindings": {
+          "p8_trace_states": [
+            "baseline",
+            "p8_trace_stepback:after:p8.pipe",
+            "p8_trace_stepback:after:p8.separator",
+            "p8_trace_stepback:after:p8.source"
+          ],
+          "p8_trace_conclusion": [
+            "baseline",
+            "p8_trace_stepback:after:p8.pipe",
+            "p8_trace_stepback:after:p8.separator",
+            "p8_trace_stepback:after:p8.source"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+          "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "用一句阶段结论回到“职责透明、异常前移、维护有排程”",
+        "并给出试点的三项共识入口——在一栋楼或一个餐饮区试点、签署责任矩阵、共享必要的检查与清掏和异常事件记录"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_stage_conclusion",
+          "page": 9,
+          "claim": "阶段结论回到职责透明、异常前移、维护有排程",
+          "anchor_type": "conclusion",
+          "expected_observation": "收束页给出阶段结论：职责透明、异常前移、维护有排程。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用一句阶段结论回到“职责透明、异常前移、维护有排程”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_pilot_consensus",
+          "page": 9,
+          "claim": "试点三项共识：在一栋楼或一个餐饮区试点、签署责任矩阵、共享必要的检查与清掏和异常事件记录",
+          "anchor_type": "fact",
+          "expected_observation": "收束页列出试点的三项共识入口。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并给出试点的三项共识入口——在一栋楼或一个餐饮区试点、签署责任矩阵、共享必要的检查与清掏和异常事件记录",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_stage_conclusion": [
+            "baseline"
+          ],
+          "p9_pilot_consensus": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+          "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_fog_migration",
+      "origin_contract_id": "p2_fog_migration",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "进入本页后自动分阶段播放油脂从炒锅、洗涤槽、隔油设施到公共管线的迁移过程：按顺序点亮每一段并保留已点亮部分，最终停在“管线过流空间被压缩”的完成态，让观众看清油脂如何一段段累积。",
+      "target": "油脂迁移路径",
+      "carrier_scope": "content",
+      "semantic_variable": "油脂迁移阶段",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p2.stove",
+          "unit_kind": "step",
+          "label": "炒锅",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "逐段点亮并保留已点亮部分"
+          ]
+        },
+        {
+          "unit_id": "p2.sink",
+          "unit_kind": "step",
+          "label": "洗涤槽",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "逐段点亮并保留已点亮部分"
+          ]
+        },
+        {
+          "unit_id": "p2.separator",
+          "unit_kind": "step",
+          "label": "隔油设施",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "逐段点亮并保留已点亮部分"
+          ]
+        },
+        {
+          "unit_id": "p2.pipe",
+          "unit_kind": "step",
+          "label": "公共管线",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "逐段点亮并保留已点亮部分"
+          ]
+        }
+      ],
+      "required_states": [
+        "炒锅",
+        "洗涤槽",
+        "隔油设施",
+        "公共管线",
+        "管线过流空间被压缩"
+      ],
+      "required_response_channels": [
+        "逐段点亮并保留已点亮部分"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "逐段点亮并保留已点亮部分"
+        ],
+        "per_unit": {
+          "p2.stove": [
+            "逐段点亮并保留已点亮部分"
+          ],
+          "p2.sink": [
+            "逐段点亮并保留已点亮部分"
+          ],
+          "p2.separator": [
+            "逐段点亮并保留已点亮部分"
+          ],
+          "p2.pipe": [
+            "逐段点亮并保留已点亮部分"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "四段依次点亮并保留，最终停在“管线过流空间被压缩”的完成态。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.stove",
+            "label": "炒锅"
+          },
+          {
+            "id": "p2.sink",
+            "label": "洗涤槽"
+          },
+          {
+            "id": "p2.separator",
+            "label": "隔油设施"
+          },
+          {
+            "id": "p2.pipe",
+            "label": "公共管线"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "炒锅"
+          },
+          {
+            "id": "state-2",
+            "label": "洗涤槽"
+          },
+          {
+            "id": "state-3",
+            "label": "隔油设施"
+          },
+          {
+            "id": "state-4",
+            "label": "公共管线"
+          },
+          {
+            "id": "state-5",
+            "label": "管线过流空间被压缩"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "逐段点亮并保留已点亮部分"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "四段依次点亮并保留，最终停在“管线过流空间被压缩”的完成态。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "四段依次点亮并保留，最终停在“管线过流空间被压缩”的完成态。",
+      "semantic_purpose": "让观众看清油脂如何一段段累积并压缩管线过流空间。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_fog_migration",
+        "page": 2,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_fog_migration:stage:p2.stove",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stove",
+            "label": "炒锅"
+          },
+          {
+            "state_id": "p2_fog_migration:stage:p2.sink",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.sink",
+            "label": "洗涤槽"
+          },
+          {
+            "state_id": "p2_fog_migration:stage:p2.separator",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.separator",
+            "label": "隔油设施"
+          },
+          {
+            "state_id": "p2_fog_migration:stage:p2.pipe",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.pipe",
+            "label": "公共管线"
+          },
+          {
+            "state_id": "p2_fog_migration:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_fog_migration:stage:p2.stove",
+          "p2_fog_migration:stage:p2.sink",
+          "p2_fog_migration:stage:p2.separator",
+          "p2_fog_migration:stage:p2.pipe",
+          "p2_fog_migration:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_source_reduction_flow",
+      "origin_contract_id": "p3_source_reduction_flow",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "在清单旁配一条持续运行的示意流来表达减量效果：未加控制时油滴持续汇入排水口，开启四项做法后，刮除、滤网、分收、培训各自持续拦下一部分油滴，进入管线的油流明显变细并持续循环流动，直观呈现源头减排如何减少进入管线的油量。",
+      "target": "进入管线的油流",
+      "carrier_scope": "content",
+      "semantic_variable": "进入管线的油量",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p3.scrape",
+          "unit_kind": "target",
+          "label": "刮除",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "持续拦下部分油滴"
+          ]
+        },
+        {
+          "unit_id": "p3.strainer",
+          "unit_kind": "target",
+          "label": "滤网",
+          "ordinal": 2,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "持续拦下部分油滴"
+          ]
+        },
+        {
+          "unit_id": "p3.collect",
+          "unit_kind": "target",
+          "label": "分收",
+          "ordinal": 3,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "持续拦下部分油滴"
+          ]
+        },
+        {
+          "unit_id": "p3.train",
+          "unit_kind": "target",
+          "label": "培训",
+          "ordinal": 4,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "持续拦下部分油滴"
+          ]
+        }
+      ],
+      "required_states": [
+        "未加控制油滴持续汇入",
+        "四项做法开启后油流变细"
+      ],
+      "required_response_channels": [
+        "持续拦下部分油滴",
+        "进入管线的油流粗细",
+        "循环流动的油滴"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "持续拦下部分油滴",
+          "进入管线的油流粗细",
+          "循环流动的油滴"
+        ],
+        "per_unit": {
+          "p3.scrape": [
+            "持续拦下部分油滴"
+          ],
+          "p3.strainer": [
+            "持续拦下部分油滴"
+          ],
+          "p3.collect": [
+            "持续拦下部分油滴"
+          ],
+          "p3.train": [
+            "持续拦下部分油滴"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "示意流持续循环运行，开启四项做法后进入管线的油流明显变细。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.scrape",
+            "label": "刮除"
+          },
+          {
+            "id": "p3.strainer",
+            "label": "滤网"
+          },
+          {
+            "id": "p3.collect",
+            "label": "分收"
+          },
+          {
+            "id": "p3.train",
+            "label": "培训"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "未加控制油滴持续汇入"
+          },
+          {
+            "id": "state-2",
+            "label": "四项做法开启后油流变细"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "持续拦下部分油滴"
+          },
+          {
+            "id": "channel-2",
+            "label": "进入管线的油流粗细"
+          },
+          {
+            "id": "channel-3",
+            "label": "循环流动的油滴"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "示意流持续循环运行，开启四项做法后进入管线的油流明显变细。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "示意流持续循环运行，开启四项做法后进入管线的油流明显变细。",
+      "semantic_purpose": "直观呈现源头减排如何减少进入管线的油量。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_source_reduction_flow",
+        "page": 3,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_source_reduction_flow:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p3.scrape",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_source_reduction_flow:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_checkpoint_hover",
+      "origin_contract_id": "p4_checkpoint_hover",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "依次悬停每个检查点时，右侧的检查说明、当前红黄绿状态和常见异常提示随目标一起切换，观众可逐点比较各处要看什么。",
+      "target": "隔油设施剖面检查点",
+      "carrier_scope": "content",
+      "semantic_variable": "当前检查点",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p4.inlet",
+          "unit_kind": "target",
+          "label": "进水",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "检查说明",
+            "红黄绿状态",
+            "常见异常提示"
+          ]
+        },
+        {
+          "unit_id": "p4.chamber",
+          "unit_kind": "target",
+          "label": "隔油腔",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "检查说明",
+            "红黄绿状态",
+            "常见异常提示"
+          ]
+        },
+        {
+          "unit_id": "p4.outlet",
+          "unit_kind": "target",
+          "label": "出水",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "检查说明",
+            "红黄绿状态",
+            "常见异常提示"
+          ]
+        }
+      ],
+      "required_states": [
+        "进水检查视图",
+        "隔油腔检查视图",
+        "出水检查视图"
+      ],
+      "required_response_channels": [
+        "检查说明",
+        "红黄绿状态",
+        "常见异常提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "检查说明",
+          "红黄绿状态",
+          "常见异常提示"
+        ],
+        "per_unit": {
+          "p4.inlet": [
+            "检查说明",
+            "红黄绿状态",
+            "常见异常提示"
+          ],
+          "p4.chamber": [
+            "检查说明",
+            "红黄绿状态",
+            "常见异常提示"
+          ],
+          "p4.outlet": [
+            "检查说明",
+            "红黄绿状态",
+            "常见异常提示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "悬停每个检查点时右侧检查说明、红黄绿状态和常见异常提示随目标一起切换。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.inlet",
+            "label": "进水"
+          },
+          {
+            "id": "p4.chamber",
+            "label": "隔油腔"
+          },
+          {
+            "id": "p4.outlet",
+            "label": "出水"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "进水检查视图"
+          },
+          {
+            "id": "state-2",
+            "label": "隔油腔检查视图"
+          },
+          {
+            "id": "state-3",
+            "label": "出水检查视图"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "检查说明"
+          },
+          {
+            "id": "channel-2",
+            "label": "红黄绿状态"
+          },
+          {
+            "id": "channel-3",
+            "label": "常见异常提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "悬停每个检查点时右侧检查说明、红黄绿状态和常见异常提示随目标一起切换。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "悬停每个检查点时右侧检查说明、红黄绿状态和常见异常提示随目标一起切换。",
+      "semantic_purpose": "让观众逐点比较各处检查点要看什么。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_checkpoint_hover",
+        "page": 4,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_checkpoint_hover:after:p4.inlet",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.inlet",
+            "label": "进水"
+          },
+          {
+            "state_id": "p4_checkpoint_hover:after:p4.chamber",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.chamber",
+            "label": "隔油腔"
+          },
+          {
+            "state_id": "p4_checkpoint_hover:after:p4.outlet",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.outlet",
+            "label": "出水"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_checkpoint_hover:after:p4.inlet",
+          "p4_checkpoint_hover:after:p4.chamber",
+          "p4_checkpoint_hover:after:p4.outlet"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_record_drag",
+      "origin_contract_id": "p5_record_drag",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "把底部几张记录卡片（厨房自检表、公共管线台账、检查与交接凭证）拖到对应角色列：放对时卡片归位并点亮、责任矩阵对应条目与记录栏同步打勾确认，放错则卡片退回原位并给出提示，帮助各方确认每类记录究竟该由谁留存。",
+      "target": "记录卡片",
+      "carrier_scope": "content",
+      "semantic_variable": "记录卡片归属",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.selfcheck",
+          "unit_kind": "target",
+          "label": "厨房自检表",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "卡片归位并点亮",
+            "责任矩阵条目打勾",
+            "记录栏打勾"
+          ]
+        },
+        {
+          "unit_id": "p5.pipeledger",
+          "unit_kind": "target",
+          "label": "公共管线台账",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "卡片归位并点亮",
+            "责任矩阵条目打勾",
+            "记录栏打勾"
+          ]
+        },
+        {
+          "unit_id": "p5.handover",
+          "unit_kind": "target",
+          "label": "检查与交接凭证",
+          "ordinal": 3,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "卡片归位并点亮",
+            "责任矩阵条目打勾",
+            "记录栏打勾"
+          ]
+        }
+      ],
+      "required_states": [
+        "放对归位点亮",
+        "放错退回原位并提示"
+      ],
+      "required_response_channels": [
+        "卡片归位并点亮",
+        "责任矩阵条目打勾",
+        "记录栏打勾",
+        "放错提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "卡片归位并点亮",
+          "责任矩阵条目打勾",
+          "记录栏打勾",
+          "放错提示"
+        ],
+        "per_unit": {
+          "p5.selfcheck": [
+            "卡片归位并点亮",
+            "责任矩阵条目打勾",
+            "记录栏打勾"
+          ],
+          "p5.pipeledger": [
+            "卡片归位并点亮",
+            "责任矩阵条目打勾",
+            "记录栏打勾"
+          ],
+          "p5.handover": [
+            "卡片归位并点亮",
+            "责任矩阵条目打勾",
+            "记录栏打勾"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三张记录卡片被拖到对应角色列，放对时归位点亮并同步打勾，放错时退回原位并提示。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.selfcheck",
+            "label": "厨房自检表"
+          },
+          {
+            "id": "p5.pipeledger",
+            "label": "公共管线台账"
+          },
+          {
+            "id": "p5.handover",
+            "label": "检查与交接凭证"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "放对归位点亮"
+          },
+          {
+            "id": "state-2",
+            "label": "放错退回原位并提示"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "卡片归位并点亮"
+          },
+          {
+            "id": "channel-2",
+            "label": "责任矩阵条目打勾"
+          },
+          {
+            "id": "channel-3",
+            "label": "记录栏打勾"
+          },
+          {
+            "id": "channel-4",
+            "label": "放错提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三张记录卡片被拖到对应角色列，放对时归位点亮并同步打勾，放错时退回原位并提示。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三张记录卡片被拖到对应角色列，放对时归位点亮并同步打勾，放错时退回原位并提示。",
+      "semantic_purpose": "帮助各方确认每类记录究竟该由谁留存。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_record_drag",
+        "page": 5,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_record_drag:mid:p5.selfcheck",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.selfcheck",
+            "label": "厨房自检表操作中"
+          },
+          {
+            "state_id": "p5_record_drag:after:p5.selfcheck",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.selfcheck",
+            "label": "厨房自检表"
+          },
+          {
+            "state_id": "p5_record_drag:mid:p5.pipeledger",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.pipeledger",
+            "label": "公共管线台账操作中"
+          },
+          {
+            "state_id": "p5_record_drag:after:p5.pipeledger",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.pipeledger",
+            "label": "公共管线台账"
+          },
+          {
+            "state_id": "p5_record_drag:mid:p5.handover",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.handover",
+            "label": "检查与交接凭证操作中"
+          },
+          {
+            "state_id": "p5_record_drag:after:p5.handover",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.handover",
+            "label": "检查与交接凭证"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_record_drag:mid:p5.selfcheck",
+          "p5_record_drag:after:p5.selfcheck",
+          "p5_record_drag:mid:p5.pipeledger",
+          "p5_record_drag:after:p5.pipeledger",
+          "p5_record_drag:mid:p5.handover",
+          "p5_record_drag:after:p5.handover"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_role_switch",
+      "origin_contract_id": "p5_role_switch",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击切换角色时同步改变三类反馈：中间责任矩阵高亮该角色负责的条目、右侧待办清单换成该角色视角下的事项、底部记录栏切到该角色应留存的记录类型",
+      "target": "三个角色标签",
+      "carrier_scope": "content",
+      "semantic_variable": "当前角色",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.tenant",
+          "unit_kind": "target",
+          "label": "租户",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "责任矩阵高亮",
+            "待办清单",
+            "记录栏"
+          ]
+        },
+        {
+          "unit_id": "p5.property",
+          "unit_kind": "target",
+          "label": "物业",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "责任矩阵高亮",
+            "待办清单",
+            "记录栏"
+          ]
+        },
+        {
+          "unit_id": "p5.provider",
+          "unit_kind": "target",
+          "label": "服务商",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "责任矩阵高亮",
+            "待办清单",
+            "记录栏"
+          ]
+        }
+      ],
+      "required_states": [
+        "租户视角",
+        "物业视角",
+        "服务商视角"
+      ],
+      "required_response_channels": [
+        "责任矩阵高亮",
+        "待办清单",
+        "记录栏"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "责任矩阵高亮",
+          "待办清单",
+          "记录栏"
+        ],
+        "per_unit": {
+          "p5.tenant": [
+            "责任矩阵高亮",
+            "待办清单",
+            "记录栏"
+          ],
+          "p5.property": [
+            "责任矩阵高亮",
+            "待办清单",
+            "记录栏"
+          ],
+          "p5.provider": [
+            "责任矩阵高亮",
+            "待办清单",
+            "记录栏"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击每个角色标签时责任矩阵高亮、待办清单和记录栏三类反馈同步切换到该角色视角。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.tenant",
+            "label": "租户"
+          },
+          {
+            "id": "p5.property",
+            "label": "物业"
+          },
+          {
+            "id": "p5.provider",
+            "label": "服务商"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "租户视角"
+          },
+          {
+            "id": "state-2",
+            "label": "物业视角"
+          },
+          {
+            "id": "state-3",
+            "label": "服务商视角"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "责任矩阵高亮"
+          },
+          {
+            "id": "channel-2",
+            "label": "待办清单"
+          },
+          {
+            "id": "channel-3",
+            "label": "记录栏"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击每个角色标签时责任矩阵高亮、待办清单和记录栏三类反馈同步切换到该角色视角。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击每个角色标签时责任矩阵高亮、待办清单和记录栏三类反馈同步切换到该角色视角。",
+      "semantic_purpose": "让各方看清切换角色时三类责任与记录的对应变化。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_role_switch",
+        "page": 5,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_role_switch:after:p5.tenant",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.tenant",
+            "label": "租户"
+          },
+          {
+            "state_id": "p5_role_switch:after:p5.property",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.property",
+            "label": "物业"
+          },
+          {
+            "state_id": "p5_role_switch:after:p5.provider",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.provider",
+            "label": "服务商"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_role_switch:after:p5.tenant",
+          "p5_role_switch:after:p5.property",
+          "p5_role_switch:after:p5.provider"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_action_choice",
+      "origin_contract_id": "p6_action_choice",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "并提供“先派单清掏 / 先人工核实并校准设备 / 补录缺失凭证”几个可点击的下一步动作；点击不同动作时，中间的处置结果说明与右侧的流程链进度节点同步更新",
+      "target": "下一步动作按钮",
+      "carrier_scope": "content",
+      "semantic_variable": "选择的下一步动作",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.dispatch",
+          "unit_kind": "target",
+          "label": "先派单清掏",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "处置结果说明",
+            "流程链进度节点"
+          ]
+        },
+        {
+          "unit_id": "p6.verify",
+          "unit_kind": "target",
+          "label": "先人工核实并校准设备",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "处置结果说明",
+            "流程链进度节点"
+          ]
+        },
+        {
+          "unit_id": "p6.record",
+          "unit_kind": "target",
+          "label": "补录缺失凭证",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "处置结果说明",
+            "流程链进度节点"
+          ]
+        }
+      ],
+      "required_states": [
+        "先派单清掏结果",
+        "先人工核实并校准设备结果",
+        "补录缺失凭证结果"
+      ],
+      "required_response_channels": [
+        "处置结果说明",
+        "流程链进度节点"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "处置结果说明",
+          "流程链进度节点"
+        ],
+        "per_unit": {
+          "p6.dispatch": [
+            "处置结果说明",
+            "流程链进度节点"
+          ],
+          "p6.verify": [
+            "处置结果说明",
+            "流程链进度节点"
+          ],
+          "p6.record": [
+            "处置结果说明",
+            "流程链进度节点"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击每个动作时中间处置结果说明与右侧流程链进度节点同步更新。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.dispatch",
+            "label": "先派单清掏"
+          },
+          {
+            "id": "p6.verify",
+            "label": "先人工核实并校准设备"
+          },
+          {
+            "id": "p6.record",
+            "label": "补录缺失凭证"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "先派单清掏结果"
+          },
+          {
+            "id": "state-2",
+            "label": "先人工核实并校准设备结果"
+          },
+          {
+            "id": "state-3",
+            "label": "补录缺失凭证结果"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "处置结果说明"
+          },
+          {
+            "id": "channel-2",
+            "label": "流程链进度节点"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击每个动作时中间处置结果说明与右侧流程链进度节点同步更新。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击每个动作时中间处置结果说明与右侧流程链进度节点同步更新。",
+      "semantic_purpose": "让观众看清不同处置动作对应的处置结果和流程进度差异。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_action_choice",
+        "page": 6,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_action_choice:after:p6.dispatch",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.dispatch",
+            "label": "先派单清掏"
+          },
+          {
+            "state_id": "p6_action_choice:after:p6.verify",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.verify",
+            "label": "先人工核实并校准设备"
+          },
+          {
+            "state_id": "p6_action_choice:after:p6.record",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.record",
+            "label": "补录缺失凭证"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_action_choice:after:p6.dispatch",
+          "p6_action_choice:after:p6.verify",
+          "p6_action_choice:after:p6.record"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_schedule_slider",
+      "origin_contract_id": "p7_schedule_slider",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "在“固定周期排程”“检查结果触发排程”“负荷高峰加密”三个有名称的检查点之间滑动；到达每个检查点时，下方示例维护队列的派单时间表和被标红的风险点位同步重排，让观众看清不同策略形成的不同维护队列。",
+      "target": "调度策略滑杆",
+      "carrier_scope": "content",
+      "semantic_variable": "调度策略",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p7.fixed",
+          "unit_kind": "checkpoint",
+          "label": "固定周期排程",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "派单时间表",
+            "标红风险点位"
+          ]
+        },
+        {
+          "unit_id": "p7.inspection",
+          "unit_kind": "checkpoint",
+          "label": "检查结果触发排程",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "派单时间表",
+            "标红风险点位"
+          ]
+        },
+        {
+          "unit_id": "p7.peak",
+          "unit_kind": "checkpoint",
+          "label": "负荷高峰加密",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "派单时间表",
+            "标红风险点位"
+          ]
+        }
+      ],
+      "required_states": [
+        "固定周期排程",
+        "检查结果触发排程",
+        "负荷高峰加密"
+      ],
+      "required_response_channels": [
+        "派单时间表",
+        "标红风险点位"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "派单时间表",
+          "标红风险点位"
+        ],
+        "per_unit": {
+          "p7.fixed": [
+            "派单时间表",
+            "标红风险点位"
+          ],
+          "p7.inspection": [
+            "派单时间表",
+            "标红风险点位"
+          ],
+          "p7.peak": [
+            "派单时间表",
+            "标红风险点位"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "滑到每个检查点时下方示例维护队列的派单时间表和标红风险点位同步重排。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.fixed",
+            "label": "固定周期排程"
+          },
+          {
+            "id": "p7.inspection",
+            "label": "检查结果触发排程"
+          },
+          {
+            "id": "p7.peak",
+            "label": "负荷高峰加密"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "固定周期排程"
+          },
+          {
+            "id": "state-2",
+            "label": "检查结果触发排程"
+          },
+          {
+            "id": "state-3",
+            "label": "负荷高峰加密"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "派单时间表"
+          },
+          {
+            "id": "channel-2",
+            "label": "标红风险点位"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "滑到每个检查点时下方示例维护队列的派单时间表和标红风险点位同步重排。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "滑到每个检查点时下方示例维护队列的派单时间表和标红风险点位同步重排。",
+      "semantic_purpose": "让观众看清不同调度策略形成的不同维护队列。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_schedule_slider",
+        "page": 7,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_schedule_slider:after:p7.fixed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.fixed",
+            "label": "固定周期排程"
+          },
+          {
+            "state_id": "p7_schedule_slider:after:p7.inspection",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.inspection",
+            "label": "检查结果触发排程"
+          },
+          {
+            "state_id": "p7_schedule_slider:after:p7.peak",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.peak",
+            "label": "负荷高峰加密"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_schedule_slider:after:p7.fixed",
+          "p7_schedule_slider:after:p7.inspection",
+          "p7_schedule_slider:after:p7.peak"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_trace_stepback",
+      "origin_contract_id": "p8_trace_stepback",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "讲者点击“下一步”反向追溯一次示例堵塞事件，每一步对应一个可核对状态——先看公共管线积油、再回到隔油设施检查记录、再回到源头操作与交接凭证；每推进一步就点亮链条上的一环并累计标出信息缺口所在，最终停在“缺口在哪一环”的完整回溯图上",
+      "target": "堵塞回溯链条",
+      "carrier_scope": "content",
+      "semantic_variable": "回溯环节",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.pipe",
+          "unit_kind": "step",
+          "label": "公共管线积油",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "点亮链条一环",
+            "累计标出信息缺口"
+          ]
+        },
+        {
+          "unit_id": "p8.separator",
+          "unit_kind": "step",
+          "label": "隔油设施检查记录",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "点亮链条一环",
+            "累计标出信息缺口"
+          ]
+        },
+        {
+          "unit_id": "p8.source",
+          "unit_kind": "step",
+          "label": "源头操作与交接凭证",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "点亮链条一环",
+            "累计标出信息缺口"
+          ]
+        }
+      ],
+      "required_states": [
+        "公共管线积油",
+        "隔油设施检查记录",
+        "源头操作与交接凭证",
+        "缺口在哪一环"
+      ],
+      "required_response_channels": [
+        "点亮链条一环",
+        "累计标出信息缺口"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "点亮链条一环",
+          "累计标出信息缺口"
+        ],
+        "per_unit": {
+          "p8.pipe": [
+            "点亮链条一环",
+            "累计标出信息缺口"
+          ],
+          "p8.separator": [
+            "点亮链条一环",
+            "累计标出信息缺口"
+          ],
+          "p8.source": [
+            "点亮链条一环",
+            "累计标出信息缺口"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "讲者逐步点“下一步”反向追溯，每步点亮一环并累计标出缺口，最终停在“缺口在哪一环”的完整回溯图。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.pipe",
+            "label": "公共管线积油"
+          },
+          {
+            "id": "p8.separator",
+            "label": "隔油设施检查记录"
+          },
+          {
+            "id": "p8.source",
+            "label": "源头操作与交接凭证"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "公共管线积油"
+          },
+          {
+            "id": "state-2",
+            "label": "隔油设施检查记录"
+          },
+          {
+            "id": "state-3",
+            "label": "源头操作与交接凭证"
+          },
+          {
+            "id": "state-4",
+            "label": "缺口在哪一环"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "点亮链条一环"
+          },
+          {
+            "id": "channel-2",
+            "label": "累计标出信息缺口"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "讲者逐步点“下一步”反向追溯，每步点亮一环并累计标出缺口，最终停在“缺口在哪一环”的完整回溯图。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "讲者逐步点“下一步”反向追溯，每步点亮一环并累计标出缺口，最终停在“缺口在哪一环”的完整回溯图。",
+      "semantic_purpose": "帮助观众逐环核对堵塞事件的信息缺口所在。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_trace_stepback",
+        "page": 8,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_trace_stepback:after:p8.pipe",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.pipe",
+            "label": "公共管线积油"
+          },
+          {
+            "state_id": "p8_trace_stepback:after:p8.separator",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.separator",
+            "label": "隔油设施检查记录"
+          },
+          {
+            "state_id": "p8_trace_stepback:after:p8.source",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.source",
+            "label": "源头操作与交接凭证"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_trace_stepback:after:p8.pipe",
+          "p8_trace_stepback:after:p8.separator",
+          "p8_trace_stepback:after:p8.source"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_fog_migration",
+      "page": 2,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_fog_migration:stage:p2.stove",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.stove",
+          "label": "炒锅"
+        },
+        {
+          "state_id": "p2_fog_migration:stage:p2.sink",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.sink",
+          "label": "洗涤槽"
+        },
+        {
+          "state_id": "p2_fog_migration:stage:p2.separator",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.separator",
+          "label": "隔油设施"
+        },
+        {
+          "state_id": "p2_fog_migration:stage:p2.pipe",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.pipe",
+          "label": "公共管线"
+        },
+        {
+          "state_id": "p2_fog_migration:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_fog_migration:stage:p2.stove",
+        "p2_fog_migration:stage:p2.sink",
+        "p2_fog_migration:stage:p2.separator",
+        "p2_fog_migration:stage:p2.pipe",
+        "p2_fog_migration:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_source_reduction_flow",
+      "page": 3,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_source_reduction_flow:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p3.scrape",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_source_reduction_flow:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_checkpoint_hover",
+      "page": 4,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_checkpoint_hover:after:p4.inlet",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.inlet",
+          "label": "进水"
+        },
+        {
+          "state_id": "p4_checkpoint_hover:after:p4.chamber",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.chamber",
+          "label": "隔油腔"
+        },
+        {
+          "state_id": "p4_checkpoint_hover:after:p4.outlet",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.outlet",
+          "label": "出水"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_checkpoint_hover:after:p4.inlet",
+        "p4_checkpoint_hover:after:p4.chamber",
+        "p4_checkpoint_hover:after:p4.outlet"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_record_drag",
+      "page": 5,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_record_drag:mid:p5.selfcheck",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.selfcheck",
+          "label": "厨房自检表操作中"
+        },
+        {
+          "state_id": "p5_record_drag:after:p5.selfcheck",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.selfcheck",
+          "label": "厨房自检表"
+        },
+        {
+          "state_id": "p5_record_drag:mid:p5.pipeledger",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.pipeledger",
+          "label": "公共管线台账操作中"
+        },
+        {
+          "state_id": "p5_record_drag:after:p5.pipeledger",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.pipeledger",
+          "label": "公共管线台账"
+        },
+        {
+          "state_id": "p5_record_drag:mid:p5.handover",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.handover",
+          "label": "检查与交接凭证操作中"
+        },
+        {
+          "state_id": "p5_record_drag:after:p5.handover",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.handover",
+          "label": "检查与交接凭证"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_record_drag:mid:p5.selfcheck",
+        "p5_record_drag:after:p5.selfcheck",
+        "p5_record_drag:mid:p5.pipeledger",
+        "p5_record_drag:after:p5.pipeledger",
+        "p5_record_drag:mid:p5.handover",
+        "p5_record_drag:after:p5.handover"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_role_switch",
+      "page": 5,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_role_switch:after:p5.tenant",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.tenant",
+          "label": "租户"
+        },
+        {
+          "state_id": "p5_role_switch:after:p5.property",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.property",
+          "label": "物业"
+        },
+        {
+          "state_id": "p5_role_switch:after:p5.provider",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.provider",
+          "label": "服务商"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_role_switch:after:p5.tenant",
+        "p5_role_switch:after:p5.property",
+        "p5_role_switch:after:p5.provider"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_action_choice",
+      "page": 6,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_action_choice:after:p6.dispatch",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.dispatch",
+          "label": "先派单清掏"
+        },
+        {
+          "state_id": "p6_action_choice:after:p6.verify",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.verify",
+          "label": "先人工核实并校准设备"
+        },
+        {
+          "state_id": "p6_action_choice:after:p6.record",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.record",
+          "label": "补录缺失凭证"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_action_choice:after:p6.dispatch",
+        "p6_action_choice:after:p6.verify",
+        "p6_action_choice:after:p6.record"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_schedule_slider",
+      "page": 7,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_schedule_slider:after:p7.fixed",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.fixed",
+          "label": "固定周期排程"
+        },
+        {
+          "state_id": "p7_schedule_slider:after:p7.inspection",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.inspection",
+          "label": "检查结果触发排程"
+        },
+        {
+          "state_id": "p7_schedule_slider:after:p7.peak",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.peak",
+          "label": "负荷高峰加密"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_schedule_slider:after:p7.fixed",
+        "p7_schedule_slider:after:p7.inspection",
+        "p7_schedule_slider:after:p7.peak"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_trace_stepback",
+      "page": 8,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_trace_stepback:after:p8.pipe",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.pipe",
+          "label": "公共管线积油"
+        },
+        {
+          "state_id": "p8_trace_stepback:after:p8.separator",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.separator",
+          "label": "隔油设施检查记录"
+        },
+        {
+          "state_id": "p8_trace_stepback:after:p8.source",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.source",
+          "label": "源头操作与交接凭证"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_trace_stepback:after:p8.pipe",
+        "p8_trace_stepback:after:p8.separator",
+        "p8_trace_stepback:after:p8.source"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "主标题“油还没堵，协作先到”，副标题点明这是给餐饮园区物业与租户看的 FOG 污染共管服务提案",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_core_question",
+      "page": 1,
+      "source_span": "用一句核心问题“一次堵塞，到底该谁负责、能不能提前发现？”建立预期",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_fog_definition",
+      "page": 2,
+      "source_span": "说明 FOG 指餐饮加工和清洗中产生的脂肪、油和油脂",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_pipe_effect",
+      "page": 2,
+      "source_span": "进入排水系统后会附着、积累并缩小有效过流空间",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_consequence_caveat",
+      "page": 2,
+      "source_span": "长期可促成堵塞、倒灌和污水溢流，但不能把每一次堵塞都归因于某一家餐厅",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_source_controls",
+      "page": 3,
+      "source_span": "并列给出四项源头控制做法——先刮除或干擦器皿残渣、使用滤网、分开收集废油、培训厨房人员不要把油脂倒入排水口",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_grease_device_conclusion",
+      "page": 3,
+      "source_span": "再补一句关键结论：隔油装置不能替代源头控制",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_factors",
+      "page": 4,
+      "source_span": "说明隔油设施的效果受选型、安装、负荷、检查与维护状态共同影响",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_condition_judgment",
+      "page": 4,
+      "source_span": "需要结合负荷和现场条件判断",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_section_checkpoints",
+      "page": 4,
+      "source_span": "给出一台隔油设施的示意剖面，标出进水、隔油腔、出水等几个可检查点",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_responsibility_matrix",
+      "page": 5,
+      "source_span": "说明责任矩阵可区分租户对厨房操作的责任、物业对公共管线和台账的责任、服务商对检查与清运记录的责任",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_record_types",
+      "page": 5,
+      "source_span": "把底部几张记录卡片（厨房自检表、公共管线台账、检查与交接凭证）拖到对应角色列",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_service_chain",
+      "page": 6,
+      "source_span": "说明服务流程把厨房自检、物业巡查、异常上报、清掏派单、承运交接、去向凭证和复盘连成一条链",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_sensor_caveat",
+      "page": 6,
+      "source_span": "并明确传感器读数只能作为检查线索、未经人工核实和设备校准不能表述为法定合规结论",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_schedule_basis",
+      "page": 7,
+      "source_span": "说明清掏周期和触发条件应依据设备、实际负荷、检查结果、制造商说明和当地监管要求确定，不能套用一个全球通用百分比",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_strategy_options",
+      "page": 7,
+      "source_span": "在“固定周期排程”“检查结果触发排程”“负荷高峰加密”三个有名称的检查点之间滑动",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_trace_states",
+      "page": 8,
+      "source_span": "每一步对应一个可核对状态——先看公共管线积油、再回到隔油设施检查记录、再回到源头操作与交接凭证",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_trace_conclusion",
+      "page": 8,
+      "source_span": "说明去向记录可证明交接链条，但废油收集不等于已完成合法资源化",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_stage_conclusion",
+      "page": 9,
+      "source_span": "用一句阶段结论回到“职责透明、异常前移、维护有排程”",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_pilot_consensus",
+      "page": 9,
+      "source_span": "并给出试点的三项共识入口——在一栋楼或一个餐饮区试点、签署责任矩阵、共享必要的检查与清掏和异常事件记录",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 0,
+      "source_span": "页面里出现的店铺、检查状态和派单结果都用示例数据，并注明不代表真实园区。",
+      "owner": "content_anchors",
+      "owner_id": "all-content-pages"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 1,
+      "source_span": "用一句核心问题“一次堵塞，到底该谁负责、能不能提前发现？",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "constraint-3",
+      "page": 2,
+      "source_span": "第 2 页｜油脂去哪了：说明 FOG 指餐饮加工和清洗中产生的脂肪、油和油脂，进入排水系统后会附着、积累并缩小有效过流空间，长期可促成堵塞、倒灌和污水溢流，但不能把每一次堵塞都归因于某一家餐厅。",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "constraint-4",
+      "page": 3,
+      "source_span": "第 3 页｜源头能做的事：并列给出四项源头控制做法——先刮除或干擦器皿残渣、使用滤网、分开收集废油、培训厨房人员不要把油脂倒入排水口；",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_source_reduction_flow"
+    },
+    {
+      "requirement_id": "constraint-5",
+      "page": 3,
+      "source_span": "再补一句关键结论：隔油装置不能替代源头控制。",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "constraint-6",
+      "page": 6,
+      "source_span": "点击不同动作时，中间的处置结果说明与右侧的流程链进度节点同步更新，并明确传感器读数只能作为检查线索、未经人工核实和设备校准不能表述为法定合规结论。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_action_choice"
+    },
+    {
+      "requirement_id": "constraint-7",
+      "page": 7,
+      "source_span": "第 7 页｜排程怎么定（滑杆对比）：说明清掏周期和触发条件应依据设备、实际负荷、检查结果、制造商说明和当地监管要求确定，不能套用一个全球通用百分比。",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p2_fog_migration",
+      "page": 2,
+      "source_span": "进入本页后自动分阶段播放油脂从炒锅、洗涤槽、隔油设施到公共管线的迁移过程：按顺序点亮每一段并保留已点亮部分，最终停在“管线过流空间被压缩”的完成态，让观众看清油脂如何一段段累积。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_fog_migration"
+    },
+    {
+      "requirement_id": "p3_source_reduction_flow",
+      "page": 3,
+      "source_span": "在清单旁配一条持续运行的示意流来表达减量效果：未加控制时油滴持续汇入排水口，开启四项做法后，刮除、滤网、分收、培训各自持续拦下一部分油滴，进入管线的油流明显变细并持续循环流动，直观呈现源头减排如何减少进入管线的油量。",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_source_reduction_flow"
+    },
+    {
+      "requirement_id": "p4_checkpoint_hover",
+      "page": 4,
+      "source_span": "依次悬停每个检查点时，右侧的检查说明、当前红黄绿状态和常见异常提示随目标一起切换，观众可逐点比较各处要看什么。",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_checkpoint_hover"
+    },
+    {
+      "requirement_id": "p5_record_drag",
+      "page": 5,
+      "source_span": "把底部几张记录卡片（厨房自检表、公共管线台账、检查与交接凭证）拖到对应角色列：放对时卡片归位并点亮、责任矩阵对应条目与记录栏同步打勾确认，放错则卡片退回原位并给出提示，帮助各方确认每类记录究竟该由谁留存。",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_record_drag"
+    },
+    {
+      "requirement_id": "p5_role_switch",
+      "page": 5,
+      "source_span": "点击切换角色时同步改变三类反馈：中间责任矩阵高亮该角色负责的条目、右侧待办清单换成该角色视角下的事项、底部记录栏切到该角色应留存的记录类型",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_role_switch"
+    },
+    {
+      "requirement_id": "p6_action_choice",
+      "page": 6,
+      "source_span": "并提供“先派单清掏 / 先人工核实并校准设备 / 补录缺失凭证”几个可点击的下一步动作；点击不同动作时，中间的处置结果说明与右侧的流程链进度节点同步更新",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_action_choice"
+    },
+    {
+      "requirement_id": "p7_schedule_slider",
+      "page": 7,
+      "source_span": "在“固定周期排程”“检查结果触发排程”“负荷高峰加密”三个有名称的检查点之间滑动；到达每个检查点时，下方示例维护队列的派单时间表和被标红的风险点位同步重排，让观众看清不同策略形成的不同维护队列。",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_schedule_slider"
+    },
+    {
+      "requirement_id": "p8_trace_stepback",
+      "page": 8,
+      "source_span": "讲者点击“下一步”反向追溯一次示例堵塞事件，每一步对应一个可核对状态——先看公共管线积油、再回到隔油设施检查记录、再回到源头操作与交接凭证；每推进一步就点亮链条上的一环并累计标出信息缺口所在，最终停在“缺口在哪一环”的完整回溯图上",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_trace_stepback"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_fog_migration",
+        "page": 2,
+        "source_span": "进入本页后自动分阶段播放油脂从炒锅、洗涤槽、隔油设施到公共管线的迁移过程：按顺序点亮每一段并保留已点亮部分，最终停在“管线过流空间被压缩”的完成态，让观众看清油脂如何一段段累积。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_fog_migration"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_source_reduction_flow",
+        "page": 3,
+        "source_span": "在清单旁配一条持续运行的示意流来表达减量效果：未加控制时油滴持续汇入排水口，开启四项做法后，刮除、滤网、分收、培训各自持续拦下一部分油滴，进入管线的油流明显变细并持续循环流动，直观呈现源头减排如何减少进入管线的油量。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_source_reduction_flow"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_checkpoint_hover",
+        "page": 4,
+        "source_span": "依次悬停每个检查点时，右侧的检查说明、当前红黄绿状态和常见异常提示随目标一起切换，观众可逐点比较各处要看什么。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_checkpoint_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_role_switch",
+        "page": 5,
+        "source_span": "点击切换角色时同步改变三类反馈：中间责任矩阵高亮该角色负责的条目、右侧待办清单换成该角色视角下的事项、底部记录栏切到该角色应留存的记录类型",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_role_switch"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_record_drag",
+        "page": 5,
+        "source_span": "把底部几张记录卡片（厨房自检表、公共管线台账、检查与交接凭证）拖到对应角色列：放对时卡片归位并点亮、责任矩阵对应条目与记录栏同步打勾确认，放错则卡片退回原位并给出提示，帮助各方确认每类记录究竟该由谁留存。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_record_drag"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_action_choice",
+        "page": 6,
+        "source_span": "并提供“先派单清掏 / 先人工核实并校准设备 / 补录缺失凭证”几个可点击的下一步动作；点击不同动作时，中间的处置结果说明与右侧的流程链进度节点同步更新",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_action_choice"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_schedule_slider",
+        "page": 7,
+        "source_span": "在“固定周期排程”“检查结果触发排程”“负荷高峰加密”三个有名称的检查点之间滑动；到达每个检查点时，下方示例维护队列的派单时间表和被标红的风险点位同步重排，让观众看清不同策略形成的不同维护队列。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_schedule_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_trace_stepback",
+        "page": 8,
+        "source_span": "讲者点击“下一步”反向追溯一次示例堵塞事件，每一步对应一个可核对状态——先看公共管线积油、再回到隔油设施检查记录、再回到源头操作与交接凭证；每推进一步就点亮链条上的一环并累计标出信息缺口所在，最终停在“缺口在哪一环”的完整回溯图上",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_trace_stepback"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "ba0a9fdb0305dc5139484bd49645d7ecf7cb04324de525bd49e2d069d32c4921"
+}

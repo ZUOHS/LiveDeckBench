@@ -1,0 +1,1439 @@
+{
+  "case_id": "qbv3_p3_en_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"From Runway Remains to Species ID\" as the title with the subtitle \"A shared airport–airline pilot for wildlife-strike evidence,\" and mark it as material for the joint airside-safety proposal meeting; a faint custody-tag line draws itself across the header, then the title holds still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"From Runway Remains to Species ID\" as the title with the subtitle \"A shared airport–airline pilot for wildlife-strike evidence",
+              "mark it as material for the joint airside-safety proposal meeting"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Why species identity matters after a strike",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Why species identity matters after a strike.",
+          "source_span": "2. Page 2 | Why species identity matters after a strike: State that FAA guidance supports reporting wildlife strikes and documenting the relevant incident information, and that a confirmed species turns a vague hazard note into an actionable record; add that today this identification step usually falls between airside staff, couriers, and laboratories with no single owner. Let a slow custody thread run continuously from a small runway marker toward a report icon to represent evidence that must not be dropped between hands.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Why species identity matters after a strike",
+              "State that FAA guidance supports reporting wildlife strikes",
+              "documenting the relevant incident information",
+              "that a confirmed species turns a vague hazard note into an actionable record"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "custody thread from a runway marker toward a report icon: The thread runs continuously from the runway marker toward the report icon while the page is active.",
+          "source_span": "Let a slow custody thread run continuously from a small runway marker toward a report icon to represent evidence that must not be dropped between hands.",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 2 area related to custody thread from a runway marker toward a report icon",
+            "target_objects": [
+              "custody thread motion from runway marker to report icon",
+              "custody thread from a runway marker toward a report icon"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "custody thread motion from runway marker to report icon"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "The thread runs continuously from the runway marker toward the report icon while the page is active.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "custody thread motion from runway marker to report icon"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "The thread runs continuously from the runway marker toward the report icon while the page is active."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "evidence custody continuity",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.thread",
+                "unit_kind": "target",
+                "label": "custody thread",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The six-stage evidence chain",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The six-stage evidence chain.",
+          "source_span": "3. Page 3 | The six-stage evidence chain: Present the workflow as incident isolation, sample collection, labeling, shipment, identification feedback, and reporting. A visible \"Next handoff\" control advances through the six stages in order; each advance reveals that stage's responsible owner, the evidence it produces, and the risk if it is skipped, while every completed stage stays on screen so the full chain is visible when the last stage is reached — this is the spine of the proposal.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The six-stage evidence chain",
+              "Present the workflow as incident isolation",
+              "sample collection",
+              "labeling",
+              "shipment",
+              "identification feedback",
+              "reporting",
+              "— this is the spine of the proposal"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "six-stage evidence chain: All six stages are advanced in order and every completed stage stays on screen so the full chain is visible at the last stage.",
+          "source_span": "A visible \"Next handoff\" control advances through the six stages in order; each advance reveals that stage's responsible owner, the evidence it produces, and the risk if it is skipped, while every completed stage stays on screen so the full chain is visible when the last stage is reached",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 3 area related to six-stage evidence chain",
+            "target_objects": [
+              "Next handoff",
+              "responsible owner",
+              "evidence it produces",
+              "risk if it is skipped",
+              "six-stage evidence chain"
+            ],
+            "trigger_targets": [
+              "Next handoff"
+            ],
+            "response_targets": [
+              "responsible owner",
+              "evidence it produces",
+              "risk if it is skipped"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "All six stages are advanced in order and every completed stage stays on screen so the full chain is visible at the last stage.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next handoff"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 6,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.s1",
+                  "unit_label": "incident isolation",
+                  "source_target": "Next handoff"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.s2",
+                  "unit_label": "sample collection",
+                  "source_target": "Next handoff"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3.s3",
+                  "unit_label": "labeling",
+                  "source_target": "Next handoff"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p3.s4",
+                  "unit_label": "shipment",
+                  "source_target": "Next handoff"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p3.s5",
+                  "unit_label": "identification feedback",
+                  "source_target": "Next handoff"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "click",
+                  "unit_id": "p3.s6",
+                  "unit_label": "reporting",
+                  "source_target": "Next handoff"
+                }
+              ],
+              "initial_observation_unit_ids": [],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "incident isolation",
+              "sample collection",
+              "labeling",
+              "shipment",
+              "identification feedback",
+              "reporting"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 6,
+            "declared_units": [
+              {
+                "unit_id": "p3.s1",
+                "unit_kind": "step",
+                "label": "incident isolation",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s2",
+                "unit_kind": "step",
+                "label": "sample collection",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s3",
+                "unit_kind": "step",
+                "label": "labeling",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s4",
+                "unit_kind": "step",
+                "label": "shipment",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s5",
+                "unit_kind": "step",
+                "label": "identification feedback",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.s6",
+                "unit_kind": "step",
+                "label": "reporting",
+                "ordinal": 6,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Inside the collection kit",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Inside the collection kit.",
+          "source_span": "4. Page 4 | Inside the collection kit: Show three sample types — a whole or partial feather, a tissue fragment, and a surface residue smear. Hovering each sample updates the guidance note and its highlight together, explaining that the Smithsonian Feather Identification Lab gives instructions for collecting remains and can rely on feather characteristics for feathers or DNA evidence for tissue and residue, depending on the material submitted; note plainly that this reflects their published methods, not any endorsement of our service.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Inside the collection kit",
+              "Show three sample types — a whole",
+              "partial feather",
+              "tissue fragment",
+              "surface residue smear",
+              "explaining that the Smithsonian Feather Identification Lab gives instructions for collecting remains",
+              "can rely on feather characteristics for feathers",
+              "DNA evidence for tissue",
+              "residue",
+              "depending on the material submitted"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "three sample types: Hovering each of the three samples updates its guidance note and highlight together.",
+          "source_span": "Hovering each sample updates the guidance note and its highlight together",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 4 area related to three sample types",
+            "target_objects": [
+              "a whole or partial feather",
+              "a tissue fragment",
+              "a surface residue smear",
+              "guidance note",
+              "highlight",
+              "three sample types"
+            ],
+            "trigger_targets": [
+              "a whole or partial feather",
+              "a tissue fragment",
+              "a surface residue smear"
+            ],
+            "response_targets": [
+              "guidance note",
+              "highlight"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Hovering each of the three samples updates its guidance note and highlight together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "a whole or partial feather",
+              "a tissue fragment",
+              "a surface residue smear"
+            ],
+            "explanation_targets": [
+              "guidance note"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "highlight"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "a whole or partial feather",
+                "a tissue fragment",
+                "a surface residue smear"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p4.feather",
+                  "unit_label": "a whole or partial feather",
+                  "source_target": "a whole or partial feather"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p4.tissue",
+                  "unit_label": "a tissue fragment",
+                  "source_target": "a tissue fragment"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p4.residue",
+                  "unit_label": "a surface residue smear",
+                  "source_target": "a surface residue smear"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "a whole or partial feather",
+              "a tissue fragment",
+              "a surface residue smear"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p4.feather",
+                "unit_kind": "target",
+                "label": "a whole or partial feather",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.tissue",
+                "unit_kind": "target",
+                "label": "a tissue fragment",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.residue",
+                "unit_kind": "target",
+                "label": "a surface residue smear",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Who owns each handoff",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Who owns each handoff.",
+          "source_span": "5. Page 5 | Who owns each handoff: Lay out a partner-role matrix crossing airport, airline, courier, laboratory, and provider against the six stages, with every stage initially marked \"unassigned.\" Clicking a cell assigns that partner as the owner of that stage rather than revealing a hidden correct answer; the selected owner, the deliverable into the next stage, and a running \"open handoffs\" note update together, so the group can see where responsibilities remain unresolved.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Who owns each handoff",
+              "Lay out a partner-role matrix crossing airport",
+              "airline",
+              "courier",
+              "laboratory",
+              "provider against the six stages",
+              "every stage initially marked \"unassigned"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "six stage columns in the partner-role matrix: Each of the six stage columns can move from unassigned to one selected partner, with its deliverable and the open-handoffs count updated.",
+          "source_span": "Clicking a cell assigns that partner as the owner of that stage rather than revealing a hidden correct answer; the selected owner, the deliverable into the next stage, and a running \"open handoffs\" note update together, so the group can see where responsibilities remain unresolved.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 5 area related to six stage columns in the partner-role matrix",
+            "target_objects": [
+              "incident isolation",
+              "sample collection",
+              "labeling",
+              "shipment",
+              "identification feedback",
+              "reporting",
+              "selected owner",
+              "deliverable into the next stage",
+              "open handoffs note",
+              "six stage columns in the partner-role matrix"
+            ],
+            "trigger_targets": [
+              "incident isolation",
+              "sample collection",
+              "labeling",
+              "shipment",
+              "identification feedback",
+              "reporting"
+            ],
+            "response_targets": [
+              "selected owner",
+              "deliverable into the next stage",
+              "open handoffs note"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Each of the six stage columns can move from unassigned to one selected partner, with its deliverable and the open-handoffs count updated.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "incident isolation",
+                "sample collection",
+                "labeling",
+                "shipment",
+                "identification feedback",
+                "reporting"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 6,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.stage1",
+                  "unit_label": "incident isolation",
+                  "source_target": "incident isolation"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.stage2",
+                  "unit_label": "sample collection",
+                  "source_target": "sample collection"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.stage3",
+                  "unit_label": "labeling",
+                  "source_target": "labeling"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p5.stage4",
+                  "unit_label": "shipment",
+                  "source_target": "shipment"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p5.stage5",
+                  "unit_label": "identification feedback",
+                  "source_target": "identification feedback"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "click",
+                  "unit_id": "p5.stage6",
+                  "unit_label": "reporting",
+                  "source_target": "reporting"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "unassigned",
+              "assigned to one selected partner"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 6,
+            "declared_units": [
+              {
+                "unit_id": "p5.stage1",
+                "unit_kind": "target",
+                "label": "incident isolation",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.stage2",
+                "unit_kind": "target",
+                "label": "sample collection",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.stage3",
+                "unit_kind": "target",
+                "label": "labeling",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.stage4",
+                "unit_kind": "target",
+                "label": "shipment",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.stage5",
+                "unit_kind": "target",
+                "label": "identification feedback",
+                "ordinal": 5,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.stage6",
+                "unit_kind": "target",
+                "label": "reporting",
+                "ordinal": 6,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | From unverified strike to updated hazard record",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | From unverified strike to updated hazard record.",
+          "source_span": "6. Page 6 | From unverified strike to updated hazard record: Provide a slider that moves a single case through four labelled states — unverified strike, submitted evidence, species result, and updated hazard record. At each checkpoint the record card, the status label, and a completeness indicator update together, so partners can see what information exists at every stage and why the record is only trustworthy once the loop closes.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | From unverified strike to updated hazard record",
+              "so partners can see what information exists at every stage",
+              "why the record is only trustworthy once the loop closes"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "single case moving through four labelled states: Each of the four checkpoints is reachable and updates the record card, status label, and completeness indicator together.",
+          "source_span": "Provide a slider that moves a single case through four labelled states — unverified strike, submitted evidence, species result, and updated hazard record. At each checkpoint the record card, the status label, and a completeness indicator update together",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 6 area related to single case moving through four labelled states",
+            "target_objects": [
+              "single case moving through four labelled states",
+              "record card",
+              "status label",
+              "completeness indicator"
+            ],
+            "trigger_targets": [
+              "single case moving through four labelled states"
+            ],
+            "response_targets": [
+              "record card",
+              "status label",
+              "completeness indicator"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Each of the four checkpoints is reachable and updates the record card, status label, and completeness indicator together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "case state",
+            "declared_checkpoints": [
+              "unverified strike",
+              "submitted evidence",
+              "species result",
+              "updated hazard record"
+            ],
+            "linked_state_targets": [
+              "record card",
+              "status label",
+              "completeness indicator"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "unverified strike",
+                "submitted evidence",
+                "species result",
+                "updated hazard record"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.unverified",
+                  "unit_label": "unverified strike",
+                  "source_target": "case state",
+                  "checkpoint": "unverified strike"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.submitted",
+                  "unit_label": "submitted evidence",
+                  "source_target": "case state",
+                  "checkpoint": "submitted evidence"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.species",
+                  "unit_label": "species result",
+                  "source_target": "case state",
+                  "checkpoint": "species result"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "drag",
+                  "unit_id": "p6.updated",
+                  "unit_label": "updated hazard record",
+                  "source_target": "case state",
+                  "checkpoint": "updated hazard record"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "unverified strike",
+              "submitted evidence",
+              "species result",
+              "updated hazard record"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p6.unverified",
+                "unit_kind": "checkpoint",
+                "label": "unverified strike",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.submitted",
+                "unit_kind": "checkpoint",
+                "label": "submitted evidence",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.species",
+                "unit_kind": "checkpoint",
+                "label": "species result",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.updated",
+                "unit_kind": "checkpoint",
+                "label": "updated hazard record",
+                "ordinal": 4,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | The illustrative pilot at a glance",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | The illustrative pilot at a glance.",
+          "source_span": "7. Page 7 | The illustrative pilot at a glance: Describe an illustrative pilot of 2 airports, 24 collection kits, a 6-week operating window, and a 5-business-day internal handoff target, stating clearly that these are illustrative reference values for planning and that the internal handoff target is our own coordination goal, not a laboratory turnaround or identification guarantee. Start with all six handoffs unassigned and provide airport, airline, courier, laboratory, and provider as reusable owner tags. Let partners drag a copy of any owner tag onto each handoff; every placement locks that handoff's owner and updates a coverage tally and the list of still-unassigned handoffs, so all six stages can be assigned even when one partner owns more than one.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | The illustrative pilot at a glance",
+              "Describe an illustrative pilot of 2 airports",
+              "24 collection kits",
+              "6-week operating window",
+              "5-business-day internal handoff target",
+              "stating clearly that these are illustrative reference values for planning",
+              "that the internal handoff target is our own coordination goal",
+              "not a laboratory turnaround",
+              "identification guarantee"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "reusable owner tags assigned to six handoffs: All six handoffs can receive a reusable owner tag, including repeated use of one partner label, while the tally and unassigned list update.",
+          "source_span": "Start with all six handoffs unassigned and provide airport, airline, courier, laboratory, and provider as reusable owner tags. Let partners drag a copy of any owner tag onto each handoff; every placement locks that handoff's owner and updates a coverage tally and the list of still-unassigned handoffs, so all six stages can be assigned even when one partner owns more than one.",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 7 area related to reusable owner tags assigned to six handoffs",
+            "target_objects": [
+              "incident isolation",
+              "sample collection",
+              "labeling",
+              "shipment",
+              "identification feedback",
+              "reporting",
+              "locked handoff owner",
+              "coverage tally",
+              "list of still-unassigned handoffs",
+              "reusable owner tags assigned to six handoffs"
+            ],
+            "trigger_targets": [
+              "incident isolation",
+              "sample collection",
+              "labeling",
+              "shipment",
+              "identification feedback",
+              "reporting"
+            ],
+            "response_targets": [
+              "locked handoff owner",
+              "coverage tally",
+              "list of still-unassigned handoffs"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "All six handoffs can receive a reusable owner tag, including repeated use of one partner label, while the tally and unassigned list update.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "incident isolation",
+                "sample collection",
+                "labeling",
+                "shipment",
+                "identification feedback",
+                "reporting"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 6,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.stage1",
+                  "unit_label": "incident isolation",
+                  "source_target": "reusable owner tags",
+                  "destination_target": "incident isolation"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.stage2",
+                  "unit_label": "sample collection",
+                  "source_target": "reusable owner tags",
+                  "destination_target": "sample collection"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p7.stage3",
+                  "unit_label": "labeling",
+                  "source_target": "reusable owner tags",
+                  "destination_target": "labeling"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "drag",
+                  "unit_id": "p7.stage4",
+                  "unit_label": "shipment",
+                  "source_target": "reusable owner tags",
+                  "destination_target": "shipment"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "drag",
+                  "unit_id": "p7.stage5",
+                  "unit_label": "identification feedback",
+                  "source_target": "reusable owner tags",
+                  "destination_target": "identification feedback"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "drag",
+                  "unit_id": "p7.stage6",
+                  "unit_label": "reporting",
+                  "source_target": "reusable owner tags",
+                  "destination_target": "reporting"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "all six handoffs unassigned",
+              "all six handoffs assigned"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 6,
+            "declared_units": [
+              {
+                "unit_id": "p7.stage1",
+                "unit_kind": "target",
+                "label": "incident isolation",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "reusable owner tags",
+                "destination_target": "incident isolation"
+              },
+              {
+                "unit_id": "p7.stage2",
+                "unit_kind": "target",
+                "label": "sample collection",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "reusable owner tags",
+                "destination_target": "sample collection"
+              },
+              {
+                "unit_id": "p7.stage3",
+                "unit_kind": "target",
+                "label": "labeling",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "reusable owner tags",
+                "destination_target": "labeling"
+              },
+              {
+                "unit_id": "p7.stage4",
+                "unit_kind": "target",
+                "label": "shipment",
+                "ordinal": 4,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "reusable owner tags",
+                "destination_target": "shipment"
+              },
+              {
+                "unit_id": "p7.stage5",
+                "unit_kind": "target",
+                "label": "identification feedback",
+                "ordinal": 5,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "reusable owner tags",
+                "destination_target": "identification feedback"
+              },
+              {
+                "unit_id": "p7.stage6",
+                "unit_kind": "target",
+                "label": "reporting",
+                "ordinal": 6,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "reusable owner tags",
+                "destination_target": "reporting"
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | Transition to the decision",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | Transition to the decision.",
+          "source_span": "8. Page 8 | Transition to the decision: Use \"From a dropped remain to a signed protocol\" to connect the workflow to the ask; the custody thread from earlier pages converges into a single decision entry.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | Transition to the decision",
+              "Use \"From a dropped remain to a signed protocol\" to connect the workflow to the ask"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "custody thread from earlier pages: The recurring custody thread from earlier pages converges into a single decision entry while the page is active.",
+          "source_span": "the custody thread from earlier pages converges into a single decision entry",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 8 area related to custody thread from earlier pages",
+            "target_objects": [
+              "custody thread convergence into a single decision entry",
+              "custody thread from earlier pages"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "custody thread convergence into a single decision entry"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "The recurring custody thread from earlier pages converges into a single decision entry while the page is active.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "custody thread convergence into a single decision entry"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "The recurring custody thread from earlier pages converges into a single decision entry while the page is active."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "evidence custody continuity",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.thread",
+                "unit_kind": "target",
+                "label": "custody thread",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | What we ask you to approve",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | What we ask you to approve.",
+          "source_span": "9. Page 9 | What we ask you to approve: Close on three requests — approve the limited pilot, confirm the owner assigned to each evidence handoff, and sign the specimen-data protocol; a short confirmation line settles beneath them.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | What we ask you to approve",
+              "Close on three requests — approve the limited pilot",
+              "confirm the owner assigned to each evidence handoff",
+              "sign the specimen-data protocol"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-CA1",
+      "page": 2,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "Let a slow custody thread run continuously from a small runway marker toward a report icon to represent evidence that must not be dropped between hands.",
+      "object": "custody thread from a runway marker toward a report icon",
+      "expected_motion": "The thread runs continuously from the runway marker toward the report icon while the page is active.",
+      "semantic_purpose": "Represent evidence that must not be dropped between hands.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "A visible \"Next handoff\" control advances through the six stages in order; each advance reveals that stage's responsible owner, the evidence it produces, and the risk if it is skipped, while every completed stage stays on screen so the full chain is visible when the last stage is reached",
+      "object": "six-stage evidence chain",
+      "expected_motion": "All six stages are advanced in order and every completed stage stays on screen so the full chain is visible at the last stage.",
+      "semantic_purpose": "Explain each stage's owner, output, and skip risk across the full evidence chain.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P8-CA1",
+      "page": 8,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "the custody thread from earlier pages converges into a single decision entry",
+      "object": "custody thread from earlier pages",
+      "expected_motion": "The recurring custody thread from earlier pages converges into a single decision entry while the page is active.",
+      "semantic_purpose": "Connect the recurring custody thread motif to the single decision the partners must make.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hovering each sample updates the guidance note and its highlight together",
+      "object": "three sample types",
+      "expected_feedback": "Hovering each of the three samples updates its guidance note and highlight together.",
+      "semantic_purpose": "Explain which identification method fits each sample material.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Clicking a cell assigns that partner as the owner of that stage rather than revealing a hidden correct answer; the selected owner, the deliverable into the next stage, and a running \"open handoffs\" note update together, so the group can see where responsibilities remain unresolved.",
+      "object": "six stage columns in the partner-role matrix",
+      "expected_feedback": "Each of the six stage columns can move from unassigned to one selected partner, with its deliverable and the open-handoffs count updated.",
+      "semantic_purpose": "Let the group assign ownership explicitly without a hidden correct mapping.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Provide a slider that moves a single case through four labelled states — unverified strike, submitted evidence, species result, and updated hazard record. At each checkpoint the record card, the status label, and a completeness indicator update together",
+      "object": "single case moving through four labelled states",
+      "expected_feedback": "Each of the four checkpoints is reachable and updates the record card, status label, and completeness indicator together.",
+      "semantic_purpose": "Show what information exists at each stage and why the record is only trustworthy once the loop closes.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Start with all six handoffs unassigned and provide airport, airline, courier, laboratory, and provider as reusable owner tags. Let partners drag a copy of any owner tag onto each handoff; every placement locks that handoff's owner and updates a coverage tally and the list of still-unassigned handoffs, so all six stages can be assigned even when one partner owns more than one.",
+      "object": "reusable owner tags assigned to six handoffs",
+      "expected_feedback": "All six handoffs can receive a reusable owner tag, including repeated use of one partner label, while the tally and unassigned list update.",
+      "semantic_purpose": "Allow the meeting to assign every handoff without assuming one unique tag per stage.",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

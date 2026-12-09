@@ -1,0 +1,1597 @@
+{
+  "case_id": "qbv3_r2_en_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track.",
+    "Atoms from one source span aggregate inside their contract group; do not encode a fixed template/free ratio."
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_en": "Page 1 | Cover / Opening",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_en": "Page 2 | The six-stage retrieval journey",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_en": "six retrieval-journey stages",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "When the page opens the six stages reveal one after another in order and stay visible once shown, ending on the completed six-stage path so readers can see that access depends on the full sequence, not one screen.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_en": "Page 3 | The same journey, four different users",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_en": "four persona labels",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "Clicking each of the four persona labels in turn updates which stages are flagged as blocking, the short barrier note beside each stage, and the persona summary line together, so readers can compare how the identical locker journey succeeds or fails per persona.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_en": "Page 4 | Physical reach and the operable parts",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_en": "reach-band slider",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "Dragging the reach-band slider between a low shelf and a high shelf checkpoint moves the highlighted compartment band, updates the count of compartments that fall outside the selected reach band, and switches the reach note between \"within reference\" and \"outside reference,\" so readers see how compartment height alone can decide whether a parcel is retrievable.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_en": "Page 5 | Where the app is fine but the compartment is not",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_en": "six journey stages on the barrier map",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "Hovering each of the six stages in turn switches its detail panel between the digital barrier and the physical barrier for that stage and highlights the matching link on the journey map, so the audience can trace exactly where a smooth digital step still leads to a blocked physical outcome.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_en": "Page 6 | Exception paths",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_en": "exception simulation",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "A visible Next control steps through the exception simulation one stage at a time; each step updates the current stage marker, the running outcome (on track, blocked, or recovered), and the note on what recovery would require, ending on a readable resolved-or-unresolved state.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_en": "Page 7 | What the heuristic audit found",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_en": "three flag categories",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "After that settles, clicking each of the three flag categories highlights its bar and reveals the one-line description of what that flag means, so readers can weigh the three barrier types against each other.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_en": "Page 8 | From barrier to testable requirement",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_en": "barrier cards",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "Dragging each of the three barrier cards onto its matching requirement card locks the pair, marks it complete, and updates the crosswalk completion tally, so procurement staff leave with barriers mapped to language they can put in a specification.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_en": "Page 9 | Closing",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"The Last Twenty Centimetres\" as the title with the subtitle \"An accessibility audit of the parcel-locker retrieval journey,\" and identify it as a public white-paper launch briefing from an independent urban technology institute; a thin horizontal reach line settles across the lower third and the title comes to rest above it.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"The Last Twenty Centimetres\" as the title with the subtitle \"An accessibility audit of the parcel-locker retrieval journey",
+              "identify it as a public white-paper launch briefing from an independent urban technology institute"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | The six-stage retrieval journey",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | The six-stage retrieval journey.",
+          "source_span": "2. Page 2 | The six-stage retrieval journey: Present the journey as six ordered stages — locating the bank, identifying the interface, authenticating, locating the compartment, retrieving the parcel, and resolving an exception — and note that a barrier at any single stage can block collection even when every other stage works. When the page opens the six stages reveal one after another in order and stay visible once shown, ending on the completed six-stage path so readers can see that access depends on the full sequence, not one screen.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | The six-stage retrieval journey",
+              "Present the journey as six ordered stages — locating the bank",
+              "identifying the interface",
+              "authenticating",
+              "locating the compartment",
+              "retrieving the parcel",
+              "resolving an exception —",
+              "note that a barrier at any single stage can block collection even when every other stage works"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "six retrieval-journey stages: All six stages have revealed in order and remain visible, ending on the completed six-stage path.",
+          "source_span": "When the page opens the six stages reveal one after another in order and stay visible once shown, ending on the completed six-stage path so readers can see that access depends on the full sequence, not one screen.",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 2 area related to six retrieval-journey stages",
+            "target_objects": [
+              "stage reveal",
+              "six retrieval-journey stages"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "stage reveal"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "All six stages have revealed in order and remain visible, ending on the completed six-stage path.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "stage reveal"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "stage revealed",
+              "completed six-stage path"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.stage1",
+                "unit_kind": "step",
+                "label": "locating the bank",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.stage2",
+                "unit_kind": "step",
+                "label": "identifying the interface",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.stage3",
+                "unit_kind": "step",
+                "label": "authenticating",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.stage4",
+                "unit_kind": "step",
+                "label": "locating the compartment",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.stage5",
+                "unit_kind": "step",
+                "label": "retrieving the parcel",
+                "ordinal": 5,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.stage6",
+                "unit_kind": "step",
+                "label": "resolving an exception",
+                "ordinal": 6,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The same journey, four different users",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The same journey, four different users.",
+          "source_span": "3. Page 3 | The same journey, four different users: State that the same six stages behave differently for a person with a mobility limitation, a low-vision user, a blind user relying on nonvisual operation, and a mixed-access user, and that ETSI EN 301 549 sets accessibility requirements for ICT products and services including nonvisual operation of user interfaces. Clicking each of the four persona labels in turn updates which stages are flagged as blocking, the short barrier note beside each stage, and the persona summary line together, so readers can compare how the identical locker journey succeeds or fails per persona.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The same journey, four different users",
+              "State that the same six stages behave differently for a person with a mobility limitation",
+              "low-vision user",
+              "blind user relying on nonvisual operation",
+              "mixed-access user",
+              "that ETSI EN 301 549 sets accessibility requirements for ICT products",
+              "services including nonvisual operation of user interfaces"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "four persona labels: Each of the four persona labels can be selected and updates the flagged stages, barrier note, and persona summary together.",
+          "source_span": "Clicking each of the four persona labels in turn updates which stages are flagged as blocking, the short barrier note beside each stage, and the persona summary line together, so readers can compare how the identical locker journey succeeds or fails per persona.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 3 area related to four persona labels",
+            "target_objects": [
+              "a person with a mobility limitation",
+              "a low-vision user",
+              "a blind user relying on nonvisual operation",
+              "a mixed-access user",
+              "flagged stages",
+              "barrier note",
+              "persona summary line",
+              "four persona labels"
+            ],
+            "trigger_targets": [
+              "a person with a mobility limitation",
+              "a low-vision user",
+              "a blind user relying on nonvisual operation",
+              "a mixed-access user"
+            ],
+            "response_targets": [
+              "flagged stages",
+              "barrier note",
+              "persona summary line"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Each of the four persona labels can be selected and updates the flagged stages, barrier note, and persona summary together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "a person with a mobility limitation",
+                "a low-vision user",
+                "a blind user relying on nonvisual operation",
+                "a mixed-access user"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.mobility",
+                  "unit_label": "a person with a mobility limitation",
+                  "source_target": "a person with a mobility limitation"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.lowvision",
+                  "unit_label": "a low-vision user",
+                  "source_target": "a low-vision user"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3.blind",
+                  "unit_label": "a blind user relying on nonvisual operation",
+                  "source_target": "a blind user relying on nonvisual operation"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p3.mixed",
+                  "unit_label": "a mixed-access user",
+                  "source_target": "a mixed-access user"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "a person with a mobility limitation",
+              "a low-vision user",
+              "a blind user relying on nonvisual operation",
+              "a mixed-access user"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.mobility",
+                "unit_kind": "target",
+                "label": "a person with a mobility limitation",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.lowvision",
+                "unit_kind": "target",
+                "label": "a low-vision user",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.blind",
+                "unit_kind": "target",
+                "label": "a blind user relying on nonvisual operation",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.mixed",
+                "unit_kind": "target",
+                "label": "a mixed-access user",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Physical reach and the operable parts",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Physical reach and the operable parts.",
+          "source_span": "4. Page 4 | Physical reach and the operable parts: Explain that the ADA Standards offer reference concepts for reach ranges, clear space, and operable parts but must be read as a United States reference rather than a worldwide law, and that this audit measures compartments against its own selected reach-band reference. Dragging the reach-band slider between a low shelf and a high shelf checkpoint moves the highlighted compartment band, updates the count of compartments that fall outside the selected reach band, and switches the reach note between \"within reference\" and \"outside reference,\" so readers see how compartment height alone can decide whether a parcel is retrievable.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Physical reach and the operable parts",
+              "Explain that the ADA Standards offer reference concepts for reach ranges",
+              "clear space",
+              "operable parts but must be read as a United States reference rather than a worldwide law",
+              "that this audit measures compartments against its own selected reach-band reference"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "reach-band slider: Both the low shelf and high shelf checkpoints are reachable and the band, count, and reach note update accordingly.",
+          "source_span": "Dragging the reach-band slider between a low shelf and a high shelf checkpoint moves the highlighted compartment band, updates the count of compartments that fall outside the selected reach band, and switches the reach note between \"within reference\" and \"outside reference,\" so readers see how compartment height alone can decide whether a parcel is retrievable.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 4 area related to reach-band slider",
+            "target_objects": [
+              "reach-band slider",
+              "highlighted compartment band",
+              "count of compartments outside reach band",
+              "reach note"
+            ],
+            "trigger_targets": [
+              "reach-band slider"
+            ],
+            "response_targets": [
+              "highlighted compartment band",
+              "count of compartments outside reach band",
+              "reach note"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Both the low shelf and high shelf checkpoints are reachable and the band, count, and reach note update accordingly.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "selected reach band",
+            "declared_checkpoints": [
+              "low shelf",
+              "high shelf"
+            ],
+            "linked_state_targets": [
+              "highlighted compartment band",
+              "count of compartments outside reach band",
+              "reach note"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "low shelf",
+                "high shelf"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.low",
+                  "unit_label": "low shelf",
+                  "source_target": "selected reach band",
+                  "checkpoint": "low shelf"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4.high",
+                  "unit_label": "high shelf",
+                  "source_target": "selected reach band",
+                  "checkpoint": "high shelf"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "within reference",
+              "outside reference"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.low",
+                "unit_kind": "checkpoint",
+                "label": "low shelf",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p4.high",
+                "unit_kind": "checkpoint",
+                "label": "high shelf",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Where the app is fine but the compartment is not",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Where the app is fine but the compartment is not.",
+          "source_span": "5. Page 5 | Where the app is fine but the compartment is not: Show the linked physical-and-digital barrier map, making the point that an accessible authentication app can still deliver a parcel to an unreachable or unlabelled compartment, and cite WCAG 2.2 as the reference for the web or mobile authentication and exception steps. Hovering each of the six stages in turn switches its detail panel between the digital barrier and the physical barrier for that stage and highlights the matching link on the journey map, so the audience can trace exactly where a smooth digital step still leads to a blocked physical outcome.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Where the app is fine but the compartment is not",
+              "Show the linked physical-",
+              "-digital barrier map",
+              "making the point that an accessible authentication app can still deliver a parcel to an unreachable",
+              "unlabelled compartment",
+              "cite WCAG 2.2 as the reference for the web",
+              "mobile authentication",
+              "exception steps"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "six journey stages on the barrier map: Each of the six stages can be hovered to switch its detail panel between digital and physical barrier and highlight the matching map link.",
+          "source_span": "Hovering each of the six stages in turn switches its detail panel between the digital barrier and the physical barrier for that stage and highlights the matching link on the journey map, so the audience can trace exactly where a smooth digital step still leads to a blocked physical outcome.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 5 area related to six journey stages on the barrier map",
+            "target_objects": [
+              "locating the bank",
+              "identifying the interface",
+              "authenticating",
+              "locating the compartment",
+              "retrieving the parcel",
+              "resolving an exception",
+              "detail panel",
+              "journey map link highlight",
+              "six journey stages on the barrier map"
+            ],
+            "trigger_targets": [
+              "locating the bank",
+              "identifying the interface",
+              "authenticating",
+              "locating the compartment",
+              "retrieving the parcel",
+              "resolving an exception"
+            ],
+            "response_targets": [
+              "detail panel",
+              "journey map link highlight"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the six stages can be hovered to switch its detail panel between digital and physical barrier and highlight the matching map link.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "locating the bank",
+              "identifying the interface",
+              "authenticating",
+              "locating the compartment",
+              "retrieving the parcel",
+              "resolving an exception"
+            ],
+            "explanation_targets": [
+              "detail panel"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [
+              "journey map link highlight"
+            ],
+            "linked_visual_targets": [
+              "journey map link highlight"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "locating the bank",
+                "identifying the interface",
+                "authenticating",
+                "locating the compartment",
+                "retrieving the parcel",
+                "resolving an exception"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 6,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p5.stage1",
+                  "unit_label": "locating the bank",
+                  "source_target": "locating the bank"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p5.stage2",
+                  "unit_label": "identifying the interface",
+                  "source_target": "identifying the interface"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p5.stage3",
+                  "unit_label": "authenticating",
+                  "source_target": "authenticating"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p5.stage4",
+                  "unit_label": "locating the compartment",
+                  "source_target": "locating the compartment"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "hover",
+                  "unit_id": "p5.stage5",
+                  "unit_label": "retrieving the parcel",
+                  "source_target": "retrieving the parcel"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "hover",
+                  "unit_id": "p5.stage6",
+                  "unit_label": "resolving an exception",
+                  "source_target": "resolving an exception"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "digital barrier",
+              "physical barrier"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.stage1",
+                "unit_kind": "target",
+                "label": "locating the bank",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.stage2",
+                "unit_kind": "target",
+                "label": "identifying the interface",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.stage3",
+                "unit_kind": "target",
+                "label": "authenticating",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.stage4",
+                "unit_kind": "target",
+                "label": "locating the compartment",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.stage5",
+                "unit_kind": "target",
+                "label": "retrieving the parcel",
+                "ordinal": 5,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.stage6",
+                "unit_kind": "target",
+                "label": "resolving an exception",
+                "ordinal": 6,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Exception paths",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Exception paths.",
+          "source_span": "6. Page 6 | Exception paths: retrieval that fails: Contrast a successful retrieval with two failure paths — a failed touchscreen authentication and an unreachable compartment — and explain that exception handling is itself part of the accessible journey, not an afterthought. A visible Next control steps through the exception simulation one stage at a time; each step updates the current stage marker, the running outcome (on track, blocked, or recovered), and the note on what recovery would require, ending on a readable resolved-or-unresolved state.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Exception paths",
+              "retrieval that fails",
+              "Contrast a successful retrieval with two failure paths — a failed touchscreen authentication",
+              "unreachable compartment —",
+              "explain that exception handling is itself part of the accessible journey",
+              "not an afterthought"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "exception simulation: The Next control advances the simulation one stage at a time, ending on a readable resolved-or-unresolved state.",
+          "source_span": "A visible Next control steps through the exception simulation one stage at a time; each step updates the current stage marker, the running outcome (on track, blocked, or recovered), and the note on what recovery would require, ending on a readable resolved-or-unresolved state.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 6 area related to exception simulation",
+            "target_objects": [
+              "Next",
+              "current stage marker",
+              "running outcome",
+              "recovery note",
+              "exception simulation"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "current stage marker",
+              "running outcome",
+              "recovery note"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The Next control advances the simulation one stage at a time, ending on a readable resolved-or-unresolved state.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.blocked",
+                  "unit_label": "blocked",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.recovered",
+                  "unit_label": "recovered",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p6.ontrack"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "on track",
+              "blocked",
+              "recovered"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.ontrack",
+                "unit_kind": "step",
+                "label": "on track",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.blocked",
+                "unit_kind": "step",
+                "label": "blocked",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.recovered",
+                "unit_kind": "step",
+                "label": "recovered",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | What the heuristic audit found",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | What the heuristic audit found.",
+          "source_span": "7. Page 7 | What the heuristic audit found: Report that this illustrative heuristic audit covered 24 locker banks, that 15 received a visual-only status-cue flag, 11 received a touchscreen-only authentication flag, and 9 received a flag against the audit's selected reach-band reference, and state plainly that these are design flags for discussion, not legal violations. When the page opens the three flag-count bars rise one after another in a fixed order — first the 15 visual-only status-cue flags, then the 11 touchscreen-only authentication flags, then the 9 reach-band flags — with each bar holding at its labelled count once it reaches full height, ending on the complete three-bar comparison so readers see the relative weight of the three barrier types build up in sequence. After that settles, clicking each of the three flag categories highlights its bar and reveals the one-line description of what that flag means, so readers can weigh the three barrier types against each other.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | What the heuristic audit found",
+              "Report that this illustrative heuristic audit covered 24 locker banks",
+              "that 15 received a visual-only status-cue flag",
+              "11 received a touchscreen-only authentication flag",
+              "9 received a flag against the audit's selected reach-band reference",
+              "state plainly that these are design flags for discussion",
+              "not legal violations",
+              "the page opens the three flag-count bars rise one after another in a fixed order — first the 15 visual-only status-cue flags",
+              "the 11 touchscreen-only authentication flags",
+              "the 9 reach-band flags — with each bar holding at its labelled count once it reaches full height"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "three flag categories: Each of the three flag categories can be clicked to highlight its bar and reveal its one-line description.",
+          "source_span": "After that settles, clicking each of the three flag categories highlights its bar and reveals the one-line description of what that flag means, so readers can weigh the three barrier types against each other.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 7 area related to three flag categories",
+            "target_objects": [
+              "15 visual-only status-cue flags",
+              "11 touchscreen-only authentication flags",
+              "9 reach-band flags",
+              "bar highlight",
+              "one-line description",
+              "three flag categories"
+            ],
+            "trigger_targets": [
+              "15 visual-only status-cue flags",
+              "11 touchscreen-only authentication flags",
+              "9 reach-band flags"
+            ],
+            "response_targets": [
+              "bar highlight",
+              "one-line description"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Each of the three flag categories can be clicked to highlight its bar and reveal its one-line description.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "15 visual-only status-cue flags",
+                "11 touchscreen-only authentication flags",
+                "9 reach-band flags"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7c.visual",
+                  "unit_label": "15 visual-only status-cue flags",
+                  "source_target": "15 visual-only status-cue flags"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7c.touchscreen",
+                  "unit_label": "11 touchscreen-only authentication flags",
+                  "source_target": "11 touchscreen-only authentication flags"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7c.reachband",
+                  "unit_label": "9 reach-band flags",
+                  "source_target": "9 reach-band flags"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "category selected"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7c.visual",
+                "unit_kind": "target",
+                "label": "15 visual-only status-cue flags",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7c.touchscreen",
+                "unit_kind": "target",
+                "label": "11 touchscreen-only authentication flags",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7c.reachband",
+                "unit_kind": "target",
+                "label": "9 reach-band flags",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | From barrier to testable requirement",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | From barrier to testable requirement.",
+          "source_span": "8. Page 8 | From barrier to testable requirement: Present the procurement crosswalk that connects each observed barrier to a specific, testable requirement rather than a generic accessibility slogan — for example pairing the visual-only status cue with a nonvisual status-cue requirement, the touchscreen-only authentication with an alternative authentication path, and the reach-band flag with a tested compartment-height requirement. Dragging each of the three barrier cards onto its matching requirement card locks the pair, marks it complete, and updates the crosswalk completion tally, so procurement staff leave with barriers mapped to language they can put in a specification.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | From barrier to testable requirement",
+              "Present the procurement crosswalk that connects each observed barrier to a specific",
+              "testable requirement rather than a generic accessibility slogan — for example pairing the visual-only status cue with a nonvisual status-cue requirement",
+              "touchscreen-only authentication with an alternative authentication path",
+              "reach-band flag with a tested compartment-height requirement"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "barrier cards: Each barrier card can be dragged onto its matching requirement card, locking the pair and updating the crosswalk completion tally.",
+          "source_span": "Dragging each of the three barrier cards onto its matching requirement card locks the pair, marks it complete, and updates the crosswalk completion tally, so procurement staff leave with barriers mapped to language they can put in a specification.",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 8 area related to barrier cards",
+            "target_objects": [
+              "visual-only status cue",
+              "touchscreen-only authentication",
+              "reach-band flag",
+              "locked pair",
+              "completion tally",
+              "barrier cards"
+            ],
+            "trigger_targets": [
+              "visual-only status cue",
+              "touchscreen-only authentication",
+              "reach-band flag"
+            ],
+            "response_targets": [
+              "locked pair",
+              "completion tally"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "Each barrier card can be dragged onto its matching requirement card, locking the pair and updating the crosswalk completion tally.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "visual-only status cue",
+                "touchscreen-only authentication",
+                "reach-band flag"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p8_crosswalk_drag.u1",
+                  "unit_label": "visual-only status cue",
+                  "source_target": "barrier cards",
+                  "destination_target": "visual-only status cue"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p8_crosswalk_drag.u2",
+                  "unit_label": "touchscreen-only authentication",
+                  "source_target": "barrier cards",
+                  "destination_target": "touchscreen-only authentication"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p8_crosswalk_drag.u3",
+                  "unit_label": "reach-band flag",
+                  "source_target": "barrier cards",
+                  "destination_target": "reach-band flag"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "pair locked",
+              "pair complete"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8_crosswalk_drag.u1",
+                "unit_kind": "target",
+                "label": "visual-only status cue",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "barrier cards",
+                "destination_target": "visual-only status cue"
+              },
+              {
+                "unit_id": "p8_crosswalk_drag.u2",
+                "unit_kind": "target",
+                "label": "touchscreen-only authentication",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "barrier cards",
+                "destination_target": "touchscreen-only authentication"
+              },
+              {
+                "unit_id": "p8_crosswalk_drag.u3",
+                "unit_kind": "target",
+                "label": "reach-band flag",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "barrier cards",
+                "destination_target": "reach-band flag"
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing.",
+          "source_span": "9. Page 9 | Closing: Close with the single line \"Fix the whole journey, not only the screen,\" restate that the flags are design guidance rather than legal findings, and let the reach line from the cover settle one last time beneath the closing statement.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing",
+              "Close with the single line \"Fix the whole journey",
+              "not only the screen",
+              "\" restate that the flags are design guidance rather than legal findings",
+              "the reach line from the cover settle one last time beneath the closing statement"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

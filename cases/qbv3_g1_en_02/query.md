@@ -1,0 +1,25 @@
+# qbv3_g1_en_02 Query
+
+I am the lead mountain guide running the pre-climb hotel briefing in Moshi the evening before my clients start the Machame Route on Kilimanjaro, and I want a single self-contained HTML presentation of exactly 10 pages that they can watch on the room screen and understand at a glance. The goal is that everyone leaves the briefing understanding how much altitude we gain each day, where we rest, and why we deliberately climb high and sleep low to support acclimatization and reduce altitude-related risk without guaranteeing prevention. Please make every page's main content enter clearly and then settle into a calm, readable state.
+
+1. Page 1 | Cover / Opening: Use "Climb High, Sleep Low" as the title with the subtitle "Machame Route — a seven-day acclimatization plan," and name this as the pre-climb briefing in Moshi; let a single elevation profile line sketch itself gently across the base, then the title and line hold still.
+
+2. Page 2 | The pacing principle: State the core idea that acclimatization is supported by slow daily gains plus days where we ascend to a high point and then return to sleep at a lower camp, and that this pacing pattern supports acclimatization and can reduce altitude-related risk, but does not guarantee prevention; keep one plain sentence explaining that the body adapts overnight at the lower sleeping elevation.
+
+3. Page 3 | Days 1–2, rainforest to Shira Plateau: Show the opening progression from Machame Gate at about 1,800m up through Machame Camp near 3,000m and on to Shira Camp around 3,850m, and note that these first sleeping elevations set the baseline the rest of the plan builds on; add one supporting detail that the trail changes from dense rainforest into open moorland as we gain height.
+
+4. Page 4 | Day 3, the Lava Tower acclimatization day: Present this as the clearest example of climbing high and sleeping low, ascending from Barranco toward Lava Tower at roughly 4,600m and then descending to sleep back at Barranco Camp at 3,900m. Advance a visible Next control through this day step by step; each step moves the marker's altitude, updates the running exposure note, and re-states the low sleeping target together, so trekkers see that the day's peak is far above where we actually rest.
+
+5. Page 5 | The seven-day elevation profile: Give the full ascent-and-rest profile with the named camps and their sleeping elevations along a single day axis, and label that no single day's sleeping gain should be excessive. Provide a day slider running from Day 1 to Day 7 with clear checkpoints at Day 1, Day 3, and Day 6; as it moves, the profile line draws forward to that day, the current camp name and its elevation reading update, and the note on that day's altitude gain changes together, so the audience can trace how the plan stair-steps upward.
+
+6. Page 6 | The three high camps: Compare Barranco Camp at 3,900m, Karanga Camp near 4,000m, and Barafu Camp around 4,600m as the staging camps before the summit; hovering each camp in turn updates its elevation reading, its short role note, and its highlighted position on the ridge profile together, so all three can be compared directly.
+
+7. Page 7 | Hydration and rest milestones: Explain the daily routine that supports acclimatization — steady water intake through each trekking day and protected rest and sleep at every camp — and note that arriving early to camp to rest is part of the pacing, not lost time; keep this to two clear points so it reads as the human rhythm behind the elevation numbers.
+
+8. Page 8 | Summit night, midnight to sunrise: Describe the summit push that starts at midnight from Barafu to reach Stella Point around 5,756m at sunrise before continuing to Uhuru Peak at 5,895m. When the page opens, let the night ascent advance automatically through its named stages — midnight departure, Stella Point at first light, then the summit — keeping each completed stage visible and stopping on the summit as the readable end state, so the timing of the climb is unmistakable.
+
+9. Page 9 | Full itinerary recap: Lay out the whole seven-day sequence of camps in order as a compact timeline; clicking any day reveals that day's camp name, its sleeping elevation, and whether it is an ascent day or an acclimatization/rest emphasis, so trekkers can review any single day on demand.
+
+10. Page 10 | Closing: Close on the reassurance that following the pace — slow gains, deliberate high-then-low days, hydration, and rest — is what supports a safer acclimatization plan for the group; let the elevation line reappear and hold quietly beneath a short send-off.
+
+For the look, treat the whole deck like an expedition field notebook laid over a contour map: warm paper tones, faint contour lines, and a hand-drawn elevation profile line that recurs as the connecting thread from cover to close, with only the summit-night page shifting into a dark pre-dawn field lit by headlamps. Keep the data pages information-rich and legible, and let motion always represent something real — altitude gained, the day along the schedule, or the time of the summit climb.

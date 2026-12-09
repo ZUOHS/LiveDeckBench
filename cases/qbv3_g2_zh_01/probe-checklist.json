@@ -1,0 +1,1226 @@
+{
+  "case_id": "qbv3_g2_zh_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“从下游水面到上游航道”，副标题点明这是斯特雷皮-蒂厄升船机的立体导览、位于瓦隆大区 Canal du Centre、用于克服上下游航道之间约七十余米的高差；页底一条蓝色下游水面线缓缓浮现，标题落定后保持静止。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“从下游水面到上游航道”",
+              "副标题点明这是斯特雷皮-蒂厄升船机的立体导览",
+              "位于瓦隆大区 Canal du Centre",
+              "用于克服上下游航道之间约七十余米的高差"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜先看清高差",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜先看清高差」要求的内容。",
+          "source_span": "2. 第 2 页｜先看清高差：用室外正视角同时呈现上游水面线和下游水面线，中间用一根竖直标注带写明这两个水面之间相差约七十余米（保持“约七十余米”的说法，不改成精确值）；说明设施由上下游航道、塔体、可承载船舶的升船厢及相关机械系统构成。让上游水面线在进入本页时从下游水面高度自下而上抬升到最终位置并停住，帮助观众直观感受这段高差有多大，而不只是看到一座高塔。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜先看清高差",
+              "用室外正视角同时呈现上游水面线和下游水面线",
+              "中间用一根竖直标注带写明这两个水面之间相差约七十余米（保持“约七十余米”的说法",
+              "不改成精确值）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜剖面上的四个基准",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜剖面上的四个基准」要求的内容。",
+          "source_span": "3. 第 3 页｜剖面上的四个基准：给出升船机的垂直剖面，从上到下标出上游水面、升船厢的上端位、升船厢的下端位、下游水面，以及一层供公众观察的观察层；强调剖面上只标注这些真实存在的位置，不添加不存在的楼层。依次悬停这五个标签时，右侧对应文字说明与剖面上的该位置高亮同步切换，让观众逐一看清每条基准线代表什么。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜剖面上的四个基准",
+              "给出升船机的垂直剖面",
+              "从上到下标出上游水面",
+              "升船厢的上端位",
+              "升船厢的下端位",
+              "下游水面",
+              "以及一层供公众观察的观察层"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "剖面上的五个基准标签：五个标签都能悬停并同步显示对应文字与剖面高亮。",
+          "source_span": "依次悬停这五个标签时，右侧对应文字说明与剖面上的该位置高亮同步切换，让观众逐一看清每条基准线代表什么。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 3 页与「剖面上的五个基准标签」相关的主体区域",
+            "target_objects": [
+              "上游水面",
+              "升船厢的上端位",
+              "升船厢的下端位",
+              "下游水面",
+              "观察层",
+              "右侧文字说明",
+              "剖面位置高亮",
+              "剖面上的五个基准标签"
+            ],
+            "trigger_targets": [
+              "上游水面",
+              "升船厢的上端位",
+              "升船厢的下端位",
+              "下游水面",
+              "观察层"
+            ],
+            "response_targets": [
+              "右侧文字说明",
+              "剖面位置高亮"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "五个标签都能悬停并同步显示对应文字与剖面高亮。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "上游水面",
+              "升船厢的上端位",
+              "升船厢的下端位",
+              "下游水面",
+              "观察层"
+            ],
+            "explanation_targets": [
+              "右侧文字说明"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "剖面位置高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "上游水面",
+                "升船厢的上端位",
+                "升船厢的下端位",
+                "下游水面",
+                "观察层"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p3.u1",
+                  "unit_label": "上游水面",
+                  "source_target": "上游水面"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p3.u2",
+                  "unit_label": "升船厢的上端位",
+                  "source_target": "升船厢的上端位"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p3.u3",
+                  "unit_label": "升船厢的下端位",
+                  "source_target": "升船厢的下端位"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p3.u4",
+                  "unit_label": "下游水面",
+                  "source_target": "下游水面"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "hover",
+                  "unit_id": "p3.u5",
+                  "unit_label": "观察层",
+                  "source_target": "观察层"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "未选中",
+              "悬停高亮"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.u1",
+                "unit_kind": "target",
+                "label": "上游水面",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.u2",
+                "unit_kind": "target",
+                "label": "升船厢的上端位",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.u3",
+                "unit_kind": "target",
+                "label": "升船厢的下端位",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.u4",
+                "unit_kind": "target",
+                "label": "下游水面",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.u5",
+                "unit_kind": "target",
+                "label": "观察层",
+                "ordinal": 5,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜可旋转的立体升船厢（核心页）",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜可旋转的立体升船厢（核心页）」要求的内容。",
+          "source_span": "4. 第 4 页｜可旋转的立体升船厢（核心页）：用 Three.js 实时构建一个可用鼠标拖动旋转视角的三维场景，包含塔体、上下游航道和一个装着船与水的升船厢；升船厢进入本页后按明确顺序自动完成一次从下游端位抬升到上游端位的过程，途中上游水面基准线、下游水面基准线和升船厢高度读数同步变化，最终停在上端位的可读完成态。要点是让观众看清升船厢里的船是和水一起整体升降的，无论怎样旋转视角，上下游水面与升船厢的相对高度关系都保持可辨认。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜可旋转的立体升船厢（核心页）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "升船厢：升船厢按顺序完成一次抬升并停在上端位可读完成态。",
+          "source_span": "升船厢进入本页后按明确顺序自动完成一次从下游端位抬升到上游端位的过程，途中上游水面基准线、下游水面基准线和升船厢高度读数同步变化，最终停在上端位的可读完成态。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 4 页与「升船厢」相关的主体区域",
+            "target_objects": [
+              "上游水面基准线",
+              "下游水面基准线",
+              "升船厢高度读数",
+              "升船厢"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "上游水面基准线",
+              "下游水面基准线",
+              "升船厢高度读数"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "升船厢按顺序完成一次抬升并停在上端位可读完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "上游水面基准线",
+                "下游水面基准线",
+                "升船厢高度读数"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "下游端位",
+              "上端位可读完成态"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.u2",
+                "unit_kind": "step",
+                "label": "从下游端位抬升到上游端位",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "可拖动旋转的三维升船机场景：可用鼠标拖动旋转视角，且各视角下相对高度关系仍可辨认。",
+          "source_span": "用 Three.js 实时构建一个可用鼠标拖动旋转视角的三维场景，包含塔体、上下游航道和一个装着船与水的升船厢",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 4 页与「可拖动旋转的三维升船机场景」相关的主体区域",
+            "target_objects": [
+              "装着船与水的升船厢",
+              "观察视角",
+              "可拖动旋转的三维升船机场景"
+            ],
+            "trigger_targets": [
+              "装着船与水的升船厢"
+            ],
+            "response_targets": [
+              "观察视角"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "可用鼠标拖动旋转视角，且各视角下相对高度关系仍可辨认。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "装着船与水的升船厢"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.u1",
+                  "unit_label": "装着船与水的升船厢",
+                  "source_target": "可拖动旋转的三维升船机场景",
+                  "destination_target": "装着船与水的升船厢"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "初始视角",
+              "旋转后视角"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.u1",
+                "unit_kind": "target",
+                "label": "装着船与水的升船厢",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "可拖动旋转的三维升船机场景",
+                "destination_target": "装着船与水的升船厢"
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜三套互不重叠的动线",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜三套互不重叠的动线」要求的内容。",
+          "source_span": "5. 第 5 页｜三套互不重叠的动线：在同一张剖面/平面上分别标出访客步行路线、船舶运行路线和设备维护路线，说明这是三套不同空间、不应在图中合并。依次点击“访客路线”“船舶路线”“维护禁入区”三个按钮时，被选中的那条路线在图上点亮，同时右侧说明文字、以及该区域的权限标记（可参观 / 运行中 / 禁止进入）一起切换；请明确访客不能进入机房、升船厢或维护通道，且不要把步行路径画进运行轨迹或受限水域。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜三套互不重叠的动线",
+              "在同一张剖面",
+              "平面上分别标出访客步行路线",
+              "船舶运行路线和设备维护路线",
+              "说明这是三套不同空间",
+              "不应在图中合并"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "三条动线切换按钮：三个按钮都能点亮对应路线并同步切换说明文字与权限标记。",
+          "source_span": "依次点击“访客路线”“船舶路线”“维护禁入区”三个按钮时，被选中的那条路线在图上点亮，同时右侧说明文字、以及该区域的权限标记（可参观 / 运行中 / 禁止进入）一起切换",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 5 页与「三条动线切换按钮」相关的主体区域",
+            "target_objects": [
+              "访客路线",
+              "船舶路线",
+              "维护禁入区",
+              "路线点亮",
+              "右侧说明文字",
+              "权限标记",
+              "三条动线切换按钮"
+            ],
+            "trigger_targets": [
+              "访客路线",
+              "船舶路线",
+              "维护禁入区"
+            ],
+            "response_targets": [
+              "路线点亮",
+              "右侧说明文字",
+              "权限标记"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "三个按钮都能点亮对应路线并同步切换说明文字与权限标记。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "访客路线",
+                "船舶路线",
+                "维护禁入区"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.u1",
+                  "unit_label": "访客路线",
+                  "source_target": "访客路线"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.u2",
+                  "unit_label": "船舶路线",
+                  "source_target": "船舶路线"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.u3",
+                  "unit_label": "维护禁入区",
+                  "source_target": "维护禁入区"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "可参观",
+              "运行中",
+              "禁止进入"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.u1",
+                "unit_kind": "target",
+                "label": "访客路线",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.u2",
+                "unit_kind": "target",
+                "label": "船舶路线",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.u3",
+                "unit_kind": "target",
+                "label": "维护禁入区",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜有船与无船都讲得清",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜有船与无船都讲得清」要求的内容。",
+          "source_span": "6. 第 6 页｜有船与无船都讲得清：用一个可点击切换的开关在“有船现场运行”和“无现场运行”两种状态间切换；切到有船状态时升船厢内出现船舶并可看到升降示意，切到无船状态时升船厢停在端位、只保留空间结构说明。两种状态下剖面结构和讲解文字都保持完整，配文说明是否能看到实际船舶升降取决于当日航运和运营安排，导览在没有现场升降时也能解释清楚空间结构；不要编造固定的升降表演时刻，也不要虚构升降速度或承载吨位。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜有船与无船都讲得清",
+              "两种状态下剖面结构和讲解文字都保持完整",
+              "配文说明是否能看到实际船舶升降取决于当日航运和运营安排",
+              "导览在没有现场升降时也能解释清楚空间结构"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "有船/无船状态开关：两种状态都能切换，有船时显示船舶升降示意、无船时停在端位保留结构说明。",
+          "source_span": "用一个可点击切换的开关在“有船现场运行”和“无现场运行”两种状态间切换；切到有船状态时升船厢内出现船舶并可看到升降示意，切到无船状态时升船厢停在端位、只保留空间结构说明。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 6 页与「有船/无船状态开关」相关的主体区域",
+            "target_objects": [
+              "有船现场运行",
+              "无现场运行",
+              "升船厢内船舶与升降示意",
+              "空间结构说明",
+              "有船/无船状态开关"
+            ],
+            "trigger_targets": [
+              "有船现场运行",
+              "无现场运行"
+            ],
+            "response_targets": [
+              "升船厢内船舶与升降示意",
+              "空间结构说明"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "两种状态都能切换，有船时显示船舶升降示意、无船时停在端位保留结构说明。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "有船现场运行",
+                "无现场运行"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.u1",
+                  "unit_label": "有船现场运行",
+                  "source_target": "有船现场运行"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.u2",
+                  "unit_label": "无现场运行",
+                  "source_target": "无现场运行"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "有船现场运行",
+              "无现场运行"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.u1",
+                "unit_kind": "target",
+                "label": "有船现场运行",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.u2",
+                "unit_kind": "target",
+                "label": "无现场运行",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜升船机不是普通船闸",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜升船机不是普通船闸」要求的内容。",
+          "source_span": "7. 第 7 页｜升船机不是普通船闸：并排放置升船机剖面与普通逐级船闸剖面，说明升船机是让船与水一起在升船厢中一次升降，而普通船闸是通过闸室逐级蓄水、排水让船分级通过；左侧升船厢的水面随升降整体移动，右侧船闸的多级水位分段变化，用这组对照点明二者空间差异。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜升船机不是普通船闸",
+              "并排放置升船机剖面与普通逐级船闸剖面",
+              "说明升船机是让船与水一起在升船厢中一次升降",
+              "而普通船闸是通过闸室逐级蓄水",
+              "排水让船分级通过"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "升船机与船闸对照水面运动：左侧水面整体移动、右侧多级水位分段变化持续呈现二者差异。",
+          "source_span": "左侧升船厢的水面随升降整体移动，右侧船闸的多级水位分段变化，用这组对照点明二者空间差异。",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 7 页与「升船机与船闸对照水面运动」相关的主体区域",
+            "target_objects": [
+              "升船厢水面整体移动",
+              "船闸多级水位分段变化",
+              "升船机与船闸对照水面运动"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "升船厢水面整体移动",
+              "船闸多级水位分段变化"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "左侧水面整体移动、右侧多级水位分段变化持续呈现二者差异。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "升船厢水面整体移动",
+                "船闸多级水位分段变化"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "升船厢整体移动",
+              "船闸分段变化"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "两侧水面运动方式",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.u1",
+                "unit_kind": "target",
+                "label": "左侧升船厢的水面",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p7.u2",
+                "unit_kind": "target",
+                "label": "右侧船闸的多级水位",
+                "ordinal": 2,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜从地面到高层视点",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜从地面到高层视点」要求的内容。",
+          "source_span": "8. 第 8 页｜从地面到高层视点：提供一个控制“视点高度”的滑杆，设“地面观察点”“中层观察层”“获准的高层观景位”三个有名称的检查点；拖动滑杆时画面视角随之抬升，同时页面标注当前所处观察层名称、能看到的上下游水面范围随之更新，让观众理解越往上越能同时看清上下游两条水面的高差关系，而不是只看塔体外观。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜从地面到高层视点",
+              "让观众理解越往上越能同时看清上下游两条水面的高差关系",
+              "而不是只看塔体外观"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "视点高度滑杆：三个检查点都能到达，视角抬升并同步更新观察层名称与上下游水面范围。",
+          "source_span": "提供一个控制“视点高度”的滑杆，设“地面观察点”“中层观察层”“获准的高层观景位”三个有名称的检查点；拖动滑杆时画面视角随之抬升，同时页面标注当前所处观察层名称、能看到的上下游水面范围随之更新",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 8 页与「视点高度滑杆」相关的主体区域",
+            "target_objects": [
+              "视点高度滑杆",
+              "视角高度",
+              "观察层名称",
+              "上下游水面范围"
+            ],
+            "trigger_targets": [
+              "视点高度滑杆"
+            ],
+            "response_targets": [
+              "视角高度",
+              "观察层名称",
+              "上下游水面范围"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "三个检查点都能到达，视角抬升并同步更新观察层名称与上下游水面范围。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "视点高度",
+            "declared_checkpoints": [
+              "地面观察点",
+              "中层观察层",
+              "获准的高层观景位"
+            ],
+            "linked_state_targets": [
+              "视角高度",
+              "观察层名称",
+              "上下游水面范围"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "地面观察点",
+                "中层观察层",
+                "获准的高层观景位"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p8.u1",
+                  "unit_label": "地面观察点",
+                  "source_target": "视点高度",
+                  "checkpoint": "地面观察点"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p8.u2",
+                  "unit_label": "中层观察层",
+                  "source_target": "视点高度",
+                  "checkpoint": "中层观察层"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p8.u3",
+                  "unit_label": "获准的高层观景位",
+                  "source_target": "视点高度",
+                  "checkpoint": "获准的高层观景位"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "地面观察点",
+              "中层观察层",
+              "获准的高层观景位"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.u1",
+                "unit_kind": "checkpoint",
+                "label": "地面观察点",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p8.u2",
+                "unit_kind": "checkpoint",
+                "label": "中层观察层",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p8.u3",
+                "unit_kind": "checkpoint",
+                "label": "获准的高层观景位",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜以官方信息为准的收束",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜以官方信息为准的收束」要求的内容。",
+          "source_span": "9. 第 9 页｜以官方信息为准的收束：用一句“看清了空间，再决定怎么走”承接前面内容，提示实际可进入的区域、是否包含展陈、观景或游船，都必须按当日票种和官方公告为准，无障碍、电梯、楼梯及临时关闭信息以场所官网和现场指示为准，并不承诺所有票种都包含游船或高层观景；页面列出可查询的官方来源。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜以官方信息为准的收束",
+              "用一句“看清了空间",
+              "再决定怎么走”承接前面内容",
+              "提示实际可进入的区域",
+              "是否包含展陈",
+              "观景或游船",
+              "都必须按当日票种和官方公告为准",
+              "无障碍",
+              "电梯",
+              "楼梯及临时关闭信息以场所官网和现场指示为准"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P4-AN1",
+      "page": 4,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "升船厢进入本页后按明确顺序自动完成一次从下游端位抬升到上游端位的过程，途中上游水面基准线、下游水面基准线和升船厢高度读数同步变化，最终停在上端位的可读完成态。",
+      "object": "升船厢",
+      "expected_motion": "升船厢按顺序完成一次抬升并停在上端位可读完成态。",
+      "semantic_purpose": "展示升船厢连同船与水一起完成一次整体抬升过程。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P7-CA1",
+      "page": 7,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "左侧升船厢的水面随升降整体移动，右侧船闸的多级水位分段变化，用这组对照点明二者空间差异。",
+      "object": "升船机与船闸对照水面运动",
+      "expected_motion": "左侧水面整体移动、右侧多级水位分段变化持续呈现二者差异。",
+      "semantic_purpose": "用对照运动点明升船机与逐级船闸的空间差异。",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "依次悬停这五个标签时，右侧对应文字说明与剖面上的该位置高亮同步切换，让观众逐一看清每条基准线代表什么。",
+      "object": "剖面上的五个基准标签",
+      "expected_feedback": "五个标签都能悬停并同步显示对应文字与剖面高亮。",
+      "semantic_purpose": "让观众逐一看清每条基准线代表什么。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "用 Three.js 实时构建一个可用鼠标拖动旋转视角的三维场景，包含塔体、上下游航道和一个装着船与水的升船厢",
+      "object": "可拖动旋转的三维升船机场景",
+      "expected_feedback": "可用鼠标拖动旋转视角，且各视角下相对高度关系仍可辨认。",
+      "semantic_purpose": "让观众从任意角度确认上下游水面与升船厢的相对高度关系。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK-2"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "依次点击“访客路线”“船舶路线”“维护禁入区”三个按钮时，被选中的那条路线在图上点亮，同时右侧说明文字、以及该区域的权限标记（可参观 / 运行中 / 禁止进入）一起切换",
+      "object": "三条动线切换按钮",
+      "expected_feedback": "三个按钮都能点亮对应路线并同步切换说明文字与权限标记。",
+      "semantic_purpose": "让观众分清三套互不重叠的空间及其权限。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "用一个可点击切换的开关在“有船现场运行”和“无现场运行”两种状态间切换；切到有船状态时升船厢内出现船舶并可看到升降示意，切到无船状态时升船厢停在端位、只保留空间结构说明。",
+      "object": "有船/无船状态开关",
+      "expected_feedback": "两种状态都能切换，有船时显示船舶升降示意、无船时停在端位保留结构说明。",
+      "semantic_purpose": "说明有无现场升降都能讲清空间结构。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "提供一个控制“视点高度”的滑杆，设“地面观察点”“中层观察层”“获准的高层观景位”三个有名称的检查点；拖动滑杆时画面视角随之抬升，同时页面标注当前所处观察层名称、能看到的上下游水面范围随之更新",
+      "object": "视点高度滑杆",
+      "expected_feedback": "三个检查点都能到达，视角抬升并同步更新观察层名称与上下游水面范围。",
+      "semantic_purpose": "让观众理解越往上越能同时看清上下游两条水面的高差关系。",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

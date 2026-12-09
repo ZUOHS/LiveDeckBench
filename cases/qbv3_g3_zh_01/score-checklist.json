@@ -1,0 +1,1604 @@
+{
+  "case_id": "qbv3_g3_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜先定阅读任务而非照抄图",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜逐层删减装饰（点击）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "四个删减图层开关",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "提供“移除装饰线”“移除阴影”“移除非必要家具”“移除不支持任务的细节”四个可点击开关。每点一个开关，对应图层从画面淡出、剩余主线更清晰、页面顶部的“当前保留对象数”随之减少，让志愿者直观看到第一轮删减为何要主动去掉这些内容；四类都关掉后画面停在只剩任务相关结构的干净状态。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜练习用虚构会议室的骨架",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1",
+        "P4-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT",
+        "SEL-P4-EXACT-1"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜给对象匹配触觉符号（拖拽）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1",
+        "P5-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT",
+        "SEL-P5-EXACT-1"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "四类触觉符号",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "志愿者把符号拖到对应对象上；每次放置后，该对象接受此纹理、右侧图例同步登记这一条对应关系、并即时检查相邻区域纹理是否容易混淆——若入口和座位、桌面和发言区落到相近纹理，边界处弹出“相邻易混”提示并高亮冲突边。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜方向、标题、图例与盲文标签",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "三处元素热点",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "悬停“定向标记”“图例”“盲文标签”三处热点时，主图上对应区域高亮、右侧解释文字随之切换到该元素的摆放与核对要点。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜热发泡成型（自动分阶段）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "热发泡成型三阶段",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "进入本页后自动按顺序播放三个阶段——先显示按设备与耗材说明做成的高对比黑色平面稿，再显示用匹配加热设备处理后黑色区域凸起的状态，最后停在成型完成、可供检查的凸起图上；已完成阶段保留在时间线上。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜出纸后先查损伤（点击）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "四种缺陷样张",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "点击任一样张时，中间放大显示该缺陷发生的位置、说明它会怎样影响触摸阅读、并给出应返回的对应工序。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜盲人读者试摸（手动逐步推进）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    },
+    {
+      "id": "P9-G2",
+      "page": 9,
+      "label_zh": "四道读者测试",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "每推进一步，图上高亮当前被测的符号或相邻关系，右侧记录区新增一条“该项是否读通、误读发生在哪个符号或哪组相邻关系”的记录，累计结果同步更新。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P9-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P9-HOOK"
+      ]
+    },
+    {
+      "id": "P10-G1",
+      "page": 10,
+      "label_zh": "第 10 页｜先修结构再谈整齐（收束）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P10-C1"
+      ],
+      "selection_ids": [
+        "SEL-P10-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 10 页",
+      "source_span": "10 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“让座位能被摸懂”，副标题说明这是一份把示例会议室布局做成可试摸热发泡触觉图的跟做课，面向图书馆和残障服务中心首次上手的志愿者。页面用一条橙色定向箭头从页底轻轻推入并落定，标题稳定后保持安静，不堆叠其他内容。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“让座位能被摸懂”",
+              "副标题说明这是一份把示例会议室布局做成可试摸热发泡触觉图的跟做课",
+              "面向图书馆和残障服务中心首次上手的志愿者",
+              "页面用一条橙色定向箭头从页底轻轻推入并落定",
+              "标题稳定后保持安静",
+              "不堆叠其他内容"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜先定阅读任务而非照抄图",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜先定阅读任务而非照抄图」要求的内容。",
+          "source_span": "2. 第 2 页｜先定阅读任务而非照抄图：明确本课的第一原则——制作前先确定读者要完成的任务，例如找到入口、找到自己的座位、找到发言区，而不是先把视觉平面图里的所有对象都复制过来；把这三项阅读任务列成清单，并说明后续删减和编码都要围绕这三项服务。补充点出这决定了触觉图和视觉平面图的根本差别。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜先定阅读任务而非照抄图",
+              "明确本课的第一原则——制作前先确定读者要完成的任务",
+              "例如找到入口",
+              "找到自己的座位",
+              "找到发言区",
+              "而不是先把视觉平面图里的所有对象都复制过来"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜逐层删减装饰（点击）",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜逐层删减装饰（点击）」要求的内容。",
+          "source_span": "3. 第 3 页｜逐层删减装饰（点击）：展示示例的原始视觉平面图（含装饰线、阴影、非必要家具等），并提供“移除装饰线”“移除阴影”“移除非必要家具”“移除不支持任务的细节”四个可点击开关。每点一个开关，对应图层从画面淡出、剩余主线更清晰、页面顶部的“当前保留对象数”随之减少，让志愿者直观看到第一轮删减为何要主动去掉这些内容；四类都关掉后画面停在只剩任务相关结构的干净状态。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜逐层删减装饰（点击）",
+              "展示示例的原始视觉平面图（含装饰线",
+              "阴影",
+              "非必要家具等）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "四个删减图层开关：四个开关都关闭后，画面停在只剩任务相关结构的干净状态。",
+          "source_span": "提供“移除装饰线”“移除阴影”“移除非必要家具”“移除不支持任务的细节”四个可点击开关。每点一个开关，对应图层从画面淡出、剩余主线更清晰、页面顶部的“当前保留对象数”随之减少，让志愿者直观看到第一轮删减为何要主动去掉这些内容；四类都关掉后画面停在只剩任务相关结构的干净状态。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 3 页与「四个删减图层开关」相关的主体区域",
+            "target_objects": [
+              "移除装饰线",
+              "移除阴影",
+              "移除非必要家具",
+              "移除不支持任务的细节",
+              "对应图层从画面淡出",
+              "剩余主线更清晰",
+              "当前保留对象数减少",
+              "四个删减图层开关"
+            ],
+            "trigger_targets": [
+              "移除装饰线",
+              "移除阴影",
+              "移除非必要家具",
+              "移除不支持任务的细节"
+            ],
+            "response_targets": [
+              "对应图层从画面淡出",
+              "剩余主线更清晰",
+              "当前保留对象数减少"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "四个开关都关闭后，画面停在只剩任务相关结构的干净状态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "移除装饰线",
+                "移除阴影",
+                "移除非必要家具",
+                "移除不支持任务的细节"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3_t1",
+                  "unit_label": "移除装饰线",
+                  "source_target": "移除装饰线"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3_t2",
+                  "unit_label": "移除阴影",
+                  "source_target": "移除阴影"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3_t3",
+                  "unit_label": "移除非必要家具",
+                  "source_target": "移除非必要家具"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p3_t4",
+                  "unit_label": "移除不支持任务的细节",
+                  "source_target": "移除不支持任务的细节"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "含装饰线阴影家具的原始图",
+              "逐层淡出的删减中间态",
+              "只剩任务相关结构的干净状态"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3_t1",
+                "unit_kind": "target",
+                "label": "移除装饰线",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3_t2",
+                "unit_kind": "target",
+                "label": "移除阴影",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3_t3",
+                "unit_kind": "target",
+                "label": "移除非必要家具",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3_t4",
+                "unit_kind": "target",
+                "label": "移除不支持任务的细节",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜练习用虚构会议室的骨架",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜练习用虚构会议室的骨架」要求的内容。",
+          "source_span": "4. 第 4 页｜练习用虚构会议室的骨架：给出本次练习使用的虚构会议室元素——一个入口、一张会议桌、六个座位、一个发言区、两个连接点，并说明这些元素仅供练习、不代表真实场地、也不能冒充真实建筑或疏散图。补充强调这套骨架就是后面要编码和成型的全部对象。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜练习用虚构会议室的骨架",
+              "给出本次练习使用的虚构会议室元素——一个入口",
+              "一张会议桌",
+              "六个座位",
+              "一个发言区",
+              "两个连接点",
+              "并说明这些元素仅供练习",
+              "不代表真实场地",
+              "也不能冒充真实建筑或疏散图",
+              "补充强调这套骨架就是后面要编码和成型的全部对象"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "query 明确要求保持的数值、日期、版本或阈值正确且无冲突。",
+          "source_span": "第 5 页｜给对象匹配触觉符号（拖拽）：左侧是入口、座位、会议桌、发言区四类符号（实心轮廓、点状纹理、条状纹理、独立符号），右侧是第 4 页的骨架图。志愿者把符号拖到对应对象上；每次放置后，该对象接受此纹理、右侧图例同步登记这一条对应关系、并即时检查相邻区域纹理是否容易混淆——若入口和座位、桌面和发言区落到相近纹理，边界处弹出“相邻易混”提示并高亮冲突边。要让志愿者看清：保留对象必须分配可区分且前后一致的触觉表达，相邻区域不能仅靠视觉颜色区分。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "4"
+            ],
+            "exact_value_tokens": [
+              "4"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "本页受约束的数值、日期、版本或阈值与 query 一致，不出现冲突值；允许语义等价的自然表述。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P4-EXACT-1"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜给对象匹配触觉符号（拖拽）",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜给对象匹配触觉符号（拖拽）」要求的内容。",
+          "source_span": "5. 第 5 页｜给对象匹配触觉符号（拖拽）：左侧是入口、座位、会议桌、发言区四类符号（实心轮廓、点状纹理、条状纹理、独立符号），右侧是第 4 页的骨架图。志愿者把符号拖到对应对象上；每次放置后，该对象接受此纹理、右侧图例同步登记这一条对应关系、并即时检查相邻区域纹理是否容易混淆——若入口和座位、桌面和发言区落到相近纹理，边界处弹出“相邻易混”提示并高亮冲突边。要让志愿者看清：保留对象必须分配可区分且前后一致的触觉表达，相邻区域不能仅靠视觉颜色区分。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜给对象匹配触觉符号（拖拽）",
+              "左侧是入口",
+              "座位",
+              "会议桌",
+              "发言区四类符号（实心轮廓",
+              "点状纹理",
+              "条状纹理",
+              "独立符号）",
+              "右侧是第 4 页的骨架图",
+              "要让志愿者看清"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "query 明确要求保持的数值、日期、版本或阈值正确且无冲突。",
+          "source_span": "第 5 页｜给对象匹配触觉符号（拖拽）：左侧是入口、座位、会议桌、发言区四类符号（实心轮廓、点状纹理、条状纹理、独立符号），右侧是第 4 页的骨架图。志愿者把符号拖到对应对象上；每次放置后，该对象接受此纹理、右侧图例同步登记这一条对应关系、并即时检查相邻区域纹理是否容易混淆——若入口和座位、桌面和发言区落到相近纹理，边界处弹出“相邻易混”提示并高亮冲突边。要让志愿者看清：保留对象必须分配可区分且前后一致的触觉表达，相邻区域不能仅靠视觉颜色区分。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "4",
+              "5",
+              "会议桌",
+              "保留对象必须分配可区分且前后一致的触觉表达",
+              "发言区四类符号",
+              "右侧图例同步登记这一条对应关系",
+              "右侧是第",
+              "实心轮廓",
+              "左侧是入口",
+              "并即时检查相邻区域纹理是否容易混淆",
+              "座位",
+              "志愿者把符号拖到对应对象上",
+              "拖拽",
+              "提示并高亮冲突边",
+              "条状纹理",
+              "桌面和发言区落到相近纹理",
+              "每次放置后",
+              "点状纹理",
+              "独立符号",
+              "相邻区域不能仅靠视觉颜色区分",
+              "相邻易混",
+              "给对象匹配触觉符号",
+              "若入口和座位",
+              "要让志愿者看清",
+              "该对象接受此纹理",
+              "边界处弹出",
+              "页的骨架图"
+            ],
+            "exact_value_tokens": [
+              "4",
+              "5",
+              "会议桌",
+              "保留对象必须分配可区分且前后一致的触觉表达",
+              "发言区四类符号",
+              "右侧图例同步登记这一条对应关系",
+              "右侧是第",
+              "实心轮廓",
+              "左侧是入口",
+              "并即时检查相邻区域纹理是否容易混淆",
+              "座位",
+              "志愿者把符号拖到对应对象上",
+              "拖拽",
+              "提示并高亮冲突边",
+              "条状纹理",
+              "桌面和发言区落到相近纹理",
+              "每次放置后",
+              "点状纹理",
+              "独立符号",
+              "相邻区域不能仅靠视觉颜色区分",
+              "相邻易混",
+              "给对象匹配触觉符号",
+              "若入口和座位",
+              "要让志愿者看清",
+              "该对象接受此纹理",
+              "边界处弹出",
+              "页的骨架图"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "本页受约束的数值、日期、版本或阈值与 query 一致，不出现冲突值；允许语义等价的自然表述。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P5-EXACT-1"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "四类触觉符号：四类符号都拖到对应对象、图例登记完成，并对相邻易混情况给出提示。",
+          "source_span": "志愿者把符号拖到对应对象上；每次放置后，该对象接受此纹理、右侧图例同步登记这一条对应关系、并即时检查相邻区域纹理是否容易混淆——若入口和座位、桌面和发言区落到相近纹理，边界处弹出“相邻易混”提示并高亮冲突边。",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 5 页与「四类触觉符号」相关的主体区域",
+            "target_objects": [
+              "入口",
+              "座位",
+              "会议桌",
+              "发言区",
+              "该对象接受此纹理",
+              "右侧图例同步登记这一条对应关系",
+              "相邻易混提示并高亮冲突边",
+              "四类触觉符号"
+            ],
+            "trigger_targets": [
+              "入口",
+              "座位",
+              "会议桌",
+              "发言区"
+            ],
+            "response_targets": [
+              "该对象接受此纹理",
+              "右侧图例同步登记这一条对应关系",
+              "相邻易混提示并高亮冲突边"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "四类符号都拖到对应对象、图例登记完成，并对相邻易混情况给出提示。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "入口",
+                "座位",
+                "会议桌",
+                "发言区"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5_u1",
+                  "unit_label": "入口",
+                  "source_target": "入口符号",
+                  "destination_target": "骨架中的入口对象"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p5_u2",
+                  "unit_label": "座位",
+                  "source_target": "座位符号",
+                  "destination_target": "骨架中的座位对象"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p5_u3",
+                  "unit_label": "会议桌",
+                  "source_target": "会议桌符号",
+                  "destination_target": "骨架中的会议桌对象"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "drag",
+                  "unit_id": "p5_u4",
+                  "unit_label": "发言区",
+                  "source_target": "发言区符号",
+                  "destination_target": "骨架中的发言区对象"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "对象未分配纹理",
+              "对象已接受纹理并登记图例",
+              "相邻纹理易混并高亮冲突边"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5_u1",
+                "unit_kind": "target",
+                "label": "入口",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "入口符号",
+                "destination_target": "骨架中的入口对象"
+              },
+              {
+                "unit_id": "p5_u2",
+                "unit_kind": "target",
+                "label": "座位",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "座位符号",
+                "destination_target": "骨架中的座位对象"
+              },
+              {
+                "unit_id": "p5_u3",
+                "unit_kind": "target",
+                "label": "会议桌",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "会议桌符号",
+                "destination_target": "骨架中的会议桌对象"
+              },
+              {
+                "unit_id": "p5_u4",
+                "unit_kind": "target",
+                "label": "发言区",
+                "ordinal": 4,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "发言区符号",
+                "destination_target": "骨架中的发言区对象"
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜方向、标题、图例与盲文标签",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜方向、标题、图例与盲文标签」要求的内容。",
+          "source_span": "6. 第 6 页｜方向、标题、图例与盲文标签：说明定向标记、标题、图例和必要标签要与主体图保持清晰关系，避免标签或引线压住关键轮廓；同时强调盲文标签和缩写必须由合格转录人员或熟练盲文读者核对，不能靠字母外形自己猜写，也不能用颜色差异代替触觉差异。悬停“定向标记”“图例”“盲文标签”三处热点时，主图上对应区域高亮、右侧解释文字随之切换到该元素的摆放与核对要点。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜方向、标题、图例与盲文标签",
+              "说明定向标记",
+              "标题",
+              "图例和必要标签要与主体图保持清晰关系",
+              "避免标签或引线压住关键轮廓"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "三处元素热点：三处热点都能触发对应区域高亮并切换到该元素的摆放与核对要点。",
+          "source_span": "悬停“定向标记”“图例”“盲文标签”三处热点时，主图上对应区域高亮、右侧解释文字随之切换到该元素的摆放与核对要点。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 6 页与「三处元素热点」相关的主体区域",
+            "target_objects": [
+              "定向标记",
+              "图例",
+              "盲文标签",
+              "主图上对应区域高亮",
+              "右侧解释文字切换到该元素的摆放与核对要点",
+              "三处元素热点"
+            ],
+            "trigger_targets": [
+              "定向标记",
+              "图例",
+              "盲文标签"
+            ],
+            "response_targets": [
+              "主图上对应区域高亮",
+              "右侧解释文字切换到该元素的摆放与核对要点"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "三处热点都能触发对应区域高亮并切换到该元素的摆放与核对要点。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "定向标记",
+              "图例",
+              "盲文标签"
+            ],
+            "explanation_targets": [
+              "右侧解释文字切换到该元素的摆放与核对要点"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "主图上对应区域高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "定向标记",
+                "图例",
+                "盲文标签"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p6_h1",
+                  "unit_label": "定向标记",
+                  "source_target": "定向标记"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p6_h2",
+                  "unit_label": "图例",
+                  "source_target": "图例"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p6_h3",
+                  "unit_label": "盲文标签",
+                  "source_target": "盲文标签"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "定向标记高亮解释",
+              "图例高亮解释",
+              "盲文标签高亮解释"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6_h1",
+                "unit_kind": "target",
+                "label": "定向标记",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6_h2",
+                "unit_kind": "target",
+                "label": "图例",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6_h3",
+                "unit_kind": "target",
+                "label": "盲文标签",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜热发泡成型（自动分阶段）",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜热发泡成型（自动分阶段）」要求的内容。",
+          "source_span": "7. 第 7 页｜热发泡成型（自动分阶段）：进入本页后自动按顺序播放三个阶段——先显示按设备与耗材说明做成的高对比黑色平面稿，再显示用匹配加热设备处理后黑色区域凸起的状态，最后停在成型完成、可供检查的凸起图上；已完成阶段保留在时间线上。同时明确标注温度、走纸方向和重复加热次数要以现场设备型号手册为准，不能套用统一数值。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜热发泡成型（自动分阶段）",
+              "同时明确标注温度",
+              "走纸方向和重复加热次数要以现场设备型号手册为准",
+              "不能套用统一数值"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "热发泡成型三阶段：三个阶段按顺序播放并停在成型完成、可供检查的凸起图上。",
+          "source_span": "进入本页后自动按顺序播放三个阶段——先显示按设备与耗材说明做成的高对比黑色平面稿，再显示用匹配加热设备处理后黑色区域凸起的状态，最后停在成型完成、可供检查的凸起图上；已完成阶段保留在时间线上。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 7 页与「热发泡成型三阶段」相关的主体区域",
+            "target_objects": [
+              "当前阶段画面",
+              "已完成阶段保留在时间线上",
+              "热发泡成型三阶段"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "当前阶段画面",
+              "已完成阶段保留在时间线上"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "三个阶段按顺序播放并停在成型完成、可供检查的凸起图上。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "当前阶段画面",
+                "已完成阶段保留在时间线上"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "高对比黑色平面稿",
+              "黑色区域凸起",
+              "成型完成的凸起图"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7_s1",
+                "unit_kind": "step",
+                "label": "高对比黑色平面稿",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7_s2",
+                "unit_kind": "step",
+                "label": "黑色区域凸起的状态",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7_s3",
+                "unit_kind": "step",
+                "label": "成型完成、可供检查的凸起图",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜出纸后先查损伤（点击）",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜出纸后先查损伤（点击）」要求的内容。",
+          "source_span": "8. 第 8 页｜出纸后先查损伤（点击）：并排给出四种加热后可能的问题样张——断线、粘连、局部不起伏、纸面过热。点击任一样张时，中间放大显示该缺陷发生的位置、说明它会怎样影响触摸阅读、并给出应返回的对应工序。强调必须在触摸测试之前先完成这轮成品检查。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜出纸后先查损伤（点击）",
+              "并排给出四种加热后可能的问题样张——断线",
+              "粘连",
+              "局部不起伏",
+              "纸面过热",
+              "强调必须在触摸测试之前先完成这轮成品检查"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "四种缺陷样张：点击任一样张都能放大显示缺陷位置、影响与应返回的工序。",
+          "source_span": "点击任一样张时，中间放大显示该缺陷发生的位置、说明它会怎样影响触摸阅读、并给出应返回的对应工序。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 8 页与「四种缺陷样张」相关的主体区域",
+            "target_objects": [
+              "断线",
+              "粘连",
+              "局部不起伏",
+              "纸面过热",
+              "放大显示缺陷发生位置",
+              "说明它会怎样影响触摸阅读",
+              "给出应返回的对应工序",
+              "四种缺陷样张"
+            ],
+            "trigger_targets": [
+              "断线",
+              "粘连",
+              "局部不起伏",
+              "纸面过热"
+            ],
+            "response_targets": [
+              "放大显示缺陷发生位置",
+              "说明它会怎样影响触摸阅读",
+              "给出应返回的对应工序"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击任一样张都能放大显示缺陷位置、影响与应返回的工序。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "断线",
+                "粘连",
+                "局部不起伏",
+                "纸面过热"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8_d1",
+                  "unit_label": "断线",
+                  "source_target": "断线"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8_d2",
+                  "unit_label": "粘连",
+                  "source_target": "粘连"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p8_d3",
+                  "unit_label": "局部不起伏",
+                  "source_target": "局部不起伏"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p8_d4",
+                  "unit_label": "纸面过热",
+                  "source_target": "纸面过热"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "断线缺陷详情",
+              "粘连缺陷详情",
+              "局部不起伏缺陷详情",
+              "纸面过热缺陷详情"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8_d1",
+                "unit_kind": "target",
+                "label": "断线",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8_d2",
+                "unit_kind": "target",
+                "label": "粘连",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8_d3",
+                "unit_kind": "target",
+                "label": "局部不起伏",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8_d4",
+                "unit_kind": "target",
+                "label": "纸面过热",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜盲人读者试摸（手动逐步推进）",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜盲人读者试摸（手动逐步推进）」要求的内容。",
+          "source_span": "9. 第 9 页｜盲人读者试摸（手动逐步推进）：由讲者点击“下一项”依次推进四道读者测试——起始方向、对象辨识、路径追踪、图例匹配。每推进一步，图上高亮当前被测的符号或相邻关系，右侧记录区新增一条“该项是否读通、误读发生在哪个符号或哪组相邻关系”的记录，累计结果同步更新。要让志愿者明白误读要落到具体线条或图例上，而不是笼统说“不清楚”。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜盲人读者试摸（手动逐步推进）",
+              "对象辨识",
+              "路径追踪",
+              "图例匹配",
+              "要让志愿者明白误读要落到具体线条或图例上",
+              "而不是笼统说“不清楚”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "四道读者测试：讲者逐项推进四道测试，每步高亮当前对象并累加记录，停在图例匹配。",
+          "source_span": "每推进一步，图上高亮当前被测的符号或相邻关系，右侧记录区新增一条“该项是否读通、误读发生在哪个符号或哪组相邻关系”的记录，累计结果同步更新。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 9 页与「四道读者测试」相关的主体区域",
+            "target_objects": [
+              "每推进一步",
+              "图上高亮当前被测的符号或相邻关系",
+              "右侧记录区新增一条记录",
+              "累计结果同步更新",
+              "四道读者测试"
+            ],
+            "trigger_targets": [
+              "每推进一步"
+            ],
+            "response_targets": [
+              "图上高亮当前被测的符号或相邻关系",
+              "右侧记录区新增一条记录",
+              "累计结果同步更新"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "讲者逐项推进四道测试，每步高亮当前对象并累加记录，停在图例匹配。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "每推进一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p9_r2",
+                  "unit_label": "对象辨识",
+                  "source_target": "每推进一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p9_r3",
+                  "unit_label": "路径追踪",
+                  "source_target": "每推进一步"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p9_r4",
+                  "unit_label": "图例匹配",
+                  "source_target": "每推进一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p9_r1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "起始方向",
+              "对象辨识",
+              "路径追踪",
+              "图例匹配"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p9_r1",
+                "unit_kind": "step",
+                "label": "起始方向",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9_r2",
+                "unit_kind": "step",
+                "label": "对象辨识",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9_r3",
+                "unit_kind": "step",
+                "label": "路径追踪",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9_r4",
+                "unit_kind": "step",
+                "label": "图例匹配",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P9-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "page_title": "第 10 页｜先修结构再谈整齐（收束）",
+      "items": [
+        {
+          "id": "P10-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 10 页「第 10 页｜先修结构再谈整齐（收束）」要求的内容。",
+          "source_span": "10. 第 10 页｜先修结构再谈整齐（收束）：用一句结论收束修订顺序——先处理让读者无法完成任务的结构问题，其次才是外观整齐度，并强调最终样张不能仅凭制作者自检就宣称可读或合规，要交回真实读者继续删减调整。把第 9 页记下的误读条目汇成“下一轮先改哪里”的待办入口，形成制作—试摸—修订的闭环。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 10 页主体内容区",
+            "target_objects": [
+              "第 10 页｜先修结构再谈整齐（收束）",
+              "用一句结论收束修订顺序——先处理让读者无法完成任务的结构问题",
+              "其次才是外观整齐度",
+              "并强调最终样张不能仅凭制作者自检就宣称可读或合规",
+              "要交回真实读者继续删减调整",
+              "把第 9 页记下的误读条目汇成“下一轮先改哪里”的待办入口",
+              "形成制作—试摸—修订的闭环"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P10-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P10-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

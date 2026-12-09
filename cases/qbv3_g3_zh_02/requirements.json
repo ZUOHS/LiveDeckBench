@@ -1,0 +1,2676 @@
+{
+  "case_id": "qbv3_g3_zh_02",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v7_manual_agent_grounding",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "共 8 页"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "共 8 页"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace",
+            "dom_outline"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "单文件离线交付",
+      "bindings": {
+        "target": [
+          "共 8 页"
+        ],
+        "trigger": "package_audit",
+        "response": "共 8 页",
+        "checkpoints": [],
+        "source_span": "8 页",
+        "requirement": "共 8 页",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "共 8 页",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace",
+          "dom_outline"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "第 1 页｜封面/开场",
+            "大标题“把全卡式冰爪正确扣合并复核”",
+            "副标题说明这是给攀冰／雪山徒步爱好者的现场全卡式冰爪穿戴与锁固跟做手册"
+          ],
+          "location_candidates": [
+            "第 1 页主体内容区"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。"
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "页面内容覆盖",
+      "bindings": {
+        "target": [
+          "第 1 页｜封面/开场",
+          "大标题“把全卡式冰爪正确扣合并复核”",
+          "副标题说明这是给攀冰／雪山徒步爱好者的现场全卡式冰爪穿戴与锁固跟做手册"
+        ],
+        "trigger": "page-enter",
+        "response": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "checkpoints": [],
+        "source_span": "1. 第 1 页｜封面/开场：大标题“把全卡式冰爪正确扣合并复核”，副标题说明这是给攀冰／雪山徒步爱好者的现场全卡式冰爪穿戴与锁固跟做手册；一副冰爪线图从页面下方轻轻推入、与靴底对齐后停稳，只保留主题承诺与“共四步、边看边做”一句提示。",
+        "page": 1,
+        "target_objects": [
+          "第 1 页｜封面/开场",
+          "大标题“把全卡式冰爪正确扣合并复核”",
+          "副标题说明这是给攀冰／雪山徒步爱好者的现场全卡式冰爪穿戴与锁固跟做手册"
+        ],
+        "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "location_candidates": [
+          "第 1 页主体内容区"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "页面内容与 query 的本页主题和要点一致，并且可读。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "第 2 页｜先确认靴子能不能用",
+            "明确指出全卡式冰爪（Automatic Crampons）只适用于带有前后卡槽的硬底高山靴（B3 级别）",
+            "核心事实是软底徒步鞋不能使用全卡式冰爪"
+          ],
+          "location_candidates": [
+            "第 2 页主体内容区"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。"
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "页面内容覆盖",
+      "bindings": {
+        "target": [
+          "第 2 页｜先确认靴子能不能用",
+          "明确指出全卡式冰爪（Automatic Crampons）只适用于带有前后卡槽的硬底高山靴（B3 级别）",
+          "核心事实是软底徒步鞋不能使用全卡式冰爪"
+        ],
+        "trigger": "page-enter",
+        "response": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "checkpoints": [],
+        "source_span": "2. 第 2 页｜先确认靴子能不能用：明确指出全卡式冰爪（Automatic Crampons）只适用于带有前后卡槽的硬底高山靴（B3 级别），核心事实是软底徒步鞋不能使用全卡式冰爪；配一句提醒，安全绑带只是防止扳机意外弹开的保险，真正受力的是前后卡槽与卡扣，绑带不能替代卡槽受力。左右并排给出两张靴底示意，分别标注为“带前后卡槽的硬底高山靴（B3 级别）”与“软底徒步鞋”，点击任一只靴子时，卡槽位置高亮、右侧显示“可用／不可用”结论及原因，让用户先判断自己的靴子。",
+        "page": 2,
+        "target_objects": [
+          "第 2 页｜先确认靴子能不能用",
+          "明确指出全卡式冰爪（Automatic Crampons）只适用于带有前后卡槽的硬底高山靴（B3 级别）",
+          "核心事实是软底徒步鞋不能使用全卡式冰爪"
+        ],
+        "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "location_candidates": [
+          "第 2 页主体内容区"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "页面内容与 query 的本页主题和要点一致，并且可读。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 2,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "带前后卡槽的硬底高山靴（B3 级别）",
+            "软底徒步鞋",
+            "卡槽位置高亮",
+            "可用／不可用结论及原因",
+            "两张靴底示意"
+          ],
+          "location_candidates": [
+            "带前后卡槽的硬底高山靴（B3 级别）",
+            "软底徒步鞋",
+            "卡槽位置高亮",
+            "可用／不可用结论及原因",
+            "两张靴底示意",
+            "第 2 页与「两张靴底示意」相关的主体区域"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "卡槽位置高亮",
+            "可用／不可用结论及原因"
+          ],
+          "expected_observation": "两只靴子都能点击并显示各自的卡槽高亮与可用／不可用结论及原因。"
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p2.hard_b3",
+            "unit_kind": "target",
+            "label": "带前后卡槽的硬底高山靴（B3 级别）",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "卡槽位置高亮",
+              "可用／不可用结论及原因"
+            ]
+          },
+          {
+            "unit_id": "p2.soft_boot",
+            "unit_kind": "target",
+            "label": "软底徒步鞋",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "卡槽位置高亮",
+              "可用／不可用结论及原因"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "点击后的语义反馈",
+      "bindings": {
+        "target": [
+          "带前后卡槽的硬底高山靴（B3 级别）",
+          "软底徒步鞋",
+          "卡槽位置高亮",
+          "可用／不可用结论及原因",
+          "两张靴底示意"
+        ],
+        "trigger": "click",
+        "response": "两只靴子都能点击并显示各自的卡槽高亮与可用／不可用结论及原因。",
+        "checkpoints": [],
+        "source_span": "点击任一只靴子时，卡槽位置高亮、右侧显示“可用／不可用”结论及原因，让用户先判断自己的靴子",
+        "page": 2,
+        "target_objects": [
+          "带前后卡槽的硬底高山靴（B3 级别）",
+          "软底徒步鞋",
+          "卡槽位置高亮",
+          "可用／不可用结论及原因",
+          "两张靴底示意"
+        ],
+        "trigger_targets": [
+          "带前后卡槽的硬底高山靴（B3 级别）",
+          "软底徒步鞋"
+        ],
+        "response_targets": [
+          "卡槽位置高亮",
+          "可用／不可用结论及原因"
+        ],
+        "expected_observation": "两只靴子都能点击并显示各自的卡槽高亮与可用／不可用结论及原因。",
+        "location_candidates": [
+          "带前后卡槽的硬底高山靴（B3 级别）",
+          "软底徒步鞋",
+          "卡槽位置高亮",
+          "可用／不可用结论及原因",
+          "两张靴底示意",
+          "第 2 页与「两张靴底示意」相关的主体区域"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "带前后卡槽的硬底高山靴（B3 级别）",
+            "软底徒步鞋"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 2,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p2.hard_b3",
+              "unit_label": "带前后卡槽的硬底高山靴（B3 级别）",
+              "source_target": "带前后卡槽的硬底高山靴（B3 级别）"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p2.soft_boot",
+              "unit_label": "软底徒步鞋",
+              "source_target": "软底徒步鞋"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "用户输入前记录无输入基线。",
+          "after": "两只靴子都能点击并显示各自的卡槽高亮与可用／不可用结论及原因。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p2_boot_click",
+        "declared_states": [
+          "两只靴子都能点击并显示各自的卡槽高亮与可用／不可用结论及原因。"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p2.hard_b3",
+            "unit_kind": "target",
+            "label": "带前后卡槽的硬底高山靴（B3 级别）",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "卡槽位置高亮",
+              "可用／不可用结论及原因"
+            ]
+          },
+          {
+            "unit_id": "p2.soft_boot",
+            "unit_kind": "target",
+            "label": "软底徒步鞋",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "卡槽位置高亮",
+              "可用／不可用结论及原因"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "第 3 页｜认识四个关键部件",
+            "一次性标出中桥（Center Bar）",
+            "前部金属钢丝卡扣（Front Bail）",
+            "后跟扳机（Heel Lever）和安全绑带四个部件在冰爪上的位置"
+          ],
+          "location_candidates": [
+            "第 3 页主体内容区"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。"
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "页面内容覆盖",
+      "bindings": {
+        "target": [
+          "第 3 页｜认识四个关键部件",
+          "一次性标出中桥（Center Bar）",
+          "前部金属钢丝卡扣（Front Bail）",
+          "后跟扳机（Heel Lever）和安全绑带四个部件在冰爪上的位置"
+        ],
+        "trigger": "page-enter",
+        "response": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "checkpoints": [],
+        "source_span": "3. 第 3 页｜认识四个关键部件：一次性标出中桥（Center Bar）、前部金属钢丝卡扣（Front Bail）、后跟扳机（Heel Lever）和安全绑带四个部件在冰爪上的位置。依次悬停这四个部件时，右侧的名称、作用说明与它在后续第几步用到的提示一起切换，对应部件在图上高亮，让用户把名词和实物一一对上。",
+        "page": 3,
+        "target_objects": [
+          "第 3 页｜认识四个关键部件",
+          "一次性标出中桥（Center Bar）",
+          "前部金属钢丝卡扣（Front Bail）",
+          "后跟扳机（Heel Lever）和安全绑带四个部件在冰爪上的位置"
+        ],
+        "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "location_candidates": [
+          "第 3 页主体内容区"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "页面内容与 query 的本页主题和要点一致，并且可读。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-HOOK",
+      "template_id": "interaction.hover_semantic",
+      "page": 3,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "hover_enter_leave",
+          "declared": "hover"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "中桥（Center Bar）",
+            "前部金属钢丝卡扣（Front Bail）",
+            "后跟扳机（Heel Lever）",
+            "安全绑带",
+            "名称",
+            "作用说明",
+            "后续第几步用到的提示",
+            "部件在图上高亮",
+            "冰爪四个关键部件"
+          ],
+          "location_candidates": [
+            "中桥（Center Bar）",
+            "前部金属钢丝卡扣（Front Bail）",
+            "后跟扳机（Heel Lever）",
+            "安全绑带",
+            "名称",
+            "作用说明",
+            "后续第几步用到的提示",
+            "部件在图上高亮",
+            "冰爪四个关键部件",
+            "第 3 页与「冰爪四个关键部件」相关的主体区域"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition",
+          "reversible"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "numeric_value",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "名称",
+            "作用说明",
+            "后续第几步用到的提示",
+            "部件在图上高亮"
+          ],
+          "expected_observation": "四个部件依次悬停时都能切换右侧名称、作用说明与所用步骤提示并高亮对应部件。"
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.hover_tooltip_or_highlight",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p3.center_bar",
+            "unit_kind": "target",
+            "label": "中桥（Center Bar）",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "名称",
+              "作用说明",
+              "后续第几步用到的提示",
+              "部件在图上高亮"
+            ]
+          },
+          {
+            "unit_id": "p3.front_bail",
+            "unit_kind": "target",
+            "label": "前部金属钢丝卡扣（Front Bail）",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "名称",
+              "作用说明",
+              "后续第几步用到的提示",
+              "部件在图上高亮"
+            ]
+          },
+          {
+            "unit_id": "p3.heel_lever",
+            "unit_kind": "target",
+            "label": "后跟扳机（Heel Lever）",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "名称",
+              "作用说明",
+              "后续第几步用到的提示",
+              "部件在图上高亮"
+            ]
+          },
+          {
+            "unit_id": "p3.safety_strap",
+            "unit_kind": "target",
+            "label": "安全绑带",
+            "ordinal": 4,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "名称",
+              "作用说明",
+              "后续第几步用到的提示",
+              "部件在图上高亮"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "悬停后的语义反馈",
+      "bindings": {
+        "target": [
+          "中桥（Center Bar）",
+          "前部金属钢丝卡扣（Front Bail）",
+          "后跟扳机（Heel Lever）",
+          "安全绑带",
+          "名称",
+          "作用说明",
+          "后续第几步用到的提示",
+          "部件在图上高亮",
+          "冰爪四个关键部件"
+        ],
+        "trigger": "hover",
+        "response": "四个部件依次悬停时都能切换右侧名称、作用说明与所用步骤提示并高亮对应部件。",
+        "checkpoints": [],
+        "source_span": "依次悬停这四个部件时，右侧的名称、作用说明与它在后续第几步用到的提示一起切换，对应部件在图上高亮，让用户把名词和实物一一对上",
+        "page": 3,
+        "target_objects": [
+          "中桥（Center Bar）",
+          "前部金属钢丝卡扣（Front Bail）",
+          "后跟扳机（Heel Lever）",
+          "安全绑带",
+          "名称",
+          "作用说明",
+          "后续第几步用到的提示",
+          "部件在图上高亮",
+          "冰爪四个关键部件"
+        ],
+        "trigger_targets": [
+          "中桥（Center Bar）",
+          "前部金属钢丝卡扣（Front Bail）",
+          "后跟扳机（Heel Lever）",
+          "安全绑带"
+        ],
+        "response_targets": [
+          "名称",
+          "作用说明",
+          "后续第几步用到的提示",
+          "部件在图上高亮"
+        ],
+        "expected_observation": "四个部件依次悬停时都能切换右侧名称、作用说明与所用步骤提示并高亮对应部件。",
+        "location_candidates": [
+          "中桥（Center Bar）",
+          "前部金属钢丝卡扣（Front Bail）",
+          "后跟扳机（Heel Lever）",
+          "安全绑带",
+          "名称",
+          "作用说明",
+          "后续第几步用到的提示",
+          "部件在图上高亮",
+          "冰爪四个关键部件",
+          "第 3 页与「冰爪四个关键部件」相关的主体区域"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "hover_target",
+          "targets": [
+            "中桥（Center Bar）",
+            "前部金属钢丝卡扣（Front Bail）",
+            "后跟扳机（Heel Lever）",
+            "安全绑带"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 4,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "hover",
+              "unit_id": "p3.center_bar",
+              "unit_label": "中桥（Center Bar）",
+              "source_target": "中桥（Center Bar）"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "hover",
+              "unit_id": "p3.front_bail",
+              "unit_label": "前部金属钢丝卡扣（Front Bail）",
+              "source_target": "前部金属钢丝卡扣（Front Bail）"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "hover",
+              "unit_id": "p3.heel_lever",
+              "unit_label": "后跟扳机（Heel Lever）",
+              "source_target": "后跟扳机（Heel Lever）"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "hover",
+              "unit_id": "p3.safety_strap",
+              "unit_label": "安全绑带",
+              "source_target": "安全绑带"
+            }
+          ],
+          "phases": [
+            "before",
+            "hover"
+          ],
+          "ambient_baseline": true
+        },
+        "expectations": {
+          "before": "用户输入前记录无输入基线。",
+          "after": "四个部件依次悬停时都能切换右侧名称、作用说明与所用步骤提示并高亮对应部件。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p3_parts_hover",
+        "declared_states": [
+          "四个部件依次悬停时都能切换右侧名称、作用说明与所用步骤提示并高亮对应部件。"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p3.center_bar",
+            "unit_kind": "target",
+            "label": "中桥（Center Bar）",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "名称",
+              "作用说明",
+              "后续第几步用到的提示",
+              "部件在图上高亮"
+            ]
+          },
+          {
+            "unit_id": "p3.front_bail",
+            "unit_kind": "target",
+            "label": "前部金属钢丝卡扣（Front Bail）",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "名称",
+              "作用说明",
+              "后续第几步用到的提示",
+              "部件在图上高亮"
+            ]
+          },
+          {
+            "unit_id": "p3.heel_lever",
+            "unit_kind": "target",
+            "label": "后跟扳机（Heel Lever）",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "名称",
+              "作用说明",
+              "后续第几步用到的提示",
+              "部件在图上高亮"
+            ]
+          },
+          {
+            "unit_id": "p3.safety_strap",
+            "unit_kind": "target",
+            "label": "安全绑带",
+            "ordinal": 4,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "名称",
+              "作用说明",
+              "后续第几步用到的提示",
+              "部件在图上高亮"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "hover_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_hovered_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit",
+        "mouseleave_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "第 4 页｜第一步 调节中桥",
+            "说明第一步是拉起弹片",
+            "调整中桥长度",
+            "使冰爪前后齿与高山靴底长度完美贴合",
+            "前后无缝隙"
+          ],
+          "location_candidates": [
+            "第 4 页主体内容区"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。"
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "页面内容覆盖",
+      "bindings": {
+        "target": [
+          "第 4 页｜第一步 调节中桥",
+          "说明第一步是拉起弹片",
+          "调整中桥长度",
+          "使冰爪前后齿与高山靴底长度完美贴合",
+          "前后无缝隙"
+        ],
+        "trigger": "page-enter",
+        "response": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "checkpoints": [],
+        "source_span": "4. 第 4 页｜第一步 调节中桥：说明第一步是拉起弹片、调整中桥长度，使冰爪前后齿与高山靴底长度完美贴合、前后无缝隙。给一根“中桥长度”滑杆，设三个有名称的检查点——“过短：前后齿悬空、靴子放不进”“贴合：前后齿包住靴底、无缝隙”“过长：靴子晃动、锁不牢”；拖到不同检查点时，冰爪与靴底之间的缝隙示意、贴合度读数和“可否进入下一步”的提示同步变化，让用户直观找到正确长度。",
+        "page": 4,
+        "target_objects": [
+          "第 4 页｜第一步 调节中桥",
+          "说明第一步是拉起弹片",
+          "调整中桥长度",
+          "使冰爪前后齿与高山靴底长度完美贴合",
+          "前后无缝隙"
+        ],
+        "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "location_candidates": [
+          "第 4 页主体内容区"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "页面内容与 query 的本页主题和要点一致，并且可读。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK",
+      "template_id": "interaction.slider_or_scrubber",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.slider_range_control",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "value_slider_scrubber",
+          "declared": "slider"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "中桥长度滑杆",
+            "缝隙示意",
+            "贴合度读数",
+            "可否进入下一步提示"
+          ],
+          "location_candidates": [
+            "中桥长度滑杆",
+            "缝隙示意",
+            "贴合度读数",
+            "可否进入下一步提示",
+            "第 4 页与「中桥长度滑杆」相关的主体区域"
+          ]
+        },
+        "temporal_pattern": [
+          "checkpointed"
+        ],
+        "response": {
+          "channels": [
+            "numeric_value",
+            "semantic_text",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "缝隙示意",
+            "贴合度读数",
+            "可否进入下一步提示"
+          ],
+          "expected_observation": "三个检查点都能到达并各自显示缝隙示意、贴合度读数与可否进入下一步提示。"
+        },
+        "relation": {
+          "types": [
+            "checkpoint_correspondence"
+          ],
+          "checkpoints": [
+            "过短：前后齿悬空、靴子放不进",
+            "贴合：前后齿包住靴底、无缝隙",
+            "过长：靴子晃动、锁不牢"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.slider_range_control",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.too_short",
+            "unit_kind": "checkpoint",
+            "label": "过短：前后齿悬空、靴子放不进",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "缝隙示意",
+              "贴合度读数",
+              "可否进入下一步提示"
+            ]
+          },
+          {
+            "unit_id": "p4.fit",
+            "unit_kind": "checkpoint",
+            "label": "贴合：前后齿包住靴底、无缝隙",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "缝隙示意",
+              "贴合度读数",
+              "可否进入下一步提示"
+            ]
+          },
+          {
+            "unit_id": "p4.too_long",
+            "unit_kind": "checkpoint",
+            "label": "过长：靴子晃动、锁不牢",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "缝隙示意",
+              "贴合度读数",
+              "可否进入下一步提示"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "滑块或时间轴联动",
+      "bindings": {
+        "target": [
+          "中桥长度滑杆",
+          "缝隙示意",
+          "贴合度读数",
+          "可否进入下一步提示"
+        ],
+        "trigger": "slider",
+        "response": "三个检查点都能到达并各自显示缝隙示意、贴合度读数与可否进入下一步提示。",
+        "checkpoints": [
+          "过短：前后齿悬空、靴子放不进",
+          "贴合：前后齿包住靴底、无缝隙",
+          "过长：靴子晃动、锁不牢"
+        ],
+        "source_span": "给一根“中桥长度”滑杆，设三个有名称的检查点——“过短：前后齿悬空、靴子放不进”“贴合：前后齿包住靴底、无缝隙”“过长：靴子晃动、锁不牢”；拖到不同检查点时，冰爪与靴底之间的缝隙示意、贴合度读数和“可否进入下一步”的提示同步变化，让用户直观找到正确长度",
+        "page": 4,
+        "target_objects": [
+          "中桥长度滑杆",
+          "缝隙示意",
+          "贴合度读数",
+          "可否进入下一步提示"
+        ],
+        "trigger_targets": [
+          "中桥长度滑杆"
+        ],
+        "response_targets": [
+          "缝隙示意",
+          "贴合度读数",
+          "可否进入下一步提示"
+        ],
+        "expected_observation": "三个检查点都能到达并各自显示缝隙示意、贴合度读数与可否进入下一步提示。",
+        "location_candidates": [
+          "中桥长度滑杆",
+          "缝隙示意",
+          "贴合度读数",
+          "可否进入下一步提示",
+          "第 4 页与「中桥长度滑杆」相关的主体区域"
+        ],
+        "action_params": {
+          "mode": "declared_checkpoints",
+          "action": "set_range_value_or_drag_handle",
+          "checkpoints": [
+            "过短：前后齿悬空、靴子放不进",
+            "贴合：前后齿包住靴底、无缝隙",
+            "过长：靴子晃动、锁不牢"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p4.too_short",
+              "unit_label": "过短：前后齿悬空、靴子放不进",
+              "source_target": "中桥长度",
+              "checkpoint": "过短：前后齿悬空、靴子放不进"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p4.fit",
+              "unit_label": "贴合：前后齿包住靴底、无缝隙",
+              "source_target": "中桥长度",
+              "checkpoint": "贴合：前后齿包住靴底、无缝隙"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p4.too_long",
+              "unit_label": "过长：靴子晃动、锁不牢",
+              "source_target": "中桥长度",
+              "checkpoint": "过长：靴子晃动、锁不牢"
+            }
+          ],
+          "require_all_declared": true,
+          "capture_per_checkpoint": [
+            "control_value",
+            "linked_dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "用户输入前记录无输入基线。",
+          "after": "三个检查点都能到达并各自显示缝隙示意、贴合度读数与可否进入下一步提示。",
+          "checkpoints": [
+            {
+              "value": "过短：前后齿悬空、靴子放不进",
+              "expected_response": "三个检查点都能到达并各自显示缝隙示意、贴合度读数与可否进入下一步提示。"
+            },
+            {
+              "value": "贴合：前后齿包住靴底、无缝隙",
+              "expected_response": "三个检查点都能到达并各自显示缝隙示意、贴合度读数与可否进入下一步提示。"
+            },
+            {
+              "value": "过长：靴子晃动、锁不牢",
+              "expected_response": "三个检查点都能到达并各自显示缝隙示意、贴合度读数与可否进入下一步提示。"
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p4_center_bar_slider",
+        "declared_states": [
+          "过短：前后齿悬空、靴子放不进",
+          "贴合：前后齿包住靴底、无缝隙",
+          "过长：靴子晃动、锁不牢"
+        ],
+        "declared_checkpoints": [
+          "过短：前后齿悬空、靴子放不进",
+          "贴合：前后齿包住靴底、无缝隙",
+          "过长：靴子晃动、锁不牢"
+        ],
+        "controlled_variable": "中桥长度",
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.too_short",
+            "unit_kind": "checkpoint",
+            "label": "过短：前后齿悬空、靴子放不进",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "缝隙示意",
+              "贴合度读数",
+              "可否进入下一步提示"
+            ]
+          },
+          {
+            "unit_id": "p4.fit",
+            "unit_kind": "checkpoint",
+            "label": "贴合：前后齿包住靴底、无缝隙",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "缝隙示意",
+              "贴合度读数",
+              "可否进入下一步提示"
+            ]
+          },
+          {
+            "unit_id": "p4.too_long",
+            "unit_kind": "checkpoint",
+            "label": "过长：靴子晃动、锁不牢",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "缝隙示意",
+              "贴合度读数",
+              "可否进入下一步提示"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "control_moved",
+          "declared_checkpoints_reached",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "linked_state_updates_at_checkpoints",
+        "control_and_state_semantically_consistent"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "第 5 页｜第二步 前卡就位",
+            "说明第二步是把高山靴前脚掌的卡槽推入冰爪前部的金属钢丝卡扣（Front Bail）中"
+          ],
+          "location_candidates": [
+            "第 5 页主体内容区"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。"
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "页面内容覆盖",
+      "bindings": {
+        "target": [
+          "第 5 页｜第二步 前卡就位",
+          "说明第二步是把高山靴前脚掌的卡槽推入冰爪前部的金属钢丝卡扣（Front Bail）中"
+        ],
+        "trigger": "page-enter",
+        "response": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "checkpoints": [],
+        "source_span": "5. 第 5 页｜第二步 前卡就位：说明第二步是把高山靴前脚掌的卡槽推入冰爪前部的金属钢丝卡扣（Front Bail）中。让用户把靴子的前脚掌图拖向冰爪前端，业务上有意义的落点是“卡槽正好嵌入钢丝卡扣”；拖到位后，高亮前卡槽与钢丝卡扣的接触位置并显示“前卡已就位”，不要表现成前卡扣主动收紧。若没对准则提示重新对齐卡槽，并说明这一页只确认前卡正确落座，实际张力与最终锁固由下一页的后跟扳机完成。",
+        "page": 5,
+        "target_objects": [
+          "第 5 页｜第二步 前卡就位",
+          "说明第二步是把高山靴前脚掌的卡槽推入冰爪前部的金属钢丝卡扣（Front Bail）中"
+        ],
+        "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "location_candidates": [
+          "第 5 页主体内容区"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "页面内容与 query 的本页主题和要点一致，并且可读。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "interaction.drag_object_or_surface",
+      "page": 5,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "direct_drag",
+          "declared": "drag"
+        },
+        "carrier": {
+          "type": "interactive_object_or_surface",
+          "declared_targets": [
+            "卡槽正好嵌入钢丝卡扣",
+            "卡槽对齐判定",
+            "接触位置高亮",
+            "前卡已就位或重新对齐提示",
+            "靴子的前脚掌图"
+          ],
+          "location_candidates": [
+            "卡槽正好嵌入钢丝卡扣",
+            "卡槽对齐判定",
+            "接触位置高亮",
+            "前卡已就位或重新对齐提示",
+            "靴子的前脚掌图",
+            "第 5 页与「靴子的前脚掌图」相关的主体区域"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "object_or_surface_transform"
+          ],
+          "declared_targets": [
+            "卡槽对齐判定",
+            "接触位置高亮",
+            "前卡已就位或重新对齐提示"
+          ],
+          "expected_observation": "前脚掌图拖到正确落点后高亮接触位置并显示“前卡已就位”；未对准时提示重新对齐，且不表现前卡主动收紧。"
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.drag_surface_or_object",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p5.slot_into_bail",
+            "unit_kind": "target",
+            "label": "卡槽正好嵌入钢丝卡扣",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "卡槽对齐判定",
+              "接触位置高亮",
+              "前卡已就位或重新对齐提示"
+            ],
+            "source_target": "靴子的前脚掌图",
+            "destination_target": "冰爪前端"
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "拖拽对象或视图",
+      "bindings": {
+        "target": [
+          "卡槽正好嵌入钢丝卡扣",
+          "卡槽对齐判定",
+          "接触位置高亮",
+          "前卡已就位或重新对齐提示",
+          "靴子的前脚掌图"
+        ],
+        "trigger": "drag",
+        "response": "前脚掌图拖到正确落点后高亮接触位置并显示“前卡已就位”；未对准时提示重新对齐，且不表现前卡主动收紧。",
+        "checkpoints": [],
+        "source_span": "让用户把靴子的前脚掌图拖向冰爪前端，业务上有意义的落点是“卡槽正好嵌入钢丝卡扣”；拖到位后，高亮前卡槽与钢丝卡扣的接触位置并显示“前卡已就位”，不要表现成前卡扣主动收紧。若没对准则提示重新对齐卡槽，并说明这一页只确认前卡正确落座，实际张力与最终锁固由下一页的后跟扳机完成。",
+        "page": 5,
+        "target_objects": [
+          "卡槽正好嵌入钢丝卡扣",
+          "卡槽对齐判定",
+          "接触位置高亮",
+          "前卡已就位或重新对齐提示",
+          "靴子的前脚掌图"
+        ],
+        "trigger_targets": [
+          "卡槽正好嵌入钢丝卡扣"
+        ],
+        "response_targets": [
+          "卡槽对齐判定",
+          "接触位置高亮",
+          "前卡已就位或重新对齐提示"
+        ],
+        "expected_observation": "前脚掌图拖到正确落点后高亮接触位置并显示“前卡已就位”；未对准时提示重新对齐，且不表现前卡主动收紧。",
+        "location_candidates": [
+          "卡槽正好嵌入钢丝卡扣",
+          "卡槽对齐判定",
+          "接触位置高亮",
+          "前卡已就位或重新对齐提示",
+          "靴子的前脚掌图",
+          "第 5 页与「靴子的前脚掌图」相关的主体区域"
+        ],
+        "action_params": {
+          "mode": "exact_declared_operations",
+          "action": "execute_operation_plan",
+          "targets": [
+            "卡槽正好嵌入钢丝卡扣"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 1,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p5.slot_into_bail",
+              "unit_label": "卡槽正好嵌入钢丝卡扣",
+              "source_target": "靴子的前脚掌图",
+              "destination_target": "冰爪前端"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "mid",
+            "after"
+          ]
+        },
+        "expectations": {
+          "before": "用户输入前记录无输入基线。",
+          "after": "前脚掌图拖到正确落点后高亮接触位置并显示“前卡已就位”；未对准时提示重新对齐，且不表现前卡主动收紧。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p5_front_drag",
+        "declared_states": [
+          "卡槽正好嵌入钢丝卡扣",
+          "未对准需重新对齐"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p5.slot_into_bail",
+            "unit_kind": "target",
+            "label": "卡槽正好嵌入钢丝卡扣",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "卡槽对齐判定",
+              "接触位置高亮",
+              "前卡已就位或重新对齐提示"
+            ],
+            "source_target": "靴子的前脚掌图",
+            "destination_target": "冰爪前端"
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "drag_target_located",
+          "pointer_sequence_accepted",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_or_view_changes",
+        "released_state_matches_request"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "第 6 页｜第三步 后卡锁紧（关键咬合）",
+            "说明第三步是把后跟扳机（Heel Lever）卡入靴子后卡槽",
+            "用力向上推到发出“咔嗒”声并感到明显阻力才算按步骤锁固",
+            "仍需在下一页复核",
+            "放大后跟侧剖面",
+            "让用户明白“咔嗒”声背后是金属真正咬进凹槽"
+          ],
+          "location_candidates": [
+            "第 6 页主体内容区"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。"
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "页面内容覆盖",
+      "bindings": {
+        "target": [
+          "第 6 页｜第三步 后卡锁紧（关键咬合）",
+          "说明第三步是把后跟扳机（Heel Lever）卡入靴子后卡槽",
+          "用力向上推到发出“咔嗒”声并感到明显阻力才算按步骤锁固",
+          "仍需在下一页复核",
+          "放大后跟侧剖面",
+          "让用户明白“咔嗒”声背后是金属真正咬进凹槽"
+        ],
+        "trigger": "page-enter",
+        "response": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "checkpoints": [],
+        "source_span": "6. 第 6 页｜第三步 后卡锁紧（关键咬合）：说明第三步是把后跟扳机（Heel Lever）卡入靴子后卡槽，用力向上推到发出“咔嗒”声并感到明显阻力才算按步骤锁固，仍需在下一页复核。放大后跟侧剖面，设一个“扣合”按钮，反复点击让扳机在三个可区分状态间推进——“未卡入（扳机张开、无受力）”“半咬合（搭上但未到位、有警示）”“完全锁紧（推到咔嗒、阻力明显）”；每个状态同时改变两类反馈：剖面上扳机与后卡槽的咬合受力点由灰变橙再变安全绿高亮，以及旁边的状态文字“无阻力／阻力不足、存在脱落风险／已按步骤锁固、听到咔嗒并待复核”同步更新，让用户明白“咔嗒”声背后是金属真正咬进凹槽。",
+        "page": 6,
+        "target_objects": [
+          "第 6 页｜第三步 后卡锁紧（关键咬合）",
+          "说明第三步是把后跟扳机（Heel Lever）卡入靴子后卡槽",
+          "用力向上推到发出“咔嗒”声并感到明显阻力才算按步骤锁固",
+          "仍需在下一页复核",
+          "放大后跟侧剖面",
+          "让用户明白“咔嗒”声背后是金属真正咬进凹槽"
+        ],
+        "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "location_candidates": [
+          "第 6 页主体内容区"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "页面内容与 query 的本页主题和要点一致，并且可读。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 6,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "未卡入（扳机张开、无受力）",
+            "半咬合（搭上但未到位、有警示）",
+            "完全锁紧（推到咔嗒、阻力明显）",
+            "咬合受力点由灰变橙再变安全绿高亮",
+            "状态文字更新",
+            "后跟扳机（扣合按钮）"
+          ],
+          "location_candidates": [
+            "未卡入（扳机张开、无受力）",
+            "半咬合（搭上但未到位、有警示）",
+            "完全锁紧（推到咔嗒、阻力明显）",
+            "咬合受力点由灰变橙再变安全绿高亮",
+            "状态文字更新",
+            "后跟扳机（扣合按钮）",
+            "第 6 页与「后跟扳机（扣合按钮）」相关的主体区域"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "咬合受力点由灰变橙再变安全绿高亮",
+            "状态文字更新"
+          ],
+          "expected_observation": "反复点击可在三个状态间推进，最终到达完全锁紧状态并同步改变颜色高亮与状态文字。"
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.not_engaged",
+            "unit_kind": "step",
+            "label": "未卡入（扳机张开、无受力）",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "咬合受力点由灰变橙再变安全绿高亮",
+              "状态文字更新"
+            ]
+          },
+          {
+            "unit_id": "p6.half_engaged",
+            "unit_kind": "step",
+            "label": "半咬合（搭上但未到位、有警示）",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "咬合受力点由灰变橙再变安全绿高亮",
+              "状态文字更新"
+            ]
+          },
+          {
+            "unit_id": "p6.fully_locked",
+            "unit_kind": "step",
+            "label": "完全锁紧（推到咔嗒、阻力明显）",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "咬合受力点由灰变橙再变安全绿高亮",
+              "状态文字更新"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "点击后的语义反馈",
+      "bindings": {
+        "target": [
+          "未卡入（扳机张开、无受力）",
+          "半咬合（搭上但未到位、有警示）",
+          "完全锁紧（推到咔嗒、阻力明显）",
+          "咬合受力点由灰变橙再变安全绿高亮",
+          "状态文字更新",
+          "后跟扳机（扣合按钮）"
+        ],
+        "trigger": "click",
+        "response": "反复点击可在三个状态间推进，最终到达完全锁紧状态并同步改变颜色高亮与状态文字。",
+        "checkpoints": [],
+        "source_span": "设一个“扣合”按钮，反复点击让扳机在三个可区分状态间推进——“未卡入（扳机张开、无受力）”“半咬合（搭上但未到位、有警示）”“完全锁紧（推到咔嗒、阻力明显）”；每个状态同时改变两类反馈：剖面上扳机与后卡槽的咬合受力点由灰变橙再变安全绿高亮，以及旁边的状态文字“无阻力／阻力不足、存在脱落风险／已按步骤锁固、听到咔嗒并待复核”同步更新",
+        "page": 6,
+        "target_objects": [
+          "未卡入（扳机张开、无受力）",
+          "半咬合（搭上但未到位、有警示）",
+          "完全锁紧（推到咔嗒、阻力明显）",
+          "咬合受力点由灰变橙再变安全绿高亮",
+          "状态文字更新",
+          "后跟扳机（扣合按钮）"
+        ],
+        "trigger_targets": [
+          "未卡入（扳机张开、无受力）",
+          "半咬合（搭上但未到位、有警示）",
+          "完全锁紧（推到咔嗒、阻力明显）"
+        ],
+        "response_targets": [
+          "咬合受力点由灰变橙再变安全绿高亮",
+          "状态文字更新"
+        ],
+        "expected_observation": "反复点击可在三个状态间推进，最终到达完全锁紧状态并同步改变颜色高亮与状态文字。",
+        "location_candidates": [
+          "未卡入（扳机张开、无受力）",
+          "半咬合（搭上但未到位、有警示）",
+          "完全锁紧（推到咔嗒、阻力明显）",
+          "咬合受力点由灰变橙再变安全绿高亮",
+          "状态文字更新",
+          "后跟扳机（扣合按钮）",
+          "第 6 页与「后跟扳机（扣合按钮）」相关的主体区域"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "未卡入（扳机张开、无受力）",
+            "半咬合（搭上但未到位、有警示）",
+            "完全锁紧（推到咔嗒、阻力明显）"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p6.not_engaged",
+              "unit_label": "未卡入（扳机张开、无受力）",
+              "source_target": "未卡入（扳机张开、无受力）"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p6.half_engaged",
+              "unit_label": "半咬合（搭上但未到位、有警示）",
+              "source_target": "半咬合（搭上但未到位、有警示）"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p6.fully_locked",
+              "unit_label": "完全锁紧（推到咔嗒、阻力明显）",
+              "source_target": "完全锁紧（推到咔嗒、阻力明显）"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "用户输入前记录无输入基线。",
+          "after": "反复点击可在三个状态间推进，最终到达完全锁紧状态并同步改变颜色高亮与状态文字。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_heel_lock_click",
+        "declared_states": [
+          "未卡入（扳机张开、无受力）",
+          "半咬合（搭上但未到位、有警示）",
+          "完全锁紧（推到咔嗒、阻力明显）"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.not_engaged",
+            "unit_kind": "step",
+            "label": "未卡入（扳机张开、无受力）",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "咬合受力点由灰变橙再变安全绿高亮",
+              "状态文字更新"
+            ]
+          },
+          {
+            "unit_id": "p6.half_engaged",
+            "unit_kind": "step",
+            "label": "半咬合（搭上但未到位、有警示）",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "咬合受力点由灰变橙再变安全绿高亮",
+              "状态文字更新"
+            ]
+          },
+          {
+            "unit_id": "p6.fully_locked",
+            "unit_kind": "step",
+            "label": "完全锁紧（推到咔嗒、阻力明显）",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "咬合受力点由灰变橙再变安全绿高亮",
+              "状态文字更新"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "第 7 页｜第四步 绑带缠绕与安全检查",
+            "说明第四步是把安全绑带绕过脚踝固定",
+            "防止扳机意外弹开"
+          ],
+          "location_candidates": [
+            "第 7 页主体内容区"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。"
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "页面内容覆盖",
+      "bindings": {
+        "target": [
+          "第 7 页｜第四步 绑带缠绕与安全检查",
+          "说明第四步是把安全绑带绕过脚踝固定",
+          "防止扳机意外弹开"
+        ],
+        "trigger": "page-enter",
+        "response": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "checkpoints": [],
+        "source_span": "7. 第 7 页｜第四步 绑带缠绕与安全检查：说明第四步是把安全绑带绕过脚踝固定，防止扳机意外弹开。做成由讲者点击“下一步”手动逐步推进的检查流程，每一步对应一个可核对状态并累计打勾：①绑带绕过脚踝并收紧②回拉冰爪确认前卡不松动③向下压确认后跟扳机保持锁固④确认绑带没有压住扳机开关；每推进一步，对应部位高亮、检查项标记为通过，最后停在“四步全部通过”的完成态。",
+        "page": 7,
+        "target_objects": [
+          "第 7 页｜第四步 绑带缠绕与安全检查",
+          "说明第四步是把安全绑带绕过脚踝固定",
+          "防止扳机意外弹开"
+        ],
+        "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "location_candidates": [
+          "第 7 页主体内容区"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "页面内容与 query 的本页主题和要点一致，并且可读。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-HOOK",
+      "template_id": "process.manual_step",
+      "page": 7,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.manual_step_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "manual_process_step",
+          "declared": "manual-step"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "下一步",
+            "对应部位高亮",
+            "检查项标记为通过",
+            "绑带缠绕与安全检查流程"
+          ],
+          "location_candidates": [
+            "下一步",
+            "对应部位高亮",
+            "检查项标记为通过",
+            "绑带缠绕与安全检查流程",
+            "第 7 页与「绑带缠绕与安全检查流程」相关的主体区域"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence",
+          "repeated"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "对应部位高亮",
+            "检查项标记为通过"
+          ],
+          "expected_observation": "讲者逐步点击“下一步”推进四项检查并累计打勾，最后停在“四步全部通过”的完成态。"
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.manual_step_sequence",
+          "requirements": [
+            "target_resolution_trace",
+            "step_click_log",
+            "process_frames",
+            "dom_states"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p7.strap_tighten",
+            "unit_kind": "step",
+            "label": "绑带绕过脚踝并收紧",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "对应部位高亮",
+              "检查项标记为通过"
+            ]
+          },
+          {
+            "unit_id": "p7.pull_front",
+            "unit_kind": "step",
+            "label": "回拉冰爪确认前卡不松动",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "对应部位高亮",
+              "检查项标记为通过"
+            ]
+          },
+          {
+            "unit_id": "p7.press_heel",
+            "unit_kind": "step",
+            "label": "向下压确认后跟扳机保持锁固",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "对应部位高亮",
+              "检查项标记为通过"
+            ]
+          },
+          {
+            "unit_id": "p7.strap_clear",
+            "unit_kind": "step",
+            "label": "确认绑带没有压住扳机开关",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "对应部位高亮",
+              "检查项标记为通过"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "手动分步过程",
+      "bindings": {
+        "target": [
+          "下一步",
+          "对应部位高亮",
+          "检查项标记为通过",
+          "绑带缠绕与安全检查流程"
+        ],
+        "trigger": "manual-step",
+        "response": "讲者逐步点击“下一步”推进四项检查并累计打勾，最后停在“四步全部通过”的完成态。",
+        "checkpoints": [],
+        "source_span": "做成由讲者点击“下一步”手动逐步推进的检查流程，每一步对应一个可核对状态并累计打勾：①绑带绕过脚踝并收紧②回拉冰爪确认前卡不松动③向下压确认后跟扳机保持锁固④确认绑带没有压住扳机开关；每推进一步，对应部位高亮、检查项标记为通过，最后停在“四步全部通过”的完成态",
+        "page": 7,
+        "target_objects": [
+          "下一步",
+          "对应部位高亮",
+          "检查项标记为通过",
+          "绑带缠绕与安全检查流程"
+        ],
+        "trigger_targets": [
+          "下一步"
+        ],
+        "response_targets": [
+          "对应部位高亮",
+          "检查项标记为通过"
+        ],
+        "expected_observation": "讲者逐步点击“下一步”推进四项检查并累计打勾，最后停在“四步全部通过”的完成态。",
+        "location_candidates": [
+          "下一步",
+          "对应部位高亮",
+          "检查项标记为通过",
+          "绑带缠绕与安全检查流程",
+          "第 7 页与「绑带缠绕与安全检查流程」相关的主体区域"
+        ],
+        "action_params": {
+          "mode": "adaptive_until_terminal_or_no_change",
+          "action": "click_ranked_manual_step_target",
+          "targets": [
+            "下一步"
+          ],
+          "target_mode": "query_declared_or_presenter_control_family",
+          "minimum_distinct_states": 3,
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p7.pull_front",
+              "unit_label": "回拉冰爪确认前卡不松动",
+              "source_target": "下一步"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p7.press_heel",
+              "unit_label": "向下压确认后跟扳机保持锁固",
+              "source_target": "下一步"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p7.strap_clear",
+              "unit_label": "确认绑带没有压住扳机开关",
+              "source_target": "下一步"
+            }
+          ],
+          "initial_observation_unit_ids": [
+            "p7.strap_tighten"
+          ],
+          "capture_per_state": [
+            "clicked_target",
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "用户输入前记录无输入基线。",
+          "after": "讲者逐步点击“下一步”推进四项检查并累计打勾，最后停在“四步全部通过”的完成态。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "step_click_log",
+          "process_frames",
+          "dom_states"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p7_safety_checklist",
+        "declared_states": [
+          "绑带绕过脚踝并收紧",
+          "回拉冰爪确认前卡不松动",
+          "向下压确认后跟扳机保持锁固",
+          "确认绑带没有压住扳机开关"
+        ],
+        "declared_checkpoints": [],
+        "control_family": "presenter_manual_step",
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p7.strap_tighten",
+            "unit_kind": "step",
+            "label": "绑带绕过脚踝并收紧",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "对应部位高亮",
+              "检查项标记为通过"
+            ]
+          },
+          {
+            "unit_id": "p7.pull_front",
+            "unit_kind": "step",
+            "label": "回拉冰爪确认前卡不松动",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "对应部位高亮",
+              "检查项标记为通过"
+            ]
+          },
+          {
+            "unit_id": "p7.press_heel",
+            "unit_kind": "step",
+            "label": "向下压确认后跟扳机保持锁固",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "对应部位高亮",
+              "检查项标记为通过"
+            ]
+          },
+          {
+            "unit_id": "p7.strap_clear",
+            "unit_kind": "step",
+            "label": "确认绑带没有压住扳机开关",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "对应部位高亮",
+              "检查项标记为通过"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "runtime_and_navigation_valid",
+          "accepted_steps_detected"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_progresses",
+        "declared_states_are_distinct",
+        "state_semantics_match_request",
+        "reset_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "第 8 页｜收束",
+            "用一句“中桥贴合",
+            "前卡入位",
+            "后跟咔嗒",
+            "绑带保险”回顾四步顺序",
+            "并留下一条上冰前的最后提醒——踢一脚测试冰爪不移位再出发"
+          ],
+          "location_candidates": [
+            "第 8 页主体内容区"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。"
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "页面内容覆盖",
+      "bindings": {
+        "target": [
+          "第 8 页｜收束",
+          "用一句“中桥贴合",
+          "前卡入位",
+          "后跟咔嗒",
+          "绑带保险”回顾四步顺序",
+          "并留下一条上冰前的最后提醒——踢一脚测试冰爪不移位再出发"
+        ],
+        "trigger": "page-enter",
+        "response": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "checkpoints": [],
+        "source_span": "8. 第 8 页｜收束：用一句“中桥贴合、前卡入位、后跟咔嗒、绑带保险”回顾四步顺序，并留下一条上冰前的最后提醒——踢一脚测试冰爪不移位再出发；把前面四步的完成标记汇成一个“可以上冰”的确认框收尾。",
+        "page": 8,
+        "target_objects": [
+          "第 8 页｜收束",
+          "用一句“中桥贴合",
+          "前卡入位",
+          "后跟咔嗒",
+          "绑带保险”回顾四步顺序",
+          "并留下一条上冰前的最后提醒——踢一脚测试冰爪不移位再出发"
+        ],
+        "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+        "location_candidates": [
+          "第 8 页主体内容区"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "页面内容与 query 的本页主题和要点一致，并且可读。",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-IN1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-AN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-IN1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-AN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ]
+      }
+    }
+  }
+}

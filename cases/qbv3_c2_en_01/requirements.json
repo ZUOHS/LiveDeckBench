@@ -1,0 +1,2584 @@
+{
+  "case_id": "qbv3_c2_en_01",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v8_manual_step_full_state_coverage",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "8 pages"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "8 pages"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Offline single-file delivery",
+      "bindings": {
+        "target": [
+          "8 pages"
+        ],
+        "trigger": "package_audit",
+        "response": "8 pages",
+        "checkpoints": [],
+        "source_span": "8 pages",
+        "requirement": "8 pages",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "8 pages",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 1 | Cover / Opening",
+            "Use \"The Silence After the Last Message\" as the title with the subtitle \"A KPH Night of Nights Remembrance",
+            "name the setting as the historic KPH coast station at Point Reyes"
+          ],
+          "location_candidates": [
+            "Main content area on page 1"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 1 | Cover / Opening",
+          "Use \"The Silence After the Last Message\" as the title with the subtitle \"A KPH Night of Nights Remembrance",
+          "name the setting as the historic KPH coast station at Point Reyes"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "1. Page 1 | Cover / Opening: Use \"The Silence After the Last Message\" as the title with the subtitle \"A KPH Night of Nights Remembrance,\" and name the setting as the historic KPH coast station at Point Reyes; a single faint amber signal trace crosses the dark field from shore toward sea, then thins into silence just as the title and a thin horizon line hold still.",
+        "page": 1,
+        "target_objects": [
+          "Page 1 | Cover / Opening",
+          "Use \"The Silence After the Last Message\" as the title with the subtitle \"A KPH Night of Nights Remembrance",
+          "name the setting as the historic KPH coast station at Point Reyes"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 1"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 2 | What this night remembers",
+            "State that Night of Nights commemorates the end of commercial Morse service in the United States on July 12",
+            "1999",
+            "that the Maritime Radio Historical Society marks the date by returning preserved coast stations to the air"
+          ],
+          "location_candidates": [
+            "Main content area on page 2"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 2 | What this night remembers",
+          "State that Night of Nights commemorates the end of commercial Morse service in the United States on July 12",
+          "1999",
+          "that the Maritime Radio Historical Society marks the date by returning preserved coast stations to the air"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "2. Page 2 | What this night remembers: State that Night of Nights commemorates the end of commercial Morse service in the United States on July 12, 1999, and that the Maritime Radio Historical Society marks the date by returning preserved coast stations to the air; add that the evening honors both that closing and its renewal. Make clear in the wording that this date marks the end of commercial Morse service in the United States, not the end of all Morse communication anywhere. As the page opens, a staged sequence advances through two named beats — \"the last commercial traffic falls silent\" and \"preserved stations return to the air\" — keeping the first beat visible while the second appears, so the audience reads the observance as closing and continuation together.",
+        "page": 2,
+        "target_objects": [
+          "Page 2 | What this night remembers",
+          "State that Night of Nights commemorates the end of commercial Morse service in the United States on July 12",
+          "1999",
+          "that the Maritime Radio Historical Society marks the date by returning preserved coast stations to the air"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 2"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-HOOK",
+      "template_id": "process.auto_staged",
+      "page": 2,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.auto_staged_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "auto_process_step",
+          "declared": "auto-staged"
+        },
+        "carrier": {
+          "type": "process_region",
+          "declared_targets": [
+            "beat display",
+            "staged sequence of two named beats"
+          ],
+          "location_candidates": [
+            "beat display",
+            "staged sequence of two named beats",
+            "Page 2 area related to staged sequence of two named beats"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "beat display"
+          ],
+          "expected_observation": "Both beats have appeared with the first remaining visible as the second appears."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.auto_staged_sequence",
+          "requirements": [
+            "process_frames",
+            "dom_states",
+            "terminal_state"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p2.beat1",
+            "unit_kind": "step",
+            "label": "the last commercial traffic falls silent",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "beat display"
+            ]
+          },
+          {
+            "unit_id": "p2.beat2",
+            "unit_kind": "step",
+            "label": "preserved stations return to the air",
+            "ordinal": 2,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "beat display"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Automatically staged process",
+      "bindings": {
+        "target": [
+          "beat display",
+          "staged sequence of two named beats"
+        ],
+        "trigger": "auto-staged",
+        "response": "Both beats have appeared with the first remaining visible as the second appears.",
+        "checkpoints": [],
+        "source_span": "a staged sequence advances through two named beats — \"the last commercial traffic falls silent\" and \"preserved stations return to the air\" — keeping the first beat visible while the second appears, so the audience reads the observance as closing and continuation together",
+        "page": 2,
+        "target_objects": [
+          "beat display",
+          "staged sequence of two named beats"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "beat display"
+        ],
+        "expected_observation": "Both beats have appeared with the first remaining visible as the second appears.",
+        "location_candidates": [
+          "beat display",
+          "staged sequence of two named beats",
+          "Page 2 area related to staged sequence of two named beats"
+        ],
+        "action_params": {
+          "mode": "dense_timeline_until_terminal",
+          "action": "wait_after_page_entry",
+          "targets": [
+            "beat display"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "Both beats have appeared with the first remaining visible as the second appears.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "process_frames",
+          "dom_states",
+          "terminal_state"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p2_beat_sequence",
+        "declared_states": [
+          "the last commercial traffic falls silent",
+          "preserved stations return to the air"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p2.beat1",
+            "unit_kind": "step",
+            "label": "the last commercial traffic falls silent",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "beat display"
+            ]
+          },
+          {
+            "unit_id": "p2.beat2",
+            "unit_kind": "step",
+            "label": "preserved stations return to the air",
+            "ordinal": 2,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "beat display"
+            ]
+          }
+        ],
+        "stages": [
+          {
+            "stage_id": "p2_beat_sequence.stage.1",
+            "ordinal": 1,
+            "semantic_label": "the last commercial traffic falls silent",
+            "targets": [
+              {
+                "target_id": "p2_beat_sequence.stage.1.target",
+                "kind": "node",
+                "semantic_label": "the last commercial traffic falls silent"
+              }
+            ]
+          },
+          {
+            "stage_id": "p2_beat_sequence.stage.2",
+            "ordinal": 2,
+            "semantic_label": "preserved stations return to the air",
+            "targets": [
+              {
+                "target_id": "p2_beat_sequence.stage.2.target",
+                "kind": "node",
+                "semantic_label": "preserved stations return to the air"
+              }
+            ]
+          }
+        ],
+        "stage_bindings": [
+          {
+            "stage_id": "p2_beat_sequence.stage.1",
+            "ordinal": 1,
+            "semantic_label": "the last commercial traffic falls silent",
+            "targets": [
+              {
+                "target_id": "p2_beat_sequence.stage.1.target",
+                "kind": "node",
+                "semantic_label": "the last commercial traffic falls silent"
+              }
+            ]
+          },
+          {
+            "stage_id": "p2_beat_sequence.stage.2",
+            "ordinal": 2,
+            "semantic_label": "preserved stations return to the air",
+            "targets": [
+              {
+                "target_id": "p2_beat_sequence.stage.2.target",
+                "kind": "node",
+                "semantic_label": "preserved stations return to the air"
+              }
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "process_binding_valid",
+          "process_timeline_valid",
+          "secondary_timeline_collected",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_order",
+        "declared_state_semantics",
+        "requested_end_state_reached"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 3 | A coast station in two places",
+            "Explain that KPH was a maritime coast radio station whose work depended on separated transmitting",
+            "receiving facilities in the Point Reyes",
+            "Bolinas area",
+            "so sending",
+            "hearing happened at different sites linked into one service"
+          ],
+          "location_candidates": [
+            "Main content area on page 3"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 3 | A coast station in two places",
+          "Explain that KPH was a maritime coast radio station whose work depended on separated transmitting",
+          "receiving facilities in the Point Reyes",
+          "Bolinas area",
+          "so sending",
+          "hearing happened at different sites linked into one service"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "3. Page 3 | A coast station in two places: Explain that KPH was a maritime coast radio station whose work depended on separated transmitting and receiving facilities in the Point Reyes and Bolinas area, so sending and hearing happened at different sites linked into one service. Hovering the receiving site and the transmitting site in turn updates a short site note, the highlighted location on a simple shore map, and a one-line role label together, so guests can compare what each place did rather than picture a single building.",
+        "page": 3,
+        "target_objects": [
+          "Page 3 | A coast station in two places",
+          "Explain that KPH was a maritime coast radio station whose work depended on separated transmitting",
+          "receiving facilities in the Point Reyes",
+          "Bolinas area",
+          "so sending",
+          "hearing happened at different sites linked into one service"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 3"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-HOOK",
+      "template_id": "interaction.hover_semantic",
+      "page": 3,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "hover_enter_leave",
+          "declared": "hover"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "the receiving site",
+            "the transmitting site",
+            "site note",
+            "highlighted location",
+            "role label",
+            "coast-station sites on the shore map"
+          ],
+          "location_candidates": [
+            "the receiving site",
+            "the transmitting site",
+            "site note",
+            "highlighted location",
+            "role label",
+            "coast-station sites on the shore map",
+            "Page 3 area related to coast-station sites on the shore map"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition",
+          "reversible"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "numeric_value",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "site note",
+            "highlighted location",
+            "role label"
+          ],
+          "expected_observation": "Both sites have been hovered and shown their linked note, map location, and role label."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.hover_tooltip_or_highlight",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p3.receiving",
+            "unit_kind": "target",
+            "label": "the receiving site",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "site note",
+              "highlighted location",
+              "role label"
+            ]
+          },
+          {
+            "unit_id": "p3.transmitting",
+            "unit_kind": "target",
+            "label": "the transmitting site",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "site note",
+              "highlighted location",
+              "role label"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic hover response",
+      "bindings": {
+        "target": [
+          "the receiving site",
+          "the transmitting site",
+          "site note",
+          "highlighted location",
+          "role label",
+          "coast-station sites on the shore map"
+        ],
+        "trigger": "hover",
+        "response": "Both sites have been hovered and shown their linked note, map location, and role label.",
+        "checkpoints": [],
+        "source_span": "Hovering the receiving site and the transmitting site in turn updates a short site note, the highlighted location on a simple shore map, and a one-line role label together, so guests can compare what each place did rather than picture a single building",
+        "page": 3,
+        "target_objects": [
+          "the receiving site",
+          "the transmitting site",
+          "site note",
+          "highlighted location",
+          "role label",
+          "coast-station sites on the shore map"
+        ],
+        "trigger_targets": [
+          "the receiving site",
+          "the transmitting site"
+        ],
+        "response_targets": [
+          "site note",
+          "highlighted location",
+          "role label"
+        ],
+        "expected_observation": "Both sites have been hovered and shown their linked note, map location, and role label.",
+        "location_candidates": [
+          "the receiving site",
+          "the transmitting site",
+          "site note",
+          "highlighted location",
+          "role label",
+          "coast-station sites on the shore map",
+          "Page 3 area related to coast-station sites on the shore map"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "hover_target",
+          "targets": [
+            "the receiving site",
+            "the transmitting site"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 2,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "hover",
+              "unit_id": "p3.receiving",
+              "unit_label": "the receiving site",
+              "source_target": "the receiving site"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "hover",
+              "unit_id": "p3.transmitting",
+              "unit_label": "the transmitting site",
+              "source_target": "the transmitting site"
+            }
+          ],
+          "phases": [
+            "before",
+            "hover"
+          ],
+          "ambient_baseline": true
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Both sites have been hovered and shown their linked note, map location, and role label.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p3_site_hover",
+        "declared_states": [
+          "the receiving site",
+          "the transmitting site"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p3.receiving",
+            "unit_kind": "target",
+            "label": "the receiving site",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "site note",
+              "highlighted location",
+              "role label"
+            ]
+          },
+          {
+            "unit_id": "p3.transmitting",
+            "unit_kind": "target",
+            "label": "the transmitting site",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "site note",
+              "highlighted location",
+              "role label"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "hover_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_hovered_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit",
+        "mouseleave_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 4 | From pulse to logbook",
+            "Show how invisible radio traffic became human labor by turning Morse keying into a written record",
+            "the keyed passage abstract rather than reproducing any specific historical message",
+            "call sign",
+            "quotation"
+          ],
+          "location_candidates": [
+            "Main content area on page 4"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 4 | From pulse to logbook",
+          "Show how invisible radio traffic became human labor by turning Morse keying into a written record",
+          "the keyed passage abstract rather than reproducing any specific historical message",
+          "call sign",
+          "quotation"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "4. Page 4 | From pulse to logbook: Show how invisible radio traffic became human labor by turning Morse keying into a written record. Provide a slider that moves an operator through a short keyed passage, with three labelled checkpoints — a dot, a dash, and the spacing between characters; at each checkpoint the pulse trace, the operator key's position, and the corresponding mark forming in the logbook grid all change together, so the audience sees timing become a recorded line. Keep the keyed passage abstract rather than reproducing any specific historical message, call sign, or quotation.",
+        "page": 4,
+        "target_objects": [
+          "Page 4 | From pulse to logbook",
+          "Show how invisible radio traffic became human labor by turning Morse keying into a written record",
+          "the keyed passage abstract rather than reproducing any specific historical message",
+          "call sign",
+          "quotation"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 4"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK",
+      "template_id": "interaction.slider_or_scrubber",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.slider_range_control",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "value_slider_scrubber",
+          "declared": "slider"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "slider moving an operator through a keyed passage",
+            "pulse trace",
+            "operator key's position",
+            "logbook mark"
+          ],
+          "location_candidates": [
+            "slider moving an operator through a keyed passage",
+            "pulse trace",
+            "operator key's position",
+            "logbook mark",
+            "Page 4 area related to slider moving an operator through a keyed passage"
+          ]
+        },
+        "temporal_pattern": [
+          "checkpointed"
+        ],
+        "response": {
+          "channels": [
+            "numeric_value",
+            "semantic_text",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "pulse trace",
+            "operator key's position",
+            "logbook mark"
+          ],
+          "expected_observation": "All three checkpoints are reachable and display their linked pulse, key, and logbook states."
+        },
+        "relation": {
+          "types": [
+            "checkpoint_correspondence"
+          ],
+          "checkpoints": [
+            "a dot",
+            "a dash",
+            "the spacing between characters"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.slider_range_control",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.dot",
+            "unit_kind": "checkpoint",
+            "label": "a dot",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "pulse trace",
+              "operator key's position",
+              "logbook mark"
+            ]
+          },
+          {
+            "unit_id": "p4.dash",
+            "unit_kind": "checkpoint",
+            "label": "a dash",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "pulse trace",
+              "operator key's position",
+              "logbook mark"
+            ]
+          },
+          {
+            "unit_id": "p4.spacing",
+            "unit_kind": "checkpoint",
+            "label": "the spacing between characters",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "pulse trace",
+              "operator key's position",
+              "logbook mark"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Slider or scrubber linkage",
+      "bindings": {
+        "target": [
+          "slider moving an operator through a keyed passage",
+          "pulse trace",
+          "operator key's position",
+          "logbook mark"
+        ],
+        "trigger": "slider",
+        "response": "All three checkpoints are reachable and display their linked pulse, key, and logbook states.",
+        "checkpoints": [
+          "a dot",
+          "a dash",
+          "the spacing between characters"
+        ],
+        "source_span": "Provide a slider that moves an operator through a short keyed passage, with three labelled checkpoints — a dot, a dash, and the spacing between characters; at each checkpoint the pulse trace, the operator key's position, and the corresponding mark forming in the logbook grid all change together, so the audience sees timing become a recorded line",
+        "page": 4,
+        "target_objects": [
+          "slider moving an operator through a keyed passage",
+          "pulse trace",
+          "operator key's position",
+          "logbook mark"
+        ],
+        "trigger_targets": [
+          "slider moving an operator through a keyed passage"
+        ],
+        "response_targets": [
+          "pulse trace",
+          "operator key's position",
+          "logbook mark"
+        ],
+        "expected_observation": "All three checkpoints are reachable and display their linked pulse, key, and logbook states.",
+        "location_candidates": [
+          "slider moving an operator through a keyed passage",
+          "pulse trace",
+          "operator key's position",
+          "logbook mark",
+          "Page 4 area related to slider moving an operator through a keyed passage"
+        ],
+        "action_params": {
+          "mode": "declared_checkpoints",
+          "action": "set_range_value_or_drag_handle",
+          "checkpoints": [
+            "a dot",
+            "a dash",
+            "the spacing between characters"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p4.dot",
+              "unit_label": "a dot",
+              "source_target": "keyed Morse element",
+              "checkpoint": "a dot"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p4.dash",
+              "unit_label": "a dash",
+              "source_target": "keyed Morse element",
+              "checkpoint": "a dash"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p4.spacing",
+              "unit_label": "the spacing between characters",
+              "source_target": "keyed Morse element",
+              "checkpoint": "the spacing between characters"
+            }
+          ],
+          "require_all_declared": true,
+          "capture_per_checkpoint": [
+            "control_value",
+            "linked_dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "All three checkpoints are reachable and display their linked pulse, key, and logbook states.",
+          "checkpoints": [
+            {
+              "value": "a dot",
+              "expected_response": "All three checkpoints are reachable and display their linked pulse, key, and logbook states."
+            },
+            {
+              "value": "a dash",
+              "expected_response": "All three checkpoints are reachable and display their linked pulse, key, and logbook states."
+            },
+            {
+              "value": "the spacing between characters",
+              "expected_response": "All three checkpoints are reachable and display their linked pulse, key, and logbook states."
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p4_keying_slider",
+        "declared_states": [
+          "a dot",
+          "a dash",
+          "the spacing between characters"
+        ],
+        "declared_checkpoints": [
+          "a dot",
+          "a dash",
+          "the spacing between characters"
+        ],
+        "controlled_variable": "keyed Morse element",
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.dot",
+            "unit_kind": "checkpoint",
+            "label": "a dot",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "pulse trace",
+              "operator key's position",
+              "logbook mark"
+            ]
+          },
+          {
+            "unit_id": "p4.dash",
+            "unit_kind": "checkpoint",
+            "label": "a dash",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "pulse trace",
+              "operator key's position",
+              "logbook mark"
+            ]
+          },
+          {
+            "unit_id": "p4.spacing",
+            "unit_kind": "checkpoint",
+            "label": "the spacing between characters",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "pulse trace",
+              "operator key's position",
+              "logbook mark"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "control_moved",
+          "declared_checkpoints_reached",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "linked_state_updates_at_checkpoints",
+        "control_and_state_semantically_consistent"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 5 | Silence, service, signal",
+            "Present the address's own three-part narrative arc — silence for the traffic that ended",
+            "service for the discipline of the operators",
+            "signal carried forward through preservation —",
+            "say plainly that this is how tonight's remembrance is shaped rather than an official historical term"
+          ],
+          "location_candidates": [
+            "Main content area on page 5"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 5 | Silence, service, signal",
+          "Present the address's own three-part narrative arc — silence for the traffic that ended",
+          "service for the discipline of the operators",
+          "signal carried forward through preservation —",
+          "say plainly that this is how tonight's remembrance is shaped rather than an official historical term"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "5. Page 5 | Silence, service, signal: Present the address's own three-part narrative arc — silence for the traffic that ended, service for the discipline of the operators, and signal carried forward through preservation — and say plainly that this is how tonight's remembrance is shaped rather than an official historical term. Clicking each of the three words reveals its short passage and shifts an accent along the running trace, so only one part is emphasized at a time while the other two stay legible.",
+        "page": 5,
+        "target_objects": [
+          "Page 5 | Silence, service, signal",
+          "Present the address's own three-part narrative arc — silence for the traffic that ended",
+          "service for the discipline of the operators",
+          "signal carried forward through preservation —",
+          "say plainly that this is how tonight's remembrance is shaped rather than an official historical term"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 5"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 5,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "silence",
+            "service",
+            "signal",
+            "short passage",
+            "accent along the running trace",
+            "the three arc words"
+          ],
+          "location_candidates": [
+            "silence",
+            "service",
+            "signal",
+            "short passage",
+            "accent along the running trace",
+            "the three arc words",
+            "Page 5 area related to the three arc words"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "short passage",
+            "accent along the running trace"
+          ],
+          "expected_observation": "Each of the three words has been clicked and revealed its passage with the accent shifted to it."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p5.silence",
+            "unit_kind": "target",
+            "label": "silence",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "short passage",
+              "accent along the running trace"
+            ]
+          },
+          {
+            "unit_id": "p5.service",
+            "unit_kind": "target",
+            "label": "service",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "short passage",
+              "accent along the running trace"
+            ]
+          },
+          {
+            "unit_id": "p5.signal",
+            "unit_kind": "target",
+            "label": "signal",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "short passage",
+              "accent along the running trace"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "silence",
+          "service",
+          "signal",
+          "short passage",
+          "accent along the running trace",
+          "the three arc words"
+        ],
+        "trigger": "click",
+        "response": "Each of the three words has been clicked and revealed its passage with the accent shifted to it.",
+        "checkpoints": [],
+        "source_span": "Clicking each of the three words reveals its short passage and shifts an accent along the running trace, so only one part is emphasized at a time while the other two stay legible",
+        "page": 5,
+        "target_objects": [
+          "silence",
+          "service",
+          "signal",
+          "short passage",
+          "accent along the running trace",
+          "the three arc words"
+        ],
+        "trigger_targets": [
+          "silence",
+          "service",
+          "signal"
+        ],
+        "response_targets": [
+          "short passage",
+          "accent along the running trace"
+        ],
+        "expected_observation": "Each of the three words has been clicked and revealed its passage with the accent shifted to it.",
+        "location_candidates": [
+          "silence",
+          "service",
+          "signal",
+          "short passage",
+          "accent along the running trace",
+          "the three arc words",
+          "Page 5 area related to the three arc words"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "silence",
+            "service",
+            "signal"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p5.silence",
+              "unit_label": "silence",
+              "source_target": "silence"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p5.service",
+              "unit_label": "service",
+              "source_target": "service"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p5.signal",
+              "unit_label": "signal",
+              "source_target": "signal"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each of the three words has been clicked and revealed its passage with the accent shifted to it.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p5_arc_click",
+        "declared_states": [
+          "silence",
+          "service",
+          "signal"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p5.silence",
+            "unit_kind": "target",
+            "label": "silence",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "short passage",
+              "accent along the running trace"
+            ]
+          },
+          {
+            "unit_id": "p5.service",
+            "unit_kind": "target",
+            "label": "service",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "short passage",
+              "accent along the running trace"
+            ]
+          },
+          {
+            "unit_id": "p5.signal",
+            "unit_kind": "target",
+            "label": "signal",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "short passage",
+              "accent along the running trace"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 6 | Chapter transition",
+            "Use \"From a silent carrier to a signal returned\" to move from the 1999 cessation to the preserved station's renewed voice"
+          ],
+          "location_candidates": [
+            "Main content area on page 6"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 6 | Chapter transition",
+          "Use \"From a silent carrier to a signal returned\" to move from the 1999 cessation to the preserved station's renewed voice"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "6. Page 6 | Chapter transition: Use \"From a silent carrier to a signal returned\" to move from the 1999 cessation to the preserved station's renewed voice; the faded carrier from the cover steadies and brightens back into a living trace, making clear this is a deliberate return by volunteers and not a claim that the original commercial service simply continued.",
+        "page": 6,
+        "target_objects": [
+          "Page 6 | Chapter transition",
+          "Use \"From a silent carrier to a signal returned\" to move from the 1999 cessation to the preserved station's renewed voice"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 6"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "animation.sustained_semantic",
+      "page": 6,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "settled_interval",
+        "trigger": {
+          "family": "elapsed_time",
+          "declared": "auto-loop"
+        },
+        "carrier": {
+          "type": "background_region",
+          "declared_targets": [
+            "living trace",
+            "the faded carrier from the cover"
+          ],
+          "location_candidates": [
+            "living trace",
+            "the faded carrier from the cover",
+            "Page 6 area related to the faded carrier from the cover"
+          ]
+        },
+        "temporal_pattern": [
+          "continuous"
+        ],
+        "response": {
+          "channels": [
+            "local_motion_or_transition"
+          ],
+          "declared_targets": [
+            "living trace"
+          ],
+          "expected_observation": "The carrier has steadied and brightened into a living trace."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "animation.sustained_semantic_roi",
+          "requirements": [
+            "target_roi_timeline",
+            "full_page_locator_frame",
+            "strongest_adjacent_frame_pair",
+            "semantic_motion_summary"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p6.carrier",
+            "unit_kind": "target",
+            "label": "the faded carrier from the cover",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "living trace"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Sustained semantic foreground motion",
+      "bindings": {
+        "target": [
+          "living trace",
+          "the faded carrier from the cover"
+        ],
+        "trigger": "auto-loop",
+        "response": "The carrier has steadied and brightened into a living trace.",
+        "checkpoints": [],
+        "source_span": "the faded carrier from the cover steadies and brightens back into a living trace, making clear this is a deliberate return by volunteers and not a claim that the original commercial service simply continued",
+        "page": 6,
+        "target_objects": [
+          "living trace",
+          "the faded carrier from the cover"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "living trace"
+        ],
+        "expected_observation": "The carrier has steadied and brightened into a living trace.",
+        "location_candidates": [
+          "living trace",
+          "the faded carrier from the cover",
+          "Page 6 area related to the faded carrier from the cover"
+        ],
+        "action_params": {
+          "mode": "post_settle_timeline",
+          "action": "wait_and_sample_declared_targets",
+          "targets": [
+            "living trace"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot",
+            "pixel_change"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "The carrier has steadied and brightened into a living trace.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_roi_timeline",
+          "full_page_locator_frame",
+          "strongest_adjacent_frame_pair",
+          "semantic_motion_summary"
+        ],
+        "carrier_scope": "background",
+        "origin_contract_id": "p6_carrier_return",
+        "declared_states": [
+          "faded carrier",
+          "living trace"
+        ],
+        "declared_checkpoints": [],
+        "semantic_variable": "carrier state",
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p6.carrier",
+            "unit_kind": "target",
+            "label": "the faded carrier from the cover",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "living trace"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "motion_binding_valid",
+          "target_roi_timeline_valid",
+          "target_changes_across_multiple_intervals"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_keeps_changing",
+        "motion_phase_or_direction_matches",
+        "stable_reference_does_not_drift"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 7 | The transmission chain we thank",
+            "Frame the acknowledgments as one chain — the preserved equipment",
+            "operators who once worked the key",
+            "volunteers who keep the station alive",
+            "listeners present tonight",
+            "Note that the preserved consoles",
+            "antennas at the site come from different eras",
+            "did not all serve in the same period"
+          ],
+          "location_candidates": [
+            "Main content area on page 7"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 7 | The transmission chain we thank",
+          "Frame the acknowledgments as one chain — the preserved equipment",
+          "operators who once worked the key",
+          "volunteers who keep the station alive",
+          "listeners present tonight",
+          "Note that the preserved consoles",
+          "antennas at the site come from different eras",
+          "did not all serve in the same period"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "7. Page 7 | The transmission chain we thank: Frame the acknowledgments as one chain — the preserved equipment, the operators who once worked the key, the volunteers who keep the station alive, and the listeners present tonight. Note that the preserved consoles and antennas at the site come from different eras and did not all serve in the same period. Let guests drag each link into its place along a single line running from equipment to present listeners; as a link lands, its short tribute text and its lamp on the chain light together, and the chain reads as complete only when all four are placed.",
+        "page": 7,
+        "target_objects": [
+          "Page 7 | The transmission chain we thank",
+          "Frame the acknowledgments as one chain — the preserved equipment",
+          "operators who once worked the key",
+          "volunteers who keep the station alive",
+          "listeners present tonight",
+          "Note that the preserved consoles",
+          "antennas at the site come from different eras",
+          "did not all serve in the same period"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 7"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-HOOK",
+      "template_id": "interaction.drag_object_or_surface",
+      "page": 7,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "direct_drag",
+          "declared": "drag"
+        },
+        "carrier": {
+          "type": "interactive_object_or_surface",
+          "declared_targets": [
+            "the preserved equipment",
+            "the operators who once worked the key",
+            "the volunteers who keep the station alive",
+            "the listeners present tonight",
+            "tribute text",
+            "chain lamp",
+            "chain links along a single line from equipment to present listeners"
+          ],
+          "location_candidates": [
+            "the preserved equipment",
+            "the operators who once worked the key",
+            "the volunteers who keep the station alive",
+            "the listeners present tonight",
+            "tribute text",
+            "chain lamp",
+            "chain links along a single line from equipment to present listeners",
+            "Page 7 area related to chain links along a single line from equipment to present listeners"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "object_or_surface_transform"
+          ],
+          "declared_targets": [
+            "tribute text",
+            "chain lamp"
+          ],
+          "expected_observation": "All four links are placed and the chain reads as complete."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.drag_surface_or_object",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p7.equipment",
+            "unit_kind": "target",
+            "label": "the preserved equipment",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "tribute text",
+              "chain lamp"
+            ]
+          },
+          {
+            "unit_id": "p7.operators",
+            "unit_kind": "target",
+            "label": "the operators who once worked the key",
+            "ordinal": 2,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "tribute text",
+              "chain lamp"
+            ]
+          },
+          {
+            "unit_id": "p7.volunteers",
+            "unit_kind": "target",
+            "label": "the volunteers who keep the station alive",
+            "ordinal": 3,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "tribute text",
+              "chain lamp"
+            ]
+          },
+          {
+            "unit_id": "p7.listeners",
+            "unit_kind": "target",
+            "label": "the listeners present tonight",
+            "ordinal": 4,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "tribute text",
+              "chain lamp"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Object or surface drag",
+      "bindings": {
+        "target": [
+          "the preserved equipment",
+          "the operators who once worked the key",
+          "the volunteers who keep the station alive",
+          "the listeners present tonight",
+          "tribute text",
+          "chain lamp",
+          "chain links along a single line from equipment to present listeners"
+        ],
+        "trigger": "drag",
+        "response": "All four links are placed and the chain reads as complete.",
+        "checkpoints": [],
+        "source_span": "Let guests drag each link into its place along a single line running from equipment to present listeners; as a link lands, its short tribute text and its lamp on the chain light together, and the chain reads as complete only when all four are placed",
+        "page": 7,
+        "target_objects": [
+          "the preserved equipment",
+          "the operators who once worked the key",
+          "the volunteers who keep the station alive",
+          "the listeners present tonight",
+          "tribute text",
+          "chain lamp",
+          "chain links along a single line from equipment to present listeners"
+        ],
+        "trigger_targets": [
+          "the preserved equipment",
+          "the operators who once worked the key",
+          "the volunteers who keep the station alive",
+          "the listeners present tonight"
+        ],
+        "response_targets": [
+          "tribute text",
+          "chain lamp"
+        ],
+        "expected_observation": "All four links are placed and the chain reads as complete.",
+        "location_candidates": [
+          "the preserved equipment",
+          "the operators who once worked the key",
+          "the volunteers who keep the station alive",
+          "the listeners present tonight",
+          "tribute text",
+          "chain lamp",
+          "chain links along a single line from equipment to present listeners",
+          "Page 7 area related to chain links along a single line from equipment to present listeners"
+        ],
+        "action_params": {
+          "mode": "exact_declared_operations",
+          "action": "execute_operation_plan",
+          "targets": [
+            "the preserved equipment",
+            "the operators who once worked the key",
+            "the volunteers who keep the station alive",
+            "the listeners present tonight"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 4,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p7.equipment",
+              "unit_label": "the preserved equipment",
+              "source_target": "chain links along a single line from equipment to present listeners",
+              "destination_target": "the preserved equipment"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p7.operators",
+              "unit_label": "the operators who once worked the key",
+              "source_target": "chain links along a single line from equipment to present listeners",
+              "destination_target": "the operators who once worked the key"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p7.volunteers",
+              "unit_label": "the volunteers who keep the station alive",
+              "source_target": "chain links along a single line from equipment to present listeners",
+              "destination_target": "the volunteers who keep the station alive"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "drag",
+              "unit_id": "p7.listeners",
+              "unit_label": "the listeners present tonight",
+              "source_target": "chain links along a single line from equipment to present listeners",
+              "destination_target": "the listeners present tonight"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "mid",
+            "after"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "All four links are placed and the chain reads as complete.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p7_chain_drag",
+        "declared_states": [
+          "the preserved equipment",
+          "the operators who once worked the key",
+          "the volunteers who keep the station alive",
+          "the listeners present tonight"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p7.equipment",
+            "unit_kind": "target",
+            "label": "the preserved equipment",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "tribute text",
+              "chain lamp"
+            ]
+          },
+          {
+            "unit_id": "p7.operators",
+            "unit_kind": "target",
+            "label": "the operators who once worked the key",
+            "ordinal": 2,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "tribute text",
+              "chain lamp"
+            ]
+          },
+          {
+            "unit_id": "p7.volunteers",
+            "unit_kind": "target",
+            "label": "the volunteers who keep the station alive",
+            "ordinal": 3,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "tribute text",
+              "chain lamp"
+            ]
+          },
+          {
+            "unit_id": "p7.listeners",
+            "unit_kind": "target",
+            "label": "the listeners present tonight",
+            "ordinal": 4,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "tribute text",
+              "chain lamp"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "drag_target_located",
+          "pointer_sequence_accepted",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_or_view_changes",
+        "released_state_matches_request"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 8 | Closing",
+            "Return to the quiet horizon with \"The signal continues\"",
+            "single steady trace",
+            "thanking everyone who returns KPH to the air each year"
+          ],
+          "location_candidates": [
+            "Main content area on page 8"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 8 | Closing",
+          "Return to the quiet horizon with \"The signal continues\"",
+          "single steady trace",
+          "thanking everyone who returns KPH to the air each year"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "8. Page 8 | Closing: Return to the quiet horizon with \"The signal continues\" and a single steady trace, thanking everyone who returns KPH to the air each year; the trace holds, unbroken, as the room falls quiet.",
+        "page": 8,
+        "target_objects": [
+          "Page 8 | Closing",
+          "Return to the quiet horizon with \"The signal continues\"",
+          "single steady trace",
+          "thanking everyone who returns KPH to the air each year"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 8"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-AN1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-CA1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-IN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-AN1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-CA1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-IN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,4088 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_r1_zh_01",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "spatial_3d",
+  "query_sha256": "ddd542fb5091f63f4bc0806cf0c9cc1121a449bd084d02cb811591ccd6ce70fe",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "主标题“气闸开门之后：压差恢复的证据链”",
+        "副标题写明这是给本季度质量管理评审的设施偏差专题复盘，说明只围绕一个无菌制剂区气闸展开"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_main_title",
+          "page": 1,
+          "claim": "封面主标题为“气闸开门之后：压差恢复的证据链”",
+          "anchor_type": "entity",
+          "expected_observation": "封面显示主标题“气闸开门之后：压差恢复的证据链”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "主标题“气闸开门之后：压差恢复的证据链”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_subtitle_scope",
+          "page": 1,
+          "claim": "副标题说明这是季度质量管理评审的设施偏差专题复盘，且只围绕一个无菌制剂区气闸展开",
+          "anchor_type": "fact",
+          "expected_observation": "副标题标明本次为季度质量管理评审的设施偏差专题复盘，并说明范围仅限一个无菌制剂区气闸。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "副标题写明这是给本季度质量管理评审的设施偏差专题复盘，说明只围绕一个无菌制剂区气闸展开",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_main_title": [
+            "baseline"
+          ],
+          "p1_subtitle_scope": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "本次复盘把“恢复性能是否偏离”和“证据是否完整”当作两条独立线索",
+        "缺少门状态或压力曲线的事件不能直接判为恢复失败",
+        "单次事件的最小证据链顺序为门开启、压差变化、门关闭、恢复判定、报警确认、处置记录"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_two_lines",
+          "page": 2,
+          "claim": "把“恢复性能是否偏离”和“证据是否完整”当作两条独立线索",
+          "anchor_type": "relationship",
+          "expected_observation": "页面明确分出恢复性能与证据完整性两条独立线索。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "本次复盘把“恢复性能是否偏离”和“证据是否完整”当作两条独立线索",
+          "required_state_ids": [
+            "baseline",
+            "p2_two_column_reveal:stage:p2.line1",
+            "p2_two_column_reveal:stage:p2.line2"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_key_principle",
+          "page": 2,
+          "claim": "缺少门状态或压力曲线的事件不能直接判为恢复失败",
+          "anchor_type": "fact",
+          "expected_observation": "页面写出该关键原则：证据缺失的事件不能直接判为恢复失败。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "缺少门状态或压力曲线的事件不能直接判为恢复失败",
+          "required_state_ids": [
+            "baseline",
+            "p2_two_column_reveal:stage:p2.line1",
+            "p2_two_column_reveal:stage:p2.line2",
+            "p2_two_column_reveal:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_evidence_chain_order",
+          "page": 2,
+          "claim": "最小证据链顺序为门开启、压差变化、门关闭、恢复判定、报警确认、处置记录",
+          "anchor_type": "sequence",
+          "expected_observation": "页面列出六个环节的最小证据链顺序。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "单次事件的最小证据链顺序为门开启、压差变化、门关闭、恢复判定、报警确认、处置记录",
+          "required_state_ids": [
+            "baseline",
+            "p2_two_column_reveal:stage:p2.line1",
+            "p2_two_column_reveal:stage:p2.line2",
+            "p2_two_column_reveal:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_two_column_reveal:stage:p2.line1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.line1",
+            "label": "恢复性能是否偏离"
+          },
+          {
+            "state_id": "p2_two_column_reveal:stage:p2.line2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.line2",
+            "label": "证据是否完整"
+          },
+          {
+            "state_id": "p2_two_column_reveal:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_two_column_reveal",
+            "page": 2,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_two_column_reveal:stage:p2.line1",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.line1",
+                "label": "恢复性能是否偏离"
+              },
+              {
+                "state_id": "p2_two_column_reveal:stage:p2.line2",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.line2",
+                "label": "证据是否完整"
+              },
+              {
+                "state_id": "p2_two_column_reveal:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_two_column_reveal:stage:p2.line1",
+              "p2_two_column_reveal:stage:p2.line2",
+              "p2_two_column_reveal:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_two_column_reveal:stage:p2.line1",
+          "p2_two_column_reveal:stage:p2.line2",
+          "p2_two_column_reveal:settled"
+        ],
+        "anchor_bindings": {
+          "p2_two_lines": [
+            "baseline",
+            "p2_two_column_reveal:stage:p2.line1",
+            "p2_two_column_reveal:stage:p2.line2"
+          ],
+          "p2_key_principle": [
+            "baseline",
+            "p2_two_column_reveal:stage:p2.line1",
+            "p2_two_column_reveal:stage:p2.line2",
+            "p2_two_column_reveal:settled"
+          ],
+          "p2_evidence_chain_order": [
+            "baseline",
+            "p2_two_column_reveal:stage:p2.line1",
+            "p2_two_column_reveal:stage:p2.line2",
+            "p2_two_column_reveal:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "呈现人员气闸、物料气闸、两侧相邻房间、两道门的互锁状态、送回风关系和压差方向箭头",
+        "从不同角度看清哪道门朝哪个房间、气流往哪走"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_scene_elements",
+          "page": 3,
+          "claim": "三维剖面呈现人员气闸、物料气闸、相邻房间、两道门互锁状态、送回风关系和压差方向箭头",
+          "anchor_type": "visual_structure",
+          "expected_observation": "三维场景中可见两类气闸、相邻房间、门互锁状态、送回风关系与压差方向箭头。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "呈现人员气闸、物料气闸、两侧相邻房间、两道门的互锁状态、送回风关系和压差方向箭头",
+          "required_state_ids": [
+            "baseline",
+            "p3_door_toggle:after:p3.door",
+            "p3_scene_rotate:after:p3.scene"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_door_room_airflow",
+          "page": 3,
+          "claim": "可看清哪道门朝哪个房间、气流往哪走",
+          "anchor_type": "relationship",
+          "expected_observation": "场景表达出门与相邻房间的朝向及气流方向关系。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "从不同角度看清哪道门朝哪个房间、气流往哪走",
+          "required_state_ids": [
+            "baseline",
+            "p3_door_toggle:after:p3.door",
+            "p3_scene_rotate:after:p3.scene"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_door_toggle:after:p3.door",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.door",
+            "label": "任一道门"
+          },
+          {
+            "state_id": "p3_scene_rotate:after:p3.scene",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.scene",
+            "label": "三维剖面场景"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_door_toggle",
+            "page": 3,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_door_toggle:after:p3.door",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.door",
+                "label": "任一道门"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_door_toggle:after:p3.door"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_scene_rotate",
+            "page": 3,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_scene_rotate:after:p3.scene",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.scene",
+                "label": "三维剖面场景"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_scene_rotate:mid:p3.scene",
+              "p3_scene_rotate:after:p3.scene"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_door_toggle:after:p3.door",
+          "p3_scene_rotate:after:p3.scene"
+        ],
+        "anchor_bindings": {
+          "p3_scene_elements": [
+            "baseline",
+            "p3_door_toggle:after:p3.door",
+            "p3_scene_rotate:after:p3.scene"
+          ],
+          "p3_door_room_airflow": [
+            "baseline",
+            "p3_door_toggle:after:p3.door",
+            "p3_scene_rotate:after:p3.scene"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "把单次事件的六个环节——门开启、压差变化、门关闭、恢复判定、报警确认、处置记录——排成一条横向链",
+        "让观众看清证据链在哪一环断掉、以及断裂如何影响能否判定"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_six_links_chain",
+          "page": 4,
+          "claim": "六个环节（门开启、压差变化、门关闭、恢复判定、报警确认、处置记录）排成一条横向链",
+          "anchor_type": "sequence",
+          "expected_observation": "页面把六个证据环节排列成横向链。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "把单次事件的六个环节——门开启、压差变化、门关闭、恢复判定、报警确认、处置记录——排成一条横向链",
+          "required_state_ids": [
+            "baseline",
+            "p4_evidence_chain_step:after:p4.s1",
+            "p4_evidence_chain_step:after:p4.s2",
+            "p4_evidence_chain_step:after:p4.s3",
+            "p4_evidence_chain_step:after:p4.s4",
+            "p4_evidence_chain_step:after:p4.s5",
+            "p4_evidence_chain_step:after:p4.s6"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p4_break_affects_judgment",
+          "page": 4,
+          "claim": "证据链在哪一环断裂以及断裂如何影响能否判定",
+          "anchor_type": "relationship",
+          "expected_observation": "页面表达出证据链断裂位置及其对判定的影响。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "让观众看清证据链在哪一环断掉、以及断裂如何影响能否判定",
+          "required_state_ids": [
+            "baseline",
+            "p4_evidence_chain_step:after:p4.s1",
+            "p4_evidence_chain_step:after:p4.s2",
+            "p4_evidence_chain_step:after:p4.s3",
+            "p4_evidence_chain_step:after:p4.s4",
+            "p4_evidence_chain_step:after:p4.s5",
+            "p4_evidence_chain_step:after:p4.s6"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s1",
+            "label": "门开启"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s2",
+            "label": "压差变化"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s3",
+            "label": "门关闭"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s4",
+            "label": "恢复判定"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s5",
+            "label": "报警确认"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s6",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s6",
+            "label": "处置记录"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_evidence_chain_step",
+            "page": 4,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_evidence_chain_step:after:p4.s1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.s1",
+                "label": "门开启"
+              },
+              {
+                "state_id": "p4_evidence_chain_step:after:p4.s2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.s2",
+                "label": "压差变化"
+              },
+              {
+                "state_id": "p4_evidence_chain_step:after:p4.s3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.s3",
+                "label": "门关闭"
+              },
+              {
+                "state_id": "p4_evidence_chain_step:after:p4.s4",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.s4",
+                "label": "恢复判定"
+              },
+              {
+                "state_id": "p4_evidence_chain_step:after:p4.s5",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.s5",
+                "label": "报警确认"
+              },
+              {
+                "state_id": "p4_evidence_chain_step:after:p4.s6",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.s6",
+                "label": "处置记录"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_evidence_chain_step:after:p4.s1",
+              "p4_evidence_chain_step:after:p4.s2",
+              "p4_evidence_chain_step:after:p4.s3",
+              "p4_evidence_chain_step:after:p4.s4",
+              "p4_evidence_chain_step:after:p4.s5",
+              "p4_evidence_chain_step:after:p4.s6"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_evidence_chain_step:after:p4.s1",
+          "p4_evidence_chain_step:after:p4.s2",
+          "p4_evidence_chain_step:after:p4.s3",
+          "p4_evidence_chain_step:after:p4.s4",
+          "p4_evidence_chain_step:after:p4.s5",
+          "p4_evidence_chain_step:after:p4.s6"
+        ],
+        "anchor_bindings": {
+          "p4_six_links_chain": [
+            "baseline",
+            "p4_evidence_chain_step:after:p4.s1",
+            "p4_evidence_chain_step:after:p4.s2",
+            "p4_evidence_chain_step:after:p4.s3",
+            "p4_evidence_chain_step:after:p4.s4",
+            "p4_evidence_chain_step:after:p4.s5",
+            "p4_evidence_chain_step:after:p4.s6"
+          ],
+          "p4_break_affects_judgment": [
+            "baseline",
+            "p4_evidence_chain_step:after:p4.s1",
+            "p4_evidence_chain_step:after:p4.s2",
+            "p4_evidence_chain_step:after:p4.s3",
+            "p4_evidence_chain_step:after:p4.s4",
+            "p4_evidence_chain_step:after:p4.s5",
+            "p4_evidence_chain_step:after:p4.s6"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "沿一条事件时间轴排布本示例批次的 12 起门事件（明确标注为演示数据、不代表任何工厂表现）",
+        "每起事件对应门状态、压力曲线、报警和人员确认记录四条轨道",
+        "凡缺少门状态日志或压力曲线的时刻显示为橙色缺口"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_timeline_12_events",
+          "page": 5,
+          "claim": "时间轴排布本示例批次的12起门事件，并标注为演示数据",
+          "anchor_type": "value",
+          "expected_observation": "时间轴上出现12起门事件，并注明为演示数据。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "沿一条事件时间轴排布本示例批次的 12 起门事件（明确标注为演示数据、不代表任何工厂表现）",
+          "required_state_ids": [
+            "baseline",
+            "p5_event_hover:after:p5.door_state",
+            "p5_event_hover:after:p5.pressure_curve",
+            "p5_event_hover:after:p5.alarm",
+            "p5_event_hover:after:p5.confirmation"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_four_tracks",
+          "page": 5,
+          "claim": "每起事件对应门状态、压力曲线、报警和人员确认记录四条轨道",
+          "anchor_type": "entity",
+          "expected_observation": "每个事件显示四条记录轨道。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "每起事件对应门状态、压力曲线、报警和人员确认记录四条轨道",
+          "required_state_ids": [
+            "baseline",
+            "p5_event_hover:after:p5.door_state",
+            "p5_event_hover:after:p5.pressure_curve",
+            "p5_event_hover:after:p5.alarm",
+            "p5_event_hover:after:p5.confirmation"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p5_gap_marking",
+          "page": 5,
+          "claim": "缺少门状态日志或压力曲线的时刻显示为橙色缺口",
+          "anchor_type": "fact",
+          "expected_observation": "证据缺失的时刻以橙色缺口标出。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "凡缺少门状态日志或压力曲线的时刻显示为橙色缺口",
+          "required_state_ids": [
+            "baseline",
+            "p5_event_hover:after:p5.door_state",
+            "p5_event_hover:after:p5.pressure_curve"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_event_hover:after:p5.door_state",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.door_state",
+            "label": "门状态"
+          },
+          {
+            "state_id": "p5_event_hover:after:p5.pressure_curve",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.pressure_curve",
+            "label": "压力曲线"
+          },
+          {
+            "state_id": "p5_event_hover:after:p5.alarm",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.alarm",
+            "label": "报警"
+          },
+          {
+            "state_id": "p5_event_hover:after:p5.confirmation",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.confirmation",
+            "label": "人员确认记录"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_event_hover",
+            "page": 5,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_event_hover:after:p5.door_state",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.door_state",
+                "label": "门状态"
+              },
+              {
+                "state_id": "p5_event_hover:after:p5.pressure_curve",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.pressure_curve",
+                "label": "压力曲线"
+              },
+              {
+                "state_id": "p5_event_hover:after:p5.alarm",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.alarm",
+                "label": "报警"
+              },
+              {
+                "state_id": "p5_event_hover:after:p5.confirmation",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.confirmation",
+                "label": "人员确认记录"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_event_hover:after:p5.door_state",
+              "p5_event_hover:after:p5.pressure_curve",
+              "p5_event_hover:after:p5.alarm",
+              "p5_event_hover:after:p5.confirmation"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_event_hover:after:p5.door_state",
+          "p5_event_hover:after:p5.pressure_curve",
+          "p5_event_hover:after:p5.alarm",
+          "p5_event_hover:after:p5.confirmation"
+        ],
+        "anchor_bindings": {
+          "p5_timeline_12_events": [
+            "baseline",
+            "p5_event_hover:after:p5.door_state",
+            "p5_event_hover:after:p5.pressure_curve",
+            "p5_event_hover:after:p5.alarm",
+            "p5_event_hover:after:p5.confirmation"
+          ],
+          "p5_four_tracks": [
+            "baseline",
+            "p5_event_hover:after:p5.door_state",
+            "p5_event_hover:after:p5.pressure_curve",
+            "p5_event_hover:after:p5.alarm",
+            "p5_event_hover:after:p5.confirmation"
+          ],
+          "p5_gap_marking": [
+            "baseline",
+            "p5_event_hover:after:p5.door_state",
+            "p5_event_hover:after:p5.pressure_curve"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-3",
+          "page": 5,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "第 5 页｜十二起事件的时间轴：沿一条事件时间轴排布本示例批次的 12 起门事件（明确标注为演示数据、不代表任何工厂表现），每起事件对应门状态、压力曲线、报警和人员确认记录四条轨道。",
+          "source_span": "第 5 页｜十二起事件的时间轴：沿一条事件时间轴排布本示例批次的 12 起门事件（明确标注为演示数据、不代表任何工厂表现），每起事件对应门状态、压力曲线、报警和人员确认记录四条轨道。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "6 起在厂内参考窗口内恢复、3 起超过参考窗口、2 起因门状态日志不完整而不可判定、1 起因压力曲线缺失而不可判定",
+        "5 起人员通行、4 起物料通行、3 起维护通行",
+        "这些数字仅用于演示筛选与联动，不能据此推断偏差率或行业基准"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_result_distribution",
+          "page": 6,
+          "claim": "判定分布：6起窗口内恢复、3起超窗口、2起门状态日志不完整不可判定、1起压力曲线缺失不可判定",
+          "anchor_type": "value",
+          "expected_observation": "只检查 query 给出的四类总数是否完整呈现并合计为 12，筛选后的分项与页面自己的事件集合能够回算一致；不核对未提供的真实事件交叉表。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "6 起在厂内参考窗口内恢复、3 起超过参考窗口、2 起因门状态日志不完整而不可判定、1 起因压力曲线缺失而不可判定",
+          "required_state_ids": [
+            "baseline",
+            "p6_traffic_filter:after:p6.all",
+            "p6_traffic_filter:after:p6.personnel",
+            "p6_traffic_filter:after:p6.material",
+            "p6_traffic_filter:after:p6.maintenance"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_traffic_grouping",
+          "page": 6,
+          "claim": "按通行类型分组：5起人员通行、4起物料通行、3起维护通行",
+          "anchor_type": "value",
+          "expected_observation": "只检查人员、物料、维护三类总数是否完整呈现并合计为 12，筛选结果与页面自己的事件集合一致；不要求 query 未给出的结果×通行类型唯一分布。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "5 起人员通行、4 起物料通行、3 起维护通行",
+          "required_state_ids": [
+            "baseline",
+            "p6_traffic_filter:after:p6.personnel",
+            "p6_traffic_filter:after:p6.material",
+            "p6_traffic_filter:after:p6.maintenance"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p6_demo_caveat",
+          "page": 6,
+          "claim": "这些数字仅用于演示筛选与联动，不能据此推断偏差率或行业基准",
+          "anchor_type": "fact",
+          "expected_observation": "页面标明数字仅供演示、不能用于推断偏差率或基准。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "这些数字仅用于演示筛选与联动，不能据此推断偏差率或行业基准",
+          "required_state_ids": [
+            "baseline",
+            "p6_traffic_filter:after:p6.all",
+            "p6_traffic_filter:after:p6.personnel",
+            "p6_traffic_filter:after:p6.material",
+            "p6_traffic_filter:after:p6.maintenance"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_traffic_filter:after:p6.all",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.all",
+            "label": "全部"
+          },
+          {
+            "state_id": "p6_traffic_filter:after:p6.personnel",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.personnel",
+            "label": "人员"
+          },
+          {
+            "state_id": "p6_traffic_filter:after:p6.material",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.material",
+            "label": "物料"
+          },
+          {
+            "state_id": "p6_traffic_filter:after:p6.maintenance",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.maintenance",
+            "label": "维护"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_traffic_filter",
+            "page": 6,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_traffic_filter:after:p6.all",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.all",
+                "label": "全部"
+              },
+              {
+                "state_id": "p6_traffic_filter:after:p6.personnel",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.personnel",
+                "label": "人员"
+              },
+              {
+                "state_id": "p6_traffic_filter:after:p6.material",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.material",
+                "label": "物料"
+              },
+              {
+                "state_id": "p6_traffic_filter:after:p6.maintenance",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.maintenance",
+                "label": "维护"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_traffic_filter:after:p6.all",
+              "p6_traffic_filter:after:p6.personnel",
+              "p6_traffic_filter:after:p6.material",
+              "p6_traffic_filter:after:p6.maintenance"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_traffic_filter:after:p6.all",
+          "p6_traffic_filter:after:p6.personnel",
+          "p6_traffic_filter:after:p6.material",
+          "p6_traffic_filter:after:p6.maintenance"
+        ],
+        "anchor_bindings": {
+          "p6_result_distribution": [
+            "baseline",
+            "p6_traffic_filter:after:p6.all",
+            "p6_traffic_filter:after:p6.personnel",
+            "p6_traffic_filter:after:p6.material",
+            "p6_traffic_filter:after:p6.maintenance"
+          ],
+          "p6_traffic_grouping": [
+            "baseline",
+            "p6_traffic_filter:after:p6.personnel",
+            "p6_traffic_filter:after:p6.material",
+            "p6_traffic_filter:after:p6.maintenance"
+          ],
+          "p6_demo_caveat": [
+            "baseline",
+            "p6_traffic_filter:after:p6.all",
+            "p6_traffic_filter:after:p6.personnel",
+            "p6_traffic_filter:after:p6.material",
+            "p6_traffic_filter:after:p6.maintenance"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-4",
+          "page": 6,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "请强调这些数字仅用于演示筛选与联动，不能据此推断偏差率或行业基准。",
+          "source_span": "请强调这些数字仅用于演示筛选与联动，不能据此推断偏差率或行业基准。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "门状态采集、报警时间同步、互锁逻辑核验、通行集中度和设施恢复测试",
+        "明确写出在没有工程证据前不指定任何一项为根因",
+        "每个方向卡片显示它主要能澄清哪条线索（恢复性能或证据完整性）"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_investigation_directions",
+          "page": 7,
+          "claim": "排查方向包括门状态采集、报警时间同步、互锁逻辑核验、通行集中度和设施恢复测试",
+          "anchor_type": "entity",
+          "expected_observation": "页面列出五个可查排查方向。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "门状态采集、报警时间同步、互锁逻辑核验、通行集中度和设施恢复测试",
+          "required_state_ids": [
+            "baseline",
+            "p7_direction_cards_reveal:stage:p7.d1",
+            "p7_direction_cards_reveal:stage:p7.d2",
+            "p7_direction_cards_reveal:stage:p7.d3",
+            "p7_direction_cards_reveal:stage:p7.d4",
+            "p7_direction_cards_reveal:stage:p7.d5"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p7_no_root_cause",
+          "page": 7,
+          "claim": "在没有工程证据前不指定任何一项为根因",
+          "anchor_type": "fact",
+          "expected_observation": "页面明确写出不在缺乏工程证据时指定根因。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "明确写出在没有工程证据前不指定任何一项为根因",
+          "required_state_ids": [
+            "baseline",
+            "p7_direction_cards_reveal:stage:p7.d1",
+            "p7_direction_cards_reveal:stage:p7.d2",
+            "p7_direction_cards_reveal:stage:p7.d3",
+            "p7_direction_cards_reveal:stage:p7.d4",
+            "p7_direction_cards_reveal:stage:p7.d5",
+            "p7_direction_cards_reveal:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_card_clarifies_line",
+          "page": 7,
+          "claim": "每个方向卡片显示它主要能澄清恢复性能或证据完整性哪条线索",
+          "anchor_type": "relationship",
+          "expected_observation": "每张方向卡片标明其对应澄清的线索。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "每个方向卡片显示它主要能澄清哪条线索（恢复性能或证据完整性）",
+          "required_state_ids": [
+            "baseline",
+            "p7_direction_cards_reveal:stage:p7.d1",
+            "p7_direction_cards_reveal:stage:p7.d2",
+            "p7_direction_cards_reveal:stage:p7.d3",
+            "p7_direction_cards_reveal:stage:p7.d4",
+            "p7_direction_cards_reveal:stage:p7.d5",
+            "p7_direction_cards_reveal:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d1",
+            "label": "门状态采集"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d2",
+            "label": "报警时间同步"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d3",
+            "label": "互锁逻辑核验"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d4",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d4",
+            "label": "通行集中度"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d5",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d5",
+            "label": "设施恢复测试"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_direction_cards_reveal",
+            "page": 7,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_direction_cards_reveal:stage:p7.d1",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p7.d1",
+                "label": "门状态采集"
+              },
+              {
+                "state_id": "p7_direction_cards_reveal:stage:p7.d2",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p7.d2",
+                "label": "报警时间同步"
+              },
+              {
+                "state_id": "p7_direction_cards_reveal:stage:p7.d3",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p7.d3",
+                "label": "互锁逻辑核验"
+              },
+              {
+                "state_id": "p7_direction_cards_reveal:stage:p7.d4",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p7.d4",
+                "label": "通行集中度"
+              },
+              {
+                "state_id": "p7_direction_cards_reveal:stage:p7.d5",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p7.d5",
+                "label": "设施恢复测试"
+              },
+              {
+                "state_id": "p7_direction_cards_reveal:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_direction_cards_reveal:stage:p7.d1",
+              "p7_direction_cards_reveal:stage:p7.d2",
+              "p7_direction_cards_reveal:stage:p7.d3",
+              "p7_direction_cards_reveal:stage:p7.d4",
+              "p7_direction_cards_reveal:stage:p7.d5",
+              "p7_direction_cards_reveal:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_direction_cards_reveal:stage:p7.d1",
+          "p7_direction_cards_reveal:stage:p7.d2",
+          "p7_direction_cards_reveal:stage:p7.d3",
+          "p7_direction_cards_reveal:stage:p7.d4",
+          "p7_direction_cards_reveal:stage:p7.d5",
+          "p7_direction_cards_reveal:settled"
+        ],
+        "anchor_bindings": {
+          "p7_investigation_directions": [
+            "baseline",
+            "p7_direction_cards_reveal:stage:p7.d1",
+            "p7_direction_cards_reveal:stage:p7.d2",
+            "p7_direction_cards_reveal:stage:p7.d3",
+            "p7_direction_cards_reveal:stage:p7.d4",
+            "p7_direction_cards_reveal:stage:p7.d5"
+          ],
+          "p7_no_root_cause": [
+            "baseline",
+            "p7_direction_cards_reveal:stage:p7.d1",
+            "p7_direction_cards_reveal:stage:p7.d2",
+            "p7_direction_cards_reveal:stage:p7.d3",
+            "p7_direction_cards_reveal:stage:p7.d4",
+            "p7_direction_cards_reveal:stage:p7.d5",
+            "p7_direction_cards_reveal:settled"
+          ],
+          "p7_card_clarifies_line": [
+            "baseline",
+            "p7_direction_cards_reveal:stage:p7.d1",
+            "p7_direction_cards_reveal:stage:p7.d2",
+            "p7_direction_cards_reveal:stage:p7.d3",
+            "p7_direction_cards_reveal:stage:p7.d4",
+            "p7_direction_cards_reveal:stage:p7.d5",
+            "p7_direction_cards_reveal:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "设置三个独立闸门——先补齐数据证据、再验证设施性能、最后评估是否需要改变通行规则",
+        "后一闸门需前一闸门完成才解锁"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_three_gates",
+          "page": 8,
+          "claim": "三个独立闸门：先补齐数据证据、再验证设施性能、最后评估是否需要改变通行规则",
+          "anchor_type": "sequence",
+          "expected_observation": "页面呈现三道按顺序排列的管理决策闸门。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "设置三个独立闸门——先补齐数据证据、再验证设施性能、最后评估是否需要改变通行规则",
+          "required_state_ids": [
+            "baseline",
+            "p8_decision_gates:after:p8.g1",
+            "p8_decision_gates:after:p8.g2",
+            "p8_decision_gates:after:p8.g3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_unlock_dependency",
+          "page": 8,
+          "claim": "后一闸门需前一闸门完成才解锁",
+          "anchor_type": "relationship",
+          "expected_observation": "页面写明闸门间的顺序解锁依赖。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "后一闸门需前一闸门完成才解锁",
+          "required_state_ids": [
+            "baseline",
+            "p8_decision_gates:after:p8.g1",
+            "p8_decision_gates:after:p8.g2",
+            "p8_decision_gates:after:p8.g3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_decision_gates:after:p8.g1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.g1",
+            "label": "先补齐数据证据"
+          },
+          {
+            "state_id": "p8_decision_gates:after:p8.g2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.g2",
+            "label": "再验证设施性能"
+          },
+          {
+            "state_id": "p8_decision_gates:after:p8.g3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.g3",
+            "label": "最后评估是否需要改变通行规则"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_decision_gates",
+            "page": 8,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_decision_gates:after:p8.g1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.g1",
+                "label": "先补齐数据证据"
+              },
+              {
+                "state_id": "p8_decision_gates:after:p8.g2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.g2",
+                "label": "再验证设施性能"
+              },
+              {
+                "state_id": "p8_decision_gates:after:p8.g3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.g3",
+                "label": "最后评估是否需要改变通行规则"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_decision_gates:after:p8.g1",
+              "p8_decision_gates:after:p8.g2",
+              "p8_decision_gates:after:p8.g3"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_decision_gates:after:p8.g1",
+          "p8_decision_gates:after:p8.g2",
+          "p8_decision_gates:after:p8.g3"
+        ],
+        "anchor_bindings": {
+          "p8_three_gates": [
+            "baseline",
+            "p8_decision_gates:after:p8.g1",
+            "p8_decision_gates:after:p8.g2",
+            "p8_decision_gates:after:p8.g3"
+          ],
+          "p8_unlock_dependency": [
+            "baseline",
+            "p8_decision_gates:after:p8.g1",
+            "p8_decision_gates:after:p8.g2",
+            "p8_decision_gates:after:p8.g3"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "用一句“先看证据是否齐、再看性能是否偏、最后才谈要不要改通行”收束全篇",
+        "列出交给管理层的三个待决问题，分别对应补记录链、开展设施恢复测试和调整通行安排"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_closing_line",
+          "page": 9,
+          "claim": "用“先看证据是否齐、再看性能是否偏、最后才谈要不要改通行”收束全篇",
+          "anchor_type": "conclusion",
+          "expected_observation": "收束页出现该总结句。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用一句“先看证据是否齐、再看性能是否偏、最后才谈要不要改通行”收束全篇",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_three_open_questions",
+          "page": 9,
+          "claim": "列出三个待决问题，分别对应补记录链、开展设施恢复测试和调整通行安排",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面列出三个待决问题及各自对应方向。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "列出交给管理层的三个待决问题，分别对应补记录链、开展设施恢复测试和调整通行安排",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_closing_line": [
+            "baseline"
+          ],
+          "p9_three_open_questions": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_two_column_reveal",
+      "origin_contract_id": "p2_two_column_reveal",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "左右两栏分别代表这两条线索，页面载入后两栏标题依次亮起",
+      "target": "两条线索栏标题",
+      "carrier_scope": "content",
+      "semantic_variable": "当前强调的分析线索",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p2.line1",
+          "unit_kind": "step",
+          "label": "恢复性能是否偏离",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "栏标题高亮"
+          ]
+        },
+        {
+          "unit_id": "p2.line2",
+          "unit_kind": "step",
+          "label": "证据是否完整",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "栏标题高亮"
+          ]
+        }
+      ],
+      "required_states": [
+        "恢复性能是否偏离栏标题亮起",
+        "证据是否完整栏标题亮起"
+      ],
+      "required_response_channels": [
+        "栏标题高亮"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "栏标题高亮"
+        ],
+        "per_unit": {
+          "p2.line1": [
+            "栏标题高亮"
+          ],
+          "p2.line2": [
+            "栏标题高亮"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "两栏标题依次亮起后画面保持安静可读。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.line1",
+            "label": "恢复性能是否偏离"
+          },
+          {
+            "id": "p2.line2",
+            "label": "证据是否完整"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "恢复性能是否偏离栏标题亮起"
+          },
+          {
+            "id": "state-2",
+            "label": "证据是否完整栏标题亮起"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "栏标题高亮"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "两栏标题依次亮起后画面保持安静可读。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "两栏标题依次亮起后画面保持安静可读。",
+      "semantic_purpose": "帮助观众记住后面所有判断都落在恢复性能与证据完整性两个维度上。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_two_column_reveal",
+        "page": 2,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_two_column_reveal:stage:p2.line1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.line1",
+            "label": "恢复性能是否偏离"
+          },
+          {
+            "state_id": "p2_two_column_reveal:stage:p2.line2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.line2",
+            "label": "证据是否完整"
+          },
+          {
+            "state_id": "p2_two_column_reveal:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_two_column_reveal:stage:p2.line1",
+          "p2_two_column_reveal:stage:p2.line2",
+          "p2_two_column_reveal:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_door_toggle",
+      "origin_contract_id": "p3_door_toggle",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击任一道门在“关闭/开启”之间切换时，受影响的空间边界与相邻区域的压差方向箭头同步高亮变化",
+      "target": "门",
+      "carrier_scope": "spatial_scene",
+      "semantic_variable": "门状态",
+      "trigger": "click",
+      "unit_quantifier": "any",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p3.door",
+          "unit_kind": "target",
+          "label": "任一道门",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "受影响空间边界高亮",
+            "相邻区域压差方向箭头高亮变化"
+          ]
+        }
+      ],
+      "required_states": [
+        "关闭",
+        "开启"
+      ],
+      "required_response_channels": [
+        "受影响空间边界高亮",
+        "相邻区域压差方向箭头高亮变化"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "受影响空间边界高亮",
+          "相邻区域压差方向箭头高亮变化"
+        ],
+        "per_unit": {
+          "p3.door": [
+            "受影响空间边界高亮",
+            "相邻区域压差方向箭头高亮变化"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击门在关闭与开启间切换时，受影响边界与压差方向箭头同步高亮变化。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.door",
+            "label": "任一道门"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "关闭"
+          },
+          {
+            "id": "state-2",
+            "label": "开启"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "受影响空间边界高亮"
+          },
+          {
+            "id": "channel-2",
+            "label": "相邻区域压差方向箭头高亮变化"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击门在关闭与开启间切换时，受影响边界与压差方向箭头同步高亮变化。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击门在关闭与开启间切换时，受影响边界与压差方向箭头同步高亮变化。",
+      "semantic_purpose": "让管理层直观理解一道门打开会波及哪些边界。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_door_toggle",
+        "page": 3,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_door_toggle:after:p3.door",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.door",
+            "label": "任一道门"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_door_toggle:after:p3.door"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_scene_rotate",
+      "origin_contract_id": "p3_scene_rotate",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "观众可用鼠标拖动旋转视角，从不同角度看清哪道门朝哪个房间、气流往哪走",
+      "target": "三维剖面场景",
+      "carrier_scope": "spatial_scene",
+      "semantic_variable": "观察视角",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p3.scene",
+          "unit_kind": "target",
+          "label": "三维剖面场景",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "视角变化",
+            "标注保持可辨认"
+          ]
+        }
+      ],
+      "required_states": [
+        "初始视角",
+        "旋转后视角"
+      ],
+      "required_response_channels": [
+        "视角变化",
+        "标注保持可辨认"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "视角变化",
+          "标注保持可辨认"
+        ],
+        "per_unit": {
+          "p3.scene": [
+            "视角变化",
+            "标注保持可辨认"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "视角可自由旋转，多角度下空间对象与标注均保持可辨认。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.scene",
+            "label": "三维剖面场景"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "初始视角"
+          },
+          {
+            "id": "state-2",
+            "label": "旋转后视角"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "视角变化"
+          },
+          {
+            "id": "channel-2",
+            "label": "标注保持可辨认"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "视角可自由旋转，多角度下空间对象与标注均保持可辨认。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "视角可自由旋转，多角度下空间对象与标注均保持可辨认。",
+      "semantic_purpose": "让管理层从不同角度看清门朝向、相邻房间与气流方向的空间关系。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_scene_rotate",
+        "page": 3,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_scene_rotate:mid:p3.scene",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p3.scene",
+            "label": "三维剖面场景操作中"
+          },
+          {
+            "state_id": "p3_scene_rotate:after:p3.scene",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.scene",
+            "label": "三维剖面场景"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_scene_rotate:mid:p3.scene",
+          "p3_scene_rotate:after:p3.scene"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_evidence_chain_step",
+      "origin_contract_id": "p4_evidence_chain_step",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "由我点击“下一步”手动逐步推进，每点一步就点亮当前环节并在其下方显示该环节应留下的记录内容，已完成的环节保留；当推进到某个缺失环节时，该节点转为橙色缺口标记并提示“此处无对应记录”",
+      "target": "最小证据链",
+      "carrier_scope": "content",
+      "semantic_variable": "证据链推进环节",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 6,
+      "declared_units": [
+        {
+          "unit_id": "p4.s1",
+          "unit_kind": "step",
+          "label": "门开启",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ]
+        },
+        {
+          "unit_id": "p4.s2",
+          "unit_kind": "step",
+          "label": "压差变化",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ]
+        },
+        {
+          "unit_id": "p4.s3",
+          "unit_kind": "step",
+          "label": "门关闭",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ]
+        },
+        {
+          "unit_id": "p4.s4",
+          "unit_kind": "step",
+          "label": "恢复判定",
+          "ordinal": 4,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ]
+        },
+        {
+          "unit_id": "p4.s5",
+          "unit_kind": "step",
+          "label": "报警确认",
+          "ordinal": 5,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ]
+        },
+        {
+          "unit_id": "p4.s6",
+          "unit_kind": "step",
+          "label": "处置记录",
+          "ordinal": 6,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ]
+        }
+      ],
+      "required_states": [
+        "当前环节点亮",
+        "已完成环节保留",
+        "橙色缺口标记"
+      ],
+      "required_response_channels": [
+        "点亮当前环节",
+        "显示应留下的记录内容",
+        "橙色缺口标记与提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "点亮当前环节",
+          "显示应留下的记录内容",
+          "橙色缺口标记与提示"
+        ],
+        "per_unit": {
+          "p4.s1": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ],
+          "p4.s2": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ],
+          "p4.s3": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ],
+          "p4.s4": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ],
+          "p4.s5": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ],
+          "p4.s6": [
+            "点亮当前环节",
+            "显示应留下的记录内容",
+            "橙色缺口标记与提示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "六个环节逐步点亮，缺失环节显示橙色缺口提示。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.s1",
+            "label": "门开启"
+          },
+          {
+            "id": "p4.s2",
+            "label": "压差变化"
+          },
+          {
+            "id": "p4.s3",
+            "label": "门关闭"
+          },
+          {
+            "id": "p4.s4",
+            "label": "恢复判定"
+          },
+          {
+            "id": "p4.s5",
+            "label": "报警确认"
+          },
+          {
+            "id": "p4.s6",
+            "label": "处置记录"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "当前环节点亮"
+          },
+          {
+            "id": "state-2",
+            "label": "已完成环节保留"
+          },
+          {
+            "id": "state-3",
+            "label": "橙色缺口标记"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "点亮当前环节"
+          },
+          {
+            "id": "channel-2",
+            "label": "显示应留下的记录内容"
+          },
+          {
+            "id": "channel-3",
+            "label": "橙色缺口标记与提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "六个环节逐步点亮，缺失环节显示橙色缺口提示。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "六个环节逐步点亮，缺失环节显示橙色缺口提示。",
+      "semantic_purpose": "让观众看清证据链在哪一环断掉以及断裂如何影响能否判定。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_evidence_chain_step",
+        "page": 4,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s1",
+            "label": "门开启"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s2",
+            "label": "压差变化"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s3",
+            "label": "门关闭"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s4",
+            "label": "恢复判定"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s5",
+            "label": "报警确认"
+          },
+          {
+            "state_id": "p4_evidence_chain_step:after:p4.s6",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.s6",
+            "label": "处置记录"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_evidence_chain_step:after:p4.s1",
+          "p4_evidence_chain_step:after:p4.s2",
+          "p4_evidence_chain_step:after:p4.s3",
+          "p4_evidence_chain_step:after:p4.s4",
+          "p4_evidence_chain_step:after:p4.s5",
+          "p4_evidence_chain_step:after:p4.s6"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_event_hover",
+      "origin_contract_id": "p5_event_hover",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "悬停到任一起事件时，四条轨道对应时刻的读数、曲线段与报警/确认状态一起高亮切换",
+      "target": "时间轴门事件",
+      "carrier_scope": "content",
+      "semantic_variable": "当前查看的门事件",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p5.door_state",
+          "unit_kind": "target",
+          "label": "门状态",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "读数高亮切换",
+            "曲线段高亮切换",
+            "报警/确认状态高亮切换",
+            "橙色缺口"
+          ]
+        },
+        {
+          "unit_id": "p5.pressure_curve",
+          "unit_kind": "target",
+          "label": "压力曲线",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "读数高亮切换",
+            "曲线段高亮切换",
+            "报警/确认状态高亮切换",
+            "橙色缺口"
+          ]
+        },
+        {
+          "unit_id": "p5.alarm",
+          "unit_kind": "target",
+          "label": "报警",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "读数高亮切换",
+            "曲线段高亮切换",
+            "报警/确认状态高亮切换",
+            "橙色缺口"
+          ]
+        },
+        {
+          "unit_id": "p5.confirmation",
+          "unit_kind": "target",
+          "label": "人员确认记录",
+          "ordinal": 4,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "读数高亮切换",
+            "曲线段高亮切换",
+            "报警/确认状态高亮切换",
+            "橙色缺口"
+          ]
+        }
+      ],
+      "required_states": [
+        "未悬停默认态",
+        "悬停高亮态"
+      ],
+      "required_response_channels": [
+        "读数高亮切换",
+        "曲线段高亮切换",
+        "报警/确认状态高亮切换",
+        "橙色缺口"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "读数高亮切换",
+          "曲线段高亮切换",
+          "报警/确认状态高亮切换",
+          "橙色缺口"
+        ],
+        "per_unit": {
+          "p5.door_state": [
+            "读数高亮切换",
+            "曲线段高亮切换",
+            "报警/确认状态高亮切换",
+            "橙色缺口"
+          ],
+          "p5.pressure_curve": [
+            "读数高亮切换",
+            "曲线段高亮切换",
+            "报警/确认状态高亮切换",
+            "橙色缺口"
+          ],
+          "p5.alarm": [
+            "读数高亮切换",
+            "曲线段高亮切换",
+            "报警/确认状态高亮切换",
+            "橙色缺口"
+          ],
+          "p5.confirmation": [
+            "读数高亮切换",
+            "曲线段高亮切换",
+            "报警/确认状态高亮切换",
+            "橙色缺口"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "悬停任一事件时四条轨道对应时刻同步高亮切换，缺失处显示橙色缺口。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.door_state",
+            "label": "门状态"
+          },
+          {
+            "id": "p5.pressure_curve",
+            "label": "压力曲线"
+          },
+          {
+            "id": "p5.alarm",
+            "label": "报警"
+          },
+          {
+            "id": "p5.confirmation",
+            "label": "人员确认记录"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "未悬停默认态"
+          },
+          {
+            "id": "state-2",
+            "label": "悬停高亮态"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "读数高亮切换"
+          },
+          {
+            "id": "channel-2",
+            "label": "曲线段高亮切换"
+          },
+          {
+            "id": "channel-3",
+            "label": "报警/确认状态高亮切换"
+          },
+          {
+            "id": "channel-4",
+            "label": "橙色缺口"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "悬停任一事件时四条轨道对应时刻同步高亮切换，缺失处显示橙色缺口。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "悬停任一事件时四条轨道对应时刻同步高亮切换，缺失处显示橙色缺口。",
+      "semantic_purpose": "让观众逐个比较不同事件的证据是否齐全，而不是只看恢复结果。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_event_hover",
+        "page": 5,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_event_hover:after:p5.door_state",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.door_state",
+            "label": "门状态"
+          },
+          {
+            "state_id": "p5_event_hover:after:p5.pressure_curve",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.pressure_curve",
+            "label": "压力曲线"
+          },
+          {
+            "state_id": "p5_event_hover:after:p5.alarm",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.alarm",
+            "label": "报警"
+          },
+          {
+            "state_id": "p5_event_hover:after:p5.confirmation",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.confirmation",
+            "label": "人员确认记录"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_event_hover:after:p5.door_state",
+          "p5_event_hover:after:p5.pressure_curve",
+          "p5_event_hover:after:p5.alarm",
+          "p5_event_hover:after:p5.confirmation"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_traffic_filter",
+      "origin_contract_id": "p6_traffic_filter",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "提供一个“通行类型”筛选控件，可在“全部 / 人员 / 物料 / 维护”至少三种状态间切换；每次切换时，事件方块的显示集合、上方四类判定的计数、以及“不可判定原因”提示三处反馈同步更新",
+      "target": "通行类型筛选控件",
+      "carrier_scope": "content",
+      "semantic_variable": "选中的通行类型",
+      "trigger": "slider",
+      "unit_quantifier": "at_least",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.all",
+          "unit_kind": "checkpoint",
+          "label": "全部",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "事件方块显示集合更新",
+            "四类判定计数更新",
+            "不可判定原因提示更新"
+          ]
+        },
+        {
+          "unit_id": "p6.personnel",
+          "unit_kind": "checkpoint",
+          "label": "人员",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "事件方块显示集合更新",
+            "四类判定计数更新",
+            "不可判定原因提示更新"
+          ]
+        },
+        {
+          "unit_id": "p6.material",
+          "unit_kind": "checkpoint",
+          "label": "物料",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "事件方块显示集合更新",
+            "四类判定计数更新",
+            "不可判定原因提示更新"
+          ]
+        },
+        {
+          "unit_id": "p6.maintenance",
+          "unit_kind": "checkpoint",
+          "label": "维护",
+          "ordinal": 4,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "事件方块显示集合更新",
+            "四类判定计数更新",
+            "不可判定原因提示更新"
+          ]
+        }
+      ],
+      "required_states": [
+        "全部",
+        "人员",
+        "物料",
+        "维护"
+      ],
+      "required_response_channels": [
+        "事件方块显示集合更新",
+        "四类判定计数更新",
+        "不可判定原因提示更新"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "事件方块显示集合更新",
+          "四类判定计数更新",
+          "不可判定原因提示更新"
+        ],
+        "per_unit": {
+          "p6.all": [
+            "事件方块显示集合更新",
+            "四类判定计数更新",
+            "不可判定原因提示更新"
+          ],
+          "p6.personnel": [
+            "事件方块显示集合更新",
+            "四类判定计数更新",
+            "不可判定原因提示更新"
+          ],
+          "p6.material": [
+            "事件方块显示集合更新",
+            "四类判定计数更新",
+            "不可判定原因提示更新"
+          ],
+          "p6.maintenance": [
+            "事件方块显示集合更新",
+            "四类判定计数更新",
+            "不可判定原因提示更新"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "在至少三种通行状态间切换时三处反馈同步更新。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.all",
+            "label": "全部"
+          },
+          {
+            "id": "p6.personnel",
+            "label": "人员"
+          },
+          {
+            "id": "p6.material",
+            "label": "物料"
+          },
+          {
+            "id": "p6.maintenance",
+            "label": "维护"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "全部"
+          },
+          {
+            "id": "state-2",
+            "label": "人员"
+          },
+          {
+            "id": "state-3",
+            "label": "物料"
+          },
+          {
+            "id": "state-4",
+            "label": "维护"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "事件方块显示集合更新"
+          },
+          {
+            "id": "channel-2",
+            "label": "四类判定计数更新"
+          },
+          {
+            "id": "channel-3",
+            "label": "不可判定原因提示更新"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "在至少三种通行状态间切换时三处反馈同步更新。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "在至少三种通行状态间切换时三处反馈同步更新。",
+      "semantic_purpose": "帮助观众看清缺口是否集中在某一类通行上。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_traffic_filter",
+        "page": 6,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_traffic_filter:after:p6.all",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.all",
+            "label": "全部"
+          },
+          {
+            "state_id": "p6_traffic_filter:after:p6.personnel",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.personnel",
+            "label": "人员"
+          },
+          {
+            "state_id": "p6_traffic_filter:after:p6.material",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.material",
+            "label": "物料"
+          },
+          {
+            "state_id": "p6_traffic_filter:after:p6.maintenance",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.maintenance",
+            "label": "维护"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_traffic_filter:after:p6.all",
+          "p6_traffic_filter:after:p6.personnel",
+          "p6_traffic_filter:after:p6.material",
+          "p6_traffic_filter:after:p6.maintenance"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_direction_cards_reveal",
+      "origin_contract_id": "p7_direction_cards_reveal",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "载入时卡片依次浮现，保持成一份“待查清单”的静态可读状态",
+      "target": "排查方向卡片",
+      "carrier_scope": "content",
+      "semantic_variable": "已呈现的排查方向",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p7.d1",
+          "unit_kind": "step",
+          "label": "门状态采集",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "卡片依次浮现"
+          ]
+        },
+        {
+          "unit_id": "p7.d2",
+          "unit_kind": "step",
+          "label": "报警时间同步",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "卡片依次浮现"
+          ]
+        },
+        {
+          "unit_id": "p7.d3",
+          "unit_kind": "step",
+          "label": "互锁逻辑核验",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "卡片依次浮现"
+          ]
+        },
+        {
+          "unit_id": "p7.d4",
+          "unit_kind": "step",
+          "label": "通行集中度",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "卡片依次浮现"
+          ]
+        },
+        {
+          "unit_id": "p7.d5",
+          "unit_kind": "step",
+          "label": "设施恢复测试",
+          "ordinal": 5,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "卡片依次浮现"
+          ]
+        }
+      ],
+      "required_states": [
+        "卡片浮现前",
+        "卡片浮现后保持静态可读"
+      ],
+      "required_response_channels": [
+        "卡片依次浮现"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "卡片依次浮现"
+        ],
+        "per_unit": {
+          "p7.d1": [
+            "卡片依次浮现"
+          ],
+          "p7.d2": [
+            "卡片依次浮现"
+          ],
+          "p7.d3": [
+            "卡片依次浮现"
+          ],
+          "p7.d4": [
+            "卡片依次浮现"
+          ],
+          "p7.d5": [
+            "卡片依次浮现"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "五张方向卡片依次浮现后保持“待查清单”静态可读状态。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.d1",
+            "label": "门状态采集"
+          },
+          {
+            "id": "p7.d2",
+            "label": "报警时间同步"
+          },
+          {
+            "id": "p7.d3",
+            "label": "互锁逻辑核验"
+          },
+          {
+            "id": "p7.d4",
+            "label": "通行集中度"
+          },
+          {
+            "id": "p7.d5",
+            "label": "设施恢复测试"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "卡片浮现前"
+          },
+          {
+            "id": "state-2",
+            "label": "卡片浮现后保持静态可读"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "卡片依次浮现"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "五张方向卡片依次浮现后保持“待查清单”静态可读状态。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "五张方向卡片依次浮现后保持“待查清单”静态可读状态。",
+      "semantic_purpose": "把可查排查方向整理成一份待查清单供管理层参考。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_direction_cards_reveal",
+        "page": 7,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d1",
+            "label": "门状态采集"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d2",
+            "label": "报警时间同步"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d3",
+            "label": "互锁逻辑核验"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d4",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d4",
+            "label": "通行集中度"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:stage:p7.d5",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.d5",
+            "label": "设施恢复测试"
+          },
+          {
+            "state_id": "p7_direction_cards_reveal:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_direction_cards_reveal:stage:p7.d1",
+          "p7_direction_cards_reveal:stage:p7.d2",
+          "p7_direction_cards_reveal:stage:p7.d3",
+          "p7_direction_cards_reveal:stage:p7.d4",
+          "p7_direction_cards_reveal:stage:p7.d5",
+          "p7_direction_cards_reveal:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_decision_gates",
+      "origin_contract_id": "p8_decision_gates",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "观众点击某一闸门时，展开它的前置条件与对应动作，前置未满足的闸门保持锁定并给出灰显提示；三道闸门按顺序点亮，形成一条从补数据到改流程的决策路径",
+      "target": "管理决策闸门",
+      "carrier_scope": "content",
+      "semantic_variable": "决策闸门推进阶段",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.g1",
+          "unit_kind": "target",
+          "label": "先补齐数据证据",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "展开前置条件与对应动作",
+            "锁定灰显提示",
+            "按顺序点亮"
+          ]
+        },
+        {
+          "unit_id": "p8.g2",
+          "unit_kind": "target",
+          "label": "再验证设施性能",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "展开前置条件与对应动作",
+            "锁定灰显提示",
+            "按顺序点亮"
+          ]
+        },
+        {
+          "unit_id": "p8.g3",
+          "unit_kind": "target",
+          "label": "最后评估是否需要改变通行规则",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "展开前置条件与对应动作",
+            "锁定灰显提示",
+            "按顺序点亮"
+          ]
+        }
+      ],
+      "required_states": [
+        "锁定灰显",
+        "可点击解锁",
+        "按顺序点亮"
+      ],
+      "required_response_channels": [
+        "展开前置条件与对应动作",
+        "锁定灰显提示",
+        "按顺序点亮"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "展开前置条件与对应动作",
+          "锁定灰显提示",
+          "按顺序点亮"
+        ],
+        "per_unit": {
+          "p8.g1": [
+            "展开前置条件与对应动作",
+            "锁定灰显提示",
+            "按顺序点亮"
+          ],
+          "p8.g2": [
+            "展开前置条件与对应动作",
+            "锁定灰显提示",
+            "按顺序点亮"
+          ],
+          "p8.g3": [
+            "展开前置条件与对应动作",
+            "锁定灰显提示",
+            "按顺序点亮"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击闸门展开其前置条件与动作，前置未满足者保持锁定，三门按顺序点亮成决策路径。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.g1",
+            "label": "先补齐数据证据"
+          },
+          {
+            "id": "p8.g2",
+            "label": "再验证设施性能"
+          },
+          {
+            "id": "p8.g3",
+            "label": "最后评估是否需要改变通行规则"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "锁定灰显"
+          },
+          {
+            "id": "state-2",
+            "label": "可点击解锁"
+          },
+          {
+            "id": "state-3",
+            "label": "按顺序点亮"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "展开前置条件与对应动作"
+          },
+          {
+            "id": "channel-2",
+            "label": "锁定灰显提示"
+          },
+          {
+            "id": "channel-3",
+            "label": "按顺序点亮"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击闸门展开其前置条件与动作，前置未满足者保持锁定，三门按顺序点亮成决策路径。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击闸门展开其前置条件与动作，前置未满足者保持锁定，三门按顺序点亮成决策路径。",
+      "semantic_purpose": "让管理层看清从补数据到改流程每一步要先满足什么。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_decision_gates",
+        "page": 8,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_decision_gates:after:p8.g1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.g1",
+            "label": "先补齐数据证据"
+          },
+          {
+            "state_id": "p8_decision_gates:after:p8.g2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.g2",
+            "label": "再验证设施性能"
+          },
+          {
+            "state_id": "p8_decision_gates:after:p8.g3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.g3",
+            "label": "最后评估是否需要改变通行规则"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_decision_gates:after:p8.g1",
+          "p8_decision_gates:after:p8.g2",
+          "p8_decision_gates:after:p8.g3"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_two_column_reveal",
+      "page": 2,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_two_column_reveal:stage:p2.line1",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.line1",
+          "label": "恢复性能是否偏离"
+        },
+        {
+          "state_id": "p2_two_column_reveal:stage:p2.line2",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.line2",
+          "label": "证据是否完整"
+        },
+        {
+          "state_id": "p2_two_column_reveal:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_two_column_reveal:stage:p2.line1",
+        "p2_two_column_reveal:stage:p2.line2",
+        "p2_two_column_reveal:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_door_toggle",
+      "page": 3,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_door_toggle:after:p3.door",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.door",
+          "label": "任一道门"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_door_toggle:after:p3.door"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_scene_rotate",
+      "page": 3,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_scene_rotate:mid:p3.scene",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p3.scene",
+          "label": "三维剖面场景操作中"
+        },
+        {
+          "state_id": "p3_scene_rotate:after:p3.scene",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.scene",
+          "label": "三维剖面场景"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_scene_rotate:mid:p3.scene",
+        "p3_scene_rotate:after:p3.scene"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_evidence_chain_step",
+      "page": 4,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_evidence_chain_step:after:p4.s1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.s1",
+          "label": "门开启"
+        },
+        {
+          "state_id": "p4_evidence_chain_step:after:p4.s2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.s2",
+          "label": "压差变化"
+        },
+        {
+          "state_id": "p4_evidence_chain_step:after:p4.s3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.s3",
+          "label": "门关闭"
+        },
+        {
+          "state_id": "p4_evidence_chain_step:after:p4.s4",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.s4",
+          "label": "恢复判定"
+        },
+        {
+          "state_id": "p4_evidence_chain_step:after:p4.s5",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.s5",
+          "label": "报警确认"
+        },
+        {
+          "state_id": "p4_evidence_chain_step:after:p4.s6",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.s6",
+          "label": "处置记录"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_evidence_chain_step:after:p4.s1",
+        "p4_evidence_chain_step:after:p4.s2",
+        "p4_evidence_chain_step:after:p4.s3",
+        "p4_evidence_chain_step:after:p4.s4",
+        "p4_evidence_chain_step:after:p4.s5",
+        "p4_evidence_chain_step:after:p4.s6"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_event_hover",
+      "page": 5,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_event_hover:after:p5.door_state",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.door_state",
+          "label": "门状态"
+        },
+        {
+          "state_id": "p5_event_hover:after:p5.pressure_curve",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.pressure_curve",
+          "label": "压力曲线"
+        },
+        {
+          "state_id": "p5_event_hover:after:p5.alarm",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.alarm",
+          "label": "报警"
+        },
+        {
+          "state_id": "p5_event_hover:after:p5.confirmation",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.confirmation",
+          "label": "人员确认记录"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_event_hover:after:p5.door_state",
+        "p5_event_hover:after:p5.pressure_curve",
+        "p5_event_hover:after:p5.alarm",
+        "p5_event_hover:after:p5.confirmation"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_traffic_filter",
+      "page": 6,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_traffic_filter:after:p6.all",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.all",
+          "label": "全部"
+        },
+        {
+          "state_id": "p6_traffic_filter:after:p6.personnel",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.personnel",
+          "label": "人员"
+        },
+        {
+          "state_id": "p6_traffic_filter:after:p6.material",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.material",
+          "label": "物料"
+        },
+        {
+          "state_id": "p6_traffic_filter:after:p6.maintenance",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.maintenance",
+          "label": "维护"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_traffic_filter:after:p6.all",
+        "p6_traffic_filter:after:p6.personnel",
+        "p6_traffic_filter:after:p6.material",
+        "p6_traffic_filter:after:p6.maintenance"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_direction_cards_reveal",
+      "page": 7,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_direction_cards_reveal:stage:p7.d1",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p7.d1",
+          "label": "门状态采集"
+        },
+        {
+          "state_id": "p7_direction_cards_reveal:stage:p7.d2",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p7.d2",
+          "label": "报警时间同步"
+        },
+        {
+          "state_id": "p7_direction_cards_reveal:stage:p7.d3",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p7.d3",
+          "label": "互锁逻辑核验"
+        },
+        {
+          "state_id": "p7_direction_cards_reveal:stage:p7.d4",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p7.d4",
+          "label": "通行集中度"
+        },
+        {
+          "state_id": "p7_direction_cards_reveal:stage:p7.d5",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p7.d5",
+          "label": "设施恢复测试"
+        },
+        {
+          "state_id": "p7_direction_cards_reveal:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_direction_cards_reveal:stage:p7.d1",
+        "p7_direction_cards_reveal:stage:p7.d2",
+        "p7_direction_cards_reveal:stage:p7.d3",
+        "p7_direction_cards_reveal:stage:p7.d4",
+        "p7_direction_cards_reveal:stage:p7.d5",
+        "p7_direction_cards_reveal:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_decision_gates",
+      "page": 8,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_decision_gates:after:p8.g1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.g1",
+          "label": "先补齐数据证据"
+        },
+        {
+          "state_id": "p8_decision_gates:after:p8.g2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.g2",
+          "label": "再验证设施性能"
+        },
+        {
+          "state_id": "p8_decision_gates:after:p8.g3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.g3",
+          "label": "最后评估是否需要改变通行规则"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_decision_gates:after:p8.g1",
+        "p8_decision_gates:after:p8.g2",
+        "p8_decision_gates:after:p8.g3"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_main_title",
+      "page": 1,
+      "source_span": "主标题“气闸开门之后：压差恢复的证据链”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_subtitle_scope",
+      "page": 1,
+      "source_span": "副标题写明这是给本季度质量管理评审的设施偏差专题复盘，说明只围绕一个无菌制剂区气闸展开",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_two_lines",
+      "page": 2,
+      "source_span": "本次复盘把“恢复性能是否偏离”和“证据是否完整”当作两条独立线索",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_key_principle",
+      "page": 2,
+      "source_span": "缺少门状态或压力曲线的事件不能直接判为恢复失败",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_evidence_chain_order",
+      "page": 2,
+      "source_span": "单次事件的最小证据链顺序为门开启、压差变化、门关闭、恢复判定、报警确认、处置记录",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_scene_elements",
+      "page": 3,
+      "source_span": "呈现人员气闸、物料气闸、两侧相邻房间、两道门的互锁状态、送回风关系和压差方向箭头",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_door_room_airflow",
+      "page": 3,
+      "source_span": "从不同角度看清哪道门朝哪个房间、气流往哪走",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_six_links_chain",
+      "page": 4,
+      "source_span": "把单次事件的六个环节——门开启、压差变化、门关闭、恢复判定、报警确认、处置记录——排成一条横向链",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_break_affects_judgment",
+      "page": 4,
+      "source_span": "让观众看清证据链在哪一环断掉、以及断裂如何影响能否判定",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_timeline_12_events",
+      "page": 5,
+      "source_span": "沿一条事件时间轴排布本示例批次的 12 起门事件（明确标注为演示数据、不代表任何工厂表现）",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_four_tracks",
+      "page": 5,
+      "source_span": "每起事件对应门状态、压力曲线、报警和人员确认记录四条轨道",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_gap_marking",
+      "page": 5,
+      "source_span": "凡缺少门状态日志或压力曲线的时刻显示为橙色缺口",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_result_distribution",
+      "page": 6,
+      "source_span": "6 起在厂内参考窗口内恢复、3 起超过参考窗口、2 起因门状态日志不完整而不可判定、1 起因压力曲线缺失而不可判定",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_traffic_grouping",
+      "page": 6,
+      "source_span": "5 起人员通行、4 起物料通行、3 起维护通行",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_demo_caveat",
+      "page": 6,
+      "source_span": "这些数字仅用于演示筛选与联动，不能据此推断偏差率或行业基准",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_investigation_directions",
+      "page": 7,
+      "source_span": "门状态采集、报警时间同步、互锁逻辑核验、通行集中度和设施恢复测试",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_no_root_cause",
+      "page": 7,
+      "source_span": "明确写出在没有工程证据前不指定任何一项为根因",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_card_clarifies_line",
+      "page": 7,
+      "source_span": "每个方向卡片显示它主要能澄清哪条线索（恢复性能或证据完整性）",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_three_gates",
+      "page": 8,
+      "source_span": "设置三个独立闸门——先补齐数据证据、再验证设施性能、最后评估是否需要改变通行规则",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_unlock_dependency",
+      "page": 8,
+      "source_span": "后一闸门需前一闸门完成才解锁",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_closing_line",
+      "page": 9,
+      "source_span": "用一句“先看证据是否齐、再看性能是否偏、最后才谈要不要改通行”收束全篇",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_three_open_questions",
+      "page": 9,
+      "source_span": "列出交给管理层的三个待决问题，分别对应补记录链、开展设施恢复测试和调整通行安排",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 0,
+      "source_span": "请注意不要标注厂内未提供的洁净级别、压差设定值或恢复秒数，也不要仅凭开门与压差波动时间相邻就认定根因。",
+      "owner": "fixed_entry",
+      "owner_id": "all-fixed-entry-pages"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 2,
+      "source_span": "第 2 页｜为什么要分两件事：清楚说明本次复盘把“恢复性能是否偏离”和“证据是否完整”当作两条独立线索，并写出关键原则——缺少门状态或压力曲线的事件不能直接判为恢复失败；",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_two_column_reveal"
+    },
+    {
+      "requirement_id": "constraint-3",
+      "page": 5,
+      "source_span": "第 5 页｜十二起事件的时间轴：沿一条事件时间轴排布本示例批次的 12 起门事件（明确标注为演示数据、不代表任何工厂表现），每起事件对应门状态、压力曲线、报警和人员确认记录四条轨道。",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-4",
+      "page": 6,
+      "source_span": "请强调这些数字仅用于演示筛选与联动，不能据此推断偏差率或行业基准。",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-5",
+      "page": 9,
+      "source_span": "第 9 页｜收束与待决事项：用一句“先看证据是否齐、再看性能是否偏、最后才谈要不要改通行”收束全篇，并列出交给管理层的三个待决问题，分别对应补记录链、开展设施恢复测试和调整通行安排；",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "p2_two_column_reveal",
+      "page": 2,
+      "source_span": "左右两栏分别代表这两条线索，页面载入后两栏标题依次亮起",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_two_column_reveal"
+    },
+    {
+      "requirement_id": "p3_door_toggle",
+      "page": 3,
+      "source_span": "点击任一道门在“关闭/开启”之间切换时，受影响的空间边界与相邻区域的压差方向箭头同步高亮变化",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_door_toggle"
+    },
+    {
+      "requirement_id": "p3_scene_rotate",
+      "page": 3,
+      "source_span": "观众可用鼠标拖动旋转视角，从不同角度看清哪道门朝哪个房间、气流往哪走",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_scene_rotate"
+    },
+    {
+      "requirement_id": "p4_evidence_chain_step",
+      "page": 4,
+      "source_span": "由我点击“下一步”手动逐步推进，每点一步就点亮当前环节并在其下方显示该环节应留下的记录内容，已完成的环节保留；当推进到某个缺失环节时，该节点转为橙色缺口标记并提示“此处无对应记录”",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_evidence_chain_step"
+    },
+    {
+      "requirement_id": "p5_event_hover",
+      "page": 5,
+      "source_span": "悬停到任一起事件时，四条轨道对应时刻的读数、曲线段与报警/确认状态一起高亮切换",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_event_hover"
+    },
+    {
+      "requirement_id": "p6_traffic_filter",
+      "page": 6,
+      "source_span": "提供一个“通行类型”筛选控件，可在“全部 / 人员 / 物料 / 维护”至少三种状态间切换；每次切换时，事件方块的显示集合、上方四类判定的计数、以及“不可判定原因”提示三处反馈同步更新",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_traffic_filter"
+    },
+    {
+      "requirement_id": "p7_direction_cards_reveal",
+      "page": 7,
+      "source_span": "载入时卡片依次浮现，保持成一份“待查清单”的静态可读状态",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_direction_cards_reveal"
+    },
+    {
+      "requirement_id": "p8_decision_gates",
+      "page": 8,
+      "source_span": "观众点击某一闸门时，展开它的前置条件与对应动作，前置未满足的闸门保持锁定并给出灰显提示；三道闸门按顺序点亮，形成一条从补数据到改流程的决策路径",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_decision_gates"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_two_column_reveal",
+        "page": 2,
+        "source_span": "左右两栏分别代表这两条线索，页面载入后两栏标题依次亮起",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_two_column_reveal"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_scene_rotate",
+        "page": 3,
+        "source_span": "观众可用鼠标拖动旋转视角，从不同角度看清哪道门朝哪个房间、气流往哪走",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_scene_rotate"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_door_toggle",
+        "page": 3,
+        "source_span": "点击任一道门在“关闭/开启”之间切换时，受影响的空间边界与相邻区域的压差方向箭头同步高亮变化",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_door_toggle"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_evidence_chain_step",
+        "page": 4,
+        "source_span": "由我点击“下一步”手动逐步推进，每点一步就点亮当前环节并在其下方显示该环节应留下的记录内容，已完成的环节保留；当推进到某个缺失环节时，该节点转为橙色缺口标记并提示“此处无对应记录”",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_evidence_chain_step"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_event_hover",
+        "page": 5,
+        "source_span": "悬停到任一起事件时，四条轨道对应时刻的读数、曲线段与报警/确认状态一起高亮切换",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_event_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_traffic_filter",
+        "page": 6,
+        "source_span": "提供一个“通行类型”筛选控件，可在“全部 / 人员 / 物料 / 维护”至少三种状态间切换；每次切换时，事件方块的显示集合、上方四类判定的计数、以及“不可判定原因”提示三处反馈同步更新",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_traffic_filter"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_direction_cards_reveal",
+        "page": 7,
+        "source_span": "载入时卡片依次浮现，保持成一份“待查清单”的静态可读状态",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_direction_cards_reveal"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_decision_gates",
+        "page": 8,
+        "source_span": "观众点击某一闸门时，展开它的前置条件与对应动作，前置未满足的闸门保持锁定并给出灰显提示；三道闸门按顺序点亮，形成一条从补数据到改流程的决策路径",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_decision_gates"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "5f41e4db4a5c52d0d6d3a577eeae3da93929e4d4103245080e60e687d8b578a0"
+}

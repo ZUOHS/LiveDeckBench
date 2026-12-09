@@ -1,0 +1,1213 @@
+{
+  "case_id": "qbv3_e3_en_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "Output a single HTML file",
+      "source_span": "single self-contained HTML file",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"From Points to Plate\" as the title with the subtitle \"reviewing ultrasonic thickness maps without false precision,\" and identify it as a peer clinic for the hull-survey exchange; let the title and a faint hull-plate grid settle in quietly, carrying nothing else.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"From Points to Plate\" as the title with the subtitle \"reviewing ultrasonic thickness maps without false precision",
+              "identify it as a peer clinic for the hull-survey exchange"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | What one reading actually is",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | What one reading actually is.",
+          "source_span": "2. Page 2 | What one reading actually is: State that a manual pulse-echo thickness reading depends on appropriate calibration, coupling, probe placement, surface condition, and a documented procedure, and that the number is only a time-of-flight measurement turned into thickness. For readers outside marine inspection: pulse-echo means sending one ultrasonic pulse into the plate and timing its return; coupling is the gel or liquid path that carries sound between probe and metal; time-of-flight is that round-trip travel time; a strake is a longitudinal row of outer-hull plating; and a class survey checks the vessel against its classification-society documents. A single pulse should travel from the probe down through the plate and its echo return on a continuous loop, with the round-trip time reading out beside it, so peers see how time-of-flight becomes a thickness value.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | What one reading actually is",
+              "State that a manual pulse-echo thickness reading depends on appropriate calibration",
+              "coupling",
+              "probe placement",
+              "surface condition",
+              "documented procedure",
+              "that the number is only a time-of-flight measurement turned into thickness",
+              "For readers outside marine inspection",
+              "pulse-echo means sending one ultrasonic pulse into the plate",
+              "timing its return"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "single pulse traveling through the plate: The pulse travels down, echoes back, and its round-trip time reads out on a continuous loop.",
+          "source_span": "A single pulse should travel from the probe down through the plate and its echo return on a continuous loop, with the round-trip time reading out beside it, so peers see how time-of-flight becomes a thickness value.",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 2 area related to single pulse traveling through the plate",
+            "target_objects": [
+              "pulse travel and echo return",
+              "round-trip time readout",
+              "single pulse traveling through the plate"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "pulse travel and echo return",
+              "round-trip time readout"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "The pulse travels down, echoes back, and its round-trip time reads out on a continuous loop.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "pulse travel and echo return",
+                "round-trip time readout"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "The pulse travels down, echoes back, and its round-trip time reads out on a continuous loop."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "time-of-flight",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.pulse",
+                "unit_kind": "target",
+                "label": "single pulse",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | No reading without a location",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | No reading without a location.",
+          "source_span": "3. Page 3 | No reading without a location: Establish that every reading must stay traceable to a defined plate, strake, or structural member before any color map is drawn. Click each measurement point on the plate outline; every click binds that point to its plate and strake identifier and updates a running count of traceable readings, so peers see that a bare number has no survey meaning until it is tied to a defined location.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | No reading without a location",
+              "Establish that every reading must stay traceable to a defined plate",
+              "strake",
+              "structural member before any color map is drawn"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "measurement point on the plate outline: Each clicked point binds to its plate and strake identifier and increments the traceable-readings count.",
+          "source_span": "Click each measurement point on the plate outline; every click binds that point to its plate and strake identifier and updates a running count of traceable readings, so peers see that a bare number has no survey meaning until it is tied to a defined location.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 3 area related to measurement point on the plate outline",
+            "target_objects": [
+              "measurement point",
+              "plate and strake identifier binding",
+              "running count of traceable readings",
+              "measurement point on the plate outline"
+            ],
+            "trigger_targets": [
+              "measurement point"
+            ],
+            "response_targets": [
+              "plate and strake identifier binding",
+              "running count of traceable readings"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Each clicked point binds to its plate and strake identifier and increments the traceable-readings count.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "measurement point"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.point",
+                  "unit_label": "measurement point",
+                  "source_target": "measurement point"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "Each clicked point binds to its plate and strake identifier and increments the traceable-readings count."
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.point",
+                "unit_kind": "target",
+                "label": "measurement point",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Points are data, contours are interpretation",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Points are data, contours are interpretation.",
+          "source_span": "4. Page 4 | Points are data, contours are interpretation: Make clear that a thickness grid is a set of discrete measurements and that any continuous contour between points is an interpretation that should be labelled as such. Drag a slider from \"measured points only\" through a partial blend to \"full smoothed contour\"; the discrete markers, the continuous fill, and a caption marking where visual continuity exceeds the evidence change together, so the audience sees the contour is an interpretation and not extra data.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Points are data, contours are interpretation",
+              "clear that a thickness grid is a set of discrete measurements",
+              "that any continuous contour between points is an interpretation that should be labelled as such"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "measured-points-to-contour slider: The slider reaches all three states with markers, fill, and caption changing together.",
+          "source_span": "Drag a slider from \"measured points only\" through a partial blend to \"full smoothed contour\"; the discrete markers, the continuous fill, and a caption marking where visual continuity exceeds the evidence change together, so the audience sees the contour is an interpretation and not extra data.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 4 area related to measured-points-to-contour slider",
+            "target_objects": [
+              "measured-points-to-contour slider",
+              "discrete markers",
+              "continuous fill",
+              "caption"
+            ],
+            "trigger_targets": [
+              "measured-points-to-contour slider"
+            ],
+            "response_targets": [
+              "discrete markers",
+              "continuous fill",
+              "caption"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "The slider reaches all three states with markers, fill, and caption changing together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "degree of contour interpolation",
+            "declared_checkpoints": [
+              "measured points only",
+              "partial blend",
+              "full smoothed contour"
+            ],
+            "linked_state_targets": [
+              "discrete markers",
+              "continuous fill",
+              "caption"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "measured points only",
+                "partial blend",
+                "full smoothed contour"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.points",
+                  "unit_label": "measured points only",
+                  "source_target": "degree of contour interpolation",
+                  "checkpoint": "measured points only"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4.blend",
+                  "unit_label": "partial blend",
+                  "source_target": "degree of contour interpolation",
+                  "checkpoint": "partial blend"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p4.contour",
+                  "unit_label": "full smoothed contour",
+                  "source_target": "degree of contour interpolation",
+                  "checkpoint": "full smoothed contour"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "measured points only",
+              "partial blend",
+              "full smoothed contour"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p4.points",
+                "unit_kind": "checkpoint",
+                "label": "measured points only",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.blend",
+                "unit_kind": "checkpoint",
+                "label": "partial blend",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.contour",
+                "unit_kind": "checkpoint",
+                "label": "full smoothed contour",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Working one anomalous low reading",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Working one anomalous low reading.",
+          "source_span": "5. Page 5 | Working one anomalous low reading: Show that a suspicious low reading can warrant surface preparation, calibration confirmation, repeated measurements, and additional nearby points before it is ever classified. Use a Next control to walk one flagged reading through recheck after surface preparation, then calibration confirmation, then repeated measurements, then added local points, and finally a confirmed or escalated outcome; at each step the point's status marker, the running action log, and the \"ready to classify?\" indicator update together, so peers see that classification is earned rather than assumed.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Working one anomalous low reading",
+              "Show that a suspicious low reading can warrant surface preparation",
+              "calibration confirmation",
+              "repeated measurements",
+              "additional nearby points before it is ever classified"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "one flagged reading: The reading advances through all five ordered steps ending in a confirmed or escalated outcome.",
+          "source_span": "Use a Next control to walk one flagged reading through recheck after surface preparation, then calibration confirmation, then repeated measurements, then added local points, and finally a confirmed or escalated outcome; at each step the point's status marker, the running action log, and the \"ready to classify?\" indicator update together, so peers see that classification is earned rather than assumed.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 5 area related to one flagged reading",
+            "target_objects": [
+              "Next",
+              "status marker",
+              "running action log",
+              "\"ready to classify?\" indicator",
+              "one flagged reading"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "status marker",
+              "running action log",
+              "\"ready to classify?\" indicator"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The reading advances through all five ordered steps ending in a confirmed or escalated outcome.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.calibration",
+                  "unit_label": "calibration confirmation",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.repeated",
+                  "unit_label": "repeated measurements",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.local",
+                  "unit_label": "added local points",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p5.outcome",
+                  "unit_label": "confirmed or escalated outcome",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p5.recheck"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "recheck after surface preparation",
+              "calibration confirmation",
+              "repeated measurements",
+              "added local points",
+              "confirmed or escalated outcome"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 5,
+            "declared_units": [
+              {
+                "unit_id": "p5.recheck",
+                "unit_kind": "step",
+                "label": "recheck after surface preparation",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.calibration",
+                "unit_kind": "step",
+                "label": "calibration confirmation",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.repeated",
+                "unit_kind": "step",
+                "label": "repeated measurements",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.local",
+                "unit_kind": "step",
+                "label": "added local points",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.outcome",
+                "unit_kind": "step",
+                "label": "confirmed or escalated outcome",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Checkpoints from field to report",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Checkpoints from field to report.",
+          "source_span": "6. Page 6 | Checkpoints from field to report: Present the controls that must hold along the path from field acquisition to the final report. Hover each checkpoint in turn — calibration, coupling, surface condition, location record, and the sourcing of acceptance limits from vessel, class, and survey documentation; the description, the pass-or-pending status, and the highlighted stage on the path switch together for each one.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Checkpoints from field to report",
+              "Present the controls that must hold along the path from field acquisition to the final report"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "field-to-report checkpoint: Each of the five checkpoints on hover switches its description, status, and highlighted stage together.",
+          "source_span": "Hover each checkpoint in turn — calibration, coupling, surface condition, location record, and the sourcing of acceptance limits from vessel, class, and survey documentation; the description, the pass-or-pending status, and the highlighted stage on the path switch together for each one.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 6 area related to field-to-report checkpoint",
+            "target_objects": [
+              "calibration",
+              "coupling",
+              "surface condition",
+              "location record",
+              "the sourcing of acceptance limits from vessel, class, and survey documentation",
+              "description",
+              "pass-or-pending status",
+              "highlighted stage on the path",
+              "field-to-report checkpoint"
+            ],
+            "trigger_targets": [
+              "calibration",
+              "coupling",
+              "surface condition",
+              "location record",
+              "the sourcing of acceptance limits from vessel, class, and survey documentation"
+            ],
+            "response_targets": [
+              "description",
+              "pass-or-pending status",
+              "highlighted stage on the path"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the five checkpoints on hover switches its description, status, and highlighted stage together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "calibration",
+              "coupling",
+              "surface condition",
+              "location record",
+              "the sourcing of acceptance limits from vessel, class, and survey documentation"
+            ],
+            "explanation_targets": [
+              "description",
+              "pass-or-pending status"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "highlighted stage on the path"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "calibration",
+                "coupling",
+                "surface condition",
+                "location record",
+                "the sourcing of acceptance limits from vessel, class, and survey documentation"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p6.calibration",
+                  "unit_label": "calibration",
+                  "source_target": "calibration"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p6.coupling",
+                  "unit_label": "coupling",
+                  "source_target": "coupling"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p6.surface",
+                  "unit_label": "surface condition",
+                  "source_target": "surface condition"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p6.location",
+                  "unit_label": "location record",
+                  "source_target": "location record"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "hover",
+                  "unit_id": "p6.limits",
+                  "unit_label": "the sourcing of acceptance limits from vessel, class, and survey documentation",
+                  "source_target": "the sourcing of acceptance limits from vessel, class, and survey documentation"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "Each of the five checkpoints on hover switches its description, status, and highlighted stage together."
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 5,
+            "declared_units": [
+              {
+                "unit_id": "p6.calibration",
+                "unit_kind": "target",
+                "label": "calibration",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6.coupling",
+                "unit_kind": "target",
+                "label": "coupling",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6.surface",
+                "unit_kind": "target",
+                "label": "surface condition",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6.location",
+                "unit_kind": "target",
+                "label": "location record",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6.limits",
+                "unit_kind": "target",
+                "label": "the sourcing of acceptance limits from vessel, class, and survey documentation",
+                "ordinal": 5,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Transition",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Transition.",
+          "source_span": "7. Page 7 | Transition: Use \"From a field of points to a survey-ready map\" to move from acquisition discipline into map review; let the confirmed points gather toward a single plate view that opens the review section.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Transition",
+              "Use \"From a field of points to a survey-ready map\" to move from acquisition discipline into map review"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "confirmed points: The confirmed points gather toward a single plate view opening the review section.",
+          "source_span": "let the confirmed points gather toward a single plate view that opens the review section",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 7 area related to confirmed points",
+            "target_objects": [
+              "single plate view",
+              "confirmed points"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "single plate view"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "The confirmed points gather toward a single plate view opening the review section.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "single plate view"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "field of points",
+              "single plate view"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.gather",
+                "unit_kind": "target",
+                "label": "confirmed points",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | Reviewing the finished map",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | Reviewing the finished map.",
+          "source_span": "8. Page 8 | Reviewing the finished map: Emphasize that original thickness, allowable diminution, measurement scope, and acceptance decisions come only from applicable vessel, class, and survey documentation, never from the graphic. Move the pointer across the plate map to drive a magnifier lens; wherever it rests, the lens reveals the actual measured points beneath the interpolated fill and notes that the limits for that area are read from documentation, so a reviewer can tell measured evidence from painted-in continuity.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | Reviewing the finished map",
+              "Emphasize that original thickness",
+              "allowable diminution",
+              "measurement scope",
+              "acceptance decisions come only from applicable vessel",
+              "class",
+              "survey documentation",
+              "never from the graphic"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.mousemove_scene",
+          "check": "magnifier lens over the plate map: Wherever the lens rests it reveals the measured points beneath the interpolated fill and notes the documentation-sourced limits.",
+          "source_span": "Move the pointer across the plate map to drive a magnifier lens; wherever it rests, the lens reveals the actual measured points beneath the interpolated fill and notes that the limits for that area are read from documentation, so a reviewer can tell measured evidence from painted-in continuity.",
+          "structured": {
+            "strategy_id": "interaction.pointer_position_field",
+            "location": "Page 8 area related to magnifier lens over the plate map",
+            "target_objects": [
+              "magnifier lens",
+              "revealed measured points beneath the fill",
+              "note that limits are read from documentation",
+              "magnifier lens over the plate map"
+            ],
+            "trigger_targets": [
+              "magnifier lens"
+            ],
+            "response_targets": [
+              "revealed measured points beneath the fill",
+              "note that limits are read from documentation"
+            ],
+            "trigger": "move_pointer_over_declared_surface",
+            "expected_observation": "Wherever the lens rests it reveals the measured points beneath the interpolated fill and notes the documentation-sourced limits.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "move_pointer_over_surface",
+              "targets": [
+                "magnifier lens"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "mousemove",
+                  "unit_id": "p8.lens",
+                  "unit_label": "magnifier lens",
+                  "source_target": "magnifier lens"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "Wherever the lens rests it reveals the measured points beneath the interpolated fill and notes the documentation-sourced limits."
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.lens",
+                "unit_kind": "target",
+                "label": "magnifier lens",
+                "ordinal": 1,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing.",
+          "source_span": "9. Page 9 | Closing: Leave peers with three review habits — check traceability to a defined location, distrust smooth continuity that outruns the points, and flag readings that need confirmation or escalation; let a short line and the plate outline hold on screen.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing",
+              "Leave peers with three review habits — check traceability to a defined location",
+              "distrust smooth continuity that outruns the points",
+              "flag readings that need confirmation",
+              "escalation"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-CA1",
+      "page": 2,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "A single pulse should travel from the probe down through the plate and its echo return on a continuous loop, with the round-trip time reading out beside it, so peers see how time-of-flight becomes a thickness value.",
+      "object": "single pulse traveling through the plate",
+      "expected_motion": "The pulse travels down, echoes back, and its round-trip time reads out on a continuous loop.",
+      "semantic_purpose": "Show how time-of-flight becomes a thickness value.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P5-AN1",
+      "page": 5,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "Use a Next control to walk one flagged reading through recheck after surface preparation, then calibration confirmation, then repeated measurements, then added local points, and finally a confirmed or escalated outcome; at each step the point's status marker, the running action log, and the \"ready to classify?\" indicator update together, so peers see that classification is earned rather than assumed.",
+      "object": "one flagged reading",
+      "expected_motion": "The reading advances through all five ordered steps ending in a confirmed or escalated outcome.",
+      "semantic_purpose": "Show that classification is earned rather than assumed.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P7-AN1",
+      "page": 7,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "let the confirmed points gather toward a single plate view that opens the review section",
+      "object": "confirmed points",
+      "expected_motion": "The confirmed points gather toward a single plate view opening the review section.",
+      "semantic_purpose": "Move from acquisition discipline into map review.",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Click each measurement point on the plate outline; every click binds that point to its plate and strake identifier and updates a running count of traceable readings, so peers see that a bare number has no survey meaning until it is tied to a defined location.",
+      "object": "measurement point on the plate outline",
+      "expected_feedback": "Each clicked point binds to its plate and strake identifier and increments the traceable-readings count.",
+      "semantic_purpose": "Show that a bare number has no survey meaning until it is tied to a defined location.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Drag a slider from \"measured points only\" through a partial blend to \"full smoothed contour\"; the discrete markers, the continuous fill, and a caption marking where visual continuity exceeds the evidence change together, so the audience sees the contour is an interpretation and not extra data.",
+      "object": "measured-points-to-contour slider",
+      "expected_feedback": "The slider reaches all three states with markers, fill, and caption changing together.",
+      "semantic_purpose": "Show that the contour is an interpretation and not extra data.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hover each checkpoint in turn — calibration, coupling, surface condition, location record, and the sourcing of acceptance limits from vessel, class, and survey documentation; the description, the pass-or-pending status, and the highlighted stage on the path switch together for each one.",
+      "object": "field-to-report checkpoint",
+      "expected_feedback": "Each of the five checkpoints on hover switches its description, status, and highlighted stage together.",
+      "semantic_purpose": "Show the controls that must hold from field acquisition to the final report.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Move the pointer across the plate map to drive a magnifier lens; wherever it rests, the lens reveals the actual measured points beneath the interpolated fill and notes that the limits for that area are read from documentation, so a reviewer can tell measured evidence from painted-in continuity.",
+      "object": "magnifier lens over the plate map",
+      "expected_feedback": "Wherever the lens rests it reveals the measured points beneath the interpolated fill and notes the documentation-sourced limits.",
+      "semantic_purpose": "Let a reviewer tell measured evidence from painted-in continuity.",
+      "strategy_id": "interaction.pointer_position_field",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

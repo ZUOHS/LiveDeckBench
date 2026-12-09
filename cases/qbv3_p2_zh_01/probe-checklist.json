@@ -1,0 +1,1257 @@
+{
+  "case_id": "qbv3_p2_zh_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 10 页",
+      "source_span": "10 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“异形木箱，合规不能是黑箱”，副标题点明这是给工业科技基金看的 A 轮路演，主题是“连接出口商与获授权处理商的木包装合规协作网络”；一枚合规标记的轮廓从页面中央轻轻显影后保持安静，不做其他动作。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“异形木箱",
+              "合规不能是黑箱”",
+              "副标题点明这是给工业科技基金看的 A 轮路演",
+              "主题是“连接出口商与获授权处理商的木包装合规协作网络”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜制度入口",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜制度入口」要求的内容。",
+          "source_span": "2. 第 2 页｜制度入口：说明 ISPM 15 针对国际贸易中的木质包装材料规定了植物检疫处理和标记框架，目的是降低有害生物随木包装传播的风险；补充这套制度对每一批属于 ISPM 15 适用范围的出口木质包装都是硬性入口，为我们要连接的处理与记录环节奠定基础。页面中央画一道 ISPM 15 检疫入口关口，标题落定后一列已判定属于适用范围的出口木质包装批次持续从左向右缓缓驶向关口：已有合规标记的批次顺利通过、汇入右侧“可出口”一侧，尚未取得标记的批次被关口拦下、退回左侧队列；另以静止旁注提示需先做适用性判断，豁免材料不进入这条处理流。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜制度入口",
+              "说明 ISPM 15 针对国际贸易中的木质包装材料规定了植物检疫处理和标记框架",
+              "目的是降低有害生物随木包装传播的风险"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "已判定属于适用范围的出口木质包装批次：停留本页时，适用范围内已有标记的批次通过、尚未取得标记的批次被拦下，旁注明确豁免材料不进入该处理流。",
+          "source_span": "标题落定后一列已判定属于适用范围的出口木质包装批次持续从左向右缓缓驶向关口：已有合规标记的批次顺利通过、汇入右侧“可出口”一侧，尚未取得标记的批次被关口拦下、退回左侧队列；另以静止旁注提示需先做适用性判断，豁免材料不进入这条处理流",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 2 页与「已判定属于适用范围的出口木质包装批次」相关的主体区域",
+            "target_objects": [
+              "顺利通过并汇入右侧可出口一侧",
+              "被关口拦下、退回左侧队列",
+              "已判定属于适用范围的出口木质包装批次"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "顺利通过并汇入右侧可出口一侧",
+              "被关口拦下、退回左侧队列"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "停留本页时，适用范围内已有标记的批次通过、尚未取得标记的批次被拦下，旁注明确豁免材料不进入该处理流。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "顺利通过并汇入右侧可出口一侧",
+                "被关口拦下、退回左侧队列"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "顺利通过、汇入右侧可出口一侧",
+              "被关口拦下、退回左侧队列"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "适用范围内批次是否已有合规标记及其通过结果",
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p2.marked",
+                "unit_kind": "target",
+                "label": "已有合规标记的批次",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p2.unmarked",
+                "unit_kind": "target",
+                "label": "尚未取得标记的批次",
+                "ordinal": 2,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜合规标记怎么读",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜合规标记怎么读」要求的内容。",
+          "source_span": "3. 第 3 页｜合规标记怎么读：中央放一枚 ISPM 15 标记示意，标出 IPPC 标识、国家代码、生产者或处理商代码、处理代码四个要素；点击标记上任一区域时，右侧解释文字、该要素的作用说明与对应位置高亮同步切到被点区域，四个区域可依次点开，帮助投资人看清一枚合规标记承载了哪些信息，也说明标记必须处于国家植物保护组织认可的官方体系内、我们不会自行签发标记或授予代码。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜合规标记怎么读",
+              "中央放一枚 ISPM 15 标记示意",
+              "标出 IPPC 标识",
+              "国家代码",
+              "生产者或处理商代码",
+              "处理代码四个要素"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "ISPM 15 标记示意：四个区域均可点开，各自的解释文字、作用说明与位置高亮同步切换。",
+          "source_span": "点击标记上任一区域时，右侧解释文字、该要素的作用说明与对应位置高亮同步切到被点区域，四个区域可依次点开",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 3 页与「ISPM 15 标记示意」相关的主体区域",
+            "target_objects": [
+              "IPPC 标识",
+              "国家代码",
+              "生产者或处理商代码",
+              "处理代码",
+              "右侧解释文字",
+              "该要素的作用说明",
+              "对应位置高亮",
+              "ISPM 15 标记示意"
+            ],
+            "trigger_targets": [
+              "IPPC 标识",
+              "国家代码",
+              "生产者或处理商代码",
+              "处理代码"
+            ],
+            "response_targets": [
+              "右侧解释文字",
+              "该要素的作用说明",
+              "对应位置高亮"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "四个区域均可点开，各自的解释文字、作用说明与位置高亮同步切换。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "IPPC 标识",
+                "国家代码",
+                "生产者或处理商代码",
+                "处理代码"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.ippc",
+                  "unit_label": "IPPC 标识",
+                  "source_target": "IPPC 标识"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.country",
+                  "unit_label": "国家代码",
+                  "source_target": "国家代码"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3.producer",
+                  "unit_label": "生产者或处理商代码",
+                  "source_target": "生产者或处理商代码"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p3.treatment",
+                  "unit_label": "处理代码",
+                  "source_target": "处理代码"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "IPPC 标识被点开",
+              "国家代码被点开",
+              "生产者或处理商代码被点开",
+              "处理代码被点开"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p3.ippc",
+                "unit_kind": "target",
+                "label": "IPPC 标识",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.country",
+                "unit_kind": "target",
+                "label": "国家代码",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.producer",
+                "unit_kind": "target",
+                "label": "生产者或处理商代码",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.treatment",
+                "unit_kind": "target",
+                "label": "处理代码",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜适用性要先筛",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜适用性要先筛」要求的内容。",
+          "source_span": "4. 第 4 页｜适用性要先筛：说明并非所有木质材料都落在同一处理范围内——胶合板等经过加工的木制品以及标准明确列出的部分材料可能不在同一范围，具体判断应依据现行标准与目的地要求；补充我们聚焦无法轻易送入常规托盘处理批次的大型设备木箱，但并不声称所有异形木箱都适合移动处理。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜适用性要先筛",
+              "说明并非所有木质材料都落在同一处理范围内——胶合板等经过加工的木制品以及标准明确列出的部分材料可能不在同一范围",
+              "具体判断应依据现行标准与目的地要求"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜六步服务流程",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜六步服务流程」要求的内容。",
+          "source_span": "5. 第 5 页｜六步服务流程：展示我们的服务流程为收集包装材料与尺寸信息、进行适用性预筛、匹配获授权合作方、生成交接清单、归档处理与标记记录、交还出口商共六步；由讲者点击“下一步”手动逐步推进，每点一步就点亮当前环节、在下方累计出该步产出的单据条目，最终停在六步全部完成、交接清单成形的完成态，让投资人看清价值发生在协调与记录而非处理本身。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜六步服务流程",
+              "展示我们的服务流程为收集包装材料与尺寸信息",
+              "进行适用性预筛",
+              "匹配获授权合作方",
+              "生成交接清单",
+              "归档处理与标记记录",
+              "交还出口商共六步"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "六步服务流程：讲者逐步点击直至六步全部完成、交接清单成形，停在完成态。",
+          "source_span": "由讲者点击“下一步”手动逐步推进，每点一步就点亮当前环节、在下方累计出该步产出的单据条目，最终停在六步全部完成、交接清单成形的完成态",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 5 页与「六步服务流程」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "点亮当前环节",
+              "下方累计单据条目",
+              "六步服务流程"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "点亮当前环节",
+              "下方累计单据条目"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "讲者逐步点击直至六步全部完成、交接清单成形，停在完成态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.step2",
+                  "unit_label": "进行适用性预筛",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.step3",
+                  "unit_label": "匹配获授权合作方",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.step4",
+                  "unit_label": "生成交接清单",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p5.step5",
+                  "unit_label": "归档处理与标记记录",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p5.step6",
+                  "unit_label": "交还出口商",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p5.step1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "收集包装材料与尺寸信息",
+              "进行适用性预筛",
+              "匹配获授权合作方",
+              "生成交接清单",
+              "归档处理与标记记录",
+              "交还出口商"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 6,
+            "declared_units": [
+              {
+                "unit_id": "p5.step1",
+                "unit_kind": "step",
+                "label": "收集包装材料与尺寸信息",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.step2",
+                "unit_kind": "step",
+                "label": "进行适用性预筛",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.step3",
+                "unit_kind": "step",
+                "label": "匹配获授权合作方",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.step4",
+                "unit_kind": "step",
+                "label": "生成交接清单",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.step5",
+                "unit_kind": "step",
+                "label": "归档处理与标记记录",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.step6",
+                "unit_kind": "step",
+                "label": "交还出口商",
+                "ordinal": 6,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜示例月份项目流转",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜示例月份项目流转」要求的内容。",
+          "source_span": "6. 第 6 页｜示例月份项目流转：用一个示例月份的 12 个虚拟项目演示状态流转，进入本页后 12 个项目卡沿“适用性预筛 → 合作方匹配 → 处理交接 → 记录归档”依次自动分阶段流动，最终分别停在四个可读结果上：5 个进入标准合作方批次、4 个需要单独排期、2 个因材料范围退出、1 个等待目的地规则确认；每完成一段流转，对应通道计数与结果分组标签同步更新，已到位的项目保留在终点。请明确标注这 12 个项目是演示假设、不是实际订单、市场份额或需求预测。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜示例月份项目流转",
+              "用一个示例月份的 12 个虚拟项目演示状态流转",
+              "请明确标注这 12 个项目是演示假设",
+              "不是实际订单",
+              "市场份额或需求预测"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "12 个示例项目卡：12 个项目卡依次经四阶段流动并分别停在四个可读结果上，已到位的项目保留在终点。",
+          "source_span": "进入本页后 12 个项目卡沿“适用性预筛 → 合作方匹配 → 处理交接 → 记录归档”依次自动分阶段流动，最终分别停在四个可读结果上：5 个进入标准合作方批次、4 个需要单独排期、2 个因材料范围退出、1 个等待目的地规则确认；每完成一段流转，对应通道计数与结果分组标签同步更新，已到位的项目保留在终点",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 6 页与「12 个示例项目卡」相关的主体区域",
+            "target_objects": [
+              "对应通道计数",
+              "结果分组标签",
+              "12 个示例项目卡"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "对应通道计数",
+              "结果分组标签"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "12 个项目卡依次经四阶段流动并分别停在四个可读结果上，已到位的项目保留在终点。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "对应通道计数",
+                "结果分组标签"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "5 个进入标准合作方批次",
+              "4 个需要单独排期",
+              "2 个因材料范围退出",
+              "1 个等待目的地规则确认"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p6.stage1",
+                "unit_kind": "step",
+                "label": "适用性预筛",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.stage2",
+                "unit_kind": "step",
+                "label": "合作方匹配",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.stage3",
+                "unit_kind": "step",
+                "label": "处理交接",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.stage4",
+                "unit_kind": "step",
+                "label": "记录归档",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜收入结构",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜收入结构」要求的内容。",
+          "source_span": "7. 第 7 页｜收入结构：说明我们的拟议收入由项目协调费、企业账户订阅和合作方软件席位三部分构成，而处理服务费由授权合作方独立报价、不由我们收取；补充这一结构如何把我们锚定在协调与记录角色上，而不越界进入受官方体系约束的处理环节。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜收入结构",
+              "说明我们的拟议收入由项目协调费",
+              "企业账户订阅和合作方软件席位三部分构成",
+              "而处理服务费由授权合作方独立报价",
+              "不由我们收取"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜单位经济敏感性",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜单位经济敏感性」要求的内容。",
+          "source_span": "8. 第 8 页｜单位经济敏感性：给出一个示例项目的单位经济沙盘，只允许调节处理商报价、现场准备、差旅、批次装载率和项目协调收入五个变量；拖动“批次装载率”滑杆在低、中、高三个有名称的检查点之间移动时，示例项目的协调收入贡献、成本构成条与结论标签同步变化，让投资人直接看到装载率如何驱动示例经济，同时明确此处不预设任何真实毛利，仅为演示假设。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜单位经济敏感性",
+              "给出一个示例项目的单位经济沙盘",
+              "只允许调节处理商报价",
+              "现场准备",
+              "差旅",
+              "批次装载率和项目协调收入五个变量"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "批次装载率滑杆：滑杆在低、中、高三个检查点均可到达，各自联动示例项目的协调收入贡献、成本构成条与结论标签。",
+          "source_span": "拖动“批次装载率”滑杆在低、中、高三个有名称的检查点之间移动时，示例项目的协调收入贡献、成本构成条与结论标签同步变化，让投资人直接看到装载率如何驱动示例经济",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 8 页与「批次装载率滑杆」相关的主体区域",
+            "target_objects": [
+              "批次装载率滑杆",
+              "协调收入贡献",
+              "成本构成条",
+              "结论标签"
+            ],
+            "trigger_targets": [
+              "批次装载率滑杆"
+            ],
+            "response_targets": [
+              "协调收入贡献",
+              "成本构成条",
+              "结论标签"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "滑杆在低、中、高三个检查点均可到达，各自联动示例项目的协调收入贡献、成本构成条与结论标签。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "批次装载率",
+            "declared_checkpoints": [
+              "低",
+              "中",
+              "高"
+            ],
+            "linked_state_targets": [
+              "协调收入贡献",
+              "成本构成条",
+              "结论标签"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "低",
+                "中",
+                "高"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p8.low",
+                  "unit_label": "低",
+                  "source_target": "批次装载率",
+                  "checkpoint": "低"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p8.mid",
+                  "unit_label": "中",
+                  "source_target": "批次装载率",
+                  "checkpoint": "中"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p8.high",
+                  "unit_label": "高",
+                  "source_target": "批次装载率",
+                  "checkpoint": "高"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "低",
+              "中",
+              "高"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p8.low",
+                "unit_kind": "checkpoint",
+                "label": "低",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p8.mid",
+                "unit_kind": "checkpoint",
+                "label": "中",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p8.high",
+                "unit_kind": "checkpoint",
+                "label": "高",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜责任链与风险缺口",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜责任链与风险缺口」要求的内容。",
+          "source_span": "9. 第 9 页｜责任链与风险缺口：横向展开出口商、平台、授权处理商与官方体系四方的责任链；悬停任一节点或节点之间的交接口时，该环节承担的责任说明与可能出现的记录缺口提示一起显示，并把相关风险（合作方授权有效性、目的地差异、责任链断点、异形项目利用率、季节波动、出口延误责任）挂到对应位置，帮助投资人定位记录缺口可能造成中断的地方。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜责任链与风险缺口",
+              "横向展开出口商",
+              "平台",
+              "授权处理商与官方体系四方的责任链"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "四方责任链：悬停任一节点或交接口时，该环节的责任说明、记录缺口提示与相关风险一起显示。",
+          "source_span": "悬停任一节点或节点之间的交接口时，该环节承担的责任说明与可能出现的记录缺口提示一起显示，并把相关风险（合作方授权有效性、目的地差异、责任链断点、异形项目利用率、季节波动、出口延误责任）挂到对应位置",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 9 页与「四方责任链」相关的主体区域",
+            "target_objects": [
+              "出口商",
+              "平台",
+              "授权处理商",
+              "官方体系",
+              "责任说明",
+              "记录缺口提示",
+              "相关风险标注",
+              "四方责任链"
+            ],
+            "trigger_targets": [
+              "出口商",
+              "平台",
+              "授权处理商",
+              "官方体系"
+            ],
+            "response_targets": [
+              "责任说明",
+              "记录缺口提示",
+              "相关风险标注"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停任一节点或交接口时，该环节的责任说明、记录缺口提示与相关风险一起显示。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "出口商",
+              "平台",
+              "授权处理商",
+              "官方体系"
+            ],
+            "explanation_targets": [
+              "责任说明",
+              "相关风险标注"
+            ],
+            "numeric_feedback_targets": [
+              "记录缺口提示"
+            ],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "出口商",
+                "平台",
+                "授权处理商",
+                "官方体系"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p9.exporter",
+                  "unit_label": "出口商",
+                  "source_target": "出口商"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p9.platform",
+                  "unit_label": "平台",
+                  "source_target": "平台"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p9.processor",
+                  "unit_label": "授权处理商",
+                  "source_target": "授权处理商"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p9.official",
+                  "unit_label": "官方体系",
+                  "source_target": "官方体系"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "出口商节点激活",
+              "平台节点激活",
+              "授权处理商节点激活",
+              "官方体系节点激活"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p9.exporter",
+                "unit_kind": "target",
+                "label": "出口商",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p9.platform",
+                "unit_kind": "target",
+                "label": "平台",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p9.processor",
+                "unit_kind": "target",
+                "label": "授权处理商",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p9.official",
+                "unit_kind": "target",
+                "label": "官方体系",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "page_title": "第 10 页｜收束与请求",
+      "items": [
+        {
+          "id": "P10-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 10 页「第 10 页｜收束与请求」要求的内容。",
+          "source_span": "10. 第 10 页｜收束与请求：用一句“制度是入口，记录是护城河”收束全篇，回扣授权处理商不可绕过的边界与异形批次利用率对商业模型的影响；明确本轮请求是与投资人共同开展合作方与需求验证，并把前面确认的制度入口、流程与单位经济三条线索汇成下一步的决策入口。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 10 页主体内容区",
+            "target_objects": [
+              "第 10 页｜收束与请求",
+              "用一句“制度是入口",
+              "记录是护城河”收束全篇",
+              "回扣授权处理商不可绕过的边界与异形批次利用率对商业模型的影响"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P10-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-CA1",
+      "page": 2,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "标题落定后一列已判定属于适用范围的出口木质包装批次持续从左向右缓缓驶向关口：已有合规标记的批次顺利通过、汇入右侧“可出口”一侧，尚未取得标记的批次被关口拦下、退回左侧队列；另以静止旁注提示需先做适用性判断，豁免材料不进入这条处理流",
+      "object": "已判定属于适用范围的出口木质包装批次",
+      "expected_motion": "停留本页时，适用范围内已有标记的批次通过、尚未取得标记的批次被拦下，旁注明确豁免材料不进入该处理流。",
+      "semantic_purpose": "表达 ISPM 15 是适用范围内木质包装的硬性入口，同时保留适用性判断和豁免边界。",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P5-AN1",
+      "page": 5,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "由讲者点击“下一步”手动逐步推进，每点一步就点亮当前环节、在下方累计出该步产出的单据条目，最终停在六步全部完成、交接清单成形的完成态",
+      "object": "六步服务流程",
+      "expected_motion": "讲者逐步点击直至六步全部完成、交接清单成形，停在完成态。",
+      "semantic_purpose": "让投资人看清价值发生在协调与记录而非处理本身。",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-AN1",
+      "page": 6,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "进入本页后 12 个项目卡沿“适用性预筛 → 合作方匹配 → 处理交接 → 记录归档”依次自动分阶段流动，最终分别停在四个可读结果上：5 个进入标准合作方批次、4 个需要单独排期、2 个因材料范围退出、1 个等待目的地规则确认；每完成一段流转，对应通道计数与结果分组标签同步更新，已到位的项目保留在终点",
+      "object": "12 个示例项目卡",
+      "expected_motion": "12 个项目卡依次经四阶段流动并分别停在四个可读结果上，已到位的项目保留在终点。",
+      "semantic_purpose": "演示示例月份项目在合作网络中的状态流转与结果分布。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "点击标记上任一区域时，右侧解释文字、该要素的作用说明与对应位置高亮同步切到被点区域，四个区域可依次点开",
+      "object": "ISPM 15 标记示意",
+      "expected_feedback": "四个区域均可点开，各自的解释文字、作用说明与位置高亮同步切换。",
+      "semantic_purpose": "帮助投资人看清一枚合规标记承载了哪些信息。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "拖动“批次装载率”滑杆在低、中、高三个有名称的检查点之间移动时，示例项目的协调收入贡献、成本构成条与结论标签同步变化，让投资人直接看到装载率如何驱动示例经济",
+      "object": "批次装载率滑杆",
+      "expected_feedback": "滑杆在低、中、高三个检查点均可到达，各自联动示例项目的协调收入贡献、成本构成条与结论标签。",
+      "semantic_purpose": "让投资人看到装载率如何驱动示例单位经济。",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P8-HOOK"
+    },
+    {
+      "id": "P9-IN1",
+      "page": 9,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "悬停任一节点或节点之间的交接口时，该环节承担的责任说明与可能出现的记录缺口提示一起显示，并把相关风险（合作方授权有效性、目的地差异、责任链断点、异形项目利用率、季节波动、出口延误责任）挂到对应位置",
+      "object": "四方责任链",
+      "expected_feedback": "悬停任一节点或交接口时，该环节的责任说明、记录缺口提示与相关风险一起显示。",
+      "semantic_purpose": "帮助投资人定位记录缺口可能造成中断的地方。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P9-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

@@ -1,0 +1,1829 @@
+{
+  "case_id": "qbv3_e1_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1",
+        "P1-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT",
+        "SEL-P1-EXACT-1"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜Hamilton 法四步",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_zh": "Hamilton 法四步",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "进入本页后按顺序自动播放这四步、每完成一步保留在屏幕上，最终停在四步都可读的完成态",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜25 席的逐组验算",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1",
+        "P3-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT",
+        "SEL-P3-EXACT-1"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "六个分组 A 到 F",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "依次悬停 A 到 F 六个分组时，该组的标准配额、下配额与未截断的余数一起高亮显示，同时右侧同步切换出这组“下配额 + 是否补席”的说明，让学生逐组核对六组的数据来源。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜余数排队补席",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1",
+        "P4-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT",
+        "SEL-P4-EXACT-1"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "席位筹码",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "请用讲者点击“下一步”手动逐步推进：每点一次落下一枚席位筹码，依次补给余数最大的 F（0.980）、再是 D（0.451）、再是 E（0.451），当前落座的组与累计席位表同步更新，最终回到 A=7、B=7、C=4、D=3、E=3、F=1 的 25 席完成态。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜先预测再验算",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1",
+        "P5-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT",
+        "SEL-P5-EXACT-1"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "六个分组的预测标记",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "让学生先动手预测——点击六个分组各自的“得席 / 失席 / 不变”标记来锁定自己的判断，被选中的标记高亮并计入一个可见的预测汇总",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜拖动总席位 25↔26",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1",
+        "P6-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT",
+        "SEL-P6-EXACT-1"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "总席位滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "请提供一个总席位滑杆，在 25 席与 26 席两个检查点之间切换；到达 26 席时同步更新四类反馈——标准除数从 204 变为约 196.15、六组配额变为约 7.647/7.647/4.588/2.549/2.549/1.020、余数排序里 A(0.647)、B(0.647)、C(0.588) 反超原来领先的 D、E，最终席位条变为 A=8、B=8、C=5、D=2、E=2、F=1。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜并排对照，只动变化的席位",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1",
+        "P7-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT",
+        "SEL-P7-EXACT-1"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "对照游标",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "请提供一个可拖动的对照游标，横向拖过六个分组列，游标落在某一组时只放大展示该组“25 席→26 席”的席位增减，而两条条带里没有变化的部分保持安静",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜怎样评价这个悖论",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "失席的 D、E 两条",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "让失席的 D、E 两条用轻微的持续脉冲高亮，提示这就是单调性失效的落点。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜收束与迁移",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“多一席，反而少一席”，副标题点明这是“公平分配”单元里用 Hamilton 最大余数法做的一堂随堂验算课；下方留一句核心悬念“总席位从 25 增到 26 时，会不会有一组反而丢席？”标题轻轻落定后保持静止，只做克制的入场。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“多一席",
+              "反而少一席”",
+              "副标题点明这是“公平分配”单元里用 Hamilton 最大余数法做的一堂随堂验算课"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        },
+        {
+          "id": "P1-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "query 明确要求保持的数值、日期、版本或阈值正确且无冲突。",
+          "source_span": "第 7 页｜并排对照，只动变化的席位：并排保留 25 席与 26 席两条分配条带，标注 A、B、C 各增一席、D 与 E 各失一席、F 保持 1 席不变。请提供一个可拖动的对照游标，横向拖过六个分组列，游标落在某一组时只放大展示该组“25 席→26 席”的席位增减，而两条条带里没有变化的部分保持安静，突出悖论本身而不是重播整张表。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "1",
+              "25",
+              "26"
+            ],
+            "exact_value_tokens": [
+              "1",
+              "25",
+              "26"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "本页受约束的数值、日期、版本或阈值与 query 一致，不出现冲突值；允许语义等价的自然表述。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P1-EXACT-1"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜Hamilton 法四步",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜Hamilton 法四步」要求的内容。",
+          "source_span": "2. 第 2 页｜Hamilton 法四步：说明这套方法先用总人口除以总席位得到标准除数，再算出各组标准配额，先按下配额（向下取整）分席，剩下的席位按未取整的余数从大到小补足。进入本页后按顺序自动播放这四步、每完成一步保留在屏幕上，最终停在四步都可读的完成态，并标注本课示例六组人口为 A=1500、B=1500、C=900、D=500、E=500、F=200，总人口 5100，且说明 A—F 只是教学示例、不代表任何真实行政区。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜Hamilton 法四步",
+              "说明这套方法先用总人口除以总席位得到标准除数",
+              "再算出各组标准配额",
+              "先按下配额（向下取整）分席",
+              "剩下的席位按未取整的余数从大到小补足",
+              "并标注本课示例六组人口为 A=1500",
+              "B=1500",
+              "C=900",
+              "D=500",
+              "E=500"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "Hamilton 法四步：四步依次自动播放并各自保留，最终停在四步都可读的完成态。",
+          "source_span": "进入本页后按顺序自动播放这四步、每完成一步保留在屏幕上，最终停在四步都可读的完成态",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 2 页与「Hamilton 法四步」相关的主体区域",
+            "target_objects": [
+              "屏幕上逐步累积的步骤内容",
+              "Hamilton 法四步"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "屏幕上逐步累积的步骤内容"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "四步依次自动播放并各自保留，最终停在四步都可读的完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "屏幕上逐步累积的步骤内容"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "标准除数",
+              "标准配额",
+              "下配额分席",
+              "余数从大到小补足"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.step1",
+                "unit_kind": "step",
+                "label": "先用总人口除以总席位得到标准除数",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.step2",
+                "unit_kind": "step",
+                "label": "再算出各组标准配额",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.step3",
+                "unit_kind": "step",
+                "label": "先按下配额（向下取整）分席",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.step4",
+                "unit_kind": "step",
+                "label": "剩下的席位按未取整的余数从大到小补足",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜25 席的逐组验算",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜25 席的逐组验算」要求的内容。",
+          "source_span": "3. 第 3 页｜25 席的逐组验算：给出总席位 25 时标准除数为 204，并列出六组结果 A=7、B=7、C=4、D=3、E=3、F=1；把标准配额保留三位小数展示。依次悬停 A 到 F 六个分组时，该组的标准配额、下配额与未截断的余数一起高亮显示，同时右侧同步切换出这组“下配额 + 是否补席”的说明，让学生逐组核对六组的数据来源。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜25 席的逐组验算",
+              "给出总席位 25 时标准除数为 204",
+              "并列出六组结果 A=7",
+              "B=7",
+              "C=4",
+              "D=3",
+              "E=3",
+              "F=1"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "query 明确要求保持的数值、日期、版本或阈值正确且无冲突。",
+          "source_span": "第 7 页｜并排对照，只动变化的席位：并排保留 25 席与 26 席两条分配条带，标注 A、B、C 各增一席、D 与 E 各失一席、F 保持 1 席不变。请提供一个可拖动的对照游标，横向拖过六个分组列，游标落在某一组时只放大展示该组“25 席→26 席”的席位增减，而两条条带里没有变化的部分保持安静，突出悖论本身而不是重播整张表。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "1",
+              "25",
+              "7"
+            ],
+            "exact_value_tokens": [
+              "1",
+              "25",
+              "7"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "本页受约束的数值、日期、版本或阈值与 query 一致，不出现冲突值；允许语义等价的自然表述。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P3-EXACT-1"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "六个分组 A 到 F：六个分组悬停时都能高亮各自数值并切换出对应说明。",
+          "source_span": "依次悬停 A 到 F 六个分组时，该组的标准配额、下配额与未截断的余数一起高亮显示，同时右侧同步切换出这组“下配额 + 是否补席”的说明，让学生逐组核对六组的数据来源。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 3 页与「六个分组 A 到 F」相关的主体区域",
+            "target_objects": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "标准配额、下配额与未截断的余数高亮",
+              "右侧“下配额 + 是否补席”的说明",
+              "六个分组 A 到 F"
+            ],
+            "trigger_targets": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "response_targets": [
+              "标准配额、下配额与未截断的余数高亮",
+              "右侧“下配额 + 是否补席”的说明"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "六个分组悬停时都能高亮各自数值并切换出对应说明。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "explanation_targets": [
+              "右侧“下配额 + 是否补席”的说明"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "标准配额、下配额与未截断的余数高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 6,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p3.A",
+                  "unit_label": "A",
+                  "source_target": "A"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p3.B",
+                  "unit_label": "B",
+                  "source_target": "B"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p3.C",
+                  "unit_label": "C",
+                  "source_target": "C"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p3.D",
+                  "unit_label": "D",
+                  "source_target": "D"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "hover",
+                  "unit_id": "p3.E",
+                  "unit_label": "E",
+                  "source_target": "E"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "hover",
+                  "unit_id": "p3.F",
+                  "unit_label": "F",
+                  "source_target": "F"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "六个分组悬停时都能高亮各自数值并切换出对应说明。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.A",
+                "unit_kind": "target",
+                "label": "A",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.B",
+                "unit_kind": "target",
+                "label": "B",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.C",
+                "unit_kind": "target",
+                "label": "C",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.D",
+                "unit_kind": "target",
+                "label": "D",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.E",
+                "unit_kind": "target",
+                "label": "E",
+                "ordinal": 5,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.F",
+                "unit_kind": "target",
+                "label": "F",
+                "ordinal": 6,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜余数排队补席",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜余数排队补席」要求的内容。",
+          "source_span": "4. 第 4 页｜余数排队补席：说明六组下配额相加只有 22 席，还剩 3 席要按余数从大到小补足；强调排序必须用未四舍五入的余数。请用讲者点击“下一步”手动逐步推进：每点一次落下一枚席位筹码，依次补给余数最大的 F（0.980）、再是 D（0.451）、再是 E（0.451），当前落座的组与累计席位表同步更新，最终回到 A=7、B=7、C=4、D=3、E=3、F=1 的 25 席完成态。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜余数排队补席",
+              "说明六组下配额相加只有 22 席",
+              "还剩 3 席要按余数从大到小补足"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "query 明确要求保持的数值、日期、版本或阈值正确且无冲突。",
+          "source_span": "第 7 页｜并排对照，只动变化的席位：并排保留 25 席与 26 席两条分配条带，标注 A、B、C 各增一席、D 与 E 各失一席、F 保持 1 席不变。请提供一个可拖动的对照游标，横向拖过六个分组列，游标落在某一组时只放大展示该组“25 席→26 席”的席位增减，而两条条带里没有变化的部分保持安静，突出悖论本身而不是重播整张表。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "1",
+              "25",
+              "7"
+            ],
+            "exact_value_tokens": [
+              "1",
+              "25",
+              "7"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "本页受约束的数值、日期、版本或阈值与 query 一致，不出现冲突值；允许语义等价的自然表述。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P4-EXACT-1"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "席位筹码：点击“下一步”依次给 F、D、E 补席，最终回到 A=7、B=7、C=4、D=3、E=3、F=1 的 25 席完成态。",
+          "source_span": "请用讲者点击“下一步”手动逐步推进：每点一次落下一枚席位筹码，依次补给余数最大的 F（0.980）、再是 D（0.451）、再是 E（0.451），当前落座的组与累计席位表同步更新，最终回到 A=7、B=7、C=4、D=3、E=3、F=1 的 25 席完成态。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 4 页与「席位筹码」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "当前落座的组",
+              "累计席位表",
+              "席位筹码"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "当前落座的组",
+              "累计席位表"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "点击“下一步”依次给 F、D、E 补席，最终回到 A=7、B=7、C=4、D=3、E=3、F=1 的 25 席完成态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.D",
+                  "unit_label": "D（0.451）",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.E",
+                  "unit_label": "E（0.451）",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p4.F"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "F（0.980）",
+              "D（0.451）",
+              "E（0.451）"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.F",
+                "unit_kind": "step",
+                "label": "F（0.980）",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.D",
+                "unit_kind": "step",
+                "label": "D（0.451）",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.E",
+                "unit_kind": "step",
+                "label": "E（0.451）",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜先预测再验算",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜先预测再验算」要求的内容。",
+          "source_span": "5. 第 5 页｜先预测再验算：提出问题“如果总席位增加到 26，谁会多得、谁会失席？”让学生先动手预测——点击六个分组各自的“得席 / 失席 / 不变”标记来锁定自己的判断，被选中的标记高亮并计入一个可见的预测汇总；本页只锁定预测、先不揭晓答案，为下一页的对照做铺垫。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜先预测再验算",
+              "提出问题“如果总席位增加到 26",
+              "谁会多得",
+              "谁会失席"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "query 明确要求保持的数值、日期、版本或阈值正确且无冲突。",
+          "source_span": "第 7 页｜并排对照，只动变化的席位：并排保留 25 席与 26 席两条分配条带，标注 A、B、C 各增一席、D 与 E 各失一席、F 保持 1 席不变。请提供一个可拖动的对照游标，横向拖过六个分组列，游标落在某一组时只放大展示该组“25 席→26 席”的席位增减，而两条条带里没有变化的部分保持安静，突出悖论本身而不是重播整张表。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "26"
+            ],
+            "exact_value_tokens": [
+              "26"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "本页受约束的数值、日期、版本或阈值与 query 一致，不出现冲突值；允许语义等价的自然表述。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P5-EXACT-1"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "六个分组的预测标记：点击后被选中的标记高亮并计入可见的预测汇总，本页只锁定预测不揭晓答案。",
+          "source_span": "让学生先动手预测——点击六个分组各自的“得席 / 失席 / 不变”标记来锁定自己的判断，被选中的标记高亮并计入一个可见的预测汇总",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 5 页与「六个分组的预测标记」相关的主体区域",
+            "target_objects": [
+              "得席",
+              "失席",
+              "不变",
+              "被选中的标记高亮",
+              "预测汇总",
+              "六个分组的预测标记"
+            ],
+            "trigger_targets": [
+              "得席",
+              "失席",
+              "不变"
+            ],
+            "response_targets": [
+              "被选中的标记高亮",
+              "预测汇总"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击后被选中的标记高亮并计入可见的预测汇总，本页只锁定预测不揭晓答案。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "得席",
+                "失席",
+                "不变"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.gain",
+                  "unit_label": "得席",
+                  "source_target": "得席"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.lose",
+                  "unit_label": "失席",
+                  "source_target": "失席"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.same",
+                  "unit_label": "不变",
+                  "source_target": "不变"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "得席",
+              "失席",
+              "不变"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.gain",
+                "unit_kind": "target",
+                "label": "得席",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.lose",
+                "unit_kind": "target",
+                "label": "失席",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.same",
+                "unit_kind": "target",
+                "label": "不变",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜拖动总席位 25↔26",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜拖动总席位 25↔26」要求的内容。",
+          "source_span": "6. 第 6 页｜拖动总席位 25↔26：这是本课核心页。请提供一个总席位滑杆，在 25 席与 26 席两个检查点之间切换；到达 26 席时同步更新四类反馈——标准除数从 204 变为约 196.15、六组配额变为约 7.647/7.647/4.588/2.549/2.549/1.020、余数排序里 A(0.647)、B(0.647)、C(0.588) 反超原来领先的 D、E，最终席位条变为 A=8、B=8、C=5、D=2、E=2、F=1。请让学生看清正是因为多出的第 26 席让 A、B、C 的余数排到前面，D 与 E 才各失一席。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜拖动总席位 25↔26",
+              "这是本课核心页",
+              "请让学生看清正是因为多出的第 26 席让 A",
+              "C 的余数排到前面",
+              "D 与 E 才各失一席"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "query 明确要求保持的数值、日期、版本或阈值正确且无冲突。",
+          "source_span": "第 7 页｜并排对照，只动变化的席位：并排保留 25 席与 26 席两条分配条带，标注 A、B、C 各增一席、D 与 E 各失一席、F 保持 1 席不变。请提供一个可拖动的对照游标，横向拖过六个分组列，游标落在某一组时只放大展示该组“25 席→26 席”的席位增减，而两条条带里没有变化的部分保持安静，突出悖论本身而不是重播整张表。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "1",
+              "25",
+              "26",
+              "席与"
+            ],
+            "exact_value_tokens": [
+              "1",
+              "25",
+              "26",
+              "席与"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "本页受约束的数值、日期、版本或阈值与 query 一致，不出现冲突值；允许语义等价的自然表述。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P6-EXACT-1"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "总席位滑杆：滑杆能在 25 席与 26 席间切换，到达 26 席时四类反馈同步更新到指定数值。",
+          "source_span": "请提供一个总席位滑杆，在 25 席与 26 席两个检查点之间切换；到达 26 席时同步更新四类反馈——标准除数从 204 变为约 196.15、六组配额变为约 7.647/7.647/4.588/2.549/2.549/1.020、余数排序里 A(0.647)、B(0.647)、C(0.588) 反超原来领先的 D、E，最终席位条变为 A=8、B=8、C=5、D=2、E=2、F=1。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 6 页与「总席位滑杆」相关的主体区域",
+            "target_objects": [
+              "总席位滑杆",
+              "标准除数",
+              "六组配额",
+              "余数排序",
+              "最终席位条"
+            ],
+            "trigger_targets": [
+              "总席位滑杆"
+            ],
+            "response_targets": [
+              "标准除数",
+              "六组配额",
+              "余数排序",
+              "最终席位条"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "滑杆能在 25 席与 26 席间切换，到达 26 席时四类反馈同步更新到指定数值。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "总席位数",
+            "declared_checkpoints": [
+              "25 席",
+              "26 席"
+            ],
+            "linked_state_targets": [
+              "标准除数",
+              "六组配额",
+              "余数排序",
+              "最终席位条"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "25 席",
+                "26 席"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.seats25",
+                  "unit_label": "25 席",
+                  "source_target": "总席位数",
+                  "checkpoint": "25 席"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.seats26",
+                  "unit_label": "26 席",
+                  "source_target": "总席位数",
+                  "checkpoint": "26 席"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "25 席",
+              "26 席"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.seats25",
+                "unit_kind": "checkpoint",
+                "label": "25 席",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p6.seats26",
+                "unit_kind": "checkpoint",
+                "label": "26 席",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜并排对照，只动变化的席位",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜并排对照，只动变化的席位」要求的内容。",
+          "source_span": "7. 第 7 页｜并排对照，只动变化的席位：并排保留 25 席与 26 席两条分配条带，标注 A、B、C 各增一席、D 与 E 各失一席、F 保持 1 席不变。请提供一个可拖动的对照游标，横向拖过六个分组列，游标落在某一组时只放大展示该组“25 席→26 席”的席位增减，而两条条带里没有变化的部分保持安静，突出悖论本身而不是重播整张表。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜并排对照，只动变化的席位",
+              "并排保留 25 席与 26 席两条分配条带",
+              "标注 A",
+              "C 各增一席",
+              "D 与 E 各失一席",
+              "F 保持 1 席不变",
+              "突出悖论本身而不是重播整张表"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "query 明确要求保持的数值、日期、版本或阈值正确且无冲突。",
+          "source_span": "第 7 页｜并排对照，只动变化的席位：并排保留 25 席与 26 席两条分配条带，标注 A、B、C 各增一席、D 与 E 各失一席、F 保持 1 席不变。请提供一个可拖动的对照游标，横向拖过六个分组列，游标落在某一组时只放大展示该组“25 席→26 席”的席位增减，而两条条带里没有变化的部分保持安静，突出悖论本身而不是重播整张表。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "1",
+              "25",
+              "26",
+              "7",
+              "只动变化的席位",
+              "各增一席",
+              "各失一席",
+              "席不变",
+              "席与",
+              "席两条分配条带",
+              "并排保留",
+              "并排对照",
+              "标注",
+              "横向拖过六个分组列",
+              "游标落在某一组时只放大展示该组",
+              "的席位增减",
+              "突出悖论本身而不是重播整张表",
+              "而两条条带里没有变化的部分保持安静",
+              "请提供一个可拖动的对照游标"
+            ],
+            "exact_value_tokens": [
+              "1",
+              "25",
+              "26",
+              "7",
+              "只动变化的席位",
+              "各增一席",
+              "各失一席",
+              "席不变",
+              "席与",
+              "席两条分配条带",
+              "并排保留",
+              "并排对照",
+              "标注",
+              "横向拖过六个分组列",
+              "游标落在某一组时只放大展示该组",
+              "的席位增减",
+              "突出悖论本身而不是重播整张表",
+              "而两条条带里没有变化的部分保持安静",
+              "请提供一个可拖动的对照游标"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "本页受约束的数值、日期、版本或阈值与 query 一致，不出现冲突值；允许语义等价的自然表述。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P7-EXACT-1"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "对照游标：游标横向拖过六个分组列，落在某组时只放大展示该组席位增减，其余部分保持安静。",
+          "source_span": "请提供一个可拖动的对照游标，横向拖过六个分组列，游标落在某一组时只放大展示该组“25 席→26 席”的席位增减，而两条条带里没有变化的部分保持安静",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 7 页与「对照游标」相关的主体区域",
+            "target_objects": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "该组“25 席→26 席”的席位增减放大",
+              "对照游标"
+            ],
+            "trigger_targets": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "response_targets": [
+              "该组“25 席→26 席”的席位增减放大"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "游标横向拖过六个分组列，落在某组时只放大展示该组席位增减，其余部分保持安静。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 6,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.A",
+                  "unit_label": "A",
+                  "source_target": "对照游标",
+                  "destination_target": "A"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.B",
+                  "unit_label": "B",
+                  "source_target": "对照游标",
+                  "destination_target": "B"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p7.C",
+                  "unit_label": "C",
+                  "source_target": "对照游标",
+                  "destination_target": "C"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "drag",
+                  "unit_id": "p7.D",
+                  "unit_label": "D",
+                  "source_target": "对照游标",
+                  "destination_target": "D"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "drag",
+                  "unit_id": "p7.E",
+                  "unit_label": "E",
+                  "source_target": "对照游标",
+                  "destination_target": "E"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "drag",
+                  "unit_id": "p7.F",
+                  "unit_label": "F",
+                  "source_target": "对照游标",
+                  "destination_target": "F"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "游标横向拖过六个分组列，落在某组时只放大展示该组席位增减，其余部分保持安静。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.A",
+                "unit_kind": "target",
+                "label": "A",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "对照游标",
+                "destination_target": "A"
+              },
+              {
+                "unit_id": "p7.B",
+                "unit_kind": "target",
+                "label": "B",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "对照游标",
+                "destination_target": "B"
+              },
+              {
+                "unit_id": "p7.C",
+                "unit_kind": "target",
+                "label": "C",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "对照游标",
+                "destination_target": "C"
+              },
+              {
+                "unit_id": "p7.D",
+                "unit_kind": "target",
+                "label": "D",
+                "ordinal": 4,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "对照游标",
+                "destination_target": "D"
+              },
+              {
+                "unit_id": "p7.E",
+                "unit_kind": "target",
+                "label": "E",
+                "ordinal": 5,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "对照游标",
+                "destination_target": "E"
+              },
+              {
+                "unit_id": "p7.F",
+                "unit_kind": "target",
+                "label": "F",
+                "ordinal": 6,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "对照游标",
+                "destination_target": "F"
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜怎样评价这个悖论",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜怎样评价这个悖论」要求的内容。",
+          "source_span": "8. 第 8 页｜怎样评价这个悖论：给出结论——Hamilton 法始终满足“每组所得为其下配额或上配额”的配额性质，但可能不满足议院规模单调性，也就是总席位增加时某组反而失席，这正是阿拉巴马悖论。请说明这并不代表所有最大余数法案例都会出现悖论，也不能在不写明公平判据的情况下把某种方法说成绝对公平；让失席的 D、E 两条用轻微的持续脉冲高亮，提示这就是单调性失效的落点。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜怎样评价这个悖论",
+              "给出结论——Hamilton 法始终满足“每组所得为其下配额或上配额”的配额性质",
+              "但可能不满足议院规模单调性",
+              "也就是总席位增加时某组反而失席",
+              "这正是阿拉巴马悖论",
+              "请说明这并不代表所有最大余数法案例都会出现悖论",
+              "也不能在不写明公平判据的情况下把某种方法说成绝对公平"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "失席的 D、E 两条：停留本页时 D、E 两条持续以轻微脉冲高亮。",
+          "source_span": "让失席的 D、E 两条用轻微的持续脉冲高亮，提示这就是单调性失效的落点。",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 8 页与「失席的 D、E 两条」相关的主体区域",
+            "target_objects": [
+              "轻微的持续脉冲高亮",
+              "失席的 D、E 两条"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "轻微的持续脉冲高亮"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "停留本页时 D、E 两条持续以轻微脉冲高亮。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "轻微的持续脉冲高亮"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "停留本页时 D、E 两条持续以轻微脉冲高亮。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "单调性失效的落点",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.D",
+                "unit_kind": "target",
+                "label": "D",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p8.E",
+                "unit_kind": "target",
+                "label": "E",
+                "ordinal": 2,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束与迁移",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束与迁移」要求的内容。",
+          "source_span": "9. 第 9 页｜收束与迁移：用一句话收束“判断分配法要看它是否满足你选定的公平判据，而不是看某一次结果是否顺眼”，并留一道迁移思考题让学生课后复算另一组余数。请补充制度背景：美国众议院现行采用的是 equal proportions method，Hamilton 法不是现行方法；页面底部原样列出参考来源。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束与迁移",
+              "用一句话收束“判断分配法要看它是否满足你选定的公平判据",
+              "而不是看某一次结果是否顺眼”",
+              "并留一道迁移思考题让学生课后复算另一组余数",
+              "请补充制度背景",
+              "美国众议院现行采用的是 equal proportions method",
+              "Hamilton 法不是现行方法"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

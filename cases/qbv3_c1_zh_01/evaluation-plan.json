@@ -1,0 +1,4222 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_c1_zh_01",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "high_interaction",
+  "query_sha256": "d1774340ff87ad1789dab0615ba7337f155abc1319ad239fbaca46c3102c14b4",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "主标题“开台接力”",
+        "并用一行小字标注“以下为活动方编排的示例流程与示例数据”"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "封面主标题为“开台接力”",
+          "anchor_type": "entity",
+          "expected_observation": "封面出现主标题“开台接力”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "主标题“开台接力”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_sample_disclaimer",
+          "page": 1,
+          "claim": "开场用小字标注这是活动方编排的示例流程与示例数据",
+          "anchor_type": "fact",
+          "expected_observation": "封面出现一行小字，说明以下为活动方编排的示例流程与示例数据。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并用一行小字标注“以下为活动方编排的示例流程与示例数据”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_sample_disclaimer": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "在场地平面图上标出台位 A、台位 B 的位置",
+        "以及本次采用的示例轮班长度",
+        "请提醒频段、模式与班次都是本次示例，不是 ARRL 的固定要求。"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_station_positions",
+          "page": 2,
+          "claim": "场地平面图上标出台位 A、台位 B 的位置",
+          "anchor_type": "visual_structure",
+          "expected_observation": "平面图上可见台位 A 与台位 B 的位置标注。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "在场地平面图上标出台位 A、台位 B 的位置",
+          "required_state_ids": [
+            "baseline",
+            "p2_station_hover:after:p2.stationA",
+            "p2_station_hover:after:p2.stationB"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_shift_length",
+          "page": 2,
+          "claim": "标出本次采用的示例轮班长度",
+          "anchor_type": "value",
+          "expected_observation": "页面显示本次采用的示例轮班长度。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "以及本次采用的示例轮班长度",
+          "required_state_ids": [
+            "baseline",
+            "p2_station_hover:after:p2.stationA",
+            "p2_station_hover:after:p2.stationB"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_sample_disclaimer",
+          "page": 2,
+          "claim": "提醒频段、模式与班次都是本次示例而非 ARRL 固定要求",
+          "anchor_type": "fact",
+          "expected_observation": "页面提示频段、模式与班次为示例，不是 ARRL 固定要求。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "请提醒频段、模式与班次都是本次示例，不是 ARRL 的固定要求。",
+          "required_state_ids": [
+            "baseline",
+            "p2_station_hover:after:p2.stationA",
+            "p2_station_hover:after:p2.stationB"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_station_hover:after:p2.stationA",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.stationA",
+            "label": "台位 A"
+          },
+          {
+            "state_id": "p2_station_hover:after:p2.stationB",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.stationB",
+            "label": "台位 B"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_station_hover",
+            "page": 2,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_station_hover:after:p2.stationA",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.stationA",
+                "label": "台位 A"
+              },
+              {
+                "state_id": "p2_station_hover:after:p2.stationB",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.stationB",
+                "label": "台位 B"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_station_hover:after:p2.stationA",
+              "p2_station_hover:after:p2.stationB"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_station_hover:after:p2.stationA",
+          "p2_station_hover:after:p2.stationB"
+        ],
+        "anchor_bindings": {
+          "p2_station_positions": [
+            "baseline",
+            "p2_station_hover:after:p2.stationA",
+            "p2_station_hover:after:p2.stationB"
+          ],
+          "p2_shift_length": [
+            "baseline",
+            "p2_station_hover:after:p2.stationA",
+            "p2_station_hover:after:p2.stationB"
+          ],
+          "p2_sample_disclaimer": [
+            "baseline",
+            "p2_station_hover:after:p2.stationA",
+            "p2_station_hover:after:p2.stationB"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "明确开台前必须确认天线、电源、射频暴露与绊倒风险四项",
+        "发现风险时，停止发射优先于维持节目节奏。",
+        "最终停在“四项全部确认后台站才可启用”的完成态"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_four_checks",
+          "page": 3,
+          "claim": "开台前必须确认天线、电源、射频暴露与绊倒风险四项",
+          "anchor_type": "sequence",
+          "expected_observation": "页面列出天线、电源、射频暴露与绊倒风险四项开台前确认。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "明确开台前必须确认天线、电源、射频暴露与绊倒风险四项",
+          "required_state_ids": [
+            "baseline",
+            "p3_safety_autostage:stage:p3.antenna",
+            "p3_safety_autostage:stage:p3.power",
+            "p3_safety_autostage:stage:p3.rf",
+            "p3_safety_autostage:stage:p3.trip"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_stop_priority",
+          "page": 3,
+          "claim": "发现风险时停止发射优先于维持节目节奏",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面写明发现风险时停止发射优先于维持节目节奏这一原则。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "发现风险时，停止发射优先于维持节目节奏。",
+          "required_state_ids": [
+            "baseline",
+            "p3_safety_autostage:stage:p3.antenna",
+            "p3_safety_autostage:stage:p3.power",
+            "p3_safety_autostage:stage:p3.rf",
+            "p3_safety_autostage:stage:p3.trip",
+            "p3_safety_autostage:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_completion",
+          "page": 3,
+          "claim": "四项全部确认后台站才可启用",
+          "anchor_type": "fact",
+          "expected_observation": "页面停在“四项全部确认后台站才可启用”的完成态说明。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "最终停在“四项全部确认后台站才可启用”的完成态",
+          "required_state_ids": [
+            "baseline",
+            "p3_safety_autostage:stage:p3.antenna",
+            "p3_safety_autostage:stage:p3.power",
+            "p3_safety_autostage:stage:p3.rf",
+            "p3_safety_autostage:stage:p3.trip",
+            "p3_safety_autostage:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_safety_autostage:stage:p3.antenna",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.antenna",
+            "label": "天线"
+          },
+          {
+            "state_id": "p3_safety_autostage:stage:p3.power",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.power",
+            "label": "电源"
+          },
+          {
+            "state_id": "p3_safety_autostage:stage:p3.rf",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.rf",
+            "label": "射频暴露"
+          },
+          {
+            "state_id": "p3_safety_autostage:stage:p3.trip",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.trip",
+            "label": "绊倒风险"
+          },
+          {
+            "state_id": "p3_safety_autostage:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_safety_autostage",
+            "page": 3,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_safety_autostage:stage:p3.antenna",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p3.antenna",
+                "label": "天线"
+              },
+              {
+                "state_id": "p3_safety_autostage:stage:p3.power",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p3.power",
+                "label": "电源"
+              },
+              {
+                "state_id": "p3_safety_autostage:stage:p3.rf",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p3.rf",
+                "label": "射频暴露"
+              },
+              {
+                "state_id": "p3_safety_autostage:stage:p3.trip",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p3.trip",
+                "label": "绊倒风险"
+              },
+              {
+                "state_id": "p3_safety_autostage:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_safety_autostage:stage:p3.antenna",
+              "p3_safety_autostage:stage:p3.power",
+              "p3_safety_autostage:stage:p3.rf",
+              "p3_safety_autostage:stage:p3.trip",
+              "p3_safety_autostage:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_safety_autostage:stage:p3.antenna",
+          "p3_safety_autostage:stage:p3.power",
+          "p3_safety_autostage:stage:p3.rf",
+          "p3_safety_autostage:stage:p3.trip",
+          "p3_safety_autostage:settled"
+        ],
+        "anchor_bindings": {
+          "p3_four_checks": [
+            "baseline",
+            "p3_safety_autostage:stage:p3.antenna",
+            "p3_safety_autostage:stage:p3.power",
+            "p3_safety_autostage:stage:p3.rf",
+            "p3_safety_autostage:stage:p3.trip"
+          ],
+          "p3_stop_priority": [
+            "baseline",
+            "p3_safety_autostage:stage:p3.antenna",
+            "p3_safety_autostage:stage:p3.power",
+            "p3_safety_autostage:stage:p3.rf",
+            "p3_safety_autostage:stage:p3.trip",
+            "p3_safety_autostage:settled"
+          ],
+          "p3_completion": [
+            "baseline",
+            "p3_safety_autostage:stage:p3.antenna",
+            "p3_safety_autostage:stage:p3.power",
+            "p3_safety_autostage:stage:p3.rf",
+            "p3_safety_autostage:stage:p3.trip",
+            "p3_safety_autostage:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并排解释五种台站状态“待启用、可发射、交接中、暂停检查、已关台”各自的含义与谁负责",
+        "在美国法规语境下，业余电台发射时须有符合要求的控制操作员，其他地区应改用当地主管机关规则。"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_five_states",
+          "page": 4,
+          "claim": "并排解释五种台站状态待启用、可发射、交接中、暂停检查、已关台的含义与负责人",
+          "anchor_type": "comparison",
+          "expected_observation": "页面并排展示五种台站状态及各自含义与负责人。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并排解释五种台站状态“待启用、可发射、交接中、暂停检查、已关台”各自的含义与谁负责",
+          "required_state_ids": [
+            "baseline",
+            "p4_station_click:after:p4.stationA",
+            "p4_station_click:after:p4.stationB"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_control_operator_law",
+          "page": 4,
+          "claim": "美国法规下业余电台发射须有符合要求的控制操作员，其他地区应用当地主管机关规则",
+          "anchor_type": "fact",
+          "expected_observation": "页面补充美国控制操作员要求及其他地区改用当地规则的说明。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "在美国法规语境下，业余电台发射时须有符合要求的控制操作员，其他地区应改用当地主管机关规则。",
+          "required_state_ids": [
+            "baseline",
+            "p4_station_click:after:p4.stationA",
+            "p4_station_click:after:p4.stationB"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_station_click:after:p4.stationA",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.stationA",
+            "label": "台位 A"
+          },
+          {
+            "state_id": "p4_station_click:after:p4.stationB",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.stationB",
+            "label": "台位 B"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_station_click",
+            "page": 4,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_station_click:after:p4.stationA",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.stationA",
+                "label": "台位 A"
+              },
+              {
+                "state_id": "p4_station_click:after:p4.stationB",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.stationB",
+                "label": "台位 B"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_station_click:after:p4.stationA",
+              "p4_station_click:after:p4.stationB"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_station_click:after:p4.stationA",
+          "p4_station_click:after:p4.stationB"
+        ],
+        "anchor_bindings": {
+          "p4_five_states": [
+            "baseline",
+            "p4_station_click:after:p4.stationA",
+            "p4_station_click:after:p4.stationB"
+          ],
+          "p4_control_operator_law": [
+            "baseline",
+            "p4_station_click:after:p4.stationA",
+            "p4_station_click:after:p4.stationB"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "用一条班次时间轴强调操作员标记与日志员标记必须成对出现、不能脱节",
+        "让大家看清任一角色缺位都会中断记录"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_pair_marks",
+          "page": 5,
+          "claim": "操作员标记与日志员标记必须成对出现、不能脱节",
+          "anchor_type": "relationship",
+          "expected_observation": "班次时间轴强调操作员标记与日志员标记须成对出现。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用一条班次时间轴强调操作员标记与日志员标记必须成对出现、不能脱节",
+          "required_state_ids": [
+            "baseline",
+            "p5_shift_slider:after:p5.start",
+            "p5_shift_slider:after:p5.mid",
+            "p5_shift_slider:after:p5.beforehandoff"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_role_absence",
+          "page": 5,
+          "claim": "任一角色缺位都会中断记录",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面说明任一角色缺位都会中断记录。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "让大家看清任一角色缺位都会中断记录",
+          "required_state_ids": [
+            "baseline",
+            "p5_shift_slider:after:p5.start",
+            "p5_shift_slider:after:p5.mid",
+            "p5_shift_slider:after:p5.beforehandoff"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_shift_slider:after:p5.start",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.start",
+            "label": "班次开始"
+          },
+          {
+            "state_id": "p5_shift_slider:after:p5.mid",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.mid",
+            "label": "班中"
+          },
+          {
+            "state_id": "p5_shift_slider:after:p5.beforehandoff",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.beforehandoff",
+            "label": "交接前"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_shift_slider",
+            "page": 5,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_shift_slider:after:p5.start",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.start",
+                "label": "班次开始"
+              },
+              {
+                "state_id": "p5_shift_slider:after:p5.mid",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.mid",
+                "label": "班中"
+              },
+              {
+                "state_id": "p5_shift_slider:after:p5.beforehandoff",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.beforehandoff",
+                "label": "交接前"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_shift_slider:after:p5.start",
+              "p5_shift_slider:after:p5.mid",
+              "p5_shift_slider:after:p5.beforehandoff"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_shift_slider:after:p5.start",
+          "p5_shift_slider:after:p5.mid",
+          "p5_shift_slider:after:p5.beforehandoff"
+        ],
+        "anchor_bindings": {
+          "p5_pair_marks": [
+            "baseline",
+            "p5_shift_slider:after:p5.start",
+            "p5_shift_slider:after:p5.mid",
+            "p5_shift_slider:after:p5.beforehandoff"
+          ],
+          "p5_role_absence": [
+            "baseline",
+            "p5_shift_slider:after:p5.start",
+            "p5_shift_slider:after:p5.mid",
+            "p5_shift_slider:after:p5.beforehandoff"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明一次完整交接需覆盖当前频段或模式、控制操作员、日志状态、设备异常、未完成事项、下一班限制这六类信息",
+        "直观说明漏掉某项会如何影响下一班接手"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_handoff_six",
+          "page": 6,
+          "claim": "一次完整交接需覆盖当前频段或模式、控制操作员、日志状态、设备异常、未完成事项、下一班限制六类信息",
+          "anchor_type": "sequence",
+          "expected_observation": "页面列出交接需覆盖的六类信息。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明一次完整交接需覆盖当前频段或模式、控制操作员、日志状态、设备异常、未完成事项、下一班限制这六类信息",
+          "required_state_ids": [
+            "baseline",
+            "p6_card_drag:after:p6.dragEquipment",
+            "p6_card_drag:after:p6.dragPending",
+            "p6_handoff_step:after:p6.band",
+            "p6_handoff_step:after:p6.operator",
+            "p6_handoff_step:after:p6.log",
+            "p6_handoff_step:after:p6.equipment",
+            "p6_handoff_step:after:p6.pending",
+            "p6_handoff_step:after:p6.nextlimit"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p6_missing_impact",
+          "page": 6,
+          "claim": "漏掉某项会影响下一班接手",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面直观说明漏掉某项会如何影响下一班接手。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "直观说明漏掉某项会如何影响下一班接手",
+          "required_state_ids": [
+            "baseline",
+            "p6_card_drag:after:p6.dragEquipment",
+            "p6_card_drag:after:p6.dragPending",
+            "p6_handoff_step:after:p6.band",
+            "p6_handoff_step:after:p6.operator",
+            "p6_handoff_step:after:p6.log",
+            "p6_handoff_step:after:p6.equipment",
+            "p6_handoff_step:after:p6.pending",
+            "p6_handoff_step:after:p6.nextlimit"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_card_drag:after:p6.dragEquipment",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.dragEquipment",
+            "label": "设备异常"
+          },
+          {
+            "state_id": "p6_card_drag:after:p6.dragPending",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.dragPending",
+            "label": "未完成事项"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.band",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.band",
+            "label": "当前频段或模式"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.operator",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.operator",
+            "label": "控制操作员"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.log",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.log",
+            "label": "日志状态"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.equipment",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.equipment",
+            "label": "设备异常"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.pending",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.pending",
+            "label": "未完成事项"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.nextlimit",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.nextlimit",
+            "label": "下一班限制"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_card_drag",
+            "page": 6,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_card_drag:after:p6.dragEquipment",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.dragEquipment",
+                "label": "设备异常"
+              },
+              {
+                "state_id": "p6_card_drag:after:p6.dragPending",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.dragPending",
+                "label": "未完成事项"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_card_drag:mid:p6.dragEquipment",
+              "p6_card_drag:after:p6.dragEquipment",
+              "p6_card_drag:mid:p6.dragPending",
+              "p6_card_drag:after:p6.dragPending"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_handoff_step",
+            "page": 6,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_handoff_step:after:p6.band",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.band",
+                "label": "当前频段或模式"
+              },
+              {
+                "state_id": "p6_handoff_step:after:p6.operator",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.operator",
+                "label": "控制操作员"
+              },
+              {
+                "state_id": "p6_handoff_step:after:p6.log",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.log",
+                "label": "日志状态"
+              },
+              {
+                "state_id": "p6_handoff_step:after:p6.equipment",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.equipment",
+                "label": "设备异常"
+              },
+              {
+                "state_id": "p6_handoff_step:after:p6.pending",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.pending",
+                "label": "未完成事项"
+              },
+              {
+                "state_id": "p6_handoff_step:after:p6.nextlimit",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.nextlimit",
+                "label": "下一班限制"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_handoff_step:after:p6.band",
+              "p6_handoff_step:after:p6.operator",
+              "p6_handoff_step:after:p6.log",
+              "p6_handoff_step:after:p6.equipment",
+              "p6_handoff_step:after:p6.pending",
+              "p6_handoff_step:after:p6.nextlimit"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_card_drag:after:p6.dragEquipment",
+          "p6_card_drag:after:p6.dragPending",
+          "p6_handoff_step:after:p6.band",
+          "p6_handoff_step:after:p6.operator",
+          "p6_handoff_step:after:p6.log",
+          "p6_handoff_step:after:p6.equipment",
+          "p6_handoff_step:after:p6.pending",
+          "p6_handoff_step:after:p6.nextlimit"
+        ],
+        "anchor_bindings": {
+          "p6_handoff_six": [
+            "baseline",
+            "p6_card_drag:after:p6.dragEquipment",
+            "p6_card_drag:after:p6.dragPending",
+            "p6_handoff_step:after:p6.band",
+            "p6_handoff_step:after:p6.operator",
+            "p6_handoff_step:after:p6.log",
+            "p6_handoff_step:after:p6.equipment",
+            "p6_handoff_step:after:p6.pending",
+            "p6_handoff_step:after:p6.nextlimit"
+          ],
+          "p6_missing_impact": [
+            "baseline",
+            "p6_card_drag:after:p6.dragEquipment",
+            "p6_card_drag:after:p6.dragPending",
+            "p6_handoff_step:after:p6.band",
+            "p6_handoff_step:after:p6.operator",
+            "p6_handoff_step:after:p6.log",
+            "p6_handoff_step:after:p6.equipment",
+            "p6_handoff_step:after:p6.pending",
+            "p6_handoff_step:after:p6.nextlimit"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "依次给出“访客请求发射”“天线区有人进入”“日志未保存”等现场情境卡",
+        "访客是否能在监督下体验通联，取决于所在地法规、控制操作员安排和主办方规则，不能假定所有访客都可独立发射",
+        "发现风险时以停止发射为先。"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_scenario_cards",
+          "page": 7,
+          "claim": "依次给出访客请求发射、天线区有人进入、日志未保存等现场情境卡",
+          "anchor_type": "entity",
+          "expected_observation": "页面出现访客请求发射、天线区有人进入、日志未保存等情境卡。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "依次给出“访客请求发射”“天线区有人进入”“日志未保存”等现场情境卡",
+          "required_state_ids": [
+            "baseline",
+            "p7_judgment_click:after:p7.continue",
+            "p7_judgment_click:after:p7.pausecheck",
+            "p7_judgment_click:after:p7.report"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_visitor_transmit_rule",
+          "page": 7,
+          "claim": "访客能否在监督下体验通联取决于当地法规、控制操作员安排和主办方规则，不能假定所有访客可独立发射",
+          "anchor_type": "fact",
+          "expected_observation": "页面强调访客通联受法规、控制操作员与主办方规则约束，不假定人人可独立发射。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "访客是否能在监督下体验通联，取决于所在地法规、控制操作员安排和主办方规则，不能假定所有访客都可独立发射",
+          "required_state_ids": [
+            "baseline",
+            "p7_judgment_click:after:p7.continue",
+            "p7_judgment_click:after:p7.pausecheck",
+            "p7_judgment_click:after:p7.report"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_stop_first",
+          "page": 7,
+          "claim": "发现风险时以停止发射为先",
+          "anchor_type": "fact",
+          "expected_observation": "页面强调发现风险时以停止发射为先。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "发现风险时以停止发射为先。",
+          "required_state_ids": [
+            "baseline",
+            "p7_judgment_click:after:p7.continue",
+            "p7_judgment_click:after:p7.pausecheck",
+            "p7_judgment_click:after:p7.report"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_judgment_click:after:p7.continue",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.continue",
+            "label": "继续"
+          },
+          {
+            "state_id": "p7_judgment_click:after:p7.pausecheck",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.pausecheck",
+            "label": "暂停检查"
+          },
+          {
+            "state_id": "p7_judgment_click:after:p7.report",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.report",
+            "label": "上报总控"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_judgment_click",
+            "page": 7,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_judgment_click:after:p7.continue",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.continue",
+                "label": "继续"
+              },
+              {
+                "state_id": "p7_judgment_click:after:p7.pausecheck",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.pausecheck",
+                "label": "暂停检查"
+              },
+              {
+                "state_id": "p7_judgment_click:after:p7.report",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.report",
+                "label": "上报总控"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_judgment_click:after:p7.continue",
+              "p7_judgment_click:after:p7.pausecheck",
+              "p7_judgment_click:after:p7.report"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_judgment_click:after:p7.continue",
+          "p7_judgment_click:after:p7.pausecheck",
+          "p7_judgment_click:after:p7.report"
+        ],
+        "anchor_bindings": {
+          "p7_scenario_cards": [
+            "baseline",
+            "p7_judgment_click:after:p7.continue",
+            "p7_judgment_click:after:p7.pausecheck",
+            "p7_judgment_click:after:p7.report"
+          ],
+          "p7_visitor_transmit_rule": [
+            "baseline",
+            "p7_judgment_click:after:p7.continue",
+            "p7_judgment_click:after:p7.pausecheck",
+            "p7_judgment_click:after:p7.report"
+          ],
+          "p7_stop_first": [
+            "baseline",
+            "p7_judgment_click:after:p7.continue",
+            "p7_judgment_click:after:p7.pausecheck",
+            "p7_judgment_click:after:p7.report"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "对照两类访客路径——“可在控制操作员监督下并符合当地法规时体验通联”与“仅在旁观察与讲解”",
+        "不得把这个临时业余电台说成已获官方应急通信授权或可替代公共安全通信系统。"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_two_paths",
+          "page": 8,
+          "claim": "对照两类访客路径：可在控制操作员监督下并符合当地法规时体验通联，与仅在旁观察与讲解",
+          "anchor_type": "comparison",
+          "expected_observation": "页面对照展示两类访客路径。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "对照两类访客路径——“可在控制操作员监督下并符合当地法规时体验通联”与“仅在旁观察与讲解”",
+          "required_state_ids": [
+            "baseline",
+            "p8_path_hover:after:p8.supervised",
+            "p8_path_hover:after:p8.observe"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_no_official_auth",
+          "page": 8,
+          "claim": "不得把临时业余电台说成已获官方应急通信授权或可替代公共安全通信系统",
+          "anchor_type": "fact",
+          "expected_observation": "页面明确不得声称临时电台获官方应急授权或可替代公共安全通信。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "不得把这个临时业余电台说成已获官方应急通信授权或可替代公共安全通信系统。",
+          "required_state_ids": [
+            "baseline",
+            "p8_path_hover:after:p8.supervised",
+            "p8_path_hover:after:p8.observe"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_path_hover:after:p8.supervised",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.supervised",
+            "label": "可在控制操作员监督下并符合当地法规时体验通联"
+          },
+          {
+            "state_id": "p8_path_hover:after:p8.observe",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.observe",
+            "label": "仅在旁观察与讲解"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_path_hover",
+            "page": 8,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_path_hover:after:p8.supervised",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.supervised",
+                "label": "可在控制操作员监督下并符合当地法规时体验通联"
+              },
+              {
+                "state_id": "p8_path_hover:after:p8.observe",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.observe",
+                "label": "仅在旁观察与讲解"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_path_hover:after:p8.supervised",
+              "p8_path_hover:after:p8.observe"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_path_hover:after:p8.supervised",
+          "p8_path_hover:after:p8.observe"
+        ],
+        "anchor_bindings": {
+          "p8_two_paths": [
+            "baseline",
+            "p8_path_hover:after:p8.supervised",
+            "p8_path_hover:after:p8.observe"
+          ],
+          "p8_no_official_auth": [
+            "baseline",
+            "p8_path_hover:after:p8.supervised",
+            "p8_path_hover:after:p8.observe"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明收尾不只是宣布结束，还包括停止发射、保存日志、设备断电和临时场地复核四步",
+        "最终停在一张完成的收尾清单上。"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_four_steps",
+          "page": 9,
+          "claim": "收尾包括停止发射、保存日志、设备断电和临时场地复核四步",
+          "anchor_type": "sequence",
+          "expected_observation": "页面列出收尾四步：停止发射、保存日志、设备断电、临时场地复核。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明收尾不只是宣布结束，还包括停止发射、保存日志、设备断电和临时场地复核四步",
+          "required_state_ids": [
+            "baseline",
+            "p9_shutdown_autostage:stage:p9.stationA",
+            "p9_shutdown_autostage:stage:p9.stationB",
+            "p9_shutdown_autostage:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_final_checklist",
+          "page": 9,
+          "claim": "最终停在一张完成的收尾清单上",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面最终停在一张完成的收尾清单。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "最终停在一张完成的收尾清单上。",
+          "required_state_ids": [
+            "baseline",
+            "p9_shutdown_autostage:stage:p9.stationA",
+            "p9_shutdown_autostage:stage:p9.stationB",
+            "p9_shutdown_autostage:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_shutdown_autostage:stage:p9.stationA",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.stationA",
+            "label": "台位 A"
+          },
+          {
+            "state_id": "p9_shutdown_autostage:stage:p9.stationB",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.stationB",
+            "label": "台位 B"
+          },
+          {
+            "state_id": "p9_shutdown_autostage:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p9_shutdown_autostage",
+            "page": 9,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p9_shutdown_autostage:stage:p9.stationA",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p9.stationA",
+                "label": "台位 A"
+              },
+              {
+                "state_id": "p9_shutdown_autostage:stage:p9.stationB",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p9.stationB",
+                "label": "台位 B"
+              },
+              {
+                "state_id": "p9_shutdown_autostage:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p9_shutdown_autostage:stage:p9.stationA",
+              "p9_shutdown_autostage:stage:p9.stationB",
+              "p9_shutdown_autostage:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p9_shutdown_autostage:stage:p9.stationA",
+          "p9_shutdown_autostage:stage:p9.stationB",
+          "p9_shutdown_autostage:settled"
+        ],
+        "anchor_bindings": {
+          "p9_four_steps": [
+            "baseline",
+            "p9_shutdown_autostage:stage:p9.stationA",
+            "p9_shutdown_autostage:stage:p9.stationB",
+            "p9_shutdown_autostage:settled"
+          ],
+          "p9_final_checklist": [
+            "baseline",
+            "p9_shutdown_autostage:stage:p9.stationA",
+            "p9_shutdown_autostage:stage:p9.stationB",
+            "p9_shutdown_autostage:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_station_hover",
+      "origin_contract_id": "p2_station_hover",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "悬停任一台位时，右侧信息卡切换显示该台位当前使用的示例频段或模式、控制操作员、日志员与下一班限制条件，让每个人先找到自己该去的台位。",
+      "target": "场地平面图上的台位",
+      "carrier_scope": "content",
+      "semantic_variable": "当前悬停台位",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p2.stationA",
+          "unit_kind": "target",
+          "label": "台位 A",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示例频段或模式",
+            "控制操作员",
+            "日志员",
+            "下一班限制条件"
+          ]
+        },
+        {
+          "unit_id": "p2.stationB",
+          "unit_kind": "target",
+          "label": "台位 B",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示例频段或模式",
+            "控制操作员",
+            "日志员",
+            "下一班限制条件"
+          ]
+        }
+      ],
+      "required_states": [
+        "悬停台位 A",
+        "悬停台位 B"
+      ],
+      "required_response_channels": [
+        "示例频段或模式",
+        "控制操作员",
+        "日志员",
+        "下一班限制条件"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "示例频段或模式",
+          "控制操作员",
+          "日志员",
+          "下一班限制条件"
+        ],
+        "per_unit": {
+          "p2.stationA": [
+            "示例频段或模式",
+            "控制操作员",
+            "日志员",
+            "下一班限制条件"
+          ],
+          "p2.stationB": [
+            "示例频段或模式",
+            "控制操作员",
+            "日志员",
+            "下一班限制条件"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "两个台位悬停时右侧信息卡都能切换出对应内容。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.stationA",
+            "label": "台位 A"
+          },
+          {
+            "id": "p2.stationB",
+            "label": "台位 B"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "悬停台位 A"
+          },
+          {
+            "id": "state-2",
+            "label": "悬停台位 B"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "示例频段或模式"
+          },
+          {
+            "id": "channel-2",
+            "label": "控制操作员"
+          },
+          {
+            "id": "channel-3",
+            "label": "日志员"
+          },
+          {
+            "id": "channel-4",
+            "label": "下一班限制条件"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "两个台位悬停时右侧信息卡都能切换出对应内容。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "两个台位悬停时右侧信息卡都能切换出对应内容。",
+      "semantic_purpose": "帮助每个人找到自己该去的台位及其频段、角色与限制。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_station_hover",
+        "page": 2,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_station_hover:after:p2.stationA",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.stationA",
+            "label": "台位 A"
+          },
+          {
+            "state_id": "p2_station_hover:after:p2.stationB",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.stationB",
+            "label": "台位 B"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_station_hover:after:p2.stationA",
+          "p2_station_hover:after:p2.stationB"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_safety_autostage",
+      "origin_contract_id": "p3_safety_autostage",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "进入本页后按顺序自动逐项点亮这四项确认，已点亮项保留，最终停在“四项全部确认后台站才可启用”的完成态。",
+      "target": "四项开台前安全确认",
+      "carrier_scope": "content",
+      "semantic_variable": "已确认项进度",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p3.antenna",
+          "unit_kind": "step",
+          "label": "天线",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "确认项点亮"
+          ]
+        },
+        {
+          "unit_id": "p3.power",
+          "unit_kind": "step",
+          "label": "电源",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "确认项点亮"
+          ]
+        },
+        {
+          "unit_id": "p3.rf",
+          "unit_kind": "step",
+          "label": "射频暴露",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "确认项点亮"
+          ]
+        },
+        {
+          "unit_id": "p3.trip",
+          "unit_kind": "step",
+          "label": "绊倒风险",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "确认项点亮"
+          ]
+        }
+      ],
+      "required_states": [
+        "逐项点亮已点亮项保留",
+        "四项全部确认的完成态"
+      ],
+      "required_response_channels": [
+        "确认项点亮",
+        "完成态提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "确认项点亮",
+          "完成态提示"
+        ],
+        "per_unit": {
+          "p3.antenna": [
+            "确认项点亮"
+          ],
+          "p3.power": [
+            "确认项点亮"
+          ],
+          "p3.rf": [
+            "确认项点亮"
+          ],
+          "p3.trip": [
+            "确认项点亮"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "四项依次点亮并保留，停在“四项全部确认后台站才可启用”的完成态。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.antenna",
+            "label": "天线"
+          },
+          {
+            "id": "p3.power",
+            "label": "电源"
+          },
+          {
+            "id": "p3.rf",
+            "label": "射频暴露"
+          },
+          {
+            "id": "p3.trip",
+            "label": "绊倒风险"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "逐项点亮已点亮项保留"
+          },
+          {
+            "id": "state-2",
+            "label": "四项全部确认的完成态"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "确认项点亮"
+          },
+          {
+            "id": "channel-2",
+            "label": "完成态提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "四项依次点亮并保留，停在“四项全部确认后台站才可启用”的完成态。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "四项依次点亮并保留，停在“四项全部确认后台站才可启用”的完成态。",
+      "semantic_purpose": "说明开台前必须逐项完成安全确认才能启用台站。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_safety_autostage",
+        "page": 3,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_safety_autostage:stage:p3.antenna",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.antenna",
+            "label": "天线"
+          },
+          {
+            "state_id": "p3_safety_autostage:stage:p3.power",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.power",
+            "label": "电源"
+          },
+          {
+            "state_id": "p3_safety_autostage:stage:p3.rf",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.rf",
+            "label": "射频暴露"
+          },
+          {
+            "state_id": "p3_safety_autostage:stage:p3.trip",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.trip",
+            "label": "绊倒风险"
+          },
+          {
+            "state_id": "p3_safety_autostage:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_safety_autostage:stage:p3.antenna",
+          "p3_safety_autostage:stage:p3.power",
+          "p3_safety_autostage:stage:p3.rf",
+          "p3_safety_autostage:stage:p3.trip",
+          "p3_safety_autostage:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_station_click",
+      "origin_contract_id": "p4_station_click",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击台位 A 或台位 B，中间的状态灯、当前控制操作员与状态说明同步切换到该台位的示例状态。",
+      "target": "台位 A 与台位 B 的状态板",
+      "carrier_scope": "content",
+      "semantic_variable": "当前台位状态",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p4.stationA",
+          "unit_kind": "target",
+          "label": "台位 A",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "状态灯",
+            "当前控制操作员",
+            "状态说明"
+          ]
+        },
+        {
+          "unit_id": "p4.stationB",
+          "unit_kind": "target",
+          "label": "台位 B",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "状态灯",
+            "当前控制操作员",
+            "状态说明"
+          ]
+        }
+      ],
+      "required_states": [
+        "台位 A 的示例状态",
+        "台位 B 的示例状态"
+      ],
+      "required_response_channels": [
+        "状态灯",
+        "当前控制操作员",
+        "状态说明"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "状态灯",
+          "当前控制操作员",
+          "状态说明"
+        ],
+        "per_unit": {
+          "p4.stationA": [
+            "状态灯",
+            "当前控制操作员",
+            "状态说明"
+          ],
+          "p4.stationB": [
+            "状态灯",
+            "当前控制操作员",
+            "状态说明"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击两个台位都能同步切换状态灯、控制操作员与状态说明。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.stationA",
+            "label": "台位 A"
+          },
+          {
+            "id": "p4.stationB",
+            "label": "台位 B"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "台位 A 的示例状态"
+          },
+          {
+            "id": "state-2",
+            "label": "台位 B 的示例状态"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "状态灯"
+          },
+          {
+            "id": "channel-2",
+            "label": "当前控制操作员"
+          },
+          {
+            "id": "channel-3",
+            "label": "状态说明"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击两个台位都能同步切换状态灯、控制操作员与状态说明。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击两个台位都能同步切换状态灯、控制操作员与状态说明。",
+      "semantic_purpose": "让观众看清每个台位当前处于哪种台站状态及负责人。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_station_click",
+        "page": 4,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_station_click:after:p4.stationA",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.stationA",
+            "label": "台位 A"
+          },
+          {
+            "state_id": "p4_station_click:after:p4.stationB",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.stationB",
+            "label": "台位 B"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_station_click:after:p4.stationA",
+          "p4_station_click:after:p4.stationB"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_shift_slider",
+      "origin_contract_id": "p5_shift_slider",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "拖动时间滑杆在“班次开始、班中、交接前”三个检查点之间移动时，两个角色标记沿轴成对滑动，底部当前记录状态随之更新，让大家看清任一角色缺位都会中断记录。",
+      "target": "班次时间轴上的时间滑杆",
+      "carrier_scope": "content",
+      "semantic_variable": "班次时间点",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.start",
+          "unit_kind": "checkpoint",
+          "label": "班次开始",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "操作员与日志员成对标记位置",
+            "当前记录状态"
+          ]
+        },
+        {
+          "unit_id": "p5.mid",
+          "unit_kind": "checkpoint",
+          "label": "班中",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "操作员与日志员成对标记位置",
+            "当前记录状态"
+          ]
+        },
+        {
+          "unit_id": "p5.beforehandoff",
+          "unit_kind": "checkpoint",
+          "label": "交接前",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "操作员与日志员成对标记位置",
+            "当前记录状态"
+          ]
+        }
+      ],
+      "required_states": [
+        "班次开始",
+        "班中",
+        "交接前"
+      ],
+      "required_response_channels": [
+        "操作员与日志员成对标记位置",
+        "当前记录状态"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "操作员与日志员成对标记位置",
+          "当前记录状态"
+        ],
+        "per_unit": {
+          "p5.start": [
+            "操作员与日志员成对标记位置",
+            "当前记录状态"
+          ],
+          "p5.mid": [
+            "操作员与日志员成对标记位置",
+            "当前记录状态"
+          ],
+          "p5.beforehandoff": [
+            "操作员与日志员成对标记位置",
+            "当前记录状态"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "滑杆在三个检查点都能到达，角色标记成对滑动且当前记录状态随之更新。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.start",
+            "label": "班次开始"
+          },
+          {
+            "id": "p5.mid",
+            "label": "班中"
+          },
+          {
+            "id": "p5.beforehandoff",
+            "label": "交接前"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "班次开始"
+          },
+          {
+            "id": "state-2",
+            "label": "班中"
+          },
+          {
+            "id": "state-3",
+            "label": "交接前"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "操作员与日志员成对标记位置"
+          },
+          {
+            "id": "channel-2",
+            "label": "当前记录状态"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "滑杆在三个检查点都能到达，角色标记成对滑动且当前记录状态随之更新。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "滑杆在三个检查点都能到达，角色标记成对滑动且当前记录状态随之更新。",
+      "semantic_purpose": "说明操作员与日志员标记须成对移动，任一缺位都会中断记录。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_shift_slider",
+        "page": 5,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_shift_slider:after:p5.start",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.start",
+            "label": "班次开始"
+          },
+          {
+            "state_id": "p5_shift_slider:after:p5.mid",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.mid",
+            "label": "班中"
+          },
+          {
+            "state_id": "p5_shift_slider:after:p5.beforehandoff",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.beforehandoff",
+            "label": "交接前"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_shift_slider:after:p5.start",
+          "p5_shift_slider:after:p5.mid",
+          "p5_shift_slider:after:p5.beforehandoff"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_card_drag",
+      "origin_contract_id": "p6_card_drag",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "翻完后，可以把“设备异常”和“未完成事项”两张卡从“待交接”区拖到“下一班待办”区，拖放到位后这两项在已交接清单里标记为“已移交下一班”、下一班待办计数同步加一、原格显示空缺提醒，直观说明漏掉某项会如何影响下一班接手。",
+      "target": "设备异常与未完成事项两张卡",
+      "carrier_scope": "content",
+      "semantic_variable": "卡片归属区",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p6.dragEquipment",
+          "unit_kind": "target",
+          "label": "设备异常",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "已交接清单标记已移交下一班",
+            "下一班待办计数",
+            "原格空缺提醒"
+          ],
+          "source_target": "待交接区",
+          "destination_target": "下一班待办区"
+        },
+        {
+          "unit_id": "p6.dragPending",
+          "unit_kind": "target",
+          "label": "未完成事项",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "已交接清单标记已移交下一班",
+            "下一班待办计数",
+            "原格空缺提醒"
+          ],
+          "source_target": "待交接区",
+          "destination_target": "下一班待办区"
+        }
+      ],
+      "required_states": [
+        "待交接",
+        "已移交下一班"
+      ],
+      "required_response_channels": [
+        "已交接清单标记已移交下一班",
+        "下一班待办计数",
+        "原格空缺提醒"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "已交接清单标记已移交下一班",
+          "下一班待办计数",
+          "原格空缺提醒"
+        ],
+        "per_unit": {
+          "p6.dragEquipment": [
+            "已交接清单标记已移交下一班",
+            "下一班待办计数",
+            "原格空缺提醒"
+          ],
+          "p6.dragPending": [
+            "已交接清单标记已移交下一班",
+            "下一班待办计数",
+            "原格空缺提醒"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "两张卡都从待交接区拖到下一班待办区，并同步更新清单标记、计数与原格空缺提醒。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.dragEquipment",
+            "label": "设备异常"
+          },
+          {
+            "id": "p6.dragPending",
+            "label": "未完成事项"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "待交接"
+          },
+          {
+            "id": "state-2",
+            "label": "已移交下一班"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "已交接清单标记已移交下一班"
+          },
+          {
+            "id": "channel-2",
+            "label": "下一班待办计数"
+          },
+          {
+            "id": "channel-3",
+            "label": "原格空缺提醒"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "两张卡都从待交接区拖到下一班待办区，并同步更新清单标记、计数与原格空缺提醒。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "两张卡都从待交接区拖到下一班待办区，并同步更新清单标记、计数与原格空缺提醒。",
+      "semantic_purpose": "直观说明漏掉某项会如何影响下一班接手。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_card_drag",
+        "page": 6,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_card_drag:mid:p6.dragEquipment",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p6.dragEquipment",
+            "label": "设备异常操作中"
+          },
+          {
+            "state_id": "p6_card_drag:after:p6.dragEquipment",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.dragEquipment",
+            "label": "设备异常"
+          },
+          {
+            "state_id": "p6_card_drag:mid:p6.dragPending",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p6.dragPending",
+            "label": "未完成事项操作中"
+          },
+          {
+            "state_id": "p6_card_drag:after:p6.dragPending",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.dragPending",
+            "label": "未完成事项"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_card_drag:mid:p6.dragEquipment",
+          "p6_card_drag:after:p6.dragEquipment",
+          "p6_card_drag:mid:p6.dragPending",
+          "p6_card_drag:after:p6.dragPending"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_handoff_step",
+      "origin_contract_id": "p6_handoff_step",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "由讲者点击“下一项”逐项翻开每一类，当前翻开项与右侧“已交接清单”同步累计。",
+      "target": "六类交接信息卡",
+      "carrier_scope": "content",
+      "semantic_variable": "已交接信息项",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 6,
+      "declared_units": [
+        {
+          "unit_id": "p6.band",
+          "unit_kind": "step",
+          "label": "当前频段或模式",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "当前翻开项",
+            "已交接清单累计"
+          ]
+        },
+        {
+          "unit_id": "p6.operator",
+          "unit_kind": "step",
+          "label": "控制操作员",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "当前翻开项",
+            "已交接清单累计"
+          ]
+        },
+        {
+          "unit_id": "p6.log",
+          "unit_kind": "step",
+          "label": "日志状态",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "当前翻开项",
+            "已交接清单累计"
+          ]
+        },
+        {
+          "unit_id": "p6.equipment",
+          "unit_kind": "step",
+          "label": "设备异常",
+          "ordinal": 4,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "当前翻开项",
+            "已交接清单累计"
+          ]
+        },
+        {
+          "unit_id": "p6.pending",
+          "unit_kind": "step",
+          "label": "未完成事项",
+          "ordinal": 5,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "当前翻开项",
+            "已交接清单累计"
+          ]
+        },
+        {
+          "unit_id": "p6.nextlimit",
+          "unit_kind": "step",
+          "label": "下一班限制",
+          "ordinal": 6,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "当前翻开项",
+            "已交接清单累计"
+          ]
+        }
+      ],
+      "required_states": [
+        "逐项翻开",
+        "已交接清单累计"
+      ],
+      "required_response_channels": [
+        "当前翻开项",
+        "已交接清单累计"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "当前翻开项",
+          "已交接清单累计"
+        ],
+        "per_unit": {
+          "p6.band": [
+            "当前翻开项",
+            "已交接清单累计"
+          ],
+          "p6.operator": [
+            "当前翻开项",
+            "已交接清单累计"
+          ],
+          "p6.log": [
+            "当前翻开项",
+            "已交接清单累计"
+          ],
+          "p6.equipment": [
+            "当前翻开项",
+            "已交接清单累计"
+          ],
+          "p6.pending": [
+            "当前翻开项",
+            "已交接清单累计"
+          ],
+          "p6.nextlimit": [
+            "当前翻开项",
+            "已交接清单累计"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "讲者点击“下一项”将六类信息逐项翻开，右侧已交接清单同步累计到全部覆盖。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.band",
+            "label": "当前频段或模式"
+          },
+          {
+            "id": "p6.operator",
+            "label": "控制操作员"
+          },
+          {
+            "id": "p6.log",
+            "label": "日志状态"
+          },
+          {
+            "id": "p6.equipment",
+            "label": "设备异常"
+          },
+          {
+            "id": "p6.pending",
+            "label": "未完成事项"
+          },
+          {
+            "id": "p6.nextlimit",
+            "label": "下一班限制"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "逐项翻开"
+          },
+          {
+            "id": "state-2",
+            "label": "已交接清单累计"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "当前翻开项"
+          },
+          {
+            "id": "channel-2",
+            "label": "已交接清单累计"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "讲者点击“下一项”将六类信息逐项翻开，右侧已交接清单同步累计到全部覆盖。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "讲者点击“下一项”将六类信息逐项翻开，右侧已交接清单同步累计到全部覆盖。",
+      "semantic_purpose": "展示一次完整交接需依次覆盖全部六类信息。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_handoff_step",
+        "page": 6,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.band",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.band",
+            "label": "当前频段或模式"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.operator",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.operator",
+            "label": "控制操作员"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.log",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.log",
+            "label": "日志状态"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.equipment",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.equipment",
+            "label": "设备异常"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.pending",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.pending",
+            "label": "未完成事项"
+          },
+          {
+            "state_id": "p6_handoff_step:after:p6.nextlimit",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.nextlimit",
+            "label": "下一班限制"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_handoff_step:after:p6.band",
+          "p6_handoff_step:after:p6.operator",
+          "p6_handoff_step:after:p6.log",
+          "p6_handoff_step:after:p6.equipment",
+          "p6_handoff_step:after:p6.pending",
+          "p6_handoff_step:after:p6.nextlimit"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_judgment_click",
+      "origin_contract_id": "p7_judgment_click",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "对每张卡可点击“继续、暂停检查、上报总控”三种处置之一，点击后该台位状态色、给操作员的提示文字和现场记录三处同时改变，帮助大家演练不同判断的后果。",
+      "target": "现场情境卡的处置选项",
+      "carrier_scope": "content",
+      "semantic_variable": "处置选择",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p7.continue",
+          "unit_kind": "target",
+          "label": "继续",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "台位状态色",
+            "给操作员的提示文字",
+            "现场记录"
+          ]
+        },
+        {
+          "unit_id": "p7.pausecheck",
+          "unit_kind": "target",
+          "label": "暂停检查",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "台位状态色",
+            "给操作员的提示文字",
+            "现场记录"
+          ]
+        },
+        {
+          "unit_id": "p7.report",
+          "unit_kind": "target",
+          "label": "上报总控",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "台位状态色",
+            "给操作员的提示文字",
+            "现场记录"
+          ]
+        }
+      ],
+      "required_states": [
+        "继续",
+        "暂停检查",
+        "上报总控"
+      ],
+      "required_response_channels": [
+        "台位状态色",
+        "给操作员的提示文字",
+        "现场记录"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "台位状态色",
+          "给操作员的提示文字",
+          "现场记录"
+        ],
+        "per_unit": {
+          "p7.continue": [
+            "台位状态色",
+            "给操作员的提示文字",
+            "现场记录"
+          ],
+          "p7.pausecheck": [
+            "台位状态色",
+            "给操作员的提示文字",
+            "现场记录"
+          ],
+          "p7.report": [
+            "台位状态色",
+            "给操作员的提示文字",
+            "现场记录"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三种处置均可点击，且每次点击同步改变状态色、提示文字与现场记录。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.continue",
+            "label": "继续"
+          },
+          {
+            "id": "p7.pausecheck",
+            "label": "暂停检查"
+          },
+          {
+            "id": "p7.report",
+            "label": "上报总控"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "继续"
+          },
+          {
+            "id": "state-2",
+            "label": "暂停检查"
+          },
+          {
+            "id": "state-3",
+            "label": "上报总控"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "台位状态色"
+          },
+          {
+            "id": "channel-2",
+            "label": "给操作员的提示文字"
+          },
+          {
+            "id": "channel-3",
+            "label": "现场记录"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三种处置均可点击，且每次点击同步改变状态色、提示文字与现场记录。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三种处置均可点击，且每次点击同步改变状态色、提示文字与现场记录。",
+      "semantic_purpose": "帮助大家演练不同现场判断的后果。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_judgment_click",
+        "page": 7,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_judgment_click:after:p7.continue",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.continue",
+            "label": "继续"
+          },
+          {
+            "state_id": "p7_judgment_click:after:p7.pausecheck",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.pausecheck",
+            "label": "暂停检查"
+          },
+          {
+            "state_id": "p7_judgment_click:after:p7.report",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.report",
+            "label": "上报总控"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_judgment_click:after:p7.continue",
+          "p7_judgment_click:after:p7.pausecheck",
+          "p7_judgment_click:after:p7.report"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_path_hover",
+      "origin_contract_id": "p8_path_hover",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "悬停任一路径时，对应的条件、监督要求与注意事项高亮展开。",
+      "target": "两类访客路径",
+      "carrier_scope": "content",
+      "semantic_variable": "当前访客路径",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p8.supervised",
+          "unit_kind": "target",
+          "label": "可在控制操作员监督下并符合当地法规时体验通联",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "条件",
+            "监督要求",
+            "注意事项"
+          ]
+        },
+        {
+          "unit_id": "p8.observe",
+          "unit_kind": "target",
+          "label": "仅在旁观察与讲解",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "条件",
+            "监督要求",
+            "注意事项"
+          ]
+        }
+      ],
+      "required_states": [
+        "监督下体验通联路径",
+        "旁观讲解路径"
+      ],
+      "required_response_channels": [
+        "条件",
+        "监督要求",
+        "注意事项"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "条件",
+          "监督要求",
+          "注意事项"
+        ],
+        "per_unit": {
+          "p8.supervised": [
+            "条件",
+            "监督要求",
+            "注意事项"
+          ],
+          "p8.observe": [
+            "条件",
+            "监督要求",
+            "注意事项"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "悬停两条路径都能高亮展开对应条件、监督要求与注意事项。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.supervised",
+            "label": "可在控制操作员监督下并符合当地法规时体验通联"
+          },
+          {
+            "id": "p8.observe",
+            "label": "仅在旁观察与讲解"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "监督下体验通联路径"
+          },
+          {
+            "id": "state-2",
+            "label": "旁观讲解路径"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "条件"
+          },
+          {
+            "id": "channel-2",
+            "label": "监督要求"
+          },
+          {
+            "id": "channel-3",
+            "label": "注意事项"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "悬停两条路径都能高亮展开对应条件、监督要求与注意事项。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "悬停两条路径都能高亮展开对应条件、监督要求与注意事项。",
+      "semantic_purpose": "说明两类访客路径各自的条件与边界。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_path_hover",
+        "page": 8,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_path_hover:after:p8.supervised",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.supervised",
+            "label": "可在控制操作员监督下并符合当地法规时体验通联"
+          },
+          {
+            "state_id": "p8_path_hover:after:p8.observe",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.observe",
+            "label": "仅在旁观察与讲解"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_path_hover:after:p8.supervised",
+          "p8_path_hover:after:p8.observe"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p9_shutdown_autostage",
+      "origin_contract_id": "p9_shutdown_autostage",
+      "contract_role": "equal",
+      "page": 9,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让台位 A、台位 B 在画面上依次熄灭，并把各自的复核项逐条汇入总控的场地复核清单，最终停在一张完成的收尾清单上。",
+      "target": "台位 A、台位 B 的关台与复核汇总",
+      "carrier_scope": "content",
+      "semantic_variable": "关台复核进度",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p9.stationA",
+          "unit_kind": "step",
+          "label": "台位 A",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "台位熄灭",
+            "复核项汇入场地复核清单"
+          ]
+        },
+        {
+          "unit_id": "p9.stationB",
+          "unit_kind": "step",
+          "label": "台位 B",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "台位熄灭",
+            "复核项汇入场地复核清单"
+          ]
+        }
+      ],
+      "required_states": [
+        "台位依次熄灭",
+        "完成的收尾清单"
+      ],
+      "required_response_channels": [
+        "台位熄灭",
+        "复核项汇入场地复核清单"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "台位熄灭",
+          "复核项汇入场地复核清单"
+        ],
+        "per_unit": {
+          "p9.stationA": [
+            "台位熄灭",
+            "复核项汇入场地复核清单"
+          ],
+          "p9.stationB": [
+            "台位熄灭",
+            "复核项汇入场地复核清单"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "台位 A、台位 B 依次熄灭并将复核项汇入清单，最终停在一张完成的收尾清单。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p9.stationA",
+            "label": "台位 A"
+          },
+          {
+            "id": "p9.stationB",
+            "label": "台位 B"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "台位依次熄灭"
+          },
+          {
+            "id": "state-2",
+            "label": "完成的收尾清单"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "台位熄灭"
+          },
+          {
+            "id": "channel-2",
+            "label": "复核项汇入场地复核清单"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "台位 A、台位 B 依次熄灭并将复核项汇入清单，最终停在一张完成的收尾清单。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "台位 A、台位 B 依次熄灭并将复核项汇入清单，最终停在一张完成的收尾清单。",
+      "semantic_purpose": "展示关台收尾如何逐台完成并汇总为总控场地复核清单。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p9_shutdown_autostage",
+        "page": 9,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_shutdown_autostage:stage:p9.stationA",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.stationA",
+            "label": "台位 A"
+          },
+          {
+            "state_id": "p9_shutdown_autostage:stage:p9.stationB",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.stationB",
+            "label": "台位 B"
+          },
+          {
+            "state_id": "p9_shutdown_autostage:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p9_shutdown_autostage:stage:p9.stationA",
+          "p9_shutdown_autostage:stage:p9.stationB",
+          "p9_shutdown_autostage:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_station_hover",
+      "page": 2,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_station_hover:after:p2.stationA",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.stationA",
+          "label": "台位 A"
+        },
+        {
+          "state_id": "p2_station_hover:after:p2.stationB",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.stationB",
+          "label": "台位 B"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_station_hover:after:p2.stationA",
+        "p2_station_hover:after:p2.stationB"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_safety_autostage",
+      "page": 3,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_safety_autostage:stage:p3.antenna",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p3.antenna",
+          "label": "天线"
+        },
+        {
+          "state_id": "p3_safety_autostage:stage:p3.power",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p3.power",
+          "label": "电源"
+        },
+        {
+          "state_id": "p3_safety_autostage:stage:p3.rf",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p3.rf",
+          "label": "射频暴露"
+        },
+        {
+          "state_id": "p3_safety_autostage:stage:p3.trip",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p3.trip",
+          "label": "绊倒风险"
+        },
+        {
+          "state_id": "p3_safety_autostage:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_safety_autostage:stage:p3.antenna",
+        "p3_safety_autostage:stage:p3.power",
+        "p3_safety_autostage:stage:p3.rf",
+        "p3_safety_autostage:stage:p3.trip",
+        "p3_safety_autostage:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_station_click",
+      "page": 4,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_station_click:after:p4.stationA",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.stationA",
+          "label": "台位 A"
+        },
+        {
+          "state_id": "p4_station_click:after:p4.stationB",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.stationB",
+          "label": "台位 B"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_station_click:after:p4.stationA",
+        "p4_station_click:after:p4.stationB"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_shift_slider",
+      "page": 5,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_shift_slider:after:p5.start",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.start",
+          "label": "班次开始"
+        },
+        {
+          "state_id": "p5_shift_slider:after:p5.mid",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.mid",
+          "label": "班中"
+        },
+        {
+          "state_id": "p5_shift_slider:after:p5.beforehandoff",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.beforehandoff",
+          "label": "交接前"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_shift_slider:after:p5.start",
+        "p5_shift_slider:after:p5.mid",
+        "p5_shift_slider:after:p5.beforehandoff"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_card_drag",
+      "page": 6,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_card_drag:mid:p6.dragEquipment",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p6.dragEquipment",
+          "label": "设备异常操作中"
+        },
+        {
+          "state_id": "p6_card_drag:after:p6.dragEquipment",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.dragEquipment",
+          "label": "设备异常"
+        },
+        {
+          "state_id": "p6_card_drag:mid:p6.dragPending",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p6.dragPending",
+          "label": "未完成事项操作中"
+        },
+        {
+          "state_id": "p6_card_drag:after:p6.dragPending",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.dragPending",
+          "label": "未完成事项"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_card_drag:mid:p6.dragEquipment",
+        "p6_card_drag:after:p6.dragEquipment",
+        "p6_card_drag:mid:p6.dragPending",
+        "p6_card_drag:after:p6.dragPending"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_handoff_step",
+      "page": 6,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_handoff_step:after:p6.band",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.band",
+          "label": "当前频段或模式"
+        },
+        {
+          "state_id": "p6_handoff_step:after:p6.operator",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.operator",
+          "label": "控制操作员"
+        },
+        {
+          "state_id": "p6_handoff_step:after:p6.log",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.log",
+          "label": "日志状态"
+        },
+        {
+          "state_id": "p6_handoff_step:after:p6.equipment",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.equipment",
+          "label": "设备异常"
+        },
+        {
+          "state_id": "p6_handoff_step:after:p6.pending",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.pending",
+          "label": "未完成事项"
+        },
+        {
+          "state_id": "p6_handoff_step:after:p6.nextlimit",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.nextlimit",
+          "label": "下一班限制"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_handoff_step:after:p6.band",
+        "p6_handoff_step:after:p6.operator",
+        "p6_handoff_step:after:p6.log",
+        "p6_handoff_step:after:p6.equipment",
+        "p6_handoff_step:after:p6.pending",
+        "p6_handoff_step:after:p6.nextlimit"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_judgment_click",
+      "page": 7,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_judgment_click:after:p7.continue",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.continue",
+          "label": "继续"
+        },
+        {
+          "state_id": "p7_judgment_click:after:p7.pausecheck",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.pausecheck",
+          "label": "暂停检查"
+        },
+        {
+          "state_id": "p7_judgment_click:after:p7.report",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.report",
+          "label": "上报总控"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_judgment_click:after:p7.continue",
+        "p7_judgment_click:after:p7.pausecheck",
+        "p7_judgment_click:after:p7.report"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_path_hover",
+      "page": 8,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_path_hover:after:p8.supervised",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.supervised",
+          "label": "可在控制操作员监督下并符合当地法规时体验通联"
+        },
+        {
+          "state_id": "p8_path_hover:after:p8.observe",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.observe",
+          "label": "仅在旁观察与讲解"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_path_hover:after:p8.supervised",
+        "p8_path_hover:after:p8.observe"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p9_shutdown_autostage",
+      "page": 9,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p9_shutdown_autostage:stage:p9.stationA",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p9.stationA",
+          "label": "台位 A"
+        },
+        {
+          "state_id": "p9_shutdown_autostage:stage:p9.stationB",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p9.stationB",
+          "label": "台位 B"
+        },
+        {
+          "state_id": "p9_shutdown_autostage:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p9_shutdown_autostage:stage:p9.stationA",
+        "p9_shutdown_autostage:stage:p9.stationB",
+        "p9_shutdown_autostage:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "主标题“开台接力”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_sample_disclaimer",
+      "page": 1,
+      "source_span": "并用一行小字标注“以下为活动方编排的示例流程与示例数据”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_station_positions",
+      "page": 2,
+      "source_span": "在场地平面图上标出台位 A、台位 B 的位置",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_shift_length",
+      "page": 2,
+      "source_span": "以及本次采用的示例轮班长度",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_sample_disclaimer",
+      "page": 2,
+      "source_span": "请提醒频段、模式与班次都是本次示例，不是 ARRL 的固定要求。",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_four_checks",
+      "page": 3,
+      "source_span": "明确开台前必须确认天线、电源、射频暴露与绊倒风险四项",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_stop_priority",
+      "page": 3,
+      "source_span": "发现风险时，停止发射优先于维持节目节奏。",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_completion",
+      "page": 3,
+      "source_span": "最终停在“四项全部确认后台站才可启用”的完成态",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_five_states",
+      "page": 4,
+      "source_span": "并排解释五种台站状态“待启用、可发射、交接中、暂停检查、已关台”各自的含义与谁负责",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_control_operator_law",
+      "page": 4,
+      "source_span": "在美国法规语境下，业余电台发射时须有符合要求的控制操作员，其他地区应改用当地主管机关规则。",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_pair_marks",
+      "page": 5,
+      "source_span": "用一条班次时间轴强调操作员标记与日志员标记必须成对出现、不能脱节",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_role_absence",
+      "page": 5,
+      "source_span": "让大家看清任一角色缺位都会中断记录",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_handoff_six",
+      "page": 6,
+      "source_span": "说明一次完整交接需覆盖当前频段或模式、控制操作员、日志状态、设备异常、未完成事项、下一班限制这六类信息",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_missing_impact",
+      "page": 6,
+      "source_span": "直观说明漏掉某项会如何影响下一班接手",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_scenario_cards",
+      "page": 7,
+      "source_span": "依次给出“访客请求发射”“天线区有人进入”“日志未保存”等现场情境卡",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_visitor_transmit_rule",
+      "page": 7,
+      "source_span": "访客是否能在监督下体验通联，取决于所在地法规、控制操作员安排和主办方规则，不能假定所有访客都可独立发射",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_stop_first",
+      "page": 7,
+      "source_span": "发现风险时以停止发射为先。",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_two_paths",
+      "page": 8,
+      "source_span": "对照两类访客路径——“可在控制操作员监督下并符合当地法规时体验通联”与“仅在旁观察与讲解”",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_no_official_auth",
+      "page": 8,
+      "source_span": "不得把这个临时业余电台说成已获官方应急通信授权或可替代公共安全通信系统。",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_four_steps",
+      "page": 9,
+      "source_span": "说明收尾不只是宣布结束，还包括停止发射、保存日志、设备断电和临时场地复核四步",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_final_checklist",
+      "page": 9,
+      "source_span": "最终停在一张完成的收尾清单上。",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 5,
+      "source_span": "第 5 页｜操作员与日志员的班次时间轴：用一条班次时间轴强调操作员标记与日志员标记必须成对出现、不能脱节；",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 7,
+      "source_span": "请强调：访客是否能在监督下体验通联，取决于所在地法规、控制操作员安排和主办方规则，不能假定所有访客都可独立发射；",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "constraint-3",
+      "page": 8,
+      "source_span": "同时明确一条边界：不得把这个临时业余电台说成已获官方应急通信授权或可替代公共安全通信系统。",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "p2_station_hover",
+      "page": 2,
+      "source_span": "悬停任一台位时，右侧信息卡切换显示该台位当前使用的示例频段或模式、控制操作员、日志员与下一班限制条件，让每个人先找到自己该去的台位。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_station_hover"
+    },
+    {
+      "requirement_id": "p3_safety_autostage",
+      "page": 3,
+      "source_span": "进入本页后按顺序自动逐项点亮这四项确认，已点亮项保留，最终停在“四项全部确认后台站才可启用”的完成态。",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_safety_autostage"
+    },
+    {
+      "requirement_id": "p4_station_click",
+      "page": 4,
+      "source_span": "点击台位 A 或台位 B，中间的状态灯、当前控制操作员与状态说明同步切换到该台位的示例状态。",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_station_click"
+    },
+    {
+      "requirement_id": "p5_shift_slider",
+      "page": 5,
+      "source_span": "拖动时间滑杆在“班次开始、班中、交接前”三个检查点之间移动时，两个角色标记沿轴成对滑动，底部当前记录状态随之更新，让大家看清任一角色缺位都会中断记录。",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_shift_slider"
+    },
+    {
+      "requirement_id": "p6_card_drag",
+      "page": 6,
+      "source_span": "翻完后，可以把“设备异常”和“未完成事项”两张卡从“待交接”区拖到“下一班待办”区，拖放到位后这两项在已交接清单里标记为“已移交下一班”、下一班待办计数同步加一、原格显示空缺提醒，直观说明漏掉某项会如何影响下一班接手。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_card_drag"
+    },
+    {
+      "requirement_id": "p6_handoff_step",
+      "page": 6,
+      "source_span": "由讲者点击“下一项”逐项翻开每一类，当前翻开项与右侧“已交接清单”同步累计。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_handoff_step"
+    },
+    {
+      "requirement_id": "p7_judgment_click",
+      "page": 7,
+      "source_span": "对每张卡可点击“继续、暂停检查、上报总控”三种处置之一，点击后该台位状态色、给操作员的提示文字和现场记录三处同时改变，帮助大家演练不同判断的后果。",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_judgment_click"
+    },
+    {
+      "requirement_id": "p8_path_hover",
+      "page": 8,
+      "source_span": "悬停任一路径时，对应的条件、监督要求与注意事项高亮展开。",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_path_hover"
+    },
+    {
+      "requirement_id": "p9_shutdown_autostage",
+      "page": 9,
+      "source_span": "让台位 A、台位 B 在画面上依次熄灭，并把各自的复核项逐条汇入总控的场地复核清单，最终停在一张完成的收尾清单上。",
+      "owner": "declared_dynamic",
+      "owner_id": "p9_shutdown_autostage"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_station_hover",
+        "page": 2,
+        "source_span": "悬停任一台位时，右侧信息卡切换显示该台位当前使用的示例频段或模式、控制操作员、日志员与下一班限制条件，让每个人先找到自己该去的台位。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_station_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_safety_autostage",
+        "page": 3,
+        "source_span": "进入本页后按顺序自动逐项点亮这四项确认，已点亮项保留，最终停在“四项全部确认后台站才可启用”的完成态。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_safety_autostage"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_station_click",
+        "page": 4,
+        "source_span": "点击台位 A 或台位 B，中间的状态灯、当前控制操作员与状态说明同步切换到该台位的示例状态。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_station_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_shift_slider",
+        "page": 5,
+        "source_span": "拖动时间滑杆在“班次开始、班中、交接前”三个检查点之间移动时，两个角色标记沿轴成对滑动，底部当前记录状态随之更新，让大家看清任一角色缺位都会中断记录。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_shift_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_handoff_step",
+        "page": 6,
+        "source_span": "由讲者点击“下一项”逐项翻开每一类，当前翻开项与右侧“已交接清单”同步累计。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_handoff_step"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_card_drag",
+        "page": 6,
+        "source_span": "翻完后，可以把“设备异常”和“未完成事项”两张卡从“待交接”区拖到“下一班待办”区，拖放到位后这两项在已交接清单里标记为“已移交下一班”、下一班待办计数同步加一、原格显示空缺提醒，直观说明漏掉某项会如何影响下一班接手。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_card_drag"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_judgment_click",
+        "page": 7,
+        "source_span": "对每张卡可点击“继续、暂停检查、上报总控”三种处置之一，点击后该台位状态色、给操作员的提示文字和现场记录三处同时改变，帮助大家演练不同判断的后果。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_judgment_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_path_hover",
+        "page": 8,
+        "source_span": "悬停任一路径时，对应的条件、监督要求与注意事项高亮展开。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_path_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p9_shutdown_autostage",
+        "page": 9,
+        "source_span": "让台位 A、台位 B 在画面上依次熄灭，并把各自的复核项逐条汇入总控的场地复核清单，最终停在一张完成的收尾清单上。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p9_shutdown_autostage"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "66f8d8777b984f9b5d4f205f418b03eb4d6458ad3594e452a03c1031e3f9ace8"
+}

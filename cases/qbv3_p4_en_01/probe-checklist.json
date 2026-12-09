@@ -1,0 +1,1249 @@
+{
+  "case_id": "qbv3_p4_en_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "Output a single HTML file",
+      "source_span": "single self-contained HTML file",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"Effects Note Before the Encore\" as the title and name this as an accessibility workshop presented with a local epilepsy support group before the venue network's new season; a single warm stage-light glow rises gently behind the title, then the title and glow hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"Effects Note Before the Encore\" as the title",
+              "name this as an accessibility workshop presented with a local epilepsy support group before the venue network's new season"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Why an effects note matters",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Why an effects note matters.",
+          "source_span": "2. Page 2 | Why an effects note matters: State plainly that flashing or rapidly changing visual patterns can trigger seizures for some people with photosensitive epilepsy, and note that this presentation itself is built to model accessible communication with no flashing effects; a soft, slow-breathing light stays running through the page to represent calm, steady stagecraft rather than a strobe.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Why an effects note matters",
+              "State plainly that flashing",
+              "rapidly changing visual patterns can trigger seizures for some people with photosensitive epilepsy",
+              "note that this presentation itself is built to model accessible communication with no flashing effects"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "soft, slow-breathing light: The slow-breathing light keeps running while the page is current.",
+          "source_span": "a soft, slow-breathing light stays running through the page to represent calm, steady stagecraft rather than a strobe",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 2 area related to soft, slow-breathing light",
+            "target_objects": [
+              "breathing light glow",
+              "soft, slow-breathing light"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "breathing light glow"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "The slow-breathing light keeps running while the page is current.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "breathing light glow"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "The slow-breathing light keeps running while the page is current."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "calm, steady stagecraft",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.light",
+                "unit_kind": "target",
+                "label": "soft, slow-breathing light",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The event journey",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The event journey.",
+          "source_span": "3. Page 3 | The event journey: Show where an effects note should appear along the path from the festival listing, to the online ticket page, to the venue entrance; hovering each of these three touchpoints updates the sample notice wording, a short 'who reads it here and why' note, and the highlighted point on the journey together, so organizers can compare all three places where information is expected.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The event journey",
+              "Show where an effects note should appear along the path from the festival listing",
+              "the online ticket page",
+              "the venue entrance"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "three journey touchpoints: Each of the three touchpoints can be hovered and updates its linked wording, note, and highlight together.",
+          "source_span": "hovering each of these three touchpoints updates the sample notice wording, a short 'who reads it here and why' note, and the highlighted point on the journey together, so organizers can compare all three places where information is expected",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 3 area related to three journey touchpoints",
+            "target_objects": [
+              "festival listing",
+              "online ticket page",
+              "venue entrance",
+              "sample notice wording",
+              "who reads it here and why note",
+              "highlighted point on the journey",
+              "three journey touchpoints"
+            ],
+            "trigger_targets": [
+              "festival listing",
+              "online ticket page",
+              "venue entrance"
+            ],
+            "response_targets": [
+              "sample notice wording",
+              "who reads it here and why note",
+              "highlighted point on the journey"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the three touchpoints can be hovered and updates its linked wording, note, and highlight together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "festival listing",
+              "online ticket page",
+              "venue entrance"
+            ],
+            "explanation_targets": [
+              "who reads it here and why note"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "sample notice wording",
+              "highlighted point on the journey"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "festival listing",
+                "online ticket page",
+                "venue entrance"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p3.listing",
+                  "unit_label": "festival listing",
+                  "source_target": "festival listing"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p3.ticket",
+                  "unit_label": "online ticket page",
+                  "source_target": "online ticket page"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p3.entrance",
+                  "unit_label": "venue entrance",
+                  "source_target": "venue entrance"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "festival listing",
+              "online ticket page",
+              "venue entrance"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.listing",
+                "unit_kind": "target",
+                "label": "festival listing",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.ticket",
+                "unit_kind": "target",
+                "label": "online ticket page",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.entrance",
+                "unit_kind": "target",
+                "label": "venue entrance",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | The digital threshold",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | The digital threshold.",
+          "source_span": "4. Page 4 | The digital threshold: Explain that WCAG 2.2 Success Criterion 2.3.1 defines a three-flashes-or-below-threshold requirement for screen content, and make clear that clearing this digital check does not by itself make a live event risk-free; a slider moves between 'no flashing,' 'within the three-flashes-or-below-threshold range,' and 'above the threshold,' and at each labelled checkpoint a still count diagram, the status label, and the review guidance change together, without ever rendering an actual flash.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | The digital threshold",
+              "Explain that WCAG 2.2 Success Criterion 2.3.1 defines a three-flashes-",
+              "-below-threshold requirement for screen content",
+              "clear that clearing this digital check does not by itself make a live event risk-free"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "flashing-threshold slider: Each labelled checkpoint is reachable and updates the still count diagram, status label, and review guidance together, without rendering an actual flash.",
+          "source_span": "a slider moves between 'no flashing,' 'within the three-flashes-or-below-threshold range,' and 'above the threshold,' and at each labelled checkpoint a still count diagram, the status label, and the review guidance change together, without ever rendering an actual flash",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 4 area related to flashing-threshold slider",
+            "target_objects": [
+              "flashing-threshold slider",
+              "still count diagram",
+              "status label",
+              "review guidance"
+            ],
+            "trigger_targets": [
+              "flashing-threshold slider"
+            ],
+            "response_targets": [
+              "still count diagram",
+              "status label",
+              "review guidance"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Each labelled checkpoint is reachable and updates the still count diagram, status label, and review guidance together, without rendering an actual flash.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "flash count relative to threshold",
+            "declared_checkpoints": [
+              "no flashing",
+              "within the three-flashes-or-below-threshold range",
+              "above the threshold"
+            ],
+            "linked_state_targets": [
+              "still count diagram",
+              "status label",
+              "review guidance"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "no flashing",
+                "within the three-flashes-or-below-threshold range",
+                "above the threshold"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.none",
+                  "unit_label": "no flashing",
+                  "source_target": "flash count relative to threshold",
+                  "checkpoint": "no flashing"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4.within",
+                  "unit_label": "within the three-flashes-or-below-threshold range",
+                  "source_target": "flash count relative to threshold",
+                  "checkpoint": "within the three-flashes-or-below-threshold range"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p4.above",
+                  "unit_label": "above the threshold",
+                  "source_target": "flash count relative to threshold",
+                  "checkpoint": "above the threshold"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "no flashing",
+              "within the three-flashes-or-below-threshold range",
+              "above the threshold"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.none",
+                "unit_kind": "checkpoint",
+                "label": "no flashing",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value",
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.within",
+                "unit_kind": "checkpoint",
+                "label": "within the three-flashes-or-below-threshold range",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value",
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.above",
+                "unit_kind": "checkpoint",
+                "label": "above the threshold",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value",
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Storyboard, frame by frame",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Storyboard, frame by frame.",
+          "source_span": "5. Page 5 | Storyboard, frame by frame: Contrast a still storyboard of an undisclosed high-intensity visual effect with a clearly labeled, gentler alternative; a Next control steps through the frames one at a time, each step revealing another static panel with its label while completed panels stay visible, ending on the fully labeled safer version.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Storyboard, frame by frame",
+              "Contrast a still storyboard of an undisclosed high-intensity visual effect with a clearly labeled",
+              "gentler alternative"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "storyboard frames: The Next control reveals each labeled static panel in order while completed panels stay visible, ending on the fully labeled safer version.",
+          "source_span": "a Next control steps through the frames one at a time, each step revealing another static panel with its label while completed panels stay visible, ending on the fully labeled safer version",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 5 area related to storyboard frames",
+            "target_objects": [
+              "Next",
+              "revealed static panel",
+              "panel label",
+              "storyboard frames"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "revealed static panel",
+              "panel label"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The Next control reveals each labeled static panel in order while completed panels stay visible, ending on the fully labeled safer version.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.safer",
+                  "unit_label": "fully labeled safer version",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p5.highintensity"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "undisclosed high-intensity visual effect",
+              "fully labeled safer version"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.highintensity",
+                "unit_kind": "step",
+                "label": "undisclosed high-intensity visual effect",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.safer",
+                "unit_kind": "step",
+                "label": "fully labeled safer version",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | The content-review decision path",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | The content-review decision path.",
+          "source_span": "6. Page 6 | The content-review decision path: Separate digital-content threshold checks from broader live-event accommodations so people don't conflate them; clicking each branch node in turn lights the chosen path, swaps in the guidance for that branch, and updates the recommended outcome, letting reviewers trace both the screen-content route and the on-stage-lighting route to distinct actions.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | The content-review decision path",
+              "Separate digital-content threshold checks from broader live-event accommodations so people don't conflate them"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "decision-path branch nodes: Clicking each branch node lights its path, swaps in the branch guidance, and updates the recommended outcome for both routes.",
+          "source_span": "clicking each branch node in turn lights the chosen path, swaps in the guidance for that branch, and updates the recommended outcome, letting reviewers trace both the screen-content route and the on-stage-lighting route to distinct actions",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 6 area related to decision-path branch nodes",
+            "target_objects": [
+              "screen-content route",
+              "on-stage-lighting route",
+              "lit chosen path",
+              "branch guidance",
+              "recommended outcome",
+              "decision-path branch nodes"
+            ],
+            "trigger_targets": [
+              "screen-content route",
+              "on-stage-lighting route"
+            ],
+            "response_targets": [
+              "lit chosen path",
+              "branch guidance",
+              "recommended outcome"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Clicking each branch node lights its path, swaps in the branch guidance, and updates the recommended outcome for both routes.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "screen-content route",
+                "on-stage-lighting route"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.screen",
+                  "unit_label": "screen-content route",
+                  "source_target": "screen-content route"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.stage",
+                  "unit_label": "on-stage-lighting route",
+                  "source_target": "on-stage-lighting route"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "screen-content route",
+              "on-stage-lighting route"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.screen",
+                "unit_kind": "target",
+                "label": "screen-content route",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.stage",
+                "unit_kind": "target",
+                "label": "on-stage-lighting route",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | The pledge, role by role",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | The pledge, role by role.",
+          "source_span": "7. Page 7 | The pledge, role by role: Give organizers, visual designers, front-of-house staff, and ticket buyers each a distinct commitment, and present the no-strobe route, zone, or session as a campaign recommendation rather than a legal mandate; dragging each of the four role cards onto its matching action confirms the card, advances a visible 'roles committed' tally, and highlights the completed action, so the group sees the shared pledge assemble.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | The pledge, role by role",
+              "Give organizers",
+              "visual designers",
+              "front-of-house staff",
+              "ticket buyers each a distinct commitment",
+              "present the no-strobe route",
+              "zone",
+              "session as a campaign recommendation rather than a legal mandate"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "four role cards: Each of the four role cards can be dragged onto its matching action, confirming the card, advancing the tally, and highlighting the completed action.",
+          "source_span": "dragging each of the four role cards onto its matching action confirms the card, advances a visible 'roles committed' tally, and highlights the completed action, so the group sees the shared pledge assemble",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 7 area related to four role cards",
+            "target_objects": [
+              "organizers",
+              "visual designers",
+              "front-of-house staff",
+              "ticket buyers",
+              "confirmed card",
+              "roles committed tally",
+              "highlighted completed action",
+              "four role cards"
+            ],
+            "trigger_targets": [
+              "organizers",
+              "visual designers",
+              "front-of-house staff",
+              "ticket buyers"
+            ],
+            "response_targets": [
+              "confirmed card",
+              "roles committed tally",
+              "highlighted completed action"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "Each of the four role cards can be dragged onto its matching action, confirming the card, advancing the tally, and highlighting the completed action.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "organizers",
+                "visual designers",
+                "front-of-house staff",
+                "ticket buyers"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.organizers",
+                  "unit_label": "organizers",
+                  "source_target": "organizers",
+                  "destination_target": "matching action"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.designers",
+                  "unit_label": "visual designers",
+                  "source_target": "visual designers",
+                  "destination_target": "matching action"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p7.foh",
+                  "unit_label": "front-of-house staff",
+                  "source_target": "front-of-house staff",
+                  "destination_target": "matching action"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "drag",
+                  "unit_id": "p7.buyers",
+                  "unit_label": "ticket buyers",
+                  "source_target": "ticket buyers",
+                  "destination_target": "matching action"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "organizers",
+              "visual designers",
+              "front-of-house staff",
+              "ticket buyers"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.organizers",
+                "unit_kind": "target",
+                "label": "organizers",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "organizers",
+                "destination_target": "matching action"
+              },
+              {
+                "unit_id": "p7.designers",
+                "unit_kind": "target",
+                "label": "visual designers",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "visual designers",
+                "destination_target": "matching action"
+              },
+              {
+                "unit_id": "p7.foh",
+                "unit_kind": "target",
+                "label": "front-of-house staff",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "front-of-house staff",
+                "destination_target": "matching action"
+              },
+              {
+                "unit_id": "p7.buyers",
+                "unit_kind": "target",
+                "label": "ticket buyers",
+                "ordinal": 4,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "ticket buyers",
+                "destination_target": "matching action"
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | For attendees",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | For attendees.",
+          "source_span": "8. Page 8 | For attendees: Show how audience members can request accessibility information ahead of time and share it with friends, and where a venue's no-strobe route, zone, or session fits their choices; clicking each attendee action card reveals a short example of what to ask for and how to pass it along.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | For attendees",
+              "Show how audience members can request accessibility information ahead of time",
+              "share it with friends",
+              "where a venue's no-strobe route",
+              "zone",
+              "session fits their choices"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "attendee action cards: Clicking each attendee action card reveals a short example of what to ask for and how to pass it along.",
+          "source_span": "clicking each attendee action card reveals a short example of what to ask for and how to pass it along",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 8 area related to attendee action cards",
+            "target_objects": [
+              "request accessibility information ahead of time",
+              "share it with friends",
+              "example of what to ask for",
+              "how to pass it along",
+              "attendee action cards"
+            ],
+            "trigger_targets": [
+              "request accessibility information ahead of time",
+              "share it with friends"
+            ],
+            "response_targets": [
+              "example of what to ask for",
+              "how to pass it along"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Clicking each attendee action card reveals a short example of what to ask for and how to pass it along.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "request accessibility information ahead of time",
+                "share it with friends"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8.request",
+                  "unit_label": "request accessibility information ahead of time",
+                  "source_target": "request accessibility information ahead of time"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8.share",
+                  "unit_label": "share it with friends",
+                  "source_target": "share it with friends"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "request accessibility information ahead of time",
+              "share it with friends"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.request",
+                "unit_kind": "target",
+                "label": "request accessibility information ahead of time",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.share",
+                "unit_kind": "target",
+                "label": "share it with friends",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing.",
+          "source_span": "9. Page 9 | Closing: Restate the two asks — organizers adopt the effects-note pledge and safer review process, attendees request and share accessibility information — as \"Publish it before the encore\"; the recurring effects-note badge settles into the center and holds.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing",
+              "Restate the two asks — organizers adopt the effects-note pledge",
+              "safer review process",
+              "attendees request",
+              "share accessibility information — as \"Publish it before the encore\""
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-CA1",
+      "page": 2,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "a soft, slow-breathing light stays running through the page to represent calm, steady stagecraft rather than a strobe",
+      "object": "soft, slow-breathing light",
+      "expected_motion": "The slow-breathing light keeps running while the page is current.",
+      "semantic_purpose": "Represent calm, steady stagecraft rather than a strobe.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P5-AN1",
+      "page": 5,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "a Next control steps through the frames one at a time, each step revealing another static panel with its label while completed panels stay visible, ending on the fully labeled safer version",
+      "object": "storyboard frames",
+      "expected_motion": "The Next control reveals each labeled static panel in order while completed panels stay visible, ending on the fully labeled safer version.",
+      "semantic_purpose": "Contrast a high-intensity effect with a gentler labeled alternative one static frame at a time.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "hovering each of these three touchpoints updates the sample notice wording, a short 'who reads it here and why' note, and the highlighted point on the journey together, so organizers can compare all three places where information is expected",
+      "object": "three journey touchpoints",
+      "expected_feedback": "Each of the three touchpoints can be hovered and updates its linked wording, note, and highlight together.",
+      "semantic_purpose": "Let organizers compare where an effects note is expected across the event journey.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "a slider moves between 'no flashing,' 'within the three-flashes-or-below-threshold range,' and 'above the threshold,' and at each labelled checkpoint a still count diagram, the status label, and the review guidance change together, without ever rendering an actual flash",
+      "object": "flashing-threshold slider",
+      "expected_feedback": "Each labelled checkpoint is reachable and updates the still count diagram, status label, and review guidance together, without rendering an actual flash.",
+      "semantic_purpose": "Explain the three-flashes-or-below-threshold requirement without producing a hazardous flash.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "clicking each branch node in turn lights the chosen path, swaps in the guidance for that branch, and updates the recommended outcome, letting reviewers trace both the screen-content route and the on-stage-lighting route to distinct actions",
+      "object": "decision-path branch nodes",
+      "expected_feedback": "Clicking each branch node lights its path, swaps in the branch guidance, and updates the recommended outcome for both routes.",
+      "semantic_purpose": "Keep screen-content threshold checks distinct from live-event accommodations by tracing each route to its action.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "dragging each of the four role cards onto its matching action confirms the card, advances a visible 'roles committed' tally, and highlights the completed action, so the group sees the shared pledge assemble",
+      "object": "four role cards",
+      "expected_feedback": "Each of the four role cards can be dragged onto its matching action, confirming the card, advancing the tally, and highlighting the completed action.",
+      "semantic_purpose": "Let the group see the shared pledge assemble as each role's commitment is matched.",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "clicking each attendee action card reveals a short example of what to ask for and how to pass it along",
+      "object": "attendee action cards",
+      "expected_feedback": "Clicking each attendee action card reveals a short example of what to ask for and how to pass it along.",
+      "semantic_purpose": "Show attendees how to request accessibility information ahead of time and share it.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

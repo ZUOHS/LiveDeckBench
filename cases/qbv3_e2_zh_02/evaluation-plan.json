@@ -1,0 +1,3736 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_e2_zh_02",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "high_interaction",
+  "query_sha256": "a789c4ae6ffc6812517caf8e6324a3b52da97e75dcdd58d291b8fe97ba372d6d",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "主标题“不是测温贴”",
+        "副标题点明这是一场面向公众的科普——“一枚指示器如何记住冷链的累计受热”"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_main_title",
+          "page": 1,
+          "claim": "封面主标题为“不是测温贴”",
+          "anchor_type": "entity",
+          "expected_observation": "封面出现主标题“不是测温贴”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "主标题“不是测温贴”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_subtitle_theme",
+          "page": 1,
+          "claim": "副标题点明主题：一枚指示器如何记住冷链的累计受热",
+          "anchor_type": "fact",
+          "expected_observation": "副标题显示这是面向公众的科普，主题为“一枚指示器如何记住冷链的累计受热”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "副标题点明这是一场面向公众的科普——“一枚指示器如何记住冷链的累计受热”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_main_title": [
+            "baseline"
+          ],
+          "p1_subtitle_theme": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+          "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并排给出“温度计、温度记录仪、时间—温度指示器”三张卡片",
+        "说明温度计主要回答“现在多热或多冷”",
+        "记录仪保存一段读数",
+        "而时间—温度指示器给出与温度历史相关的状态信息"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_three_cards",
+          "page": 2,
+          "claim": "并排给出温度计、温度记录仪、时间—温度指示器三张卡片",
+          "anchor_type": "comparison",
+          "expected_observation": "页面并排出现三张卡片，分别代表温度计、温度记录仪、时间—温度指示器。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并排给出“温度计、温度记录仪、时间—温度指示器”三张卡片",
+          "required_state_ids": [
+            "baseline",
+            "p2_hover_cards:after:p2.thermometer",
+            "p2_hover_cards:after:p2.recorder",
+            "p2_hover_cards:after:p2.tti"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_thermometer_role",
+          "page": 2,
+          "claim": "温度计主要回答现在多热或多冷",
+          "anchor_type": "fact",
+          "expected_observation": "温度计卡片说明其回答“现在多热或多冷”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明温度计主要回答“现在多热或多冷”",
+          "required_state_ids": [
+            "baseline",
+            "p2_hover_cards:after:p2.thermometer"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_recorder_role",
+          "page": 2,
+          "claim": "温度记录仪保存一段读数",
+          "anchor_type": "fact",
+          "expected_observation": "记录仪卡片说明其保存一段读数。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "记录仪保存一段读数",
+          "required_state_ids": [
+            "baseline",
+            "p2_hover_cards:after:p2.recorder"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_tti_role",
+          "page": 2,
+          "claim": "时间—温度指示器给出与温度历史相关的状态信息",
+          "anchor_type": "fact",
+          "expected_observation": "指示器卡片说明其给出与温度历史相关的状态信息。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "而时间—温度指示器给出与温度历史相关的状态信息",
+          "required_state_ids": [
+            "baseline",
+            "p2_hover_cards:after:p2.tti"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_hover_cards:after:p2.thermometer",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.thermometer",
+            "label": "温度计"
+          },
+          {
+            "state_id": "p2_hover_cards:after:p2.recorder",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.recorder",
+            "label": "温度记录仪"
+          },
+          {
+            "state_id": "p2_hover_cards:after:p2.tti",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.tti",
+            "label": "时间—温度指示器"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_hover_cards",
+            "page": 2,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_hover_cards:after:p2.thermometer",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.thermometer",
+                "label": "温度计"
+              },
+              {
+                "state_id": "p2_hover_cards:after:p2.recorder",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.recorder",
+                "label": "温度记录仪"
+              },
+              {
+                "state_id": "p2_hover_cards:after:p2.tti",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.tti",
+                "label": "时间—温度指示器"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_hover_cards:after:p2.thermometer",
+              "p2_hover_cards:after:p2.recorder",
+              "p2_hover_cards:after:p2.tti"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_hover_cards:after:p2.thermometer",
+          "p2_hover_cards:after:p2.recorder",
+          "p2_hover_cards:after:p2.tti"
+        ],
+        "anchor_bindings": {
+          "p2_three_cards": [
+            "baseline",
+            "p2_hover_cards:after:p2.thermometer",
+            "p2_hover_cards:after:p2.recorder",
+            "p2_hover_cards:after:p2.tti"
+          ],
+          "p2_thermometer_role": [
+            "baseline",
+            "p2_hover_cards:after:p2.thermometer"
+          ],
+          "p2_recorder_role": [
+            "baseline",
+            "p2_hover_cards:after:p2.recorder"
+          ],
+          "p2_tti_role": [
+            "baseline",
+            "p2_hover_cards:after:p2.tti"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+          "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明时间—温度指示器是一个技术类别，包含阈值型、部分历史型和积算型等不同响应方式",
+        "三步走完后三类并列停在页面上便于对照"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_tti_category",
+          "page": 3,
+          "claim": "时间—温度指示器是一个技术类别，包含阈值型、部分历史型和积算型",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明时间—温度指示器是技术类别，含阈值型、部分历史型、积算型等不同响应方式。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明时间—温度指示器是一个技术类别，包含阈值型、部分历史型和积算型等不同响应方式",
+          "required_state_ids": [
+            "baseline",
+            "p3_next_type_step:after:p3.threshold",
+            "p3_next_type_step:after:p3.partial",
+            "p3_next_type_step:after:p3.cumulative"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_three_types_parallel",
+          "page": 3,
+          "claim": "三类响应方式最终并列停在页面便于对照",
+          "anchor_type": "visual_structure",
+          "expected_observation": "三步推进后三类并列显示，可相互对照。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "三步走完后三类并列停在页面上便于对照",
+          "required_state_ids": [
+            "baseline",
+            "p3_next_type_step:after:p3.threshold",
+            "p3_next_type_step:after:p3.partial",
+            "p3_next_type_step:after:p3.cumulative"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_next_type_step:after:p3.threshold",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.threshold",
+            "label": "阈值型"
+          },
+          {
+            "state_id": "p3_next_type_step:after:p3.partial",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.partial",
+            "label": "部分历史型"
+          },
+          {
+            "state_id": "p3_next_type_step:after:p3.cumulative",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.cumulative",
+            "label": "积算型"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_next_type_step",
+            "page": 3,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_next_type_step:after:p3.threshold",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.threshold",
+                "label": "阈值型"
+              },
+              {
+                "state_id": "p3_next_type_step:after:p3.partial",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.partial",
+                "label": "部分历史型"
+              },
+              {
+                "state_id": "p3_next_type_step:after:p3.cumulative",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.cumulative",
+                "label": "积算型"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_next_type_step:after:p3.threshold",
+              "p3_next_type_step:after:p3.partial",
+              "p3_next_type_step:after:p3.cumulative"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_next_type_step:after:p3.threshold",
+          "p3_next_type_step:after:p3.partial",
+          "p3_next_type_step:after:p3.cumulative"
+        ],
+        "anchor_bindings": {
+          "p3_tti_category": [
+            "baseline",
+            "p3_next_type_step:after:p3.threshold",
+            "p3_next_type_step:after:p3.partial",
+            "p3_next_type_step:after:p3.cumulative"
+          ],
+          "p3_three_types_parallel": [
+            "baseline",
+            "p3_next_type_step:after:p3.threshold",
+            "p3_next_type_step:after:p3.partial",
+            "p3_next_type_step:after:p3.cumulative"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+          "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "A 一路平稳冷藏，B 中途经历一段短时升温再恢复冷藏",
+        "最终两者的当前温度回到相同数值",
+        "即便最终温度相同，因为此前经历不同，两枚积算型指示器可能呈现不同状态",
+        "许多积算型指示器的变化被设计成不可逆，专门用来保留累计暴露的结果"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_ab_paths",
+          "page": 4,
+          "claim": "包装 A 一路平稳冷藏，包装 B 中途短时升温再恢复冷藏",
+          "anchor_type": "comparison",
+          "expected_observation": "两条冷链过程显示 A 平稳、B 中途升温后恢复。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "A 一路平稳冷藏，B 中途经历一段短时升温再恢复冷藏",
+          "required_state_ids": [
+            "baseline",
+            "p4_ab_playback:stage:p4.pkgA",
+            "p4_ab_playback:stage:p4.pkgB"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p4_same_final_temp",
+          "page": 4,
+          "claim": "两者最终当前温度回到相同数值",
+          "anchor_type": "fact",
+          "expected_observation": "过程结束时 A、B 的当前温度显示为相同数值。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "最终两者的当前温度回到相同数值",
+          "required_state_ids": [
+            "baseline",
+            "p4_ab_playback:stage:p4.pkgA",
+            "p4_ab_playback:stage:p4.pkgB",
+            "p4_ab_playback:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_different_state_conclusion",
+          "page": 4,
+          "claim": "即便最终温度相同，经历不同两枚积算型指示器可能呈现不同状态",
+          "anchor_type": "conclusion",
+          "expected_observation": "结论说明最终温度相同但因经历不同，指示器状态可能不同。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "即便最终温度相同，因为此前经历不同，两枚积算型指示器可能呈现不同状态",
+          "required_state_ids": [
+            "baseline",
+            "p4_ab_playback:stage:p4.pkgA",
+            "p4_ab_playback:stage:p4.pkgB",
+            "p4_ab_playback:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_irreversible",
+          "page": 4,
+          "claim": "许多积算型指示器的变化被设计成不可逆以保留累计暴露结果",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明积算型指示器变化不可逆，用于保留累计暴露的结果。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "许多积算型指示器的变化被设计成不可逆，专门用来保留累计暴露的结果",
+          "required_state_ids": [
+            "baseline",
+            "p4_ab_playback:stage:p4.pkgA",
+            "p4_ab_playback:stage:p4.pkgB",
+            "p4_ab_playback:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_ab_playback:stage:p4.pkgA",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p4.pkgA",
+            "label": "A"
+          },
+          {
+            "state_id": "p4_ab_playback:stage:p4.pkgB",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p4.pkgB",
+            "label": "B"
+          },
+          {
+            "state_id": "p4_ab_playback:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_ab_playback",
+            "page": 4,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_ab_playback:stage:p4.pkgA",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p4.pkgA",
+                "label": "A"
+              },
+              {
+                "state_id": "p4_ab_playback:stage:p4.pkgB",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p4.pkgB",
+                "label": "B"
+              },
+              {
+                "state_id": "p4_ab_playback:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_ab_playback:stage:p4.pkgA",
+              "p4_ab_playback:stage:p4.pkgB",
+              "p4_ab_playback:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_ab_playback:stage:p4.pkgA",
+          "p4_ab_playback:stage:p4.pkgB",
+          "p4_ab_playback:settled"
+        ],
+        "anchor_bindings": {
+          "p4_ab_paths": [
+            "baseline",
+            "p4_ab_playback:stage:p4.pkgA",
+            "p4_ab_playback:stage:p4.pkgB"
+          ],
+          "p4_same_final_temp": [
+            "baseline",
+            "p4_ab_playback:stage:p4.pkgA",
+            "p4_ab_playback:stage:p4.pkgB",
+            "p4_ab_playback:settled"
+          ],
+          "p4_different_state_conclusion": [
+            "baseline",
+            "p4_ab_playback:stage:p4.pkgA",
+            "p4_ab_playback:stage:p4.pkgB",
+            "p4_ab_playback:settled"
+          ],
+          "p4_irreversible": [
+            "baseline",
+            "p4_ab_playback:stage:p4.pkgA",
+            "p4_ab_playback:stage:p4.pkgB",
+            "p4_ab_playback:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+          "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "即使把两种拖法调到平均温度相同，累计读数也可能不同",
+        "相关反应随温度升高而加快、响应可能是非线性的",
+        "不应被简化成通用的“度数乘小时”"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_avg_not_equal_result",
+          "page": 5,
+          "claim": "平均温度相同不代表累计受热结果相同",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面显示即使平均温度相同，累计读数也可能不同。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "即使把两种拖法调到平均温度相同，累计读数也可能不同",
+          "required_state_ids": [
+            "baseline",
+            "p5_drag_handles:after:p5.peak",
+            "p5_drag_handles:after:p5.duration"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_nonlinear",
+          "page": 5,
+          "claim": "相关反应随温度升高而加快、响应可能是非线性的",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明反应随温度升高加快、响应可能非线性。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "相关反应随温度升高而加快、响应可能是非线性的",
+          "required_state_ids": [
+            "baseline",
+            "p5_drag_handles:after:p5.peak",
+            "p5_drag_handles:after:p5.duration"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_no_degree_hour",
+          "page": 5,
+          "claim": "不应被简化成通用的“度数乘小时”",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明累计受热不应简化为通用的度数乘小时。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "不应被简化成通用的“度数乘小时”",
+          "required_state_ids": [
+            "baseline",
+            "p5_drag_handles:after:p5.peak",
+            "p5_drag_handles:after:p5.duration"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_drag_handles:after:p5.peak",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.peak",
+            "label": "峰值高度"
+          },
+          {
+            "state_id": "p5_drag_handles:after:p5.duration",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.duration",
+            "label": "高温持续区间"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_drag_handles",
+            "page": 5,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_drag_handles:after:p5.peak",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.peak",
+                "label": "峰值高度"
+              },
+              {
+                "state_id": "p5_drag_handles:after:p5.duration",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.duration",
+                "label": "高温持续区间"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_drag_handles:mid:p5.peak",
+              "p5_drag_handles:after:p5.peak",
+              "p5_drag_handles:mid:p5.duration",
+              "p5_drag_handles:after:p5.duration"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_drag_handles:after:p5.peak",
+          "p5_drag_handles:after:p5.duration"
+        ],
+        "anchor_bindings": {
+          "p5_avg_not_equal_result": [
+            "baseline",
+            "p5_drag_handles:after:p5.peak",
+            "p5_drag_handles:after:p5.duration"
+          ],
+          "p5_nonlinear": [
+            "baseline",
+            "p5_drag_handles:after:p5.peak",
+            "p5_drag_handles:after:p5.duration"
+          ],
+          "p5_no_degree_hour": [
+            "baseline",
+            "p5_drag_handles:after:p5.peak",
+            "p5_drag_handles:after:p5.duration"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+          "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "疫苗瓶监测标签 VVM 是积算型时间—温度指示器的真实应用",
+        "热敏感的内方块会随累计热暴露逐渐变深",
+        "内方块比外圈浅（尚未到丢弃点）、与外圈同色（到达丢弃点）、比外圈更深（超过丢弃点）",
+        "还必须结合有效期和规定流程"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_vvm_is_cumulative_tti",
+          "page": 6,
+          "claim": "VVM 是积算型时间—温度指示器的真实应用",
+          "anchor_type": "entity",
+          "expected_observation": "页面介绍疫苗瓶监测标签 VVM 为积算型时间—温度指示器的真实应用。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "疫苗瓶监测标签 VVM 是积算型时间—温度指示器的真实应用",
+          "required_state_ids": [
+            "baseline",
+            "p6_vvm_slider:after:p6.lighter",
+            "p6_vvm_slider:after:p6.same",
+            "p6_vvm_slider:after:p6.darker"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_inner_square_darkens",
+          "page": 6,
+          "claim": "热敏感内方块随累计热暴露逐渐变深",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明内方块随累计热暴露逐渐变深。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "热敏感的内方块会随累计热暴露逐渐变深",
+          "required_state_ids": [
+            "baseline",
+            "p6_vvm_slider:after:p6.lighter",
+            "p6_vvm_slider:after:p6.same",
+            "p6_vvm_slider:after:p6.darker"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_three_checkpoints",
+          "page": 6,
+          "claim": "VVM 三种判读状态：比外圈浅未到丢弃点、与外圈同色到达丢弃点、比外圈更深超过丢弃点",
+          "anchor_type": "fact",
+          "expected_observation": "页面呈现三个命名检查点及其对应丢弃点判读。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "内方块比外圈浅（尚未到丢弃点）、与外圈同色（到达丢弃点）、比外圈更深（超过丢弃点）",
+          "required_state_ids": [
+            "baseline",
+            "p6_vvm_slider:after:p6.lighter",
+            "p6_vvm_slider:after:p6.same",
+            "p6_vvm_slider:after:p6.darker"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p6_combine_expiry",
+          "page": 6,
+          "claim": "读取 VVM 还必须结合有效期和规定流程",
+          "anchor_type": "fact",
+          "expected_observation": "页面出现“还必须结合有效期和规定流程”的提示。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "还必须结合有效期和规定流程",
+          "required_state_ids": [
+            "baseline",
+            "p6_vvm_slider:after:p6.lighter",
+            "p6_vvm_slider:after:p6.same",
+            "p6_vvm_slider:after:p6.darker"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_vvm_slider:after:p6.lighter",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.lighter",
+            "label": "内方块比外圈浅（尚未到丢弃点）"
+          },
+          {
+            "state_id": "p6_vvm_slider:after:p6.same",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.same",
+            "label": "与外圈同色（到达丢弃点）"
+          },
+          {
+            "state_id": "p6_vvm_slider:after:p6.darker",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.darker",
+            "label": "比外圈更深（超过丢弃点）"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_vvm_slider",
+            "page": 6,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_vvm_slider:after:p6.lighter",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.lighter",
+                "label": "内方块比外圈浅（尚未到丢弃点）"
+              },
+              {
+                "state_id": "p6_vvm_slider:after:p6.same",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.same",
+                "label": "与外圈同色（到达丢弃点）"
+              },
+              {
+                "state_id": "p6_vvm_slider:after:p6.darker",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.darker",
+                "label": "比外圈更深（超过丢弃点）"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_vvm_slider:after:p6.lighter",
+              "p6_vvm_slider:after:p6.same",
+              "p6_vvm_slider:after:p6.darker"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_vvm_slider:after:p6.lighter",
+          "p6_vvm_slider:after:p6.same",
+          "p6_vvm_slider:after:p6.darker"
+        ],
+        "anchor_bindings": {
+          "p6_vvm_is_cumulative_tti": [
+            "baseline",
+            "p6_vvm_slider:after:p6.lighter",
+            "p6_vvm_slider:after:p6.same",
+            "p6_vvm_slider:after:p6.darker"
+          ],
+          "p6_inner_square_darkens": [
+            "baseline",
+            "p6_vvm_slider:after:p6.lighter",
+            "p6_vvm_slider:after:p6.same",
+            "p6_vvm_slider:after:p6.darker"
+          ],
+          "p6_three_checkpoints": [
+            "baseline",
+            "p6_vvm_slider:after:p6.lighter",
+            "p6_vvm_slider:after:p6.same",
+            "p6_vvm_slider:after:p6.darker"
+          ],
+          "p6_combine_expiry": [
+            "baseline",
+            "p6_vvm_slider:after:p6.lighter",
+            "p6_vvm_slider:after:p6.same",
+            "p6_vvm_slider:after:p6.darker"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+          "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "VVM 反映累计热暴露",
+        "它通常不能重建每一时刻的温度曲线",
+        "它不用于识别冻结损伤，冻敏疫苗需要其他监测和处置流程",
+        "它也不代表微生物安全"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_reflects_cumulative",
+          "page": 7,
+          "claim": "VVM 反映累计热暴露",
+          "anchor_type": "conclusion",
+          "expected_observation": "累计热暴露卡片结论为 VVM 反映累计热暴露。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "VVM 反映累计热暴露",
+          "required_state_ids": [
+            "baseline",
+            "p7_flip_cards:after:p7.cumulative"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p7_no_full_trace",
+          "page": 7,
+          "claim": "VVM 通常不能重建每一时刻的温度曲线",
+          "anchor_type": "conclusion",
+          "expected_observation": "完整温度轨迹卡片结论为通常不能重建每一时刻温度曲线。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "它通常不能重建每一时刻的温度曲线",
+          "required_state_ids": [
+            "baseline",
+            "p7_flip_cards:after:p7.cumulative",
+            "p7_flip_cards:after:p7.fulltrace",
+            "p7_flip_cards:after:p7.freeze",
+            "p7_flip_cards:after:p7.micro"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_no_freeze",
+          "page": 7,
+          "claim": "VVM 不用于识别冻结损伤，冻敏疫苗需其他监测和处置流程",
+          "anchor_type": "conclusion",
+          "expected_observation": "冻结损伤卡片结论为不用于识别冻结损伤，冻敏疫苗另有流程。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "它不用于识别冻结损伤，冻敏疫苗需要其他监测和处置流程",
+          "required_state_ids": [
+            "baseline",
+            "p7_flip_cards:after:p7.freeze"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p7_no_micro_safety",
+          "page": 7,
+          "claim": "VVM 也不代表微生物安全",
+          "anchor_type": "conclusion",
+          "expected_observation": "微生物安全卡片结论为不代表微生物安全。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "它也不代表微生物安全",
+          "required_state_ids": [
+            "baseline",
+            "p7_flip_cards:after:p7.micro"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_flip_cards:after:p7.cumulative",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.cumulative",
+            "label": "累计热暴露"
+          },
+          {
+            "state_id": "p7_flip_cards:after:p7.fulltrace",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.fulltrace",
+            "label": "完整温度轨迹"
+          },
+          {
+            "state_id": "p7_flip_cards:after:p7.freeze",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.freeze",
+            "label": "冻结损伤"
+          },
+          {
+            "state_id": "p7_flip_cards:after:p7.micro",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.micro",
+            "label": "微生物安全"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_flip_cards",
+            "page": 7,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_flip_cards:after:p7.cumulative",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.cumulative",
+                "label": "累计热暴露"
+              },
+              {
+                "state_id": "p7_flip_cards:after:p7.fulltrace",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.fulltrace",
+                "label": "完整温度轨迹"
+              },
+              {
+                "state_id": "p7_flip_cards:after:p7.freeze",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.freeze",
+                "label": "冻结损伤"
+              },
+              {
+                "state_id": "p7_flip_cards:after:p7.micro",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.micro",
+                "label": "微生物安全"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_flip_cards:after:p7.cumulative",
+              "p7_flip_cards:after:p7.fulltrace",
+              "p7_flip_cards:after:p7.freeze",
+              "p7_flip_cards:after:p7.micro"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_flip_cards:after:p7.cumulative",
+          "p7_flip_cards:after:p7.fulltrace",
+          "p7_flip_cards:after:p7.freeze",
+          "p7_flip_cards:after:p7.micro"
+        ],
+        "anchor_bindings": {
+          "p7_reflects_cumulative": [
+            "baseline",
+            "p7_flip_cards:after:p7.cumulative"
+          ],
+          "p7_no_full_trace": [
+            "baseline",
+            "p7_flip_cards:after:p7.cumulative",
+            "p7_flip_cards:after:p7.fulltrace",
+            "p7_flip_cards:after:p7.freeze",
+            "p7_flip_cards:after:p7.micro"
+          ],
+          "p7_no_freeze": [
+            "baseline",
+            "p7_flip_cards:after:p7.freeze"
+          ],
+          "p7_no_micro_safety": [
+            "baseline",
+            "p7_flip_cards:after:p7.micro"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+          "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。"
+        },
+        {
+          "constraint_id": "constraint-5",
+          "page": 7,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "它也不代表微生物安全。",
+          "source_span": "它也不代表微生物安全。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "不同热稳定性的疫苗要匹配相应性能的 VVM，一种标签的读法不能任意套到另一种产品",
+        "食品包装上的时间—温度指示器只有针对具体食品和目标属性经过验证，才可能支持质量或安全判断",
+        "启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_match_vvm",
+          "page": 8,
+          "claim": "不同热稳定性疫苗要匹配相应性能 VVM，一种标签读法不能任意套到另一种产品",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明疫苗须匹配相应性能的 VVM，读法不能任意迁移。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "不同热稳定性的疫苗要匹配相应性能的 VVM，一种标签的读法不能任意套到另一种产品",
+          "required_state_ids": [
+            "baseline",
+            "p8_hover_scenarios:after:p8.vaccine",
+            "p8_hover_scenarios:after:p8.food",
+            "p8_hover_scenarios:after:p8.misuse"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_food_validation",
+          "page": 8,
+          "claim": "食品包装 TTI 只有针对具体食品和目标属性经过验证才可能支持质量或安全判断",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明食品指示器需经具体验证才可能支持判断。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "食品包装上的时间—温度指示器只有针对具体食品和目标属性经过验证，才可能支持质量或安全判断",
+          "required_state_ids": [
+            "baseline",
+            "p8_hover_scenarios:after:p8.vaccine",
+            "p8_hover_scenarios:after:p8.food",
+            "p8_hover_scenarios:after:p8.misuse"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_context_factors",
+          "page": 8,
+          "claim": "启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明启用方式、放置位置、运输、读取条件都会影响解释。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释",
+          "required_state_ids": [
+            "baseline",
+            "p8_hover_scenarios:after:p8.vaccine",
+            "p8_hover_scenarios:after:p8.food",
+            "p8_hover_scenarios:after:p8.misuse"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_hover_scenarios:after:p8.vaccine",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.vaccine",
+            "label": "不同疫苗"
+          },
+          {
+            "state_id": "p8_hover_scenarios:after:p8.food",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.food",
+            "label": "生鲜食品"
+          },
+          {
+            "state_id": "p8_hover_scenarios:after:p8.misuse",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.misuse",
+            "label": "错误移用"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_hover_scenarios",
+            "page": 8,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_hover_scenarios:after:p8.vaccine",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.vaccine",
+                "label": "不同疫苗"
+              },
+              {
+                "state_id": "p8_hover_scenarios:after:p8.food",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.food",
+                "label": "生鲜食品"
+              },
+              {
+                "state_id": "p8_hover_scenarios:after:p8.misuse",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.misuse",
+                "label": "错误移用"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_hover_scenarios:after:p8.vaccine",
+              "p8_hover_scenarios:after:p8.food",
+              "p8_hover_scenarios:after:p8.misuse"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_hover_scenarios:after:p8.vaccine",
+          "p8_hover_scenarios:after:p8.food",
+          "p8_hover_scenarios:after:p8.misuse"
+        ],
+        "anchor_bindings": {
+          "p8_match_vvm": [
+            "baseline",
+            "p8_hover_scenarios:after:p8.vaccine",
+            "p8_hover_scenarios:after:p8.food",
+            "p8_hover_scenarios:after:p8.misuse"
+          ],
+          "p8_food_validation": [
+            "baseline",
+            "p8_hover_scenarios:after:p8.vaccine",
+            "p8_hover_scenarios:after:p8.food",
+            "p8_hover_scenarios:after:p8.misuse"
+          ],
+          "p8_context_factors": [
+            "baseline",
+            "p8_hover_scenarios:after:p8.vaccine",
+            "p8_hover_scenarios:after:p8.food",
+            "p8_hover_scenarios:after:p8.misuse"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+          "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "当前温度、温度记录和累计状态是三种不同的信息",
+        "提醒公众不要把它当成通用安全证明，真实的药品放行、食品安全评估和冷链处置要交给相应机构规程"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_three_infos",
+          "page": 9,
+          "claim": "当前温度、温度记录和累计状态是三种不同的信息",
+          "anchor_type": "conclusion",
+          "expected_observation": "结语指出这是三种不同的信息。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "当前温度、温度记录和累计状态是三种不同的信息",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_not_general_proof",
+          "page": 9,
+          "claim": "不要把它当成通用安全证明，真实放行、评估和处置交给机构规程",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面提醒不要当作通用安全证明，实际事务交给机构规程。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "提醒公众不要把它当成通用安全证明，真实的药品放行、食品安全评估和冷链处置要交给相应机构规程",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_three_infos": [
+            "baseline"
+          ],
+          "p9_not_general_proof": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+          "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_hover_cards",
+      "origin_contract_id": "p2_hover_cards",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "依次悬停三张卡片时，右侧同一段示意温度史上会分别高亮出“此刻一个点、整条曲线、被压缩成的单一状态”，让观众直接看出三者保留的信息量差别。",
+      "target": "三张信息卡片",
+      "carrier_scope": "content",
+      "semantic_variable": "被保留的信息量",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.thermometer",
+          "unit_kind": "target",
+          "label": "温度计",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示意温度史高亮"
+          ]
+        },
+        {
+          "unit_id": "p2.recorder",
+          "unit_kind": "target",
+          "label": "温度记录仪",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示意温度史高亮"
+          ]
+        },
+        {
+          "unit_id": "p2.tti",
+          "unit_kind": "target",
+          "label": "时间—温度指示器",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示意温度史高亮"
+          ]
+        }
+      ],
+      "required_states": [
+        "此刻一个点",
+        "整条曲线",
+        "被压缩成的单一状态"
+      ],
+      "required_response_channels": [
+        "示意温度史高亮"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "示意温度史高亮"
+        ],
+        "per_unit": {
+          "p2.thermometer": [
+            "示意温度史高亮"
+          ],
+          "p2.recorder": [
+            "示意温度史高亮"
+          ],
+          "p2.tti": [
+            "示意温度史高亮"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三张卡片悬停时各自在示意温度史上高亮对应的点、整条曲线或单一状态。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.thermometer",
+            "label": "温度计"
+          },
+          {
+            "id": "p2.recorder",
+            "label": "温度记录仪"
+          },
+          {
+            "id": "p2.tti",
+            "label": "时间—温度指示器"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "此刻一个点"
+          },
+          {
+            "id": "state-2",
+            "label": "整条曲线"
+          },
+          {
+            "id": "state-3",
+            "label": "被压缩成的单一状态"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "示意温度史高亮"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三张卡片悬停时各自在示意温度史上高亮对应的点、整条曲线或单一状态。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "三张卡片悬停时各自在示意温度史上高亮对应的点、整条曲线或单一状态。",
+      "semantic_purpose": "让观众直接看出三类工具保留的信息量差别。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_hover_cards",
+        "page": 2,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_hover_cards:after:p2.thermometer",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.thermometer",
+            "label": "温度计"
+          },
+          {
+            "state_id": "p2_hover_cards:after:p2.recorder",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.recorder",
+            "label": "温度记录仪"
+          },
+          {
+            "state_id": "p2_hover_cards:after:p2.tti",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.tti",
+            "label": "时间—温度指示器"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_hover_cards:after:p2.thermometer",
+          "p2_hover_cards:after:p2.recorder",
+          "p2_hover_cards:after:p2.tti"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_next_type_step",
+      "origin_contract_id": "p3_next_type_step",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "做成由讲者点击“下一种”手动逐步推进，每点一次切换到一类，当前这类的示意响应曲线与一句“它对温度历史怎么反应”的说明同步更新，三步走完后三类并列停在页面上便于对照。",
+      "target": "指示器类型说明",
+      "carrier_scope": "content",
+      "semantic_variable": "当前展示的指示器类型",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p3.threshold",
+          "unit_kind": "step",
+          "label": "阈值型",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "示意响应曲线",
+            "反应说明"
+          ]
+        },
+        {
+          "unit_id": "p3.partial",
+          "unit_kind": "step",
+          "label": "部分历史型",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "示意响应曲线",
+            "反应说明"
+          ]
+        },
+        {
+          "unit_id": "p3.cumulative",
+          "unit_kind": "step",
+          "label": "积算型",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "示意响应曲线",
+            "反应说明"
+          ]
+        }
+      ],
+      "required_states": [
+        "阈值型",
+        "部分历史型",
+        "积算型"
+      ],
+      "required_response_channels": [
+        "示意响应曲线",
+        "反应说明"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "示意响应曲线",
+          "反应说明"
+        ],
+        "per_unit": {
+          "p3.threshold": [
+            "示意响应曲线",
+            "反应说明"
+          ],
+          "p3.partial": [
+            "示意响应曲线",
+            "反应说明"
+          ],
+          "p3.cumulative": [
+            "示意响应曲线",
+            "反应说明"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "讲者点击“下一种”三次逐类切换，走完后三类并列停留。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.threshold",
+            "label": "阈值型"
+          },
+          {
+            "id": "p3.partial",
+            "label": "部分历史型"
+          },
+          {
+            "id": "p3.cumulative",
+            "label": "积算型"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "阈值型"
+          },
+          {
+            "id": "state-2",
+            "label": "部分历史型"
+          },
+          {
+            "id": "state-3",
+            "label": "积算型"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "示意响应曲线"
+          },
+          {
+            "id": "channel-2",
+            "label": "反应说明"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "讲者点击“下一种”三次逐类切换，走完后三类并列停留。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "讲者点击“下一种”三次逐类切换，走完后三类并列停留。",
+      "semantic_purpose": "对照阈值型、部分历史型、积算型对温度历史的不同响应方式。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_next_type_step",
+        "page": 3,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_next_type_step:after:p3.threshold",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.threshold",
+            "label": "阈值型"
+          },
+          {
+            "state_id": "p3_next_type_step:after:p3.partial",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.partial",
+            "label": "部分历史型"
+          },
+          {
+            "state_id": "p3_next_type_step:after:p3.cumulative",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.cumulative",
+            "label": "积算型"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_next_type_step:after:p3.threshold",
+          "p3_next_type_step:after:p3.partial",
+          "p3_next_type_step:after:p3.cumulative"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_ab_playback",
+      "origin_contract_id": "p4_ab_playback",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让两个虚拟包装 A 和 B 进入页面后自动分阶段播放各自的冷链过程——A 一路平稳冷藏，B 中途经历一段短时升温再恢复冷藏；每个阶段完成后保留痕迹，最终两者的当前温度回到相同数值。",
+      "target": "包装 A 与包装 B 的冷链过程",
+      "carrier_scope": "content",
+      "semantic_variable": "两个包装的温度经历",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p4.pkgA",
+          "unit_kind": "target",
+          "label": "A",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "各自冷链过程",
+            "保留的阶段痕迹",
+            "当前温度"
+          ]
+        },
+        {
+          "unit_id": "p4.pkgB",
+          "unit_kind": "target",
+          "label": "B",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "各自冷链过程",
+            "保留的阶段痕迹",
+            "当前温度"
+          ]
+        }
+      ],
+      "required_states": [
+        "A 平稳冷藏",
+        "B 短时升温再恢复冷藏",
+        "最终温度相同"
+      ],
+      "required_response_channels": [
+        "各自冷链过程",
+        "保留的阶段痕迹",
+        "当前温度"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "各自冷链过程",
+          "保留的阶段痕迹",
+          "当前温度"
+        ],
+        "per_unit": {
+          "p4.pkgA": [
+            "各自冷链过程",
+            "保留的阶段痕迹",
+            "当前温度"
+          ],
+          "p4.pkgB": [
+            "各自冷链过程",
+            "保留的阶段痕迹",
+            "当前温度"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "两条过程自动分阶段播完，保留痕迹并回到相同的当前温度。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.pkgA",
+            "label": "A"
+          },
+          {
+            "id": "p4.pkgB",
+            "label": "B"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "A 平稳冷藏"
+          },
+          {
+            "id": "state-2",
+            "label": "B 短时升温再恢复冷藏"
+          },
+          {
+            "id": "state-3",
+            "label": "最终温度相同"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "各自冷链过程"
+          },
+          {
+            "id": "channel-2",
+            "label": "保留的阶段痕迹"
+          },
+          {
+            "id": "channel-3",
+            "label": "当前温度"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "两条过程自动分阶段播完，保留痕迹并回到相同的当前温度。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "两条过程自动分阶段播完，保留痕迹并回到相同的当前温度。",
+      "semantic_purpose": "说明最终温度相同也可能因经历不同而呈现不同指示状态。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_ab_playback",
+        "page": 4,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_ab_playback:stage:p4.pkgA",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p4.pkgA",
+            "label": "A"
+          },
+          {
+            "state_id": "p4_ab_playback:stage:p4.pkgB",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p4.pkgB",
+            "label": "B"
+          },
+          {
+            "state_id": "p4_ab_playback:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_ab_playback:stage:p4.pkgA",
+          "p4_ab_playback:stage:p4.pkgB",
+          "p4_ab_playback:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_drag_handles",
+      "origin_contract_id": "p5_drag_handles",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "提供两个可拖拽的手柄，一个调整受热“峰值高度”，一个调整“高温持续区间”。拖动它们时，页面同时显示该温度史的平均温度和一个示意累计受热读数",
+      "target": "示意温度史的两个手柄",
+      "carrier_scope": "content",
+      "semantic_variable": "温度史的峰值与高温持续时间",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p5.peak",
+          "unit_kind": "target",
+          "label": "峰值高度",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "平均温度",
+            "示意累计受热读数"
+          ]
+        },
+        {
+          "unit_id": "p5.duration",
+          "unit_kind": "target",
+          "label": "高温持续区间",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "平均温度",
+            "示意累计受热读数"
+          ]
+        }
+      ],
+      "required_states": [
+        "平均温度相同、累计读数不同"
+      ],
+      "required_response_channels": [
+        "平均温度",
+        "示意累计受热读数"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "平均温度",
+          "示意累计受热读数"
+        ],
+        "per_unit": {
+          "p5.peak": [
+            "平均温度",
+            "示意累计受热读数"
+          ],
+          "p5.duration": [
+            "平均温度",
+            "示意累计受热读数"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "拖动两个手柄时平均温度与累计受热读数同步更新，并能演示平均相同而累计不同。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.peak",
+            "label": "峰值高度"
+          },
+          {
+            "id": "p5.duration",
+            "label": "高温持续区间"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "平均温度相同、累计读数不同"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "平均温度"
+          },
+          {
+            "id": "channel-2",
+            "label": "示意累计受热读数"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "拖动两个手柄时平均温度与累计受热读数同步更新，并能演示平均相同而累计不同。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "拖动两个手柄时平均温度与累计受热读数同步更新，并能演示平均相同而累计不同。",
+      "semantic_purpose": "说明响应非线性，平均温度相同不等于累计结果相同。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_drag_handles",
+        "page": 5,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_drag_handles:mid:p5.peak",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.peak",
+            "label": "峰值高度操作中"
+          },
+          {
+            "state_id": "p5_drag_handles:after:p5.peak",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.peak",
+            "label": "峰值高度"
+          },
+          {
+            "state_id": "p5_drag_handles:mid:p5.duration",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.duration",
+            "label": "高温持续区间操作中"
+          },
+          {
+            "state_id": "p5_drag_handles:after:p5.duration",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.duration",
+            "label": "高温持续区间"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_drag_handles:mid:p5.peak",
+          "p5_drag_handles:after:p5.peak",
+          "p5_drag_handles:mid:p5.duration",
+          "p5_drag_handles:after:p5.duration"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_vvm_slider",
+      "origin_contract_id": "p6_vvm_slider",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "放一个“累计热暴露”滑杆，设三个有名称的检查点：内方块比外圈浅（尚未到丢弃点）、与外圈同色（到达丢弃点）、比外圈更深（超过丢弃点）。滑杆移动到每个检查点时，内方块的深浅、判读结论文字，以及一条“还必须结合有效期和规定流程”的提示同时更新，让观众按 WHO 的读法把三种状态区分清楚。",
+      "target": "累计热暴露滑杆",
+      "carrier_scope": "content",
+      "semantic_variable": "累计热暴露水平",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.lighter",
+          "unit_kind": "checkpoint",
+          "label": "内方块比外圈浅（尚未到丢弃点）",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "内方块深浅",
+            "判读结论文字",
+            "有效期与流程提示"
+          ]
+        },
+        {
+          "unit_id": "p6.same",
+          "unit_kind": "checkpoint",
+          "label": "与外圈同色（到达丢弃点）",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "内方块深浅",
+            "判读结论文字",
+            "有效期与流程提示"
+          ]
+        },
+        {
+          "unit_id": "p6.darker",
+          "unit_kind": "checkpoint",
+          "label": "比外圈更深（超过丢弃点）",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "内方块深浅",
+            "判读结论文字",
+            "有效期与流程提示"
+          ]
+        }
+      ],
+      "required_states": [
+        "内方块比外圈浅",
+        "与外圈同色",
+        "比外圈更深"
+      ],
+      "required_response_channels": [
+        "内方块深浅",
+        "判读结论文字",
+        "有效期与流程提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "内方块深浅",
+          "判读结论文字",
+          "有效期与流程提示"
+        ],
+        "per_unit": {
+          "p6.lighter": [
+            "内方块深浅",
+            "判读结论文字",
+            "有效期与流程提示"
+          ],
+          "p6.same": [
+            "内方块深浅",
+            "判读结论文字",
+            "有效期与流程提示"
+          ],
+          "p6.darker": [
+            "内方块深浅",
+            "判读结论文字",
+            "有效期与流程提示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "滑杆到达三个检查点时内方块深浅、判读结论与提示同步更新。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.lighter",
+            "label": "内方块比外圈浅（尚未到丢弃点）"
+          },
+          {
+            "id": "p6.same",
+            "label": "与外圈同色（到达丢弃点）"
+          },
+          {
+            "id": "p6.darker",
+            "label": "比外圈更深（超过丢弃点）"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "内方块比外圈浅"
+          },
+          {
+            "id": "state-2",
+            "label": "与外圈同色"
+          },
+          {
+            "id": "state-3",
+            "label": "比外圈更深"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "内方块深浅"
+          },
+          {
+            "id": "channel-2",
+            "label": "判读结论文字"
+          },
+          {
+            "id": "channel-3",
+            "label": "有效期与流程提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "滑杆到达三个检查点时内方块深浅、判读结论与提示同步更新。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "滑杆到达三个检查点时内方块深浅、判读结论与提示同步更新。",
+      "semantic_purpose": "让观众按 WHO 读法区分 VVM 的三种判读状态。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_vvm_slider",
+        "page": 6,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_vvm_slider:after:p6.lighter",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.lighter",
+            "label": "内方块比外圈浅（尚未到丢弃点）"
+          },
+          {
+            "state_id": "p6_vvm_slider:after:p6.same",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.same",
+            "label": "与外圈同色（到达丢弃点）"
+          },
+          {
+            "state_id": "p6_vvm_slider:after:p6.darker",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.darker",
+            "label": "比外圈更深（超过丢弃点）"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_vvm_slider:after:p6.lighter",
+          "p6_vvm_slider:after:p6.same",
+          "p6_vvm_slider:after:p6.darker"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_flip_cards",
+      "origin_contract_id": "p7_flip_cards",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击每张卡片翻面，给出该问题它能不能回答的结论：VVM 反映累计热暴露；它通常不能重建每一时刻的温度曲线；它不用于识别冻结损伤，冻敏疫苗需要其他监测和处置流程；它也不代表微生物安全。四张都翻开后停在页面上形成一张“能／不能”对照。",
+      "target": "四张能／不能卡片",
+      "carrier_scope": "content",
+      "semantic_variable": "各问题 VVM 能否回答",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p7.cumulative",
+          "unit_kind": "target",
+          "label": "累计热暴露",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "翻面结论文字"
+          ]
+        },
+        {
+          "unit_id": "p7.fulltrace",
+          "unit_kind": "target",
+          "label": "完整温度轨迹",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "翻面结论文字"
+          ]
+        },
+        {
+          "unit_id": "p7.freeze",
+          "unit_kind": "target",
+          "label": "冻结损伤",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "翻面结论文字"
+          ]
+        },
+        {
+          "unit_id": "p7.micro",
+          "unit_kind": "target",
+          "label": "微生物安全",
+          "ordinal": 4,
+          "trigger": "click",
+          "expected_response_channels": [
+            "翻面结论文字"
+          ]
+        }
+      ],
+      "required_states": [
+        "能回答",
+        "不能回答"
+      ],
+      "required_response_channels": [
+        "翻面结论文字"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "翻面结论文字"
+        ],
+        "per_unit": {
+          "p7.cumulative": [
+            "翻面结论文字"
+          ],
+          "p7.fulltrace": [
+            "翻面结论文字"
+          ],
+          "p7.freeze": [
+            "翻面结论文字"
+          ],
+          "p7.micro": [
+            "翻面结论文字"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "四张卡片全部点击翻面，形成一张能／不能对照并停留。"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.cumulative",
+            "label": "累计热暴露"
+          },
+          {
+            "id": "p7.fulltrace",
+            "label": "完整温度轨迹"
+          },
+          {
+            "id": "p7.freeze",
+            "label": "冻结损伤"
+          },
+          {
+            "id": "p7.micro",
+            "label": "微生物安全"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "能回答"
+          },
+          {
+            "id": "state-2",
+            "label": "不能回答"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "翻面结论文字"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "四张卡片全部点击翻面，形成一张能／不能对照并停留。"
+          }
+        ]
+      },
+      "completion_condition": "四张卡片全部点击翻面，形成一张能／不能对照并停留。",
+      "semantic_purpose": "厘清 VVM 能回答与不能回答的问题边界。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_flip_cards",
+        "page": 7,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_flip_cards:after:p7.cumulative",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.cumulative",
+            "label": "累计热暴露"
+          },
+          {
+            "state_id": "p7_flip_cards:after:p7.fulltrace",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.fulltrace",
+            "label": "完整温度轨迹"
+          },
+          {
+            "state_id": "p7_flip_cards:after:p7.freeze",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.freeze",
+            "label": "冻结损伤"
+          },
+          {
+            "state_id": "p7_flip_cards:after:p7.micro",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.micro",
+            "label": "微生物安全"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_flip_cards:after:p7.cumulative",
+          "p7_flip_cards:after:p7.fulltrace",
+          "p7_flip_cards:after:p7.freeze",
+          "p7_flip_cards:after:p7.micro"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_hover_scenarios",
+      "origin_contract_id": "p8_hover_scenarios",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "用三个可悬停的示意场景（不同疫苗、生鲜食品、错误移用）呈现，悬停时给出各自需要单独验证或匹配的原因，并说明启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释。",
+      "target": "三个示意场景",
+      "carrier_scope": "content",
+      "semantic_variable": "当前场景的匹配与验证需求",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.vaccine",
+          "unit_kind": "target",
+          "label": "不同疫苗",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "需要单独验证或匹配的原因"
+          ]
+        },
+        {
+          "unit_id": "p8.food",
+          "unit_kind": "target",
+          "label": "生鲜食品",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "需要单独验证或匹配的原因"
+          ]
+        },
+        {
+          "unit_id": "p8.misuse",
+          "unit_kind": "target",
+          "label": "错误移用",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "需要单独验证或匹配的原因"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "需要单独验证或匹配的原因"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "需要单独验证或匹配的原因"
+        ],
+        "per_unit": {
+          "p8.vaccine": [
+            "需要单独验证或匹配的原因"
+          ],
+          "p8.food": [
+            "需要单独验证或匹配的原因"
+          ],
+          "p8.misuse": [
+            "需要单独验证或匹配的原因"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "悬停三个场景时各自给出需要单独验证或匹配的原因。"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.vaccine",
+            "label": "不同疫苗"
+          },
+          {
+            "id": "p8.food",
+            "label": "生鲜食品"
+          },
+          {
+            "id": "p8.misuse",
+            "label": "错误移用"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "需要单独验证或匹配的原因"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "悬停三个场景时各自给出需要单独验证或匹配的原因。"
+          }
+        ]
+      },
+      "completion_condition": "悬停三个场景时各自给出需要单独验证或匹配的原因。",
+      "semantic_purpose": "说明换一种产品就要换一套验证与读法规则。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_hover_scenarios",
+        "page": 8,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_hover_scenarios:after:p8.vaccine",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.vaccine",
+            "label": "不同疫苗"
+          },
+          {
+            "state_id": "p8_hover_scenarios:after:p8.food",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.food",
+            "label": "生鲜食品"
+          },
+          {
+            "state_id": "p8_hover_scenarios:after:p8.misuse",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.misuse",
+            "label": "错误移用"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_hover_scenarios:after:p8.vaccine",
+          "p8_hover_scenarios:after:p8.food",
+          "p8_hover_scenarios:after:p8.misuse"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_hover_cards",
+      "page": 2,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_hover_cards:after:p2.thermometer",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.thermometer",
+          "label": "温度计"
+        },
+        {
+          "state_id": "p2_hover_cards:after:p2.recorder",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.recorder",
+          "label": "温度记录仪"
+        },
+        {
+          "state_id": "p2_hover_cards:after:p2.tti",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.tti",
+          "label": "时间—温度指示器"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_hover_cards:after:p2.thermometer",
+        "p2_hover_cards:after:p2.recorder",
+        "p2_hover_cards:after:p2.tti"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_next_type_step",
+      "page": 3,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_next_type_step:after:p3.threshold",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.threshold",
+          "label": "阈值型"
+        },
+        {
+          "state_id": "p3_next_type_step:after:p3.partial",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.partial",
+          "label": "部分历史型"
+        },
+        {
+          "state_id": "p3_next_type_step:after:p3.cumulative",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.cumulative",
+          "label": "积算型"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_next_type_step:after:p3.threshold",
+        "p3_next_type_step:after:p3.partial",
+        "p3_next_type_step:after:p3.cumulative"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_ab_playback",
+      "page": 4,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_ab_playback:stage:p4.pkgA",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p4.pkgA",
+          "label": "A"
+        },
+        {
+          "state_id": "p4_ab_playback:stage:p4.pkgB",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p4.pkgB",
+          "label": "B"
+        },
+        {
+          "state_id": "p4_ab_playback:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_ab_playback:stage:p4.pkgA",
+        "p4_ab_playback:stage:p4.pkgB",
+        "p4_ab_playback:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_drag_handles",
+      "page": 5,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_drag_handles:mid:p5.peak",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.peak",
+          "label": "峰值高度操作中"
+        },
+        {
+          "state_id": "p5_drag_handles:after:p5.peak",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.peak",
+          "label": "峰值高度"
+        },
+        {
+          "state_id": "p5_drag_handles:mid:p5.duration",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.duration",
+          "label": "高温持续区间操作中"
+        },
+        {
+          "state_id": "p5_drag_handles:after:p5.duration",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.duration",
+          "label": "高温持续区间"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_drag_handles:mid:p5.peak",
+        "p5_drag_handles:after:p5.peak",
+        "p5_drag_handles:mid:p5.duration",
+        "p5_drag_handles:after:p5.duration"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_vvm_slider",
+      "page": 6,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_vvm_slider:after:p6.lighter",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.lighter",
+          "label": "内方块比外圈浅（尚未到丢弃点）"
+        },
+        {
+          "state_id": "p6_vvm_slider:after:p6.same",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.same",
+          "label": "与外圈同色（到达丢弃点）"
+        },
+        {
+          "state_id": "p6_vvm_slider:after:p6.darker",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.darker",
+          "label": "比外圈更深（超过丢弃点）"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_vvm_slider:after:p6.lighter",
+        "p6_vvm_slider:after:p6.same",
+        "p6_vvm_slider:after:p6.darker"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_flip_cards",
+      "page": 7,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_flip_cards:after:p7.cumulative",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.cumulative",
+          "label": "累计热暴露"
+        },
+        {
+          "state_id": "p7_flip_cards:after:p7.fulltrace",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.fulltrace",
+          "label": "完整温度轨迹"
+        },
+        {
+          "state_id": "p7_flip_cards:after:p7.freeze",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.freeze",
+          "label": "冻结损伤"
+        },
+        {
+          "state_id": "p7_flip_cards:after:p7.micro",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.micro",
+          "label": "微生物安全"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_flip_cards:after:p7.cumulative",
+        "p7_flip_cards:after:p7.fulltrace",
+        "p7_flip_cards:after:p7.freeze",
+        "p7_flip_cards:after:p7.micro"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_hover_scenarios",
+      "page": 8,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_hover_scenarios:after:p8.vaccine",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.vaccine",
+          "label": "不同疫苗"
+        },
+        {
+          "state_id": "p8_hover_scenarios:after:p8.food",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.food",
+          "label": "生鲜食品"
+        },
+        {
+          "state_id": "p8_hover_scenarios:after:p8.misuse",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.misuse",
+          "label": "错误移用"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_hover_scenarios:after:p8.vaccine",
+        "p8_hover_scenarios:after:p8.food",
+        "p8_hover_scenarios:after:p8.misuse"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_main_title",
+      "page": 1,
+      "source_span": "主标题“不是测温贴”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_subtitle_theme",
+      "page": 1,
+      "source_span": "副标题点明这是一场面向公众的科普——“一枚指示器如何记住冷链的累计受热”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_three_cards",
+      "page": 2,
+      "source_span": "并排给出“温度计、温度记录仪、时间—温度指示器”三张卡片",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_thermometer_role",
+      "page": 2,
+      "source_span": "说明温度计主要回答“现在多热或多冷”",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_recorder_role",
+      "page": 2,
+      "source_span": "记录仪保存一段读数",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_tti_role",
+      "page": 2,
+      "source_span": "而时间—温度指示器给出与温度历史相关的状态信息",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_tti_category",
+      "page": 3,
+      "source_span": "说明时间—温度指示器是一个技术类别，包含阈值型、部分历史型和积算型等不同响应方式",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_three_types_parallel",
+      "page": 3,
+      "source_span": "三步走完后三类并列停在页面上便于对照",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_ab_paths",
+      "page": 4,
+      "source_span": "A 一路平稳冷藏，B 中途经历一段短时升温再恢复冷藏",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_same_final_temp",
+      "page": 4,
+      "source_span": "最终两者的当前温度回到相同数值",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_different_state_conclusion",
+      "page": 4,
+      "source_span": "即便最终温度相同，因为此前经历不同，两枚积算型指示器可能呈现不同状态",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_irreversible",
+      "page": 4,
+      "source_span": "许多积算型指示器的变化被设计成不可逆，专门用来保留累计暴露的结果",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_avg_not_equal_result",
+      "page": 5,
+      "source_span": "即使把两种拖法调到平均温度相同，累计读数也可能不同",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_nonlinear",
+      "page": 5,
+      "source_span": "相关反应随温度升高而加快、响应可能是非线性的",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_no_degree_hour",
+      "page": 5,
+      "source_span": "不应被简化成通用的“度数乘小时”",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_vvm_is_cumulative_tti",
+      "page": 6,
+      "source_span": "疫苗瓶监测标签 VVM 是积算型时间—温度指示器的真实应用",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_inner_square_darkens",
+      "page": 6,
+      "source_span": "热敏感的内方块会随累计热暴露逐渐变深",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_three_checkpoints",
+      "page": 6,
+      "source_span": "内方块比外圈浅（尚未到丢弃点）、与外圈同色（到达丢弃点）、比外圈更深（超过丢弃点）",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_combine_expiry",
+      "page": 6,
+      "source_span": "还必须结合有效期和规定流程",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_reflects_cumulative",
+      "page": 7,
+      "source_span": "VVM 反映累计热暴露",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_no_full_trace",
+      "page": 7,
+      "source_span": "它通常不能重建每一时刻的温度曲线",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_no_freeze",
+      "page": 7,
+      "source_span": "它不用于识别冻结损伤，冻敏疫苗需要其他监测和处置流程",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_no_micro_safety",
+      "page": 7,
+      "source_span": "它也不代表微生物安全",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_match_vvm",
+      "page": 8,
+      "source_span": "不同热稳定性的疫苗要匹配相应性能的 VVM，一种标签的读法不能任意套到另一种产品",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_food_validation",
+      "page": 8,
+      "source_span": "食品包装上的时间—温度指示器只有针对具体食品和目标属性经过验证，才可能支持质量或安全判断",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_context_factors",
+      "page": 8,
+      "source_span": "启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_three_infos",
+      "page": 9,
+      "source_span": "当前温度、温度记录和累计状态是三种不同的信息",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_not_general_proof",
+      "page": 9,
+      "source_span": "提醒公众不要把它当成通用安全证明，真实的药品放行、食品安全评估和冷链处置要交给相应机构规程",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 0,
+      "source_span": "为避免误导，全程使用无品牌、无数值的示意标签和示意温度史，明确它不能用来判断任何真实食品或药品是否可用。",
+      "owner": "content_anchors",
+      "owner_id": "all-content-pages"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 7,
+      "source_span": "第 7 页｜它能回答什么、不能回答什么：摆出四张可点击的卡片——“累计热暴露、完整温度轨迹、冻结损伤、微生物安全”。",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_flip_cards"
+    },
+    {
+      "requirement_id": "constraint-3",
+      "page": 7,
+      "source_span": "点击每张卡片翻面，给出该问题它能不能回答的结论：VVM 反映累计热暴露；",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_flip_cards"
+    },
+    {
+      "requirement_id": "constraint-4",
+      "page": 7,
+      "source_span": "它通常不能重建每一时刻的温度曲线；",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_flip_cards"
+    },
+    {
+      "requirement_id": "constraint-5",
+      "page": 7,
+      "source_span": "它也不代表微生物安全。",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-6",
+      "page": 7,
+      "source_span": "四张都翻开后停在页面上形成一张“能／不能”对照。",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_flip_cards"
+    },
+    {
+      "requirement_id": "constraint-7",
+      "page": 8,
+      "source_span": "第 8 页｜换个产品就换套规则：讲不同热稳定性的疫苗要匹配相应性能的 VVM，一种标签的读法不能任意套到另一种产品；",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "constraint-8",
+      "page": 9,
+      "source_span": "提醒公众不要把它当成通用安全证明，真实的药品放行、食品安全评估和冷链处置要交给相应机构规程。",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "p2_hover_cards",
+      "page": 2,
+      "source_span": "依次悬停三张卡片时，右侧同一段示意温度史上会分别高亮出“此刻一个点、整条曲线、被压缩成的单一状态”，让观众直接看出三者保留的信息量差别。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_hover_cards"
+    },
+    {
+      "requirement_id": "p3_next_type_step",
+      "page": 3,
+      "source_span": "做成由讲者点击“下一种”手动逐步推进，每点一次切换到一类，当前这类的示意响应曲线与一句“它对温度历史怎么反应”的说明同步更新，三步走完后三类并列停在页面上便于对照。",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_next_type_step"
+    },
+    {
+      "requirement_id": "p4_ab_playback",
+      "page": 4,
+      "source_span": "让两个虚拟包装 A 和 B 进入页面后自动分阶段播放各自的冷链过程——A 一路平稳冷藏，B 中途经历一段短时升温再恢复冷藏；每个阶段完成后保留痕迹，最终两者的当前温度回到相同数值。",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_ab_playback"
+    },
+    {
+      "requirement_id": "p5_drag_handles",
+      "page": 5,
+      "source_span": "提供两个可拖拽的手柄，一个调整受热“峰值高度”，一个调整“高温持续区间”。拖动它们时，页面同时显示该温度史的平均温度和一个示意累计受热读数",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_drag_handles"
+    },
+    {
+      "requirement_id": "p6_vvm_slider",
+      "page": 6,
+      "source_span": "放一个“累计热暴露”滑杆，设三个有名称的检查点：内方块比外圈浅（尚未到丢弃点）、与外圈同色（到达丢弃点）、比外圈更深（超过丢弃点）。滑杆移动到每个检查点时，内方块的深浅、判读结论文字，以及一条“还必须结合有效期和规定流程”的提示同时更新，让观众按 WHO 的读法把三种状态区分清楚。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_vvm_slider"
+    },
+    {
+      "requirement_id": "p7_flip_cards",
+      "page": 7,
+      "source_span": "点击每张卡片翻面，给出该问题它能不能回答的结论：VVM 反映累计热暴露；它通常不能重建每一时刻的温度曲线；它不用于识别冻结损伤，冻敏疫苗需要其他监测和处置流程；它也不代表微生物安全。四张都翻开后停在页面上形成一张“能／不能”对照。",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_flip_cards"
+    },
+    {
+      "requirement_id": "p8_hover_scenarios",
+      "page": 8,
+      "source_span": "用三个可悬停的示意场景（不同疫苗、生鲜食品、错误移用）呈现，悬停时给出各自需要单独验证或匹配的原因，并说明启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释。",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_hover_scenarios"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_hover_cards",
+        "page": 2,
+        "source_span": "依次悬停三张卡片时，右侧同一段示意温度史上会分别高亮出“此刻一个点、整条曲线、被压缩成的单一状态”，让观众直接看出三者保留的信息量差别。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_hover_cards"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_next_type_step",
+        "page": 3,
+        "source_span": "做成由讲者点击“下一种”手动逐步推进，每点一次切换到一类，当前这类的示意响应曲线与一句“它对温度历史怎么反应”的说明同步更新，三步走完后三类并列停在页面上便于对照。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_next_type_step"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_ab_playback",
+        "page": 4,
+        "source_span": "让两个虚拟包装 A 和 B 进入页面后自动分阶段播放各自的冷链过程——A 一路平稳冷藏，B 中途经历一段短时升温再恢复冷藏；每个阶段完成后保留痕迹，最终两者的当前温度回到相同数值。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_ab_playback"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_drag_handles",
+        "page": 5,
+        "source_span": "提供两个可拖拽的手柄，一个调整受热“峰值高度”，一个调整“高温持续区间”。拖动它们时，页面同时显示该温度史的平均温度和一个示意累计受热读数",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_drag_handles"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_vvm_slider",
+        "page": 6,
+        "source_span": "放一个“累计热暴露”滑杆，设三个有名称的检查点：内方块比外圈浅（尚未到丢弃点）、与外圈同色（到达丢弃点）、比外圈更深（超过丢弃点）。滑杆移动到每个检查点时，内方块的深浅、判读结论文字，以及一条“还必须结合有效期和规定流程”的提示同时更新，让观众按 WHO 的读法把三种状态区分清楚。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_vvm_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_flip_cards",
+        "page": 7,
+        "source_span": "点击每张卡片翻面，给出该问题它能不能回答的结论：VVM 反映累计热暴露；它通常不能重建每一时刻的温度曲线；它不用于识别冻结损伤，冻敏疫苗需要其他监测和处置流程；它也不代表微生物安全。四张都翻开后停在页面上形成一张“能／不能”对照。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_flip_cards"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_hover_scenarios",
+        "page": 8,
+        "source_span": "用三个可悬停的示意场景（不同疫苗、生鲜食品、错误移用）呈现，悬停时给出各自需要单独验证或匹配的原因，并说明启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_hover_scenarios"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "53a8bf6ea01f903cecfd000af75f28b8af808012a88c50cd2a79f48205ddb021"
+}

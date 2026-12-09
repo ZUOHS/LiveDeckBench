@@ -1,0 +1,1151 @@
+{
+  "case_id": "qbv3_p1_zh_02",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜为什么必须脱酸",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_zh": "强酸区的持续脆化暗色脉冲",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "2. 第 2 页｜为什么必须脱酸：讲清核心痛点——当纸张 pH 值低于 5.5 时会加速脆化，这是古籍发黄变脆的关键原因；配一句说明酸化是纸张纤维长期劣化的结果，需要主动干预而非等待。让一条 pH 数值标尺在纸面上以基础入场出现，把 5.5 这个阈值明显标出；随后在标尺低于 5.5 的强酸区，让一处代表“持续脆化”的暗色脉冲在入场结束后持续、轻缓地明暗起伏并向纸面边缘缓慢扩散，表示低于阈值时脆化风险持续存在、纸张仍在劣化。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜pH 与纤维的关系（滑杆探索）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "可拖动的 pH 滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "请设置一个可拖动的 pH 滑杆，至少标出“低于 5.5”“5.5”“高于 5.5”三个有名称的检查点；拖到不同检查点时，纤维素链断裂程度的示意、脆化风险等级文字和当前 pH 读数三者同步变化",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜无水氟碳溶剂的优势",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "无水氟碳溶剂雾气",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "让一层无水氟碳溶剂的雾气在入场结束后持续、匀速地自上而下轻缓漫过并循环往复，而字迹与印章的边缘始终保持清晰、不见墨晕扩散",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜真空舱内的闭环流程（自动分阶段）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "真空舱内溶剂闭环流程",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "进入本页后按这一顺序自动播放各阶段，已完成阶段保留在流程图上，最终停在标注“闭环回收”的完成态",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜脱酸前后对比（点击查看）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "脱酸前后对比状态切换",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "请让“处理前”“处理后”两个状态可点击切换，点击时曲线、pH 读数与耐折度数值同步更新对照",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜处理效率与成本（悬停查看）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "处理效率与成本三指标",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "请让“处理周期”“批处理量”“单册成本”三个指标可分别悬停，悬停某一项时右侧展开对应的说明文字与数值细节，其余项保持收起",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜收束与合作邀请",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 8 页",
+      "source_span": "8 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“纸寿千年”，副标题点明这是 ArchivPro 古籍批量脱酸加固一体机的发布，面向图书馆与古籍修复机构；页面只承载这一主题承诺与场景说明，米黄纸底上一枚暗红印章缓缓落定后保持静止。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“纸寿千年”",
+              "副标题点明这是 ArchivPro 古籍批量脱酸加固一体机的发布",
+              "面向图书馆与古籍修复机构"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜为什么必须脱酸",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜为什么必须脱酸」要求的内容。",
+          "source_span": "2. 第 2 页｜为什么必须脱酸：讲清核心痛点——当纸张 pH 值低于 5.5 时会加速脆化，这是古籍发黄变脆的关键原因；配一句说明酸化是纸张纤维长期劣化的结果，需要主动干预而非等待。让一条 pH 数值标尺在纸面上以基础入场出现，把 5.5 这个阈值明显标出；随后在标尺低于 5.5 的强酸区，让一处代表“持续脆化”的暗色脉冲在入场结束后持续、轻缓地明暗起伏并向纸面边缘缓慢扩散，表示低于阈值时脆化风险持续存在、纸张仍在劣化。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜为什么必须脱酸",
+              "讲清核心痛点——当纸张 pH 值低于 5.5 时会加速脆化",
+              "这是古籍发黄变脆的关键原因"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "强酸区的持续脆化暗色脉冲：入场结束后脉冲持续、轻缓地明暗起伏并向边缘扩散，停留在本页时不停止。",
+          "source_span": "2. 第 2 页｜为什么必须脱酸：讲清核心痛点——当纸张 pH 值低于 5.5 时会加速脆化，这是古籍发黄变脆的关键原因；配一句说明酸化是纸张纤维长期劣化的结果，需要主动干预而非等待。让一条 pH 数值标尺在纸面上以基础入场出现，把 5.5 这个阈值明显标出；随后在标尺低于 5.5 的强酸区，让一处代表“持续脆化”的暗色脉冲在入场结束后持续、轻缓地明暗起伏并向纸面边缘缓慢扩散，表示低于阈值时脆化风险持续存在、纸张仍在劣化。",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 2 页与「强酸区的持续脆化暗色脉冲」相关的主体区域",
+            "target_objects": [
+              "明暗起伏",
+              "向纸面边缘缓慢扩散",
+              "强酸区的持续脆化暗色脉冲"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "明暗起伏",
+              "向纸面边缘缓慢扩散"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "入场结束后脉冲持续、轻缓地明暗起伏并向边缘扩散，停留在本页时不停止。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "明暗起伏",
+                "向纸面边缘缓慢扩散"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "入场结束后脉冲持续、轻缓地明暗起伏并向边缘扩散，停留在本页时不停止。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "越过阈值后的持续脆化程度",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.pulse",
+                "unit_kind": "target",
+                "label": "持续脆化",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜pH 与纤维的关系（滑杆探索）",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜pH 与纤维的关系（滑杆探索）」要求的内容。",
+          "source_span": "3. 第 3 页｜pH 与纤维的关系（滑杆探索）：并排给出纸张微观纤维素链的示意图与一条 pH 说明。请设置一个可拖动的 pH 滑杆，至少标出“低于 5.5”“5.5”“高于 5.5”三个有名称的检查点；拖到不同检查点时，纤维素链断裂程度的示意、脆化风险等级文字和当前 pH 读数三者同步变化，让馆长直观看到低于 5.5 时脆化风险上升，高于 5.5 时风险提示相应降低。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜pH 与纤维的关系（滑杆探索）",
+              "并排给出纸张微观纤维素链的示意图与一条 pH 说明",
+              "让馆长直观看到低于 5.5 时脆化风险上升",
+              "高于 5.5 时风险提示相应降低"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "可拖动的 pH 滑杆：三个检查点都能拖到，并各自同步显示断裂示意、风险文字与 pH 读数。",
+          "source_span": "请设置一个可拖动的 pH 滑杆，至少标出“低于 5.5”“5.5”“高于 5.5”三个有名称的检查点；拖到不同检查点时，纤维素链断裂程度的示意、脆化风险等级文字和当前 pH 读数三者同步变化",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 3 页与「可拖动的 pH 滑杆」相关的主体区域",
+            "target_objects": [
+              "可拖动的 pH 滑杆",
+              "纤维素链断裂程度的示意",
+              "脆化风险等级文字",
+              "当前 pH 读数"
+            ],
+            "trigger_targets": [
+              "可拖动的 pH 滑杆"
+            ],
+            "response_targets": [
+              "纤维素链断裂程度的示意",
+              "脆化风险等级文字",
+              "当前 pH 读数"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "三个检查点都能拖到，并各自同步显示断裂示意、风险文字与 pH 读数。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "当前 pH 值",
+            "declared_checkpoints": [
+              "低于 5.5",
+              "5.5",
+              "高于 5.5"
+            ],
+            "linked_state_targets": [
+              "纤维素链断裂程度的示意",
+              "脆化风险等级文字",
+              "当前 pH 读数"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "低于 5.5",
+                "5.5",
+                "高于 5.5"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p3_ph_slider.u1",
+                  "unit_label": "低于 5.5",
+                  "source_target": "当前 pH 值",
+                  "checkpoint": "低于 5.5"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p3_ph_slider.u2",
+                  "unit_label": "5.5",
+                  "source_target": "当前 pH 值",
+                  "checkpoint": "5.5"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p3_ph_slider.u3",
+                  "unit_label": "高于 5.5",
+                  "source_target": "当前 pH 值",
+                  "checkpoint": "高于 5.5"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "pH 4.5 强酸化",
+              "pH 5.5 临界",
+              "pH 7 中性安全"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3_ph_slider.u1",
+                "unit_kind": "checkpoint",
+                "label": "低于 5.5",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3_ph_slider.u2",
+                "unit_kind": "checkpoint",
+                "label": "5.5",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3_ph_slider.u3",
+                "unit_kind": "checkpoint",
+                "label": "高于 5.5",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜无水氟碳溶剂的优势",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜无水氟碳溶剂的优势」要求的内容。",
+          "source_span": "4. 第 4 页｜无水氟碳溶剂的优势：说明本设备采用无水氟碳溶剂，处理过程不会导致字迹晕染，这对带有墨迹与印章的古籍尤为关键；同时客观说明溶剂本身需要规范使用，因此配套封闭循环回收系统。以并列卡片呈现“不晕染”“封闭回收”两点要点，入场后保持可读。在“不晕染”一侧放一处示意的墨迹字样与暗红印章，让一层无水氟碳溶剂的雾气在入场结束后持续、匀速地自上而下轻缓漫过并循环往复，而字迹与印章的边缘始终保持清晰、不见墨晕扩散，以这一持续流动的对照让馆长看到该溶剂在浸润纸张时字迹不会晕染。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜无水氟碳溶剂的优势",
+              "说明本设备采用无水氟碳溶剂",
+              "处理过程不会导致字迹晕染",
+              "这对带有墨迹与印章的古籍尤为关键"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "无水氟碳溶剂雾气：入场结束后雾气持续匀速自上而下漫过循环往复，而字迹与印章边缘始终清晰不见墨晕扩散。",
+          "source_span": "让一层无水氟碳溶剂的雾气在入场结束后持续、匀速地自上而下轻缓漫过并循环往复，而字迹与印章的边缘始终保持清晰、不见墨晕扩散",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 4 页与「无水氟碳溶剂雾气」相关的主体区域",
+            "target_objects": [
+              "自上而下漫过并循环往复",
+              "字迹与印章边缘始终清晰",
+              "无水氟碳溶剂雾气"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "自上而下漫过并循环往复",
+              "字迹与印章边缘始终清晰"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "入场结束后雾气持续匀速自上而下漫过循环往复，而字迹与印章边缘始终清晰不见墨晕扩散。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "自上而下漫过并循环往复",
+                "字迹与印章边缘始终清晰"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "入场结束后雾气持续匀速自上而下漫过循环往复，而字迹与印章边缘始终清晰不见墨晕扩散。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "溶剂浸润时字迹的稳定性",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.mist",
+                "unit_kind": "target",
+                "label": "无水氟碳溶剂的雾气",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜真空舱内的闭环流程（自动分阶段）",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜真空舱内的闭环流程（自动分阶段）」要求的内容。",
+          "source_span": "5. 第 5 页｜真空舱内的闭环流程（自动分阶段）：展示溶剂在真空舱内“雾化渗透纸张 → 中和酸性 → 溶剂抽回 → 回收提纯循环使用”的完整过程。进入本页后按这一顺序自动播放各阶段，已完成阶段保留在流程图上，最终停在标注“闭环回收”的完成态，帮助观众理解封闭回收设计与循环使用思路。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜真空舱内的闭环流程（自动分阶段）",
+              "展示溶剂在真空舱内“雾化渗透纸张 → 中和酸性 → 溶剂抽回 → 回收提纯循环使用”的完整过程",
+              "帮助观众理解封闭回收设计与循环使用思路"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "真空舱内溶剂闭环流程：四个阶段按顺序自动播放，已完成阶段保留在流程图上，最终停在标注“闭环回收”的完成态。",
+          "source_span": "进入本页后按这一顺序自动播放各阶段，已完成阶段保留在流程图上，最终停在标注“闭环回收”的完成态",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 5 页与「真空舱内溶剂闭环流程」相关的主体区域",
+            "target_objects": [
+              "流程图阶段推进",
+              "真空舱内溶剂闭环流程"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "流程图阶段推进"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "四个阶段按顺序自动播放，已完成阶段保留在流程图上，最终停在标注“闭环回收”的完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "流程图阶段推进"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "雾化渗透纸张",
+              "中和酸性",
+              "溶剂抽回",
+              "回收提纯循环使用"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.step1",
+                "unit_kind": "step",
+                "label": "雾化渗透纸张",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.step2",
+                "unit_kind": "step",
+                "label": "中和酸性",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.step3",
+                "unit_kind": "step",
+                "label": "溶剂抽回",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.step4",
+                "unit_kind": "step",
+                "label": "回收提纯循环使用",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜脱酸前后对比（点击查看）",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜脱酸前后对比（点击查看）」要求的内容。",
+          "source_span": "6. 第 6 页｜脱酸前后对比（点击查看）：呈现一册示例古籍脱酸前后的 pH 值对比曲线与纸张耐折度测试数据，说明处理后 pH 明显回升、耐折性能改善；请让“处理前”“处理后”两个状态可点击切换，点击时曲线、pH 读数与耐折度数值同步更新对照。同时明确标注：脱酸旨在减缓酸化相关劣化，但不能让已经碎裂的纸张自动复原。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜脱酸前后对比（点击查看）",
+              "呈现一册示例古籍脱酸前后的 pH 值对比曲线与纸张耐折度测试数据",
+              "说明处理后 pH 明显回升",
+              "耐折性能改善"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "脱酸前后对比状态切换：两个状态都能点击切换，曲线、pH 读数与耐折度数值同步更新对照。",
+          "source_span": "请让“处理前”“处理后”两个状态可点击切换，点击时曲线、pH 读数与耐折度数值同步更新对照",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 6 页与「脱酸前后对比状态切换」相关的主体区域",
+            "target_objects": [
+              "处理前",
+              "处理后",
+              "曲线",
+              "pH 读数",
+              "耐折度数值",
+              "脱酸前后对比状态切换"
+            ],
+            "trigger_targets": [
+              "处理前",
+              "处理后"
+            ],
+            "response_targets": [
+              "曲线",
+              "pH 读数",
+              "耐折度数值"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "两个状态都能点击切换，曲线、pH 读数与耐折度数值同步更新对照。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "处理前",
+                "处理后"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.before",
+                  "unit_label": "处理前",
+                  "source_target": "处理前"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.after",
+                  "unit_label": "处理后",
+                  "source_target": "处理后"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "处理前",
+              "处理后"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.before",
+                "unit_kind": "target",
+                "label": "处理前",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p6.after",
+                "unit_kind": "target",
+                "label": "处理后",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜处理效率与成本（悬停查看）",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜处理效率与成本（悬停查看）」要求的内容。",
+          "source_span": "7. 第 7 页｜处理效率与成本（悬停查看）：给出示例产能数据——单次处理周期约 48 小时、批处理量约 50 册，用这组示例数据讨论批量处理对单册成本的影响。请让“处理周期”“批处理量”“单册成本”三个指标可分别悬停，悬停某一项时右侧展开对应的说明文字与数值细节，其余项保持收起，方便馆长逐项了解。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜处理效率与成本（悬停查看）",
+              "给出示例产能数据——单次处理周期约 48 小时",
+              "批处理量约 50 册",
+              "用这组示例数据讨论批量处理对单册成本的影响",
+              "方便馆长逐项了解"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "处理效率与成本三指标：三个指标都能分别悬停，悬停项在右侧展开说明文字与数值细节，其余项保持收起。",
+          "source_span": "请让“处理周期”“批处理量”“单册成本”三个指标可分别悬停，悬停某一项时右侧展开对应的说明文字与数值细节，其余项保持收起",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 7 页与「处理效率与成本三指标」相关的主体区域",
+            "target_objects": [
+              "处理周期",
+              "批处理量",
+              "单册成本",
+              "说明文字",
+              "数值细节",
+              "处理效率与成本三指标"
+            ],
+            "trigger_targets": [
+              "处理周期",
+              "批处理量",
+              "单册成本"
+            ],
+            "response_targets": [
+              "说明文字",
+              "数值细节"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "三个指标都能分别悬停，悬停项在右侧展开说明文字与数值细节，其余项保持收起。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "处理周期",
+              "批处理量",
+              "单册成本"
+            ],
+            "explanation_targets": [
+              "说明文字"
+            ],
+            "numeric_feedback_targets": [
+              "数值细节"
+            ],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "处理周期",
+                "批处理量",
+                "单册成本"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p7.cycle",
+                  "unit_label": "处理周期",
+                  "source_target": "处理周期"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p7.batch",
+                  "unit_label": "批处理量",
+                  "source_target": "批处理量"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p7.cost",
+                  "unit_label": "单册成本",
+                  "source_target": "单册成本"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "三个指标都能分别悬停，悬停项在右侧展开说明文字与数值细节，其余项保持收起。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.cycle",
+                "unit_kind": "target",
+                "label": "处理周期",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p7.batch",
+                "unit_kind": "target",
+                "label": "批处理量",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p7.cost",
+                "unit_kind": "target",
+                "label": "单册成本",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜收束与合作邀请",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜收束与合作邀请」要求的内容。",
+          "source_span": "8. 第 8 页｜收束与合作邀请：用一句“让酸化的纸重新获得时间”收束全篇，回扣封面的“纸寿千年”，并列出合作洽谈的下一步邀请与联系入口；页面轻量，仅保留这一结论与行动号召。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜收束与合作邀请",
+              "用一句“让酸化的纸重新获得时间”收束全篇",
+              "回扣封面的“纸寿千年”",
+              "并列出合作洽谈的下一步邀请与联系入口"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

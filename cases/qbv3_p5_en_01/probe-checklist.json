@@ -1,0 +1,1391 @@
+{
+  "case_id": "qbv3_p5_en_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"Salt Lines, Sound Judgment\" as the title with a subtitle naming this as an emerging-practitioner award finalist case study on a fictional salt-affected lime-plaster wall; a single faint salt bloom fades in behind the title, then the title and bloom hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"Salt Lines",
+              "Sound Judgment\" as the title with a subtitle naming this as an emerging-practitioner award finalist case study on a fictional salt-affected lime-plaster wall"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | The discipline I am arguing for",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | The discipline I am arguing for.",
+          "source_span": "2. Page 2 | The discipline I am arguing for: State the core principle that condition recording must distinguish visible phenomena from interpretations about their causes, and that soluble salts can move through porous materials in solution and contribute to deterioration when environmental conditions drive crystallization or hydration cycles; note plainly that this case is illustrative. A short entrance brings in the observation column first, then the interpretation column, so the separation reads as deliberate.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | The discipline I am arguing for",
+              "State the core principle that condition recording must distinguish visible phenomena from interpretations about their causes",
+              "that soluble salts can move through porous materials in solution",
+              "contribute to deterioration when environmental conditions drive crystallization",
+              "hydration cycles"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "observation and interpretation columns: The observation column enters first and the interpretation column follows, then both settle.",
+          "source_span": "A short entrance brings in the observation column first, then the interpretation column, so the separation reads as deliberate.",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 2 area related to observation and interpretation columns",
+            "target_objects": [
+              "observation column",
+              "interpretation column",
+              "observation and interpretation columns"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "observation column",
+              "interpretation column"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "The observation column enters first and the interpretation column follows, then both settle.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "observation column",
+                "interpretation column"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "observation column",
+              "interpretation column"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.observation",
+                "unit_kind": "step",
+                "label": "observation column",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.interpretation",
+                "unit_kind": "step",
+                "label": "interpretation column",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | Building the condition map in layers",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | Building the condition map in layers.",
+          "source_span": "3. Page 3 | Building the condition map in layers: Present the fictional north-vestry wall as three bays divided into 24 condition-map cells, and let the jury build the record one layer at a time with a visible Next control that reveals, in order, recorded staining, then loss, then cracking, then surface deposits, keeping each completed layer visible; as each layer is added the layer label and the count of marked cells update together, so the audience sees observed phenomena accumulate before any cause is named.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | Building the condition map in layers",
+              "Present the fictional north-vestry wall as three bays divided into 24 condition-map cells",
+              "so the audience sees observed phenomena accumulate before any cause is named"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "condition-map layers: All four layers are revealed in order and stay visible with label and count settled.",
+          "source_span": "let the jury build the record one layer at a time with a visible Next control that reveals, in order, recorded staining, then loss, then cracking, then surface deposits, keeping each completed layer visible; as each layer is added the layer label and the count of marked cells update together",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 3 area related to condition-map layers",
+            "target_objects": [
+              "Next",
+              "layer label",
+              "count of marked cells",
+              "condition-map layers"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "layer label",
+              "count of marked cells"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "All four layers are revealed in order and stay visible with label and count settled.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.loss",
+                  "unit_label": "loss",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.cracking",
+                  "unit_label": "cracking",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3.surface_deposits",
+                  "unit_label": "surface deposits",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p3.staining"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "staining",
+              "loss",
+              "cracking",
+              "surface deposits"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.staining",
+                "unit_kind": "step",
+                "label": "staining",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.loss",
+                "unit_kind": "step",
+                "label": "loss",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.cracking",
+                "unit_kind": "step",
+                "label": "cracking",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.surface_deposits",
+                "unit_kind": "step",
+                "label": "surface deposits",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | A transport hypothesis, labelled as a hypothesis",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | A transport hypothesis, labelled as a hypothesis.",
+          "source_span": "4. Page 4 | A transport hypothesis, labelled as a hypothesis: Show an explanatory wall section tracing a possible source-transport-evaporation-deposition relationship, with a slow, continuous flow along that path representing movement of salts in solution toward the evaporation zone; hovering the source, transport, evaporation, and deposition points in turn switches the caption, the highlighted zone on the section, and a persistent \"hypothesis, not diagnosis\" flag, and I want it explicit that no salt species or moisture source is identified without analytical evidence.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | A transport hypothesis, labelled as a hypothesis",
+              "Show an explanatory wall section tracing a possible source-transport-evaporation-deposition relationship"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "transport-path points: Each of the four points can be hovered to switch caption, highlighted zone, and the persistent flag.",
+          "source_span": "hovering the source, transport, evaporation, and deposition points in turn switches the caption, the highlighted zone on the section, and a persistent \"hypothesis, not diagnosis\" flag",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 4 area related to transport-path points",
+            "target_objects": [
+              "source",
+              "transport",
+              "evaporation",
+              "deposition",
+              "caption",
+              "highlighted zone",
+              "hypothesis, not diagnosis flag",
+              "transport-path points"
+            ],
+            "trigger_targets": [
+              "source",
+              "transport",
+              "evaporation",
+              "deposition"
+            ],
+            "response_targets": [
+              "caption",
+              "highlighted zone",
+              "hypothesis, not diagnosis flag"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the four points can be hovered to switch caption, highlighted zone, and the persistent flag.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "source",
+              "transport",
+              "evaporation",
+              "deposition"
+            ],
+            "explanation_targets": [
+              "caption",
+              "hypothesis, not diagnosis flag"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "highlighted zone"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "source",
+                "transport",
+                "evaporation",
+                "deposition"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p4.source",
+                  "unit_label": "source",
+                  "source_target": "source"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p4.transport",
+                  "unit_label": "transport",
+                  "source_target": "transport"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p4.evaporation",
+                  "unit_label": "evaporation",
+                  "source_target": "evaporation"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p4.deposition",
+                  "unit_label": "deposition",
+                  "source_target": "deposition"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "source",
+              "transport",
+              "evaporation",
+              "deposition"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.source",
+                "unit_kind": "target",
+                "label": "source",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.transport",
+                "unit_kind": "target",
+                "label": "transport",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.evaporation",
+                "unit_kind": "target",
+                "label": "evaporation",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.deposition",
+                "unit_kind": "target",
+                "label": "deposition",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        },
+        {
+          "id": "P4-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "salt movement flow along the section path: A slow continuous flow runs along the path toward the evaporation zone while the page is active.",
+          "source_span": "with a slow, continuous flow along that path representing movement of salts in solution toward the evaporation zone",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 4 area related to salt movement flow along the section path",
+            "target_objects": [
+              "flow along the source-transport-evaporation-deposition path",
+              "salt movement flow along the section path"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "flow along the source-transport-evaporation-deposition path"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "A slow continuous flow runs along the path toward the evaporation zone while the page is active.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "flow along the source-transport-evaporation-deposition path"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "A slow continuous flow runs along the path toward the evaporation zone while the page is active."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "salt movement in solution",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.flow",
+                "unit_kind": "target",
+                "label": "movement of salts in solution",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Evidence behind each proposed sample point",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Evidence behind each proposed sample point.",
+          "source_span": "5. Page 5 | Evidence behind each proposed sample point: Lay out the six proposed micro-sample points from the illustrative example, each tied to a specific recorded observation on the map; clicking any sample point opens its evidence card showing the observation it responds to, the question it would help answer, and a reminder that this micro-sampling is proposed only and has not received owner or curator approval. Clicking updates the card panel and highlights the matching cell on the shared grid together.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Evidence behind each proposed sample point",
+              "Lay out the six proposed micro-sample points from the illustrative example",
+              "each tied to a specific recorded observation on the map"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "proposed micro-sample points: Any sample point can be clicked to open its evidence card and highlight the matching cell together.",
+          "source_span": "clicking any sample point opens its evidence card showing the observation it responds to, the question it would help answer, and a reminder that this micro-sampling is proposed only and has not received owner or curator approval. Clicking updates the card panel and highlights the matching cell on the shared grid together.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 5 area related to proposed micro-sample points",
+            "target_objects": [
+              "six proposed micro-sample points",
+              "evidence card",
+              "highlighted matching cell",
+              "proposed micro-sample points"
+            ],
+            "trigger_targets": [
+              "six proposed micro-sample points"
+            ],
+            "response_targets": [
+              "evidence card",
+              "highlighted matching cell"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Any sample point can be clicked to open its evidence card and highlight the matching cell together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "six proposed micro-sample points"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.sample_points",
+                  "unit_label": "six proposed micro-sample points",
+                  "source_target": "six proposed micro-sample points"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "Any sample point can be clicked to open its evidence card and highlight the matching cell together."
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.sample_points",
+                "unit_kind": "target",
+                "label": "six proposed micro-sample points",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Sorting cells into proportionate responses",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Sorting cells into proportionate responses.",
+          "source_span": "6. Page 6 | Sorting cells into proportionate responses: Give the jury a working sort where cells can be dragged into three destinations — continued monitoring, small trial repair, and further investigation; as a cell lands, its color coding, the running tally for each of the three destinations, and a short rationale note change together, so the audience feels how restraint and proportionality are decided cell by cell before any broad intervention is specified.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Sorting cells into proportionate responses",
+              "so the audience feels how restraint",
+              "proportionality are decided cell by cell before any broad intervention is specified"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "condition-map cells: Cells can be dragged into all three destinations with color, tally, and rationale note updating together.",
+          "source_span": "Give the jury a working sort where cells can be dragged into three destinations — continued monitoring, small trial repair, and further investigation; as a cell lands, its color coding, the running tally for each of the three destinations, and a short rationale note change together",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 6 area related to condition-map cells",
+            "target_objects": [
+              "continued monitoring",
+              "small trial repair",
+              "further investigation",
+              "color coding",
+              "running tally",
+              "rationale note",
+              "condition-map cells"
+            ],
+            "trigger_targets": [
+              "continued monitoring",
+              "small trial repair",
+              "further investigation"
+            ],
+            "response_targets": [
+              "color coding",
+              "running tally",
+              "rationale note"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "Cells can be dragged into all three destinations with color, tally, and rationale note updating together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "continued monitoring",
+                "small trial repair",
+                "further investigation"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.monitoring",
+                  "unit_label": "continued monitoring",
+                  "source_target": "cells",
+                  "destination_target": "continued monitoring"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.trial_repair",
+                  "unit_label": "small trial repair",
+                  "source_target": "cells",
+                  "destination_target": "small trial repair"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.investigation",
+                  "unit_label": "further investigation",
+                  "source_target": "cells",
+                  "destination_target": "further investigation"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "Cells can be dragged into all three destinations with color, tally, and rationale note updating together."
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.monitoring",
+                "unit_kind": "target",
+                "label": "continued monitoring",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "cells",
+                "destination_target": "continued monitoring"
+              },
+              {
+                "unit_id": "p6.trial_repair",
+                "unit_kind": "target",
+                "label": "small trial repair",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "cells",
+                "destination_target": "small trial repair"
+              },
+              {
+                "unit_id": "p6.investigation",
+                "unit_kind": "target",
+                "label": "further investigation",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "cells",
+                "destination_target": "further investigation"
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | The documented decision split",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | The documented decision split.",
+          "source_span": "7. Page 7 | The documented decision split: Reveal my illustrative decision log assigning 14 cells to continued monitoring, six to small trial repairs, and four to further investigation, and state clearly that no treatment-performance result is supplied. A slider moves across the three photography rounds spanning the illustrative 12-week period — round one, round two, round three as labelled checkpoints — and at each checkpoint the visible condition marks and the accompanying monitoring note update together, showing observation over time rather than a claimed outcome.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | The documented decision split",
+              "Reveal my illustrative decision log assigning 14 cells to continued monitoring",
+              "six to small trial repairs",
+              "four to further investigation",
+              "state clearly that no treatment-performance result is supplied",
+              "showing observation over time rather than a claimed outcome"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "photography rounds slider: All three rounds are reachable and each updates the condition marks and monitoring note together.",
+          "source_span": "A slider moves across the three photography rounds spanning the illustrative 12-week period — round one, round two, round three as labelled checkpoints — and at each checkpoint the visible condition marks and the accompanying monitoring note update together",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 7 area related to photography rounds slider",
+            "target_objects": [
+              "photography rounds slider",
+              "visible condition marks",
+              "monitoring note"
+            ],
+            "trigger_targets": [
+              "photography rounds slider"
+            ],
+            "response_targets": [
+              "visible condition marks",
+              "monitoring note"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "All three rounds are reachable and each updates the condition marks and monitoring note together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "photography round over time",
+            "declared_checkpoints": [
+              "round one",
+              "round two",
+              "round three"
+            ],
+            "linked_state_targets": [
+              "visible condition marks",
+              "monitoring note"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "round one",
+                "round two",
+                "round three"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.round1",
+                  "unit_label": "round one",
+                  "source_target": "photography round over time",
+                  "checkpoint": "round one"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.round2",
+                  "unit_label": "round two",
+                  "source_target": "photography round over time",
+                  "checkpoint": "round two"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p7.round3",
+                  "unit_label": "round three",
+                  "source_target": "photography round over time",
+                  "checkpoint": "round three"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "round one",
+              "round two",
+              "round three"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.round1",
+                "unit_kind": "checkpoint",
+                "label": "round one",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p7.round2",
+                "unit_kind": "checkpoint",
+                "label": "round two",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p7.round3",
+                "unit_kind": "checkpoint",
+                "label": "round three",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | From case artifacts to competency",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | From case artifacts to competency.",
+          "source_span": "8. Page 8 | From case artifacts to competency: Turn the case into a personal competency map covering restraint, documentation, material literacy, and communicating uncertainty; hovering each of the four competencies switches the explanation panel, highlights the case pages that demonstrate it, and updates a one-line \"how the jury saw it here\" note, so my capabilities are evidenced by the work rather than asserted.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | From case artifacts to competency",
+              "Turn the case into a personal competency map covering restraint",
+              "documentation",
+              "material literacy",
+              "communicating uncertainty"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "competency map entries: Each of the four competencies can be hovered to switch the panel, highlight case pages, and update the note.",
+          "source_span": "hovering each of the four competencies switches the explanation panel, highlights the case pages that demonstrate it, and updates a one-line \"how the jury saw it here\" note",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 8 area related to competency map entries",
+            "target_objects": [
+              "restraint",
+              "documentation",
+              "material literacy",
+              "communicating uncertainty",
+              "explanation panel",
+              "highlighted case pages",
+              "how the jury saw it here note",
+              "competency map entries"
+            ],
+            "trigger_targets": [
+              "restraint",
+              "documentation",
+              "material literacy",
+              "communicating uncertainty"
+            ],
+            "response_targets": [
+              "explanation panel",
+              "highlighted case pages",
+              "how the jury saw it here note"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the four competencies can be hovered to switch the panel, highlight case pages, and update the note.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "restraint",
+              "documentation",
+              "material literacy",
+              "communicating uncertainty"
+            ],
+            "explanation_targets": [
+              "explanation panel",
+              "how the jury saw it here note"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "highlighted case pages"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "restraint",
+                "documentation",
+                "material literacy",
+                "communicating uncertainty"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p8.restraint",
+                  "unit_label": "restraint",
+                  "source_target": "restraint"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p8.documentation",
+                  "unit_label": "documentation",
+                  "source_target": "documentation"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p8.material_literacy",
+                  "unit_label": "material literacy",
+                  "source_target": "material literacy"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p8.communicating_uncertainty",
+                  "unit_label": "communicating uncertainty",
+                  "source_target": "communicating uncertainty"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "Each of the four competencies can be hovered to switch the panel, highlight case pages, and update the note."
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.restraint",
+                "unit_kind": "target",
+                "label": "restraint",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p8.documentation",
+                "unit_kind": "target",
+                "label": "documentation",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p8.material_literacy",
+                "unit_kind": "target",
+                "label": "material literacy",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p8.communicating_uncertainty",
+                "unit_kind": "target",
+                "label": "communicating uncertainty",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing ask",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing ask.",
+          "source_span": "9. Page 9 | Closing ask: Close with the single line that investigation should understand existing materials, moisture context, previous repairs, and compatibility before a broad intervention is specified, and restate that this fictional case shows disciplined judgment; the recurring wall grid quietly recomposes into the four competency labels and holds.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing ask",
+              "Close with the single line that investigation should understand existing materials",
+              "moisture context",
+              "previous repairs",
+              "compatibility before a broad intervention is specified",
+              "restate that this fictional case shows disciplined judgment"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-AN1",
+      "page": 2,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "A short entrance brings in the observation column first, then the interpretation column, so the separation reads as deliberate.",
+      "object": "observation and interpretation columns",
+      "expected_motion": "The observation column enters first and the interpretation column follows, then both settle.",
+      "semantic_purpose": "Make the deliberate separation of observed phenomena from interpretation readable.",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "let the jury build the record one layer at a time with a visible Next control that reveals, in order, recorded staining, then loss, then cracking, then surface deposits, keeping each completed layer visible; as each layer is added the layer label and the count of marked cells update together",
+      "object": "condition-map layers",
+      "expected_motion": "All four layers are revealed in order and stay visible with label and count settled.",
+      "semantic_purpose": "Show observed phenomena accumulating before any cause is named.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-CA1",
+      "page": 4,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "with a slow, continuous flow along that path representing movement of salts in solution toward the evaporation zone",
+      "object": "salt movement flow along the section path",
+      "expected_motion": "A slow continuous flow runs along the path toward the evaporation zone while the page is active.",
+      "semantic_purpose": "Represent the hypothesised movement of salts in solution toward the evaporation zone.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK-2"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "hovering the source, transport, evaporation, and deposition points in turn switches the caption, the highlighted zone on the section, and a persistent \"hypothesis, not diagnosis\" flag",
+      "object": "transport-path points",
+      "expected_feedback": "Each of the four points can be hovered to switch caption, highlighted zone, and the persistent flag.",
+      "semantic_purpose": "Explain the proposed transport path while keeping it framed as hypothesis, not diagnosis.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "clicking any sample point opens its evidence card showing the observation it responds to, the question it would help answer, and a reminder that this micro-sampling is proposed only and has not received owner or curator approval. Clicking updates the card panel and highlights the matching cell on the shared grid together.",
+      "object": "proposed micro-sample points",
+      "expected_feedback": "Any sample point can be clicked to open its evidence card and highlight the matching cell together.",
+      "semantic_purpose": "Tie each proposed sample point to the recorded observation it responds to while flagging it as unapproved.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Give the jury a working sort where cells can be dragged into three destinations — continued monitoring, small trial repair, and further investigation; as a cell lands, its color coding, the running tally for each of the three destinations, and a short rationale note change together",
+      "object": "condition-map cells",
+      "expected_feedback": "Cells can be dragged into all three destinations with color, tally, and rationale note updating together.",
+      "semantic_purpose": "Show proportionate, restrained decisions being made cell by cell.",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "A slider moves across the three photography rounds spanning the illustrative 12-week period — round one, round two, round three as labelled checkpoints — and at each checkpoint the visible condition marks and the accompanying monitoring note update together",
+      "object": "photography rounds slider",
+      "expected_feedback": "All three rounds are reachable and each updates the condition marks and monitoring note together.",
+      "semantic_purpose": "Show observation over the illustrative 12-week period rather than a claimed outcome.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "hovering each of the four competencies switches the explanation panel, highlights the case pages that demonstrate it, and updates a one-line \"how the jury saw it here\" note",
+      "object": "competency map entries",
+      "expected_feedback": "Each of the four competencies can be hovered to switch the panel, highlight case pages, and update the note.",
+      "semantic_purpose": "Evidence each competency by the case work rather than asserting it.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

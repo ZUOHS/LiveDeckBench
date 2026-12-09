@@ -1,0 +1,1256 @@
+{
+  "case_id": "qbv3_p3_zh_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 10 页",
+      "source_span": "10 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“散场不散材”，副标题点明这是给巡演制作与回仓伙伴看的部件护照与回仓联盟提案；一行小字说明这是新一轮制作启动阶段的合作邀请。背景用一条淡淡的部件编号线缓缓浮现后停住，保持克制。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“散场不散材”",
+              "副标题点明这是给巡演制作与回仓伙伴看的部件护照与回仓联盟提案"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜为什么必须提前规划",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜为什么必须提前规划」要求的内容。",
+          "source_span": "2. 第 2 页｜为什么必须提前规划：讲清核心观点——布景的复用潜力很大程度上由设计和采购早期的决定影响，不能等到拆台时才临时寻找去向；给出建议的优先级顺序：优先使用现有库存、租赁或借用、为拆解而设计、保留可用部件，最后才处理确实无法复用的材料。让这条优先级链条自左向右分阶段自动点亮，已点亮的环节保留，最终停在完整可读的一条链上，帮助观众看到决策发生的时点越靠前越好。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜为什么必须提前规划",
+              "讲清核心观点——布景的复用潜力很大程度上由设计和采购早期的决定影响",
+              "不能等到拆台时才临时寻找去向"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "优先级链条：五个环节自左向右依次点亮并保留，最终停在完整可读的链条上。",
+          "source_span": "让这条优先级链条自左向右分阶段自动点亮，已点亮的环节保留，最终停在完整可读的一条链上",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 2 页与「优先级链条」相关的主体区域",
+            "target_objects": [
+              "链条环节点亮",
+              "优先级链条"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "链条环节点亮"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "五个环节自左向右依次点亮并保留，最终停在完整可读的链条上。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "链条环节点亮"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "逐段点亮中",
+              "完整可读链条"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 5,
+            "declared_units": [
+              {
+                "unit_id": "p2.stock",
+                "unit_kind": "step",
+                "label": "使用现有库存",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.rentborrow",
+                "unit_kind": "step",
+                "label": "租赁或借用",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.designdisassembly",
+                "unit_kind": "step",
+                "label": "为拆解而设计",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.keepparts",
+                "unit_kind": "step",
+                "label": "保留可用部件",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.disposal",
+                "unit_kind": "step",
+                "label": "处理确实无法复用的材料",
+                "ordinal": 5,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜一台布景拆给你看（核心三维页）",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜一台布景拆给你看（核心三维页）」要求的内容。",
+          "source_span": "3. 第 3 页｜一台布景拆给你看（核心三维页）：请用 Three.js 实时构建一个可操作的三维场景，把一台完整示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱的爆炸视图；观众可拖动旋转视角、缩放观察，视角变化时各部件的相对位置与归属关系始终保持可辨认。说明这就是部件护照要覆盖的粒度：每个可识别部件都应单独登记。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜一台布景拆给你看（核心三维页）",
+              "说明这就是部件护照要覆盖的粒度",
+              "每个可识别部件都应单独登记"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "三维爆炸视图：观众可拖动旋转与缩放三维场景，且各部件相对位置与归属关系始终可辨认。",
+          "source_span": "请用 Three.js 实时构建一个可操作的三维场景，把一台完整示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱的爆炸视图；观众可拖动旋转视角、缩放观察，视角变化时各部件的相对位置与归属关系始终保持可辨认",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 3 页与「三维爆炸视图」相关的主体区域",
+            "target_objects": [
+              "三面景片",
+              "两组平台",
+              "一个拱架",
+              "若干连接件",
+              "运输箱",
+              "相对位置",
+              "归属关系",
+              "三维爆炸视图"
+            ],
+            "trigger_targets": [
+              "三面景片",
+              "两组平台",
+              "一个拱架",
+              "若干连接件",
+              "运输箱"
+            ],
+            "response_targets": [
+              "相对位置",
+              "归属关系"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "观众可拖动旋转与缩放三维场景，且各部件相对位置与归属关系始终可辨认。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "三面景片",
+                "两组平台",
+                "一个拱架",
+                "若干连接件",
+                "运输箱"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p3.scenery",
+                  "unit_label": "三面景片",
+                  "source_target": "三维爆炸视图",
+                  "destination_target": "三面景片"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p3.platforms",
+                  "unit_label": "两组平台",
+                  "source_target": "三维爆炸视图",
+                  "destination_target": "两组平台"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p3.arch",
+                  "unit_label": "一个拱架",
+                  "source_target": "三维爆炸视图",
+                  "destination_target": "一个拱架"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "drag",
+                  "unit_id": "p3.connectors",
+                  "unit_label": "若干连接件",
+                  "source_target": "三维爆炸视图",
+                  "destination_target": "若干连接件"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "drag",
+                  "unit_id": "p3.crates",
+                  "unit_label": "运输箱",
+                  "source_target": "三维爆炸视图",
+                  "destination_target": "运输箱"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "旋转视角",
+              "缩放视图"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 5,
+            "declared_units": [
+              {
+                "unit_id": "p3.scenery",
+                "unit_kind": "target",
+                "label": "三面景片",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三维爆炸视图",
+                "destination_target": "三面景片"
+              },
+              {
+                "unit_id": "p3.platforms",
+                "unit_kind": "target",
+                "label": "两组平台",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三维爆炸视图",
+                "destination_target": "两组平台"
+              },
+              {
+                "unit_id": "p3.arch",
+                "unit_kind": "target",
+                "label": "一个拱架",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三维爆炸视图",
+                "destination_target": "一个拱架"
+              },
+              {
+                "unit_id": "p3.connectors",
+                "unit_kind": "target",
+                "label": "若干连接件",
+                "ordinal": 4,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三维爆炸视图",
+                "destination_target": "若干连接件"
+              },
+              {
+                "unit_id": "p3.crates",
+                "unit_kind": "target",
+                "label": "运输箱",
+                "ordinal": 5,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三维爆炸视图",
+                "destination_target": "运输箱"
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜部件护照记录什么",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜部件护照记录什么」要求的内容。",
+          "source_span": "4. 第 4 页｜部件护照记录什么：以一张护照卡片展开建议的数据结构，明确它可记录部件编号、材料、尺寸、连接方式、表面处理、重量来源、所有权、状态和下一去向；同时点出机械连接、模块化尺寸和可识别部件通常更利于拆解与重组，而不可逆粘接、复杂复合材料和难以辨认的涂层会增加分流难度。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜部件护照记录什么",
+              "以一张护照卡片展开建议的数据结构",
+              "明确它可记录部件编号",
+              "材料",
+              "尺寸",
+              "连接方式",
+              "表面处理",
+              "重量来源",
+              "所有权",
+              "状态和下一去向"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜连接方式决定后路",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜连接方式决定后路」要求的内容。",
+          "source_span": "5. 第 5 页｜连接方式决定后路：并排给出可逆机械连接与破坏性粘接两类接口。点击其中任一连接方式时，右侧同步切换出该方式对应的拆解难度、部件完好程度和后续可能路径，让观众直接比较“为拆解而设计”与“难以复用”的差别，理解接口选择如何提前锁定去向。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜连接方式决定后路",
+              "并排给出可逆机械连接与破坏性粘接两类接口",
+              "让观众直接比较“为拆解而设计”与“难以复用”的差别",
+              "理解接口选择如何提前锁定去向"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "连接方式接口：两类连接方式都可点击，并各自在右侧切换出对应的拆解难度、部件完好程度和后续可能路径。",
+          "source_span": "点击其中任一连接方式时，右侧同步切换出该方式对应的拆解难度、部件完好程度和后续可能路径",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 5 页与「连接方式接口」相关的主体区域",
+            "target_objects": [
+              "可逆机械连接",
+              "破坏性粘接",
+              "拆解难度",
+              "部件完好程度",
+              "后续可能路径",
+              "连接方式接口"
+            ],
+            "trigger_targets": [
+              "可逆机械连接",
+              "破坏性粘接"
+            ],
+            "response_targets": [
+              "拆解难度",
+              "部件完好程度",
+              "后续可能路径"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "两类连接方式都可点击，并各自在右侧切换出对应的拆解难度、部件完好程度和后续可能路径。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "可逆机械连接",
+                "破坏性粘接"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.reversible",
+                  "unit_label": "可逆机械连接",
+                  "source_target": "可逆机械连接"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.destructive",
+                  "unit_label": "破坏性粘接",
+                  "source_target": "破坏性粘接"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "可逆机械连接",
+              "破坏性粘接"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p5.reversible",
+                "unit_kind": "target",
+                "label": "可逆机械连接",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.destructive",
+                "unit_kind": "target",
+                "label": "破坏性粘接",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜同一批部件，三种空间形态",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜同一批部件，三种空间形态」要求的内容。",
+          "source_span": "6. 第 6 页｜同一批部件，三种空间形态：让同一组示意部件在“拆台堆栈”“装车排列”“回仓货位”三种空间形态间切换。观众每选一种形态，三维摆放方式随之重排，并同步显示该形态下的空间约束提示（堆叠高度、装车顺序与重心、货位占用）；同时明确标注运输箱、装车顺序和重心安排属于空间规划问题，须由合格的舞台、运输和安全人员确认，让大家看清空间约束如何影响复用可行性。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜同一批部件，三种空间形态"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "示意部件三维摆放：三种空间形态都能选中，三维摆放随之重排并显示对应的空间约束提示。",
+          "source_span": "让同一组示意部件在“拆台堆栈”“装车排列”“回仓货位”三种空间形态间切换。观众每选一种形态，三维摆放方式随之重排，并同步显示该形态下的空间约束提示（堆叠高度、装车顺序与重心、货位占用）",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 6 页与「示意部件三维摆放」相关的主体区域",
+            "target_objects": [
+              "拆台堆栈",
+              "装车排列",
+              "回仓货位",
+              "三维摆放方式",
+              "空间约束提示",
+              "示意部件三维摆放"
+            ],
+            "trigger_targets": [
+              "拆台堆栈",
+              "装车排列",
+              "回仓货位"
+            ],
+            "response_targets": [
+              "三维摆放方式",
+              "空间约束提示"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "三种空间形态都能选中，三维摆放随之重排并显示对应的空间约束提示。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "拆台堆栈",
+                "装车排列",
+                "回仓货位"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.stack",
+                  "unit_label": "拆台堆栈",
+                  "source_target": "拆台堆栈"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.loading",
+                  "unit_label": "装车排列",
+                  "source_target": "装车排列"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p6.storage",
+                  "unit_label": "回仓货位",
+                  "source_target": "回仓货位"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "拆台堆栈",
+              "装车排列",
+              "回仓货位"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6.stack",
+                "unit_kind": "checkpoint",
+                "label": "拆台堆栈",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6.loading",
+                "unit_kind": "checkpoint",
+                "label": "装车排列",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p6.storage",
+                "unit_kind": "checkpoint",
+                "label": "回仓货位",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜沿巡演站点推进状态",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜沿巡演站点推进状态」要求的内容。",
+          "source_span": "7. 第 7 页｜沿巡演站点推进状态：做一个由讲者手动点击“下一站”推进的时间线，覆盖多个巡演站点。每推进一步，本站产生的损伤、缺件和返修记录就回写进对应部件护照，当前站状态与累计的下一站准备清单同步更新，展示护照如何把每次装拆后的记录变成下一站的准备依据。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜沿巡演站点推进状态",
+              "展示护照如何把每次装拆后的记录变成下一站的准备依据"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "巡演站点时间线：每次点击下一站都推进时间线，并把本站记录回写护照、同步更新当前站状态与下一站准备清单。",
+          "source_span": "做一个由讲者手动点击“下一站”推进的时间线，覆盖多个巡演站点。每推进一步，本站产生的损伤、缺件和返修记录就回写进对应部件护照，当前站状态与累计的下一站准备清单同步更新",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 7 页与「巡演站点时间线」相关的主体区域",
+            "target_objects": [
+              "讲者手动点击“下一站”推进",
+              "本站损伤缺件返修记录回写",
+              "当前站状态",
+              "下一站准备清单",
+              "巡演站点时间线"
+            ],
+            "trigger_targets": [
+              "讲者手动点击“下一站”推进"
+            ],
+            "response_targets": [
+              "本站损伤缺件返修记录回写",
+              "当前站状态",
+              "下一站准备清单"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "每次点击下一站都推进时间线，并把本站记录回写护照、同步更新当前站状态与下一站准备清单。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "讲者手动点击“下一站”推进"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 0,
+              "operations": [],
+              "initial_observation_unit_ids": [
+                "p7.nextstation"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "下一站"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.nextstation",
+                "unit_kind": "step",
+                "label": "下一站",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜闭幕之后，每件去哪（关键决策交互）",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜闭幕之后，每件去哪（关键决策交互）」要求的内容。",
+          "source_span": "8. 第 8 页｜闭幕之后，每件去哪（关键决策交互）：列出三张具名示意部件卡“景片 A”“平台 A”“拱架”，初始都标记为“未指派”；让听众把每张部件卡拖到“继续巡演、直接转场、返修、入库、拆件、转让、末端处理”七个去向栏中的一个。每次放下后，该部件的状态标记与颜色、右侧责任交接说明（谁有权决定去向、交接给谁）同步更新；并提示转赠或共享不会自动成立，仍需确认接收方需求、存储条件、运输成本和安全适用性。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜闭幕之后，每件去哪（关键决策交互）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "三张具名示意部件卡的去向指派：三张具名部件卡都能从未指派状态拖入任一去向栏，并同步更新状态颜色与责任交接说明。",
+          "source_span": "列出三张具名示意部件卡“景片 A”“平台 A”“拱架”，初始都标记为“未指派”；让听众把每张部件卡拖到“继续巡演、直接转场、返修、入库、拆件、转让、末端处理”七个去向栏中的一个。每次放下后，该部件的状态标记与颜色、右侧责任交接说明（谁有权决定去向、交接给谁）同步更新",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 8 页与「三张具名示意部件卡的去向指派」相关的主体区域",
+            "target_objects": [
+              "景片 A",
+              "平台 A",
+              "拱架",
+              "状态标记与颜色",
+              "责任交接说明",
+              "三张具名示意部件卡的去向指派"
+            ],
+            "trigger_targets": [
+              "景片 A",
+              "平台 A",
+              "拱架"
+            ],
+            "response_targets": [
+              "状态标记与颜色",
+              "责任交接说明"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "三张具名部件卡都能从未指派状态拖入任一去向栏，并同步更新状态颜色与责任交接说明。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "景片 A",
+                "平台 A",
+                "拱架"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p8.component1",
+                  "unit_label": "景片 A",
+                  "source_target": "景片 A",
+                  "destination_target": "七个去向栏中的一个"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p8.component2",
+                  "unit_label": "平台 A",
+                  "source_target": "平台 A",
+                  "destination_target": "七个去向栏中的一个"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p8.component3",
+                  "unit_label": "拱架",
+                  "source_target": "拱架",
+                  "destination_target": "七个去向栏中的一个"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "未指派",
+              "已指派到七个去向栏中的一个"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p8.component1",
+                "unit_kind": "target",
+                "label": "景片 A",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "景片 A",
+                "destination_target": "七个去向栏中的一个"
+              },
+              {
+                "unit_id": "p8.component2",
+                "unit_kind": "target",
+                "label": "平台 A",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "平台 A",
+                "destination_target": "七个去向栏中的一个"
+              },
+              {
+                "unit_id": "p8.component3",
+                "unit_kind": "target",
+                "label": "拱架",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "拱架",
+                "destination_target": "七个去向栏中的一个"
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜护照不越界",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜护照不越界」要求的内容。",
+          "source_span": "9. 第 9 页｜护照不越界：明确说明部件护照是一种建议的数据结构，它不能替代结构审查、阻燃证明、电气检查或场馆验收，复用部件仍须满足下一场景的安全要求；同时强调拆台前必须明确谁有权决定部件去向，避免制作方、场馆、工坊与资助方对所有权产生冲突。用一个轻微、持续的橙色安全校验脉冲提醒这些前置条件始终存在。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜护照不越界",
+              "明确说明部件护照是一种建议的数据结构",
+              "它不能替代结构审查",
+              "阻燃证明",
+              "电气检查或场馆验收",
+              "复用部件仍须满足下一场景的安全要求"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "橙色安全校验脉冲：停留在该页时橙色安全校验脉冲持续、轻微地运行，提醒前置条件始终存在。",
+          "source_span": "用一个轻微、持续的橙色安全校验脉冲提醒这些前置条件始终存在",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 9 页与「橙色安全校验脉冲」相关的主体区域",
+            "target_objects": [
+              "安全前置条件提醒",
+              "橙色安全校验脉冲"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "安全前置条件提醒"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "停留在该页时橙色安全校验脉冲持续、轻微地运行，提醒前置条件始终存在。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "安全前置条件提醒"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "持续脉冲"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "安全前置条件提醒",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p9.pulse",
+                "unit_kind": "target",
+                "label": "橙色安全校验脉冲",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "page_title": "第 10 页｜收束与邀请",
+      "items": [
+        {
+          "id": "P10-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 10 页「第 10 页｜收束与邀请」要求的内容。",
+          "source_span": "10. 第 10 页｜收束与邀请：用一句话收束——把复用规划前移到首演之前，让散场不再等于散材；给出明确请求：选定一部巡演作品试用统一部件护照，并在制作前确认拆装接口、装车责任和闭幕后去向。附上参考来源出处，页面轻量收尾。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 10 页主体内容区",
+            "target_objects": [
+              "第 10 页｜收束与邀请",
+              "用一句话收束——把复用规划前移到首演之前",
+              "让散场不再等于散材"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P10-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-AN1",
+      "page": 2,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "让这条优先级链条自左向右分阶段自动点亮，已点亮的环节保留，最终停在完整可读的一条链上",
+      "object": "优先级链条",
+      "expected_motion": "五个环节自左向右依次点亮并保留，最终停在完整可读的链条上。",
+      "semantic_purpose": "帮助观众理解复用决策应尽量提前发生的优先级顺序。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P7-AN1",
+      "page": 7,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "做一个由讲者手动点击“下一站”推进的时间线，覆盖多个巡演站点。每推进一步，本站产生的损伤、缺件和返修记录就回写进对应部件护照，当前站状态与累计的下一站准备清单同步更新",
+      "object": "巡演站点时间线",
+      "expected_motion": "每次点击下一站都推进时间线，并把本站记录回写护照、同步更新当前站状态与下一站准备清单。",
+      "semantic_purpose": "展示护照如何把每次装拆记录变成下一站的准备依据。",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK"
+    },
+    {
+      "id": "P9-CA1",
+      "page": 9,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "用一个轻微、持续的橙色安全校验脉冲提醒这些前置条件始终存在",
+      "object": "橙色安全校验脉冲",
+      "expected_motion": "停留在该页时橙色安全校验脉冲持续、轻微地运行，提醒前置条件始终存在。",
+      "semantic_purpose": "持续提醒复用仍须满足结构、阻燃、电气与场馆等安全前置条件。",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P9-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "请用 Three.js 实时构建一个可操作的三维场景，把一台完整示意舞台拆成三面景片、两组平台、一个拱架、若干连接件和运输箱的爆炸视图；观众可拖动旋转视角、缩放观察，视角变化时各部件的相对位置与归属关系始终保持可辨认",
+      "object": "三维爆炸视图",
+      "expected_feedback": "观众可拖动旋转与缩放三维场景，且各部件相对位置与归属关系始终可辨认。",
+      "semantic_purpose": "让观众看清一台布景可拆到的部件粒度及其空间归属关系。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "点击其中任一连接方式时，右侧同步切换出该方式对应的拆解难度、部件完好程度和后续可能路径",
+      "object": "连接方式接口",
+      "expected_feedback": "两类连接方式都可点击，并各自在右侧切换出对应的拆解难度、部件完好程度和后续可能路径。",
+      "semantic_purpose": "让观众比较为拆解而设计与难以复用两类接口如何提前锁定去向。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "让同一组示意部件在“拆台堆栈”“装车排列”“回仓货位”三种空间形态间切换。观众每选一种形态，三维摆放方式随之重排，并同步显示该形态下的空间约束提示（堆叠高度、装车顺序与重心、货位占用）",
+      "object": "示意部件三维摆放",
+      "expected_feedback": "三种空间形态都能选中，三维摆放随之重排并显示对应的空间约束提示。",
+      "semantic_purpose": "让观众看清同一批部件在不同空间形态下的约束如何影响复用可行性。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "列出三张具名示意部件卡“景片 A”“平台 A”“拱架”，初始都标记为“未指派”；让听众把每张部件卡拖到“继续巡演、直接转场、返修、入库、拆件、转让、末端处理”七个去向栏中的一个。每次放下后，该部件的状态标记与颜色、右侧责任交接说明（谁有权决定去向、交接给谁）同步更新",
+      "object": "三张具名示意部件卡的去向指派",
+      "expected_feedback": "三张具名部件卡都能从未指派状态拖入任一去向栏，并同步更新状态颜色与责任交接说明。",
+      "semantic_purpose": "用明确的三张部件卡测试闭幕后去向决策及责任交接反馈。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

@@ -1,0 +1,2641 @@
+{
+  "case_id": "qbv3_c2_en_02",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v8_manual_step_full_state_coverage",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "8 pages"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "8 pages"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Offline single-file delivery",
+      "bindings": {
+        "target": [
+          "8 pages"
+        ],
+        "trigger": "package_audit",
+        "response": "8 pages",
+        "checkpoints": [],
+        "source_span": "8 pages",
+        "requirement": "8 pages",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "8 pages",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 1 | Cover / Opening",
+            "Use the title \"Water Finds the Garden Again\" with the subtitle \"A first-water dedication beside the restored gallery outlet",
+            "identify it as a community dedication hosted by our water-heritage association"
+          ],
+          "location_candidates": [
+            "Main content area on page 1"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 1 | Cover / Opening",
+          "Use the title \"Water Finds the Garden Again\" with the subtitle \"A first-water dedication beside the restored gallery outlet",
+          "identify it as a community dedication hosted by our water-heritage association"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "1. Page 1 | Cover / Opening: Use the title \"Water Finds the Garden Again\" with the subtitle \"A first-water dedication beside the restored gallery outlet,\" and identify it as a community dedication hosted by our water-heritage association; let a thin blue water line rise gently along the base of the page and then hold still beneath the title.",
+        "page": 1,
+        "target_objects": [
+          "Page 1 | Cover / Opening",
+          "Use the title \"Water Finds the Garden Again\" with the subtitle \"A first-water dedication beside the restored gallery outlet",
+          "identify it as a community dedication hosted by our water-heritage association"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 1"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 2 | What a qanat is",
+            "Explain in plain terms that a qanat conveys groundwater through a gently sloping underground gallery using gravity alone",
+            "not continuous pumping",
+            "that vertical shafts sunk along its length provide access",
+            "ventilation",
+            "spoil removal",
+            "maintenance points",
+            "Add that UNESCO recognizes the Persian qanat as a cultural landscape",
+            "technological system connected with settlement",
+            "agriculture"
+          ],
+          "location_candidates": [
+            "Main content area on page 2"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 2 | What a qanat is",
+          "Explain in plain terms that a qanat conveys groundwater through a gently sloping underground gallery using gravity alone",
+          "not continuous pumping",
+          "that vertical shafts sunk along its length provide access",
+          "ventilation",
+          "spoil removal",
+          "maintenance points",
+          "Add that UNESCO recognizes the Persian qanat as a cultural landscape",
+          "technological system connected with settlement",
+          "agriculture"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "2. Page 2 | What a qanat is: Explain in plain terms that a qanat conveys groundwater through a gently sloping underground gallery using gravity alone, not continuous pumping, and that vertical shafts sunk along its length provide access, ventilation, spoil removal, and maintenance points. Add that UNESCO recognizes the Persian qanat as a cultural landscape and technological system connected with settlement, agriculture, and shared water management, so this is heritage as well as engineering.",
+        "page": 2,
+        "target_objects": [
+          "Page 2 | What a qanat is",
+          "Explain in plain terms that a qanat conveys groundwater through a gently sloping underground gallery using gravity alone",
+          "not continuous pumping",
+          "that vertical shafts sunk along its length provide access",
+          "ventilation",
+          "spoil removal",
+          "maintenance points",
+          "Add that UNESCO recognizes the Persian qanat as a cultural landscape",
+          "technological system connected with settlement",
+          "agriculture"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 2"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 3 | The hidden system, revealed",
+            "Present an operable cutaway of the whole route showing the source zone",
+            "line of vertical access shafts",
+            "sloping gallery",
+            "outlet",
+            "three downstream garden zones",
+            "so guests grasp that water descends by gravity from source to garden"
+          ],
+          "location_candidates": [
+            "Main content area on page 3"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 3 | The hidden system, revealed",
+          "Present an operable cutaway of the whole route showing the source zone",
+          "line of vertical access shafts",
+          "sloping gallery",
+          "outlet",
+          "three downstream garden zones",
+          "so guests grasp that water descends by gravity from source to garden"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "3. Page 3 | The hidden system, revealed: Present an operable cutaway of the whole route showing the source zone, the line of vertical access shafts, the sloping gallery, the outlet, and the three downstream garden zones, so guests grasp that water descends by gravity from source to garden. Build this as a real-time 3D scene with Three.js; dragging to orbit and tilt the cutaway lets viewers look along the slope and down each shaft, and as the viewpoint changes the labels for source zone, shafts, gallery, outlet, and gardens stay legible and the downhill direction of flow remains clear, so the audience understands how depth and slope connect the underground channel to the surface gardens.",
+        "page": 3,
+        "target_objects": [
+          "Page 3 | The hidden system, revealed",
+          "Present an operable cutaway of the whole route showing the source zone",
+          "line of vertical access shafts",
+          "sloping gallery",
+          "outlet",
+          "three downstream garden zones",
+          "so guests grasp that water descends by gravity from source to garden"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 3"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-HOOK",
+      "template_id": "interaction.drag_object_or_surface",
+      "page": 3,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "direct_drag",
+          "declared": "drag"
+        },
+        "carrier": {
+          "type": "interactive_object_or_surface",
+          "declared_targets": [
+            "real-time 3D cutaway of the qanat route",
+            "source zone label legible",
+            "shafts label legible",
+            "gallery label legible",
+            "outlet label legible",
+            "gardens label legible",
+            "downhill flow direction clear"
+          ],
+          "location_candidates": [
+            "real-time 3D cutaway of the qanat route",
+            "source zone label legible",
+            "shafts label legible",
+            "gallery label legible",
+            "outlet label legible",
+            "gardens label legible",
+            "downhill flow direction clear",
+            "Page 3 area related to real-time 3D cutaway of the qanat route"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "object_or_surface_transform"
+          ],
+          "declared_targets": [
+            "source zone label legible",
+            "shafts label legible",
+            "gallery label legible",
+            "outlet label legible",
+            "gardens label legible",
+            "downhill flow direction clear"
+          ],
+          "expected_observation": "Viewers can drag to orbit and tilt the cutaway to look along the slope and down each shaft while the five feature labels stay legible and the downhill flow direction stays clear."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.drag_surface_or_object",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "target-1",
+            "unit_kind": "target",
+            "label": "real-time 3D cutaway of the qanat route",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Object or surface drag",
+      "bindings": {
+        "target": [
+          "real-time 3D cutaway of the qanat route",
+          "source zone label legible",
+          "shafts label legible",
+          "gallery label legible",
+          "outlet label legible",
+          "gardens label legible",
+          "downhill flow direction clear"
+        ],
+        "trigger": "drag",
+        "response": "Viewers can drag to orbit and tilt the cutaway to look along the slope and down each shaft while the five feature labels stay legible and the downhill flow direction stays clear.",
+        "checkpoints": [],
+        "source_span": "Build this as a real-time 3D scene with Three.js; dragging to orbit and tilt the cutaway lets viewers look along the slope and down each shaft, and as the viewpoint changes the labels for source zone, shafts, gallery, outlet, and gardens stay legible and the downhill direction of flow remains clear, so the audience understands how depth and slope connect the underground channel to the surface gardens.",
+        "page": 3,
+        "target_objects": [
+          "real-time 3D cutaway of the qanat route",
+          "source zone label legible",
+          "shafts label legible",
+          "gallery label legible",
+          "outlet label legible",
+          "gardens label legible",
+          "downhill flow direction clear"
+        ],
+        "trigger_targets": [
+          "real-time 3D cutaway of the qanat route"
+        ],
+        "response_targets": [
+          "source zone label legible",
+          "shafts label legible",
+          "gallery label legible",
+          "outlet label legible",
+          "gardens label legible",
+          "downhill flow direction clear"
+        ],
+        "expected_observation": "Viewers can drag to orbit and tilt the cutaway to look along the slope and down each shaft while the five feature labels stay legible and the downhill flow direction stays clear.",
+        "location_candidates": [
+          "real-time 3D cutaway of the qanat route",
+          "source zone label legible",
+          "shafts label legible",
+          "gallery label legible",
+          "outlet label legible",
+          "gardens label legible",
+          "downhill flow direction clear",
+          "Page 3 area related to real-time 3D cutaway of the qanat route"
+        ],
+        "action_params": {
+          "mode": "exact_declared_operations",
+          "action": "execute_operation_plan",
+          "targets": [
+            "real-time 3D cutaway of the qanat route"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 1,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "target-1",
+              "unit_label": "real-time 3D cutaway of the qanat route",
+              "source_target": "real-time 3D cutaway of the qanat route"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "mid",
+            "after"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Viewers can drag to orbit and tilt the cutaway to look along the slope and down each shaft while the five feature labels stay legible and the downhill flow direction stays clear.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "spatial_scene",
+        "origin_contract_id": "p3_orbit_cutaway",
+        "declared_states": [
+          "orbited viewpoint",
+          "tilted view along the slope",
+          "view down each shaft"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "target-1",
+            "unit_kind": "target",
+            "label": "real-time 3D cutaway of the qanat route",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "drag_target_located",
+          "pointer_sequence_accepted",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_or_view_changes",
+        "released_state_matches_request"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 4 | What the restoration covered",
+            "State the illustrative figures for this segment — a 680-metre rehabilitated gallery",
+            "14 cleared access shafts",
+            "three downstream garden zones",
+            "26-person restoration cohort —",
+            "clear these numbers describe the scope of shared work rather than any measured discharge",
+            "age",
+            "them as four plainly readable honor-roll values that frame the effort being celebrated"
+          ],
+          "location_candidates": [
+            "Main content area on page 4"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 4 | What the restoration covered",
+          "State the illustrative figures for this segment — a 680-metre rehabilitated gallery",
+          "14 cleared access shafts",
+          "three downstream garden zones",
+          "26-person restoration cohort —",
+          "clear these numbers describe the scope of shared work rather than any measured discharge",
+          "age",
+          "them as four plainly readable honor-roll values that frame the effort being celebrated"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "4. Page 4 | What the restoration covered: State the illustrative figures for this segment — a 680-metre rehabilitated gallery, 14 cleared access shafts, three downstream garden zones, and a 26-person restoration cohort — and make clear these numbers describe the scope of shared work rather than any measured discharge or age. Keep them as four plainly readable honor-roll values that frame the effort being celebrated.",
+        "page": 4,
+        "target_objects": [
+          "Page 4 | What the restoration covered",
+          "State the illustrative figures for this segment — a 680-metre rehabilitated gallery",
+          "14 cleared access shafts",
+          "three downstream garden zones",
+          "26-person restoration cohort —",
+          "clear these numbers describe the scope of shared work rather than any measured discharge",
+          "age",
+          "them as four plainly readable honor-roll values that frame the effort being celebrated"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 4"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 5 | From blocked to flowing",
+            "Walk through the condition a shaft",
+            "its stretch of gallery passed through — blocked",
+            "surveyed",
+            "cleared",
+            "stabilized",
+            "finally flowing — described qualitatively without inventing engineering measurements"
+          ],
+          "location_candidates": [
+            "Main content area on page 5"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 5 | From blocked to flowing",
+          "Walk through the condition a shaft",
+          "its stretch of gallery passed through — blocked",
+          "surveyed",
+          "cleared",
+          "stabilized",
+          "finally flowing — described qualitatively without inventing engineering measurements"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "5. Page 5 | From blocked to flowing: Walk through the condition a shaft and its stretch of gallery passed through — blocked, surveyed, cleared, stabilized, and finally flowing — described qualitatively without inventing engineering measurements. Provide a visible Next control that advances one state at a time; each advance updates the shaft's appearance, a short status note, and the water reaching that stretch of the gallery together, and completed states stay visible so the audience sees the full path from obstruction to running water.",
+        "page": 5,
+        "target_objects": [
+          "Page 5 | From blocked to flowing",
+          "Walk through the condition a shaft",
+          "its stretch of gallery passed through — blocked",
+          "surveyed",
+          "cleared",
+          "stabilized",
+          "finally flowing — described qualitatively without inventing engineering measurements"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 5"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "process.manual_step",
+      "page": 5,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.manual_step_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "manual_process_step",
+          "declared": "manual-step"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "Next",
+            "shaft's appearance",
+            "status note",
+            "water reaching that stretch",
+            "a shaft and its stretch of gallery"
+          ],
+          "location_candidates": [
+            "Next",
+            "shaft's appearance",
+            "status note",
+            "water reaching that stretch",
+            "a shaft and its stretch of gallery",
+            "Page 5 area related to a shaft and its stretch of gallery"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence",
+          "repeated"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "shaft's appearance",
+            "status note",
+            "water reaching that stretch"
+          ],
+          "expected_observation": "Each Next advance moves through the five states with completed states staying visible, showing the full path from obstruction to running water."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.manual_step_sequence",
+          "requirements": [
+            "target_resolution_trace",
+            "step_click_log",
+            "process_frames",
+            "dom_states"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 5,
+        "declared_units": [
+          {
+            "unit_id": "p5.blocked",
+            "unit_kind": "step",
+            "label": "blocked",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p5.surveyed",
+            "unit_kind": "step",
+            "label": "surveyed",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p5.cleared",
+            "unit_kind": "step",
+            "label": "cleared",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p5.stabilized",
+            "unit_kind": "step",
+            "label": "stabilized",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p5.flowing",
+            "unit_kind": "step",
+            "label": "flowing",
+            "ordinal": 5,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Manual step process",
+      "bindings": {
+        "target": [
+          "Next",
+          "shaft's appearance",
+          "status note",
+          "water reaching that stretch",
+          "a shaft and its stretch of gallery"
+        ],
+        "trigger": "manual-step",
+        "response": "Each Next advance moves through the five states with completed states staying visible, showing the full path from obstruction to running water.",
+        "checkpoints": [],
+        "source_span": "Provide a visible Next control that advances one state at a time; each advance updates the shaft's appearance, a short status note, and the water reaching that stretch of the gallery together, and completed states stay visible so the audience sees the full path from obstruction to running water.",
+        "page": 5,
+        "target_objects": [
+          "Next",
+          "shaft's appearance",
+          "status note",
+          "water reaching that stretch",
+          "a shaft and its stretch of gallery"
+        ],
+        "trigger_targets": [
+          "Next"
+        ],
+        "response_targets": [
+          "shaft's appearance",
+          "status note",
+          "water reaching that stretch"
+        ],
+        "expected_observation": "Each Next advance moves through the five states with completed states staying visible, showing the full path from obstruction to running water.",
+        "location_candidates": [
+          "Next",
+          "shaft's appearance",
+          "status note",
+          "water reaching that stretch",
+          "a shaft and its stretch of gallery",
+          "Page 5 area related to a shaft and its stretch of gallery"
+        ],
+        "action_params": {
+          "mode": "adaptive_until_terminal_or_no_change",
+          "action": "click_ranked_manual_step_target",
+          "targets": [
+            "Next"
+          ],
+          "target_mode": "query_declared_or_presenter_control_family",
+          "minimum_distinct_states": 3,
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 5,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p5.blocked",
+              "unit_label": "blocked",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p5.surveyed",
+              "unit_label": "surveyed",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p5.cleared",
+              "unit_label": "cleared",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "click",
+              "unit_id": "p5.stabilized",
+              "unit_label": "stabilized",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-5",
+              "ordinal": 5,
+              "action": "click",
+              "unit_id": "p5.flowing",
+              "unit_label": "flowing",
+              "source_target": "Next"
+            }
+          ],
+          "initial_observation_unit_ids": [],
+          "capture_per_state": [
+            "clicked_target",
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each Next advance moves through the five states with completed states staying visible, showing the full path from obstruction to running water.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "step_click_log",
+          "process_frames",
+          "dom_states"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p5_blocked_to_flowing",
+        "declared_states": [
+          "blocked",
+          "surveyed",
+          "cleared",
+          "stabilized",
+          "flowing"
+        ],
+        "declared_checkpoints": [],
+        "control_family": "presenter_manual_step",
+        "unit_quantifier": "all",
+        "minimum_successes": 5,
+        "declared_units": [
+          {
+            "unit_id": "p5.blocked",
+            "unit_kind": "step",
+            "label": "blocked",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p5.surveyed",
+            "unit_kind": "step",
+            "label": "surveyed",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p5.cleared",
+            "unit_kind": "step",
+            "label": "cleared",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p5.stabilized",
+            "unit_kind": "step",
+            "label": "stabilized",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p5.flowing",
+            "unit_kind": "step",
+            "label": "flowing",
+            "ordinal": 5,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "runtime_and_navigation_valid",
+          "accepted_steps_detected"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_progresses",
+        "declared_states_are_distinct",
+        "state_semantics_match_request",
+        "reset_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 6 | Water released by acknowledged labor",
+            "Honor the four kinds of hidden work behind the reopening — underground survey",
+            "excavation",
+            "ongoing maintenance",
+            "community stewardship —",
+            "tie the return of water to that recognition"
+          ],
+          "location_candidates": [
+            "Main content area on page 6"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 6 | Water released by acknowledged labor",
+          "Honor the four kinds of hidden work behind the reopening — underground survey",
+          "excavation",
+          "ongoing maintenance",
+          "community stewardship —",
+          "tie the return of water to that recognition"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "6. Page 6 | Water released by acknowledged labor: Honor the four kinds of hidden work behind the reopening — underground survey, excavation, ongoing maintenance, and community stewardship — and tie the return of water to that recognition. When the page opens, let the sequence advance through those four named stages, each stage lighting the labor it names and only then letting the water line advance further along the gallery toward the outlet, finishing on a settled state where the water reaches the garden zones, so guests feel that water arrives because responsibility was carried.",
+        "page": 6,
+        "target_objects": [
+          "Page 6 | Water released by acknowledged labor",
+          "Honor the four kinds of hidden work behind the reopening — underground survey",
+          "excavation",
+          "ongoing maintenance",
+          "community stewardship —",
+          "tie the return of water to that recognition"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 6"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "process.auto_staged",
+      "page": 6,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.auto_staged_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "auto_process_step",
+          "declared": "auto-staged"
+        },
+        "carrier": {
+          "type": "process_region",
+          "declared_targets": [
+            "labor stage highlight",
+            "water line advance",
+            "sequence of four labor stages and the advancing water line"
+          ],
+          "location_candidates": [
+            "labor stage highlight",
+            "water line advance",
+            "sequence of four labor stages and the advancing water line",
+            "Page 6 area related to sequence of four labor stages and the advancing water line"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "labor stage highlight",
+            "water line advance"
+          ],
+          "expected_observation": "The sequence advances through the four named stages, each lighting its labor before the water line advances, finishing on a settled state where the water reaches the garden zones."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.auto_staged_sequence",
+          "requirements": [
+            "process_frames",
+            "dom_states",
+            "terminal_state"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p6.survey",
+            "unit_kind": "step",
+            "label": "underground survey",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.excavation",
+            "unit_kind": "step",
+            "label": "excavation",
+            "ordinal": 2,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.maintenance",
+            "unit_kind": "step",
+            "label": "ongoing maintenance",
+            "ordinal": 3,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.stewardship",
+            "unit_kind": "step",
+            "label": "community stewardship",
+            "ordinal": 4,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Automatically staged process",
+      "bindings": {
+        "target": [
+          "labor stage highlight",
+          "water line advance",
+          "sequence of four labor stages and the advancing water line"
+        ],
+        "trigger": "auto-staged",
+        "response": "The sequence advances through the four named stages, each lighting its labor before the water line advances, finishing on a settled state where the water reaches the garden zones.",
+        "checkpoints": [],
+        "source_span": "When the page opens, let the sequence advance through those four named stages, each stage lighting the labor it names and only then letting the water line advance further along the gallery toward the outlet, finishing on a settled state where the water reaches the garden zones, so guests feel that water arrives because responsibility was carried.",
+        "page": 6,
+        "target_objects": [
+          "labor stage highlight",
+          "water line advance",
+          "sequence of four labor stages and the advancing water line"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "labor stage highlight",
+          "water line advance"
+        ],
+        "expected_observation": "The sequence advances through the four named stages, each lighting its labor before the water line advances, finishing on a settled state where the water reaches the garden zones.",
+        "location_candidates": [
+          "labor stage highlight",
+          "water line advance",
+          "sequence of four labor stages and the advancing water line",
+          "Page 6 area related to sequence of four labor stages and the advancing water line"
+        ],
+        "action_params": {
+          "mode": "dense_timeline_until_terminal",
+          "action": "wait_after_page_entry",
+          "targets": [
+            "labor stage highlight",
+            "water line advance"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "The sequence advances through the four named stages, each lighting its labor before the water line advances, finishing on a settled state where the water reaches the garden zones.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "process_frames",
+          "dom_states",
+          "terminal_state"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_labor_then_water",
+        "declared_states": [
+          "underground survey lit",
+          "excavation lit",
+          "ongoing maintenance lit",
+          "community stewardship lit",
+          "water reaches the garden zones"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p6.survey",
+            "unit_kind": "step",
+            "label": "underground survey",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.excavation",
+            "unit_kind": "step",
+            "label": "excavation",
+            "ordinal": 2,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.maintenance",
+            "unit_kind": "step",
+            "label": "ongoing maintenance",
+            "ordinal": 3,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.stewardship",
+            "unit_kind": "step",
+            "label": "community stewardship",
+            "ordinal": 4,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          }
+        ],
+        "stages": [
+          {
+            "stage_id": "p6_labor_then_water.stage.1",
+            "ordinal": 1,
+            "semantic_label": "underground survey lit",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.1.target",
+                "kind": "node",
+                "semantic_label": "underground survey lit"
+              }
+            ]
+          },
+          {
+            "stage_id": "p6_labor_then_water.stage.2",
+            "ordinal": 2,
+            "semantic_label": "excavation lit",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.2.target",
+                "kind": "node",
+                "semantic_label": "excavation lit"
+              }
+            ]
+          },
+          {
+            "stage_id": "p6_labor_then_water.stage.3",
+            "ordinal": 3,
+            "semantic_label": "ongoing maintenance lit",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.3.target",
+                "kind": "node",
+                "semantic_label": "ongoing maintenance lit"
+              }
+            ]
+          },
+          {
+            "stage_id": "p6_labor_then_water.stage.4",
+            "ordinal": 4,
+            "semantic_label": "community stewardship lit",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.4.target",
+                "kind": "node",
+                "semantic_label": "community stewardship lit"
+              }
+            ]
+          },
+          {
+            "stage_id": "p6_labor_then_water.stage.5",
+            "ordinal": 5,
+            "semantic_label": "water reaches the garden zones",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.5.target",
+                "kind": "node",
+                "semantic_label": "water reaches the garden zones"
+              }
+            ]
+          }
+        ],
+        "stage_bindings": [
+          {
+            "stage_id": "p6_labor_then_water.stage.1",
+            "ordinal": 1,
+            "semantic_label": "underground survey lit",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.1.target",
+                "kind": "node",
+                "semantic_label": "underground survey lit"
+              }
+            ]
+          },
+          {
+            "stage_id": "p6_labor_then_water.stage.2",
+            "ordinal": 2,
+            "semantic_label": "excavation lit",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.2.target",
+                "kind": "node",
+                "semantic_label": "excavation lit"
+              }
+            ]
+          },
+          {
+            "stage_id": "p6_labor_then_water.stage.3",
+            "ordinal": 3,
+            "semantic_label": "ongoing maintenance lit",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.3.target",
+                "kind": "node",
+                "semantic_label": "ongoing maintenance lit"
+              }
+            ]
+          },
+          {
+            "stage_id": "p6_labor_then_water.stage.4",
+            "ordinal": 4,
+            "semantic_label": "community stewardship lit",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.4.target",
+                "kind": "node",
+                "semantic_label": "community stewardship lit"
+              }
+            ]
+          },
+          {
+            "stage_id": "p6_labor_then_water.stage.5",
+            "ordinal": 5,
+            "semantic_label": "water reaches the garden zones",
+            "targets": [
+              {
+                "target_id": "p6_labor_then_water.stage.5.target",
+                "kind": "node",
+                "semantic_label": "water reaches the garden zones"
+              }
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "process_binding_valid",
+          "process_timeline_valid",
+          "secondary_timeline_collected",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_order",
+        "declared_state_semantics",
+        "requested_end_state_reached"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 7 | Fourteen shafts, one responsibility",
+            "Show the 14 cleared shafts as a memorial-like row that stands for shared care rather than individual ownership"
+          ],
+          "location_candidates": [
+            "Main content area on page 7"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 7 | Fourteen shafts, one responsibility",
+          "Show the 14 cleared shafts as a memorial-like row that stands for shared care rather than individual ownership"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "7. Page 7 | Fourteen shafts, one responsibility: Show the 14 cleared shafts as a memorial-like row that stands for shared care rather than individual ownership. Hovering any shaft raises a short line naming it as an access, ventilation, and maintenance point along the common gallery and softly highlights the connected stretch of the route, so each shaft reads as one held obligation among many rather than a private claim.",
+        "page": 7,
+        "target_objects": [
+          "Page 7 | Fourteen shafts, one responsibility",
+          "Show the 14 cleared shafts as a memorial-like row that stands for shared care rather than individual ownership"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 7"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-HOOK",
+      "template_id": "interaction.hover_semantic",
+      "page": 7,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "hover_enter_leave",
+          "declared": "hover"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "shaft 1",
+            "shaft 2",
+            "shaft 3",
+            "shaft 4",
+            "shaft 5",
+            "shaft 6",
+            "shaft 7",
+            "shaft 8",
+            "shaft 9",
+            "shaft 10",
+            "shaft 11",
+            "shaft 12",
+            "shaft 13",
+            "shaft 14",
+            "short naming line",
+            "connected route stretch highlight",
+            "cleared shaft in the memorial-like row"
+          ],
+          "location_candidates": [
+            "shaft 1",
+            "shaft 2",
+            "shaft 3",
+            "shaft 4",
+            "shaft 5",
+            "shaft 6",
+            "shaft 7",
+            "shaft 8",
+            "shaft 9",
+            "shaft 10",
+            "shaft 11",
+            "shaft 12",
+            "shaft 13",
+            "shaft 14",
+            "short naming line",
+            "connected route stretch highlight",
+            "cleared shaft in the memorial-like row",
+            "Page 7 area related to cleared shaft in the memorial-like row"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition",
+          "reversible"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "numeric_value",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "short naming line",
+            "connected route stretch highlight"
+          ],
+          "expected_observation": "Hovering any shaft raises a short line naming it as an access, ventilation, and maintenance point and softly highlights its connected stretch of the route."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.hover_tooltip_or_highlight",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 14,
+        "declared_units": [
+          {
+            "unit_id": "p7.shaft.1",
+            "unit_kind": "target",
+            "label": "shaft 1",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.2",
+            "unit_kind": "target",
+            "label": "shaft 2",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.3",
+            "unit_kind": "target",
+            "label": "shaft 3",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.4",
+            "unit_kind": "target",
+            "label": "shaft 4",
+            "ordinal": 4,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.5",
+            "unit_kind": "target",
+            "label": "shaft 5",
+            "ordinal": 5,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.6",
+            "unit_kind": "target",
+            "label": "shaft 6",
+            "ordinal": 6,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.7",
+            "unit_kind": "target",
+            "label": "shaft 7",
+            "ordinal": 7,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.8",
+            "unit_kind": "target",
+            "label": "shaft 8",
+            "ordinal": 8,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.9",
+            "unit_kind": "target",
+            "label": "shaft 9",
+            "ordinal": 9,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.10",
+            "unit_kind": "target",
+            "label": "shaft 10",
+            "ordinal": 10,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.11",
+            "unit_kind": "target",
+            "label": "shaft 11",
+            "ordinal": 11,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.12",
+            "unit_kind": "target",
+            "label": "shaft 12",
+            "ordinal": 12,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.13",
+            "unit_kind": "target",
+            "label": "shaft 13",
+            "ordinal": 13,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.14",
+            "unit_kind": "target",
+            "label": "shaft 14",
+            "ordinal": 14,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic hover response",
+      "bindings": {
+        "target": [
+          "shaft 1",
+          "shaft 2",
+          "shaft 3",
+          "shaft 4",
+          "shaft 5",
+          "shaft 6",
+          "shaft 7",
+          "shaft 8",
+          "shaft 9",
+          "shaft 10",
+          "shaft 11",
+          "shaft 12",
+          "shaft 13",
+          "shaft 14",
+          "short naming line",
+          "connected route stretch highlight",
+          "cleared shaft in the memorial-like row"
+        ],
+        "trigger": "hover",
+        "response": "Hovering any shaft raises a short line naming it as an access, ventilation, and maintenance point and softly highlights its connected stretch of the route.",
+        "checkpoints": [],
+        "source_span": "Hovering any shaft raises a short line naming it as an access, ventilation, and maintenance point along the common gallery and softly highlights the connected stretch of the route, so each shaft reads as one held obligation among many rather than a private claim.",
+        "page": 7,
+        "target_objects": [
+          "shaft 1",
+          "shaft 2",
+          "shaft 3",
+          "shaft 4",
+          "shaft 5",
+          "shaft 6",
+          "shaft 7",
+          "shaft 8",
+          "shaft 9",
+          "shaft 10",
+          "shaft 11",
+          "shaft 12",
+          "shaft 13",
+          "shaft 14",
+          "short naming line",
+          "connected route stretch highlight",
+          "cleared shaft in the memorial-like row"
+        ],
+        "trigger_targets": [
+          "shaft 1",
+          "shaft 2",
+          "shaft 3",
+          "shaft 4",
+          "shaft 5",
+          "shaft 6",
+          "shaft 7",
+          "shaft 8",
+          "shaft 9",
+          "shaft 10",
+          "shaft 11",
+          "shaft 12",
+          "shaft 13",
+          "shaft 14"
+        ],
+        "response_targets": [
+          "short naming line",
+          "connected route stretch highlight"
+        ],
+        "expected_observation": "Hovering any shaft raises a short line naming it as an access, ventilation, and maintenance point and softly highlights its connected stretch of the route.",
+        "location_candidates": [
+          "shaft 1",
+          "shaft 2",
+          "shaft 3",
+          "shaft 4",
+          "shaft 5",
+          "shaft 6",
+          "shaft 7",
+          "shaft 8",
+          "shaft 9",
+          "shaft 10",
+          "shaft 11",
+          "shaft 12",
+          "shaft 13",
+          "shaft 14",
+          "short naming line",
+          "connected route stretch highlight",
+          "cleared shaft in the memorial-like row",
+          "Page 7 area related to cleared shaft in the memorial-like row"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "hover_target",
+          "targets": [
+            "shaft 1",
+            "shaft 2",
+            "shaft 3",
+            "shaft 4",
+            "shaft 5",
+            "shaft 6",
+            "shaft 7",
+            "shaft 8",
+            "shaft 9",
+            "shaft 10",
+            "shaft 11",
+            "shaft 12",
+            "shaft 13",
+            "shaft 14"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 14,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "hover",
+              "unit_id": "p7.shaft.1",
+              "unit_label": "shaft 1",
+              "source_target": "shaft 1"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "hover",
+              "unit_id": "p7.shaft.2",
+              "unit_label": "shaft 2",
+              "source_target": "shaft 2"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "hover",
+              "unit_id": "p7.shaft.3",
+              "unit_label": "shaft 3",
+              "source_target": "shaft 3"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "hover",
+              "unit_id": "p7.shaft.4",
+              "unit_label": "shaft 4",
+              "source_target": "shaft 4"
+            },
+            {
+              "operation_id": "operation-5",
+              "ordinal": 5,
+              "action": "hover",
+              "unit_id": "p7.shaft.5",
+              "unit_label": "shaft 5",
+              "source_target": "shaft 5"
+            },
+            {
+              "operation_id": "operation-6",
+              "ordinal": 6,
+              "action": "hover",
+              "unit_id": "p7.shaft.6",
+              "unit_label": "shaft 6",
+              "source_target": "shaft 6"
+            },
+            {
+              "operation_id": "operation-7",
+              "ordinal": 7,
+              "action": "hover",
+              "unit_id": "p7.shaft.7",
+              "unit_label": "shaft 7",
+              "source_target": "shaft 7"
+            },
+            {
+              "operation_id": "operation-8",
+              "ordinal": 8,
+              "action": "hover",
+              "unit_id": "p7.shaft.8",
+              "unit_label": "shaft 8",
+              "source_target": "shaft 8"
+            },
+            {
+              "operation_id": "operation-9",
+              "ordinal": 9,
+              "action": "hover",
+              "unit_id": "p7.shaft.9",
+              "unit_label": "shaft 9",
+              "source_target": "shaft 9"
+            },
+            {
+              "operation_id": "operation-10",
+              "ordinal": 10,
+              "action": "hover",
+              "unit_id": "p7.shaft.10",
+              "unit_label": "shaft 10",
+              "source_target": "shaft 10"
+            },
+            {
+              "operation_id": "operation-11",
+              "ordinal": 11,
+              "action": "hover",
+              "unit_id": "p7.shaft.11",
+              "unit_label": "shaft 11",
+              "source_target": "shaft 11"
+            },
+            {
+              "operation_id": "operation-12",
+              "ordinal": 12,
+              "action": "hover",
+              "unit_id": "p7.shaft.12",
+              "unit_label": "shaft 12",
+              "source_target": "shaft 12"
+            },
+            {
+              "operation_id": "operation-13",
+              "ordinal": 13,
+              "action": "hover",
+              "unit_id": "p7.shaft.13",
+              "unit_label": "shaft 13",
+              "source_target": "shaft 13"
+            },
+            {
+              "operation_id": "operation-14",
+              "ordinal": 14,
+              "action": "hover",
+              "unit_id": "p7.shaft.14",
+              "unit_label": "shaft 14",
+              "source_target": "shaft 14"
+            }
+          ],
+          "phases": [
+            "before",
+            "hover"
+          ],
+          "ambient_baseline": true
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Hovering any shaft raises a short line naming it as an access, ventilation, and maintenance point and softly highlights its connected stretch of the route.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p7_shaft_hover",
+        "declared_states": [
+          "hovered shaft showing its line and connected stretch highlight"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 14,
+        "declared_units": [
+          {
+            "unit_id": "p7.shaft.1",
+            "unit_kind": "target",
+            "label": "shaft 1",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.2",
+            "unit_kind": "target",
+            "label": "shaft 2",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.3",
+            "unit_kind": "target",
+            "label": "shaft 3",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.4",
+            "unit_kind": "target",
+            "label": "shaft 4",
+            "ordinal": 4,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.5",
+            "unit_kind": "target",
+            "label": "shaft 5",
+            "ordinal": 5,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.6",
+            "unit_kind": "target",
+            "label": "shaft 6",
+            "ordinal": 6,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.7",
+            "unit_kind": "target",
+            "label": "shaft 7",
+            "ordinal": 7,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.8",
+            "unit_kind": "target",
+            "label": "shaft 8",
+            "ordinal": 8,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.9",
+            "unit_kind": "target",
+            "label": "shaft 9",
+            "ordinal": 9,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.10",
+            "unit_kind": "target",
+            "label": "shaft 10",
+            "ordinal": 10,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.11",
+            "unit_kind": "target",
+            "label": "shaft 11",
+            "ordinal": 11,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.12",
+            "unit_kind": "target",
+            "label": "shaft 12",
+            "ordinal": 12,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.13",
+            "unit_kind": "target",
+            "label": "shaft 13",
+            "ordinal": 13,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          },
+          {
+            "unit_id": "p7.shaft.14",
+            "unit_kind": "target",
+            "label": "shaft 14",
+            "ordinal": 14,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "visual_highlight"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "hover_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_hovered_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit",
+        "mouseleave_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 8 | Closing dedication",
+            "Close with a brief dedication line offering the renewed water to the gardens",
+            "the people who keep the channel open",
+            "the single blue water thread come to rest running gently from gallery to garden"
+          ],
+          "location_candidates": [
+            "Main content area on page 8"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 8 | Closing dedication",
+          "Close with a brief dedication line offering the renewed water to the gardens",
+          "the people who keep the channel open",
+          "the single blue water thread come to rest running gently from gallery to garden"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "8. Page 8 | Closing dedication: Close with a brief dedication line offering the renewed water to the gardens and to the people who keep the channel open, and let the single blue water thread come to rest running gently from gallery to garden.",
+        "page": 8,
+        "target_objects": [
+          "Page 8 | Closing dedication",
+          "Close with a brief dedication line offering the renewed water to the gardens",
+          "the people who keep the channel open",
+          "the single blue water thread come to rest running gently from gallery to garden"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 8"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-AN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-AN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-IN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-AN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-AN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-IN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ]
+      }
+    }
+  }
+}

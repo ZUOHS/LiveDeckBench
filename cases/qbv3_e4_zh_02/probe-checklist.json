@@ -1,0 +1,1319 @@
+{
+  "case_id": "qbv3_e4_zh_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：大标题“听见报警之后的第一分钟”，副标题说明这是发酵区与地窖上岗前的内部安全培训、面向全体新员工；再用一句话抛出核心问题“你听到 CO₂ 报警时，先做什么、绝不做什么？”。标题与副标题轻轻落定后保持静止，背景可用一条缓缓上浮的青绿色气流暗示看不见的气体。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "大标题“听见报警之后的第一分钟”",
+              "副标题说明这是发酵区与地窖上岗前的内部安全培训",
+              "面向全体新员工"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜为什么 CO₂ 危险",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜为什么 CO₂ 危险」要求的内容。",
+          "source_span": "2. 第 2 页｜为什么 CO₂ 危险：讲清二氧化碳无色、无臭，不能靠鼻子或呼吸感受判断环境是否安全；高浓度会造成直接生理危害，并可能与低氧环境同时出现，症状可迅速发展、严重时可能导致意识丧失或死亡。用一段持续的青绿色气体在一个通风口画面里无声弥漫的动画表达“它就在那里但你察觉不到”，气团始终可见、缓慢流动，帮助员工理解不能等到有感觉才反应。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜为什么 CO₂ 危险",
+              "讲清二氧化碳无色",
+              "无臭",
+              "不能靠鼻子或呼吸感受判断环境是否安全"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "青绿色气体：停留本页时气团始终可见并缓慢流动，无声弥漫。",
+          "source_span": "用一段持续的青绿色气体在一个通风口画面里无声弥漫的动画表达“它就在那里但你察觉不到”，气团始终可见、缓慢流动",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 2 页与「青绿色气体」相关的主体区域",
+            "target_objects": [
+              "气团始终可见并缓慢流动",
+              "青绿色气体"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "气团始终可见并缓慢流动"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "停留本页时气团始终可见并缓慢流动，无声弥漫。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "气团始终可见并缓慢流动"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "停留本页时气团始终可见并缓慢流动，无声弥漫。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "气体弥漫状态",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.gas",
+                "unit_kind": "target",
+                "label": "青绿色气体",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜厂内 CO₂ 从哪来",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜厂内 CO₂ 从哪来」要求的内容。",
+          "source_span": "3. 第 3 页｜厂内 CO₂ 从哪来：列出发酵过程、容器吹扫或加压、气瓶与固定供气系统泄漏这几类厂内来源。做成可点击的对象：点击“发酵罐”“吹扫/加压作业”“气瓶与供气管路”三处中的任意一处时，右侧同步弹出该来源的释放方式说明与一句风险提示，并在示意图上高亮对应位置，让员工逐一了解每类来源的不同特点。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜厂内 CO₂ 从哪来",
+              "列出发酵过程",
+              "容器吹扫或加压",
+              "气瓶与固定供气系统泄漏这几类厂内来源",
+              "做成可点击的对象",
+              "让员工逐一了解每类来源的不同特点"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "可点击的 CO₂ 来源对象：三处来源均可点击，各自弹出释放方式说明与风险提示并高亮对应位置。",
+          "source_span": "点击“发酵罐”“吹扫/加压作业”“气瓶与供气管路”三处中的任意一处时，右侧同步弹出该来源的释放方式说明与一句风险提示，并在示意图上高亮对应位置",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 3 页与「可点击的 CO₂ 来源对象」相关的主体区域",
+            "target_objects": [
+              "发酵罐",
+              "吹扫/加压作业",
+              "气瓶与供气管路",
+              "释放方式说明",
+              "风险提示",
+              "示意图位置高亮",
+              "可点击的 CO₂ 来源对象"
+            ],
+            "trigger_targets": [
+              "发酵罐",
+              "吹扫/加压作业",
+              "气瓶与供气管路"
+            ],
+            "response_targets": [
+              "释放方式说明",
+              "风险提示",
+              "示意图位置高亮"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "三处来源均可点击，各自弹出释放方式说明与风险提示并高亮对应位置。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "发酵罐",
+                "吹扫/加压作业",
+                "气瓶与供气管路"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.fermenter",
+                  "unit_label": "发酵罐",
+                  "source_target": "发酵罐"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.purge",
+                  "unit_label": "吹扫/加压作业",
+                  "source_target": "吹扫/加压作业"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3.cylinder",
+                  "unit_label": "气瓶与供气管路",
+                  "source_target": "气瓶与供气管路"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "三处来源均可点击，各自弹出释放方式说明与风险提示并高亮对应位置。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.fermenter",
+                "unit_kind": "target",
+                "label": "发酵罐",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.purge",
+                "unit_kind": "target",
+                "label": "吹扫/加压作业",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.cylinder",
+                "unit_kind": "target",
+                "label": "气瓶与供气管路",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜地窖里的气体到底在哪（用 Three.js 实时构建三维场景）",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜地窖里的气体到底在哪（用 Three.js 实时构建三维场景）」要求的内容。",
+          "source_span": "4. 第 4 页｜地窖里的气体到底在哪（用 Three.js 实时构建三维场景）：这是核心页，用 Three.js 搭一个可实时操作的三维地窖场景，里面有罐体、台阶、低洼角落和一个通风口，用青绿色浓淡表示 CO₂ 浓度分布。观众可以用鼠标拖动旋转视角、从不同高度和角度观察气体聚集的位置；页面再提供一个“释放位置”切换（罐底泄漏 / 高处管路泄漏）和一个“通风强度”滑杆（关闭、弱、强三个检查点）。当切换释放位置或拉动滑杆到不同检查点时，三维场景里的浓度云、地面标出的高浓度区范围、以及一行文字结论要同步改变，明确说明实际分布受释放位置、空间形状和通风条件共同影响，不能只按“气体向下沉”来判断哪里安全；旋转视角时罐体与出口的相对位置要始终能辨认。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜地窖里的气体到底在哪（用 Three.js 实时构建三维场景）",
+              "这是核心页",
+              "用 Three",
+              "js 搭一个可实时操作的三维地窖场景",
+              "里面有罐体",
+              "台阶",
+              "低洼角落和一个通风口",
+              "用青绿色浓淡表示 CO₂ 浓度分布"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "三维地窖场景：可用鼠标拖动从不同高度和角度旋转观察气体聚集位置，且旋转时罐体与出口相对位置始终可辨认。",
+          "source_span": "观众可以用鼠标拖动旋转视角、从不同高度和角度观察气体聚集的位置",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 4 页与「三维地窖场景」相关的主体区域",
+            "target_objects": [
+              "三维地窖场景",
+              "气体聚集位置",
+              "罐体与出口相对位置"
+            ],
+            "trigger_targets": [
+              "三维地窖场景"
+            ],
+            "response_targets": [
+              "气体聚集位置",
+              "罐体与出口相对位置"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "可用鼠标拖动从不同高度和角度旋转观察气体聚集位置，且旋转时罐体与出口相对位置始终可辨认。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "三维地窖场景"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.scene",
+                  "unit_label": "三维地窖场景",
+                  "source_target": "三维地窖场景",
+                  "destination_target": "三维地窖场景"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "可用鼠标拖动从不同高度和角度旋转观察气体聚集位置，且旋转时罐体与出口相对位置始终可辨认。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.scene",
+                "unit_kind": "target",
+                "label": "三维地窖场景",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三维地窖场景",
+                "destination_target": "三维地窖场景"
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        },
+        {
+          "id": "P4-H2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "通风强度滑杆：三个检查点均可到达，浓度云、地面高浓度区范围与文字结论随之同步改变。",
+          "source_span": "页面再提供一个“释放位置”切换（罐底泄漏 / 高处管路泄漏）和一个“通风强度”滑杆（关闭、弱、强三个检查点）。当切换释放位置或拉动滑杆到不同检查点时，三维场景里的浓度云、地面标出的高浓度区范围、以及一行文字结论要同步改变",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 4 页与「通风强度滑杆」相关的主体区域",
+            "target_objects": [
+              "通风强度滑杆",
+              "浓度云",
+              "地面高浓度区范围",
+              "文字结论"
+            ],
+            "trigger_targets": [
+              "通风强度滑杆"
+            ],
+            "response_targets": [
+              "浓度云",
+              "地面高浓度区范围",
+              "文字结论"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "三个检查点均可到达，浓度云、地面高浓度区范围与文字结论随之同步改变。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "通风强度",
+            "declared_checkpoints": [
+              "关闭",
+              "弱",
+              "强"
+            ],
+            "linked_state_targets": [
+              "浓度云",
+              "地面高浓度区范围",
+              "文字结论"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "关闭",
+                "弱",
+                "强"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.vent_off",
+                  "unit_label": "关闭",
+                  "source_target": "通风强度",
+                  "checkpoint": "关闭"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4.vent_low",
+                  "unit_label": "弱",
+                  "source_target": "通风强度",
+                  "checkpoint": "弱"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p4.vent_high",
+                  "unit_label": "强",
+                  "source_target": "通风强度",
+                  "checkpoint": "强"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "关闭",
+              "弱",
+              "强"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.vent_off",
+                "unit_kind": "checkpoint",
+                "label": "关闭",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.vent_low",
+                "unit_kind": "checkpoint",
+                "label": "弱",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.vent_high",
+                "unit_kind": "checkpoint",
+                "label": "强",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜报警器在说什么",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜报警器在说什么」要求的内容。",
+          "source_span": "5. 第 5 页｜报警器在说什么：说明报警阈值、报警分级、探头位置和声光信号的含义都必须来自本厂风险评估、设备文件和适用法规，屏幕上给出的分级和数值只是示例。做成一块示例报警面板：面板上有一处会周期性闪烁的橙红色报警灯（持续脉冲，表示“需要撤离”这一状态一直在提醒你），旁边配声光信号含义的简要对照，并再次注明这些数值仅为演示示例、以本厂现场文件为准。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜报警器在说什么",
+              "说明报警阈值",
+              "报警分级",
+              "探头位置和声光信号的含义都必须来自本厂风险评估",
+              "设备文件和适用法规",
+              "屏幕上给出的分级和数值只是示例",
+              "做成一块示例报警面板",
+              "旁边配声光信号含义的简要对照",
+              "并再次注明这些数值仅为演示示例",
+              "以本厂现场文件为准"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "橙红色报警灯：停留本页时报警灯持续周期性脉冲闪烁。",
+          "source_span": "面板上有一处会周期性闪烁的橙红色报警灯（持续脉冲，表示“需要撤离”这一状态一直在提醒你）",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 5 页与「橙红色报警灯」相关的主体区域",
+            "target_objects": [
+              "周期性闪烁脉冲",
+              "橙红色报警灯"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "周期性闪烁脉冲"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "停留本页时报警灯持续周期性脉冲闪烁。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "周期性闪烁脉冲"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "停留本页时报警灯持续周期性脉冲闪烁。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "需要撤离的报警状态",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.light",
+                "unit_kind": "target",
+                "label": "橙红色报警灯",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜听到报警后的撤离路线",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜听到报警后的撤离路线」要求的内容。",
+          "source_span": "6. 第 6 页｜听到报警后的撤离路线：在一张二维酒厂平面图上标出报警区、几名员工位置和两个出口方向；正确动作是停止作业、离开报警区域、警示沿途人员、到指定地点清点、再联系规定的响应人员。让员工用鼠标把“我”这个标记从工位拖向出口：拖向远离报警区、朝向出口的安全路线时，沿途出现“已警示同事”“到达集合点清点”的绿色提示；若拖向穿过报警区或折返取物的错误路线，路径变红并弹出暴露风险警告。集合点和响应联系方式请以占位示例呈现，注明以本厂规定为准，不要写死具体地点或电话。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜听到报警后的撤离路线",
+              "在一张二维酒厂平面图上标出报警区",
+              "几名员工位置和两个出口方向"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "“我”标记：拖向安全路线出现绿色提示，拖向穿过报警区或折返的错误路线路径变红并弹出暴露风险警告。",
+          "source_span": "让员工用鼠标把“我”这个标记从工位拖向出口：拖向远离报警区、朝向出口的安全路线时，沿途出现“已警示同事”“到达集合点清点”的绿色提示；若拖向穿过报警区或折返取物的错误路线，路径变红并弹出暴露风险警告",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 6 页与「“我”标记」相关的主体区域",
+            "target_objects": [
+              "安全路线",
+              "错误路线",
+              "绿色提示",
+              "路径变红",
+              "暴露风险警告",
+              "“我”标记"
+            ],
+            "trigger_targets": [
+              "安全路线",
+              "错误路线"
+            ],
+            "response_targets": [
+              "绿色提示",
+              "路径变红",
+              "暴露风险警告"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "拖向安全路线出现绿色提示，拖向穿过报警区或折返的错误路线路径变红并弹出暴露风险警告。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "安全路线",
+                "错误路线"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.safe",
+                  "unit_label": "安全路线",
+                  "source_target": "工位",
+                  "destination_target": "出口"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.wrong",
+                  "unit_label": "错误路线",
+                  "source_target": "“我”标记",
+                  "destination_target": "错误路线"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "安全路线",
+              "错误路线"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.safe",
+                "unit_kind": "target",
+                "label": "安全路线",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "工位",
+                "destination_target": "出口"
+              },
+              {
+                "unit_id": "p6.wrong",
+                "unit_kind": "target",
+                "label": "错误路线",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "“我”标记",
+                "destination_target": "错误路线"
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜禁入边界（逐步推进的连续场景）",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜禁入边界（逐步推进的连续场景）」要求的内容。",
+          "source_span": "7. 第 7 页｜禁入边界（逐步推进的连续场景）：由讲者点击“下一步”按讲解顺序推进一串场景——①报警响起你已撤离；②点名时发现一名同事没有回应；③设备仍在运行、有个阀门没关；④过了一会儿报警灯复位了。每推进一步，画面上都会给出“此刻该怎么做 / 绝不能做什么”的对照卡片并累计保留：反复强调任何员工都不应为关阀门、取回工具或查看倒地同事而擅自重新进入未知浓度区域，且报警复位并不等于环境已经获准进入。最后停在“看到复位≠可以进去”的完成态。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜禁入边界（逐步推进的连续场景）",
+              "反复强调任何员工都不应为关阀门",
+              "取回工具或查看倒地同事而擅自重新进入未知浓度区域",
+              "且报警复位并不等于环境已经获准进入",
+              "最后停在“看到复位≠可以进去”的完成态"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "禁入边界连续场景：讲者逐步推进四个场景，卡片累计保留，最后停在“看到复位≠可以进去”的完成态。",
+          "source_span": "由讲者点击“下一步”按讲解顺序推进一串场景——①报警响起你已撤离；②点名时发现一名同事没有回应；③设备仍在运行、有个阀门没关；④过了一会儿报警灯复位了。每推进一步，画面上都会给出“此刻该怎么做 / 绝不能做什么”的对照卡片并累计保留",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 7 页与「禁入边界连续场景」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "此刻该怎么做/绝不能做什么的对照卡片",
+              "禁入边界连续场景"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "此刻该怎么做/绝不能做什么的对照卡片"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "讲者逐步推进四个场景，卡片累计保留，最后停在“看到复位≠可以进去”的完成态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.step2",
+                  "unit_label": "点名时发现一名同事没有回应",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.step3",
+                  "unit_label": "设备仍在运行、有个阀门没关",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7.step4",
+                  "unit_label": "过了一会儿报警灯复位了",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p7.step1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "报警响起你已撤离",
+              "点名时发现一名同事没有回应",
+              "设备仍在运行、有个阀门没关",
+              "过了一会儿报警灯复位了"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.step1",
+                "unit_kind": "step",
+                "label": "报警响起你已撤离",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.step2",
+                "unit_kind": "step",
+                "label": "点名时发现一名同事没有回应",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.step3",
+                "unit_kind": "step",
+                "label": "设备仍在运行、有个阀门没关",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.step4",
+                "unit_kind": "step",
+                "label": "过了一会儿报警灯复位了",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜谁能进、进去前要满足什么",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜谁能进、进去前要满足什么」要求的内容。",
+          "source_span": "8. 第 8 页｜谁能进、进去前要满足什么：先把职责分三层显示——普通员工（撤离、警示、清点、报告）、获授权的检测人员（携带并解读便携式检测仪，仪器不能交给未经培训的人临时判断）、受限空间救援人员（在符合许可进入受限空间定义时按进入许可、监护、检测和救援安排行动）；并说明某个地窖、罐体或设备空间是否属于许可进入受限空间要依现场评估确定，不能把所有房间统一分类。再做一个“重新进入闸门”交互：屏幕上有“通风到位”“气体检测合格”“现场控制/授权”“人员清点与监护”四个开关，员工逐一点开；只有当四项全部满足时，闸门状态才从红色“禁止进入”变为绿色“具备重新进入条件”，任意一项未满足都保持禁入并显示缺口说明，让员工明白单一条件满足远远不够。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜谁能进、进去前要满足什么",
+              "先把职责分三层显示——普通员工（撤离",
+              "警示",
+              "清点",
+              "报告）",
+              "获授权的检测人员（携带并解读便携式检测仪",
+              "仪器不能交给未经培训的人临时判断）",
+              "受限空间救援人员（在符合许可进入受限空间定义时按进入许可",
+              "监护",
+              "检测和救援安排行动）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "重新进入闸门：四个开关全部满足时闸门由红色“禁止进入”变绿色“具备重新进入条件”，任一未满足保持禁入并显示缺口说明。",
+          "source_span": "屏幕上有“通风到位”“气体检测合格”“现场控制/授权”“人员清点与监护”四个开关，员工逐一点开；只有当四项全部满足时，闸门状态才从红色“禁止进入”变为绿色“具备重新进入条件”，任意一项未满足都保持禁入并显示缺口说明",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 8 页与「重新进入闸门」相关的主体区域",
+            "target_objects": [
+              "通风到位",
+              "气体检测合格",
+              "现场控制/授权",
+              "人员清点与监护",
+              "闸门状态",
+              "缺口说明",
+              "重新进入闸门"
+            ],
+            "trigger_targets": [
+              "通风到位",
+              "气体检测合格",
+              "现场控制/授权",
+              "人员清点与监护"
+            ],
+            "response_targets": [
+              "闸门状态",
+              "缺口说明"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "四个开关全部满足时闸门由红色“禁止进入”变绿色“具备重新进入条件”，任一未满足保持禁入并显示缺口说明。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "通风到位",
+                "气体检测合格",
+                "现场控制/授权",
+                "人员清点与监护"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8.vent",
+                  "unit_label": "通风到位",
+                  "source_target": "通风到位"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8.test",
+                  "unit_label": "气体检测合格",
+                  "source_target": "气体检测合格"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p8.control",
+                  "unit_label": "现场控制/授权",
+                  "source_target": "现场控制/授权"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p8.headcount",
+                  "unit_label": "人员清点与监护",
+                  "source_target": "人员清点与监护"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "红色禁止进入",
+              "绿色具备重新进入条件"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.vent",
+                "unit_kind": "target",
+                "label": "通风到位",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.test",
+                "unit_kind": "target",
+                "label": "气体检测合格",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.control",
+                "unit_kind": "target",
+                "label": "现场控制/授权",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.headcount",
+                "unit_kind": "target",
+                "label": "人员清点与监护",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束」要求的内容。",
+          "source_span": "9. 第 9 页｜收束：用一行清单固定记忆点——停止作业、离开、警示、清点、报告；不为任何理由无防护重返；重新进入交给获授权人员。清单逐条落定后保持静止，页脚给出本次演示所依据的公开资料出处，并再次提醒具体阈值、集合点与响应流程一律以本厂现场文件为准。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束",
+              "用一行清单固定记忆点——停止作业",
+              "离开",
+              "警示",
+              "清点",
+              "报告"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-CA1",
+      "page": 2,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "用一段持续的青绿色气体在一个通风口画面里无声弥漫的动画表达“它就在那里但你察觉不到”，气团始终可见、缓慢流动",
+      "object": "青绿色气体",
+      "expected_motion": "停留本页时气团始终可见并缓慢流动，无声弥漫。",
+      "semantic_purpose": "表达气体看不见但一直存在，不能等到有感觉才反应。",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P5-CA1",
+      "page": 5,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "面板上有一处会周期性闪烁的橙红色报警灯（持续脉冲，表示“需要撤离”这一状态一直在提醒你）",
+      "object": "橙红色报警灯",
+      "expected_motion": "停留本页时报警灯持续周期性脉冲闪烁。",
+      "semantic_purpose": "表示“需要撤离”这一状态一直在提醒。",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P7-AN1",
+      "page": 7,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "由讲者点击“下一步”按讲解顺序推进一串场景——①报警响起你已撤离；②点名时发现一名同事没有回应；③设备仍在运行、有个阀门没关；④过了一会儿报警灯复位了。每推进一步，画面上都会给出“此刻该怎么做 / 绝不能做什么”的对照卡片并累计保留",
+      "object": "禁入边界连续场景",
+      "expected_motion": "讲者逐步推进四个场景，卡片累计保留，最后停在“看到复位≠可以进去”的完成态。",
+      "semantic_purpose": "反复强调任何情况都不应擅自重返，复位不等于获准进入。",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "点击“发酵罐”“吹扫/加压作业”“气瓶与供气管路”三处中的任意一处时，右侧同步弹出该来源的释放方式说明与一句风险提示，并在示意图上高亮对应位置",
+      "object": "可点击的 CO₂ 来源对象",
+      "expected_feedback": "三处来源均可点击，各自弹出释放方式说明与风险提示并高亮对应位置。",
+      "semantic_purpose": "让员工逐一了解每类来源的不同特点。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "观众可以用鼠标拖动旋转视角、从不同高度和角度观察气体聚集的位置",
+      "object": "三维地窖场景",
+      "expected_feedback": "可用鼠标拖动从不同高度和角度旋转观察气体聚集位置，且旋转时罐体与出口相对位置始终可辨认。",
+      "semantic_purpose": "从多角度理解气体在三维空间中的聚集位置。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P4-H2-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "页面再提供一个“释放位置”切换（罐底泄漏 / 高处管路泄漏）和一个“通风强度”滑杆（关闭、弱、强三个检查点）。当切换释放位置或拉动滑杆到不同检查点时，三维场景里的浓度云、地面标出的高浓度区范围、以及一行文字结论要同步改变",
+      "object": "通风强度滑杆",
+      "expected_feedback": "三个检查点均可到达，浓度云、地面高浓度区范围与文字结论随之同步改变。",
+      "semantic_purpose": "说明通风条件影响气体分布，不能只按气体下沉判断。",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK-2"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "让员工用鼠标把“我”这个标记从工位拖向出口：拖向远离报警区、朝向出口的安全路线时，沿途出现“已警示同事”“到达集合点清点”的绿色提示；若拖向穿过报警区或折返取物的错误路线，路径变红并弹出暴露风险警告",
+      "object": "“我”标记",
+      "expected_feedback": "拖向安全路线出现绿色提示，拖向穿过报警区或折返的错误路线路径变红并弹出暴露风险警告。",
+      "semantic_purpose": "让员工分辨安全撤离路线与危险路线。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "屏幕上有“通风到位”“气体检测合格”“现场控制/授权”“人员清点与监护”四个开关，员工逐一点开；只有当四项全部满足时，闸门状态才从红色“禁止进入”变为绿色“具备重新进入条件”，任意一项未满足都保持禁入并显示缺口说明",
+      "object": "重新进入闸门",
+      "expected_feedback": "四个开关全部满足时闸门由红色“禁止进入”变绿色“具备重新进入条件”，任一未满足保持禁入并显示缺口说明。",
+      "semantic_purpose": "让员工明白单一条件满足远远不够。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

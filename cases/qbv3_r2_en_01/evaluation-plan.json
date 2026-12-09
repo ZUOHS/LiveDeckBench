@@ -1,0 +1,3820 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_r2_en_01",
+  "lang": "en",
+  "page_count": 9,
+  "difficulty_track": "high_interaction",
+  "query_sha256": "c7269facb009b9d20e384815622958c698a119e0a234f8c25d1ae27a9ea550cf",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Use \"The Last Twenty Centimetres\" as the title with the subtitle \"An accessibility audit of the parcel-locker retrieval journey,\"",
+        "identify it as a public white-paper launch briefing from an independent urban technology institute"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title_subtitle",
+          "page": 1,
+          "claim": "The cover presents the title \"The Last Twenty Centimetres\" with the subtitle \"An accessibility audit of the parcel-locker retrieval journey.\"",
+          "anchor_type": "entity",
+          "expected_observation": "The settled cover shows the stated title and subtitle text.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"The Last Twenty Centimetres\" as the title with the subtitle \"An accessibility audit of the parcel-locker retrieval journey,\"",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_launch_identity",
+          "page": 1,
+          "claim": "The deck is identified as a public white-paper launch briefing from an independent urban technology institute.",
+          "anchor_type": "fact",
+          "expected_observation": "The cover identifies the piece as a public white-paper launch briefing from an independent urban technology institute.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "identify it as a public white-paper launch briefing from an independent urban technology institute",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title_subtitle": [
+            "baseline"
+          ],
+          "p1_launch_identity": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Present the journey as six ordered stages — locating the bank, identifying the interface, authenticating, locating the compartment, retrieving the parcel, and resolving an exception",
+        "a barrier at any single stage can block collection even when every other stage works"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_six_stage_sequence",
+          "page": 2,
+          "claim": "The retrieval journey is six ordered stages: locating the bank, identifying the interface, authenticating, locating the compartment, retrieving the parcel, and resolving an exception.",
+          "anchor_type": "sequence",
+          "expected_observation": "The settled page shows the six named stages in the stated order.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Present the journey as six ordered stages — locating the bank, identifying the interface, authenticating, locating the compartment, retrieving the parcel, and resolving an exception",
+          "required_state_ids": [
+            "baseline",
+            "p2_stage_reveal:stage:p2.stage1",
+            "p2_stage_reveal:stage:p2.stage2",
+            "p2_stage_reveal:stage:p2.stage3",
+            "p2_stage_reveal:stage:p2.stage4",
+            "p2_stage_reveal:stage:p2.stage5",
+            "p2_stage_reveal:stage:p2.stage6"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_single_stage_barrier",
+          "page": 2,
+          "claim": "A barrier at any single stage can block collection even when every other stage works.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page states that one blocked stage can prevent collection despite all other stages working.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a barrier at any single stage can block collection even when every other stage works",
+          "required_state_ids": [
+            "baseline",
+            "p2_stage_reveal:stage:p2.stage1",
+            "p2_stage_reveal:stage:p2.stage2",
+            "p2_stage_reveal:stage:p2.stage3",
+            "p2_stage_reveal:stage:p2.stage4",
+            "p2_stage_reveal:stage:p2.stage5",
+            "p2_stage_reveal:stage:p2.stage6",
+            "p2_stage_reveal:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage1",
+            "label": "locating the bank"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage2",
+            "label": "identifying the interface"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage3",
+            "label": "authenticating"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage4",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage4",
+            "label": "locating the compartment"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage5",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage5",
+            "label": "retrieving the parcel"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage6",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage6",
+            "label": "resolving an exception"
+          },
+          {
+            "state_id": "p2_stage_reveal:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_stage_reveal",
+            "page": 2,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_stage_reveal:stage:p2.stage1",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.stage1",
+                "label": "locating the bank"
+              },
+              {
+                "state_id": "p2_stage_reveal:stage:p2.stage2",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.stage2",
+                "label": "identifying the interface"
+              },
+              {
+                "state_id": "p2_stage_reveal:stage:p2.stage3",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.stage3",
+                "label": "authenticating"
+              },
+              {
+                "state_id": "p2_stage_reveal:stage:p2.stage4",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.stage4",
+                "label": "locating the compartment"
+              },
+              {
+                "state_id": "p2_stage_reveal:stage:p2.stage5",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.stage5",
+                "label": "retrieving the parcel"
+              },
+              {
+                "state_id": "p2_stage_reveal:stage:p2.stage6",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.stage6",
+                "label": "resolving an exception"
+              },
+              {
+                "state_id": "p2_stage_reveal:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_stage_reveal:stage:p2.stage1",
+              "p2_stage_reveal:stage:p2.stage2",
+              "p2_stage_reveal:stage:p2.stage3",
+              "p2_stage_reveal:stage:p2.stage4",
+              "p2_stage_reveal:stage:p2.stage5",
+              "p2_stage_reveal:stage:p2.stage6",
+              "p2_stage_reveal:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_stage_reveal:stage:p2.stage1",
+          "p2_stage_reveal:stage:p2.stage2",
+          "p2_stage_reveal:stage:p2.stage3",
+          "p2_stage_reveal:stage:p2.stage4",
+          "p2_stage_reveal:stage:p2.stage5",
+          "p2_stage_reveal:stage:p2.stage6",
+          "p2_stage_reveal:settled"
+        ],
+        "anchor_bindings": {
+          "p2_six_stage_sequence": [
+            "baseline",
+            "p2_stage_reveal:stage:p2.stage1",
+            "p2_stage_reveal:stage:p2.stage2",
+            "p2_stage_reveal:stage:p2.stage3",
+            "p2_stage_reveal:stage:p2.stage4",
+            "p2_stage_reveal:stage:p2.stage5",
+            "p2_stage_reveal:stage:p2.stage6"
+          ],
+          "p2_single_stage_barrier": [
+            "baseline",
+            "p2_stage_reveal:stage:p2.stage1",
+            "p2_stage_reveal:stage:p2.stage2",
+            "p2_stage_reveal:stage:p2.stage3",
+            "p2_stage_reveal:stage:p2.stage4",
+            "p2_stage_reveal:stage:p2.stage5",
+            "p2_stage_reveal:stage:p2.stage6",
+            "p2_stage_reveal:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the same six stages behave differently for a person with a mobility limitation, a low-vision user, a blind user relying on nonvisual operation, and a mixed-access user",
+        "ETSI EN 301 549 sets accessibility requirements for ICT products and services including nonvisual operation of user interfaces"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_persona_comparison",
+          "page": 3,
+          "claim": "The same six stages behave differently for a person with a mobility limitation, a low-vision user, a blind user relying on nonvisual operation, and a mixed-access user.",
+          "anchor_type": "comparison",
+          "expected_observation": "The four personas are named and the shared six-stage journey is shown as behaving differently for each.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the same six stages behave differently for a person with a mobility limitation, a low-vision user, a blind user relying on nonvisual operation, and a mixed-access user",
+          "required_state_ids": [
+            "baseline",
+            "p3_persona_click:after:p3.mobility",
+            "p3_persona_click:after:p3.lowvision",
+            "p3_persona_click:after:p3.blind",
+            "p3_persona_click:after:p3.mixed"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_etsi_reference",
+          "page": 3,
+          "claim": "ETSI EN 301 549 sets accessibility requirements for ICT products and services including nonvisual operation of user interfaces.",
+          "anchor_type": "fact",
+          "expected_observation": "The page cites ETSI EN 301 549 covering ICT accessibility including nonvisual operation of user interfaces.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "ETSI EN 301 549 sets accessibility requirements for ICT products and services including nonvisual operation of user interfaces",
+          "required_state_ids": [
+            "baseline",
+            "p3_persona_click:after:p3.mobility",
+            "p3_persona_click:after:p3.lowvision",
+            "p3_persona_click:after:p3.blind",
+            "p3_persona_click:after:p3.mixed"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_persona_click:after:p3.mobility",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.mobility",
+            "label": "a person with a mobility limitation"
+          },
+          {
+            "state_id": "p3_persona_click:after:p3.lowvision",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.lowvision",
+            "label": "a low-vision user"
+          },
+          {
+            "state_id": "p3_persona_click:after:p3.blind",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.blind",
+            "label": "a blind user relying on nonvisual operation"
+          },
+          {
+            "state_id": "p3_persona_click:after:p3.mixed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.mixed",
+            "label": "a mixed-access user"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_persona_click",
+            "page": 3,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_persona_click:after:p3.mobility",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.mobility",
+                "label": "a person with a mobility limitation"
+              },
+              {
+                "state_id": "p3_persona_click:after:p3.lowvision",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.lowvision",
+                "label": "a low-vision user"
+              },
+              {
+                "state_id": "p3_persona_click:after:p3.blind",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.blind",
+                "label": "a blind user relying on nonvisual operation"
+              },
+              {
+                "state_id": "p3_persona_click:after:p3.mixed",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.mixed",
+                "label": "a mixed-access user"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_persona_click:after:p3.mobility",
+              "p3_persona_click:after:p3.lowvision",
+              "p3_persona_click:after:p3.blind",
+              "p3_persona_click:after:p3.mixed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_persona_click:after:p3.mobility",
+          "p3_persona_click:after:p3.lowvision",
+          "p3_persona_click:after:p3.blind",
+          "p3_persona_click:after:p3.mixed"
+        ],
+        "anchor_bindings": {
+          "p3_persona_comparison": [
+            "baseline",
+            "p3_persona_click:after:p3.mobility",
+            "p3_persona_click:after:p3.lowvision",
+            "p3_persona_click:after:p3.blind",
+            "p3_persona_click:after:p3.mixed"
+          ],
+          "p3_etsi_reference": [
+            "baseline",
+            "p3_persona_click:after:p3.mobility",
+            "p3_persona_click:after:p3.lowvision",
+            "p3_persona_click:after:p3.blind",
+            "p3_persona_click:after:p3.mixed"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the ADA Standards offer reference concepts for reach ranges, clear space, and operable parts but must be read as a United States reference rather than a worldwide law",
+        "this audit measures compartments against its own selected reach-band reference"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_ada_reference_scope",
+          "page": 4,
+          "claim": "The ADA Standards offer reference concepts for reach ranges, clear space, and operable parts but must be read as a United States reference rather than a worldwide law.",
+          "anchor_type": "fact",
+          "expected_observation": "The page presents the ADA Standards as a US reference for reach ranges, clear space, and operable parts, not a worldwide law.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the ADA Standards offer reference concepts for reach ranges, clear space, and operable parts but must be read as a United States reference rather than a worldwide law",
+          "required_state_ids": [
+            "baseline",
+            "p4_reach_slider:after:p4.low",
+            "p4_reach_slider:after:p4.high"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_audit_reach_band",
+          "page": 4,
+          "claim": "This audit measures compartments against its own selected reach-band reference.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states the audit uses its own selected reach-band reference to measure compartments.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this audit measures compartments against its own selected reach-band reference",
+          "required_state_ids": [
+            "baseline",
+            "p4_reach_slider:after:p4.low",
+            "p4_reach_slider:after:p4.high"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_reach_slider:after:p4.low",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.low",
+            "label": "low shelf"
+          },
+          {
+            "state_id": "p4_reach_slider:after:p4.high",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.high",
+            "label": "high shelf"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_reach_slider",
+            "page": 4,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_reach_slider:after:p4.low",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.low",
+                "label": "low shelf"
+              },
+              {
+                "state_id": "p4_reach_slider:after:p4.high",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.high",
+                "label": "high shelf"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_reach_slider:after:p4.low",
+              "p4_reach_slider:after:p4.high"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_reach_slider:after:p4.low",
+          "p4_reach_slider:after:p4.high"
+        ],
+        "anchor_bindings": {
+          "p4_ada_reference_scope": [
+            "baseline",
+            "p4_reach_slider:after:p4.low",
+            "p4_reach_slider:after:p4.high"
+          ],
+          "p4_audit_reach_band": [
+            "baseline",
+            "p4_reach_slider:after:p4.low",
+            "p4_reach_slider:after:p4.high"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Show the linked physical-and-digital barrier map",
+        "an accessible authentication app can still deliver a parcel to an unreachable or unlabelled compartment",
+        "cite WCAG 2.2 as the reference for the web or mobile authentication and exception steps"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_barrier_map",
+          "page": 5,
+          "claim": "The page shows a linked physical-and-digital barrier map.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "A linked physical-and-digital barrier map is visible on the settled page.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Show the linked physical-and-digital barrier map",
+          "required_state_ids": [
+            "baseline",
+            "p5_stage_hover:after:p5.stage1",
+            "p5_stage_hover:after:p5.stage2",
+            "p5_stage_hover:after:p5.stage3",
+            "p5_stage_hover:after:p5.stage4",
+            "p5_stage_hover:after:p5.stage5",
+            "p5_stage_hover:after:p5.stage6"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_accessible_app_unreachable",
+          "page": 5,
+          "claim": "An accessible authentication app can still deliver a parcel to an unreachable or unlabelled compartment.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page makes the point that an accessible app can still lead to an unreachable or unlabelled compartment.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "an accessible authentication app can still deliver a parcel to an unreachable or unlabelled compartment",
+          "required_state_ids": [
+            "baseline",
+            "p5_stage_hover:after:p5.stage1",
+            "p5_stage_hover:after:p5.stage2",
+            "p5_stage_hover:after:p5.stage3",
+            "p5_stage_hover:after:p5.stage4",
+            "p5_stage_hover:after:p5.stage5",
+            "p5_stage_hover:after:p5.stage6"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_wcag_reference",
+          "page": 5,
+          "claim": "WCAG 2.2 is cited as the reference for the web or mobile authentication and exception steps.",
+          "anchor_type": "fact",
+          "expected_observation": "The page cites WCAG 2.2 as the reference for web or mobile authentication and exception steps.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "cite WCAG 2.2 as the reference for the web or mobile authentication and exception steps",
+          "required_state_ids": [
+            "baseline",
+            "p5_stage_hover:after:p5.stage1",
+            "p5_stage_hover:after:p5.stage2",
+            "p5_stage_hover:after:p5.stage3",
+            "p5_stage_hover:after:p5.stage4",
+            "p5_stage_hover:after:p5.stage5",
+            "p5_stage_hover:after:p5.stage6"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage1",
+            "label": "locating the bank"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage2",
+            "label": "identifying the interface"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage3",
+            "label": "authenticating"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage4",
+            "label": "locating the compartment"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage5",
+            "label": "retrieving the parcel"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage6",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage6",
+            "label": "resolving an exception"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_stage_hover",
+            "page": 5,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_stage_hover:after:p5.stage1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.stage1",
+                "label": "locating the bank"
+              },
+              {
+                "state_id": "p5_stage_hover:after:p5.stage2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.stage2",
+                "label": "identifying the interface"
+              },
+              {
+                "state_id": "p5_stage_hover:after:p5.stage3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.stage3",
+                "label": "authenticating"
+              },
+              {
+                "state_id": "p5_stage_hover:after:p5.stage4",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.stage4",
+                "label": "locating the compartment"
+              },
+              {
+                "state_id": "p5_stage_hover:after:p5.stage5",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.stage5",
+                "label": "retrieving the parcel"
+              },
+              {
+                "state_id": "p5_stage_hover:after:p5.stage6",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.stage6",
+                "label": "resolving an exception"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_stage_hover:after:p5.stage1",
+              "p5_stage_hover:after:p5.stage2",
+              "p5_stage_hover:after:p5.stage3",
+              "p5_stage_hover:after:p5.stage4",
+              "p5_stage_hover:after:p5.stage5",
+              "p5_stage_hover:after:p5.stage6"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_stage_hover:after:p5.stage1",
+          "p5_stage_hover:after:p5.stage2",
+          "p5_stage_hover:after:p5.stage3",
+          "p5_stage_hover:after:p5.stage4",
+          "p5_stage_hover:after:p5.stage5",
+          "p5_stage_hover:after:p5.stage6"
+        ],
+        "anchor_bindings": {
+          "p5_barrier_map": [
+            "baseline",
+            "p5_stage_hover:after:p5.stage1",
+            "p5_stage_hover:after:p5.stage2",
+            "p5_stage_hover:after:p5.stage3",
+            "p5_stage_hover:after:p5.stage4",
+            "p5_stage_hover:after:p5.stage5",
+            "p5_stage_hover:after:p5.stage6"
+          ],
+          "p5_accessible_app_unreachable": [
+            "baseline",
+            "p5_stage_hover:after:p5.stage1",
+            "p5_stage_hover:after:p5.stage2",
+            "p5_stage_hover:after:p5.stage3",
+            "p5_stage_hover:after:p5.stage4",
+            "p5_stage_hover:after:p5.stage5",
+            "p5_stage_hover:after:p5.stage6"
+          ],
+          "p5_wcag_reference": [
+            "baseline",
+            "p5_stage_hover:after:p5.stage1",
+            "p5_stage_hover:after:p5.stage2",
+            "p5_stage_hover:after:p5.stage3",
+            "p5_stage_hover:after:p5.stage4",
+            "p5_stage_hover:after:p5.stage5",
+            "p5_stage_hover:after:p5.stage6"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Contrast a successful retrieval with two failure paths — a failed touchscreen authentication and an unreachable compartment",
+        "exception handling is itself part of the accessible journey, not an afterthought"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_success_vs_failures",
+          "page": 6,
+          "claim": "The page contrasts a successful retrieval with two failure paths: a failed touchscreen authentication and an unreachable compartment.",
+          "anchor_type": "comparison",
+          "expected_observation": "One successful retrieval and two named failure paths are shown for contrast.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Contrast a successful retrieval with two failure paths — a failed touchscreen authentication and an unreachable compartment",
+          "required_state_ids": [
+            "baseline",
+            "p6_exception_steps:after:p6.ontrack",
+            "p6_exception_steps:after:p6.blocked",
+            "p6_exception_steps:after:p6.recovered"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_exception_part_of_journey",
+          "page": 6,
+          "claim": "Exception handling is itself part of the accessible journey, not an afterthought.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states exception handling belongs to the accessible journey rather than being an afterthought.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "exception handling is itself part of the accessible journey, not an afterthought",
+          "required_state_ids": [
+            "baseline",
+            "p6_exception_steps:after:p6.ontrack",
+            "p6_exception_steps:after:p6.blocked",
+            "p6_exception_steps:after:p6.recovered"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_exception_steps:after:p6.ontrack",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.ontrack",
+            "label": "on track"
+          },
+          {
+            "state_id": "p6_exception_steps:after:p6.blocked",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.blocked",
+            "label": "blocked"
+          },
+          {
+            "state_id": "p6_exception_steps:after:p6.recovered",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.recovered",
+            "label": "recovered"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_exception_steps",
+            "page": 6,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_exception_steps:after:p6.ontrack",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.ontrack",
+                "label": "on track"
+              },
+              {
+                "state_id": "p6_exception_steps:after:p6.blocked",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.blocked",
+                "label": "blocked"
+              },
+              {
+                "state_id": "p6_exception_steps:after:p6.recovered",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.recovered",
+                "label": "recovered"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_exception_steps:after:p6.ontrack",
+              "p6_exception_steps:after:p6.blocked",
+              "p6_exception_steps:after:p6.recovered"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_exception_steps:after:p6.ontrack",
+          "p6_exception_steps:after:p6.blocked",
+          "p6_exception_steps:after:p6.recovered"
+        ],
+        "anchor_bindings": {
+          "p6_success_vs_failures": [
+            "baseline",
+            "p6_exception_steps:after:p6.ontrack",
+            "p6_exception_steps:after:p6.blocked",
+            "p6_exception_steps:after:p6.recovered"
+          ],
+          "p6_exception_part_of_journey": [
+            "baseline",
+            "p6_exception_steps:after:p6.ontrack",
+            "p6_exception_steps:after:p6.blocked",
+            "p6_exception_steps:after:p6.recovered"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "this illustrative heuristic audit covered 24 locker banks",
+        "15 received a visual-only status-cue flag, 11 received a touchscreen-only authentication flag, and 9 received a flag against the audit's selected reach-band reference",
+        "these are design flags for discussion, not legal violations"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_audit_scope",
+          "page": 7,
+          "claim": "The illustrative heuristic audit covered 24 locker banks.",
+          "anchor_type": "value",
+          "expected_observation": "The page states the heuristic audit covered 24 locker banks.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this illustrative heuristic audit covered 24 locker banks",
+          "required_state_ids": [
+            "baseline",
+            "p7_flag_category_click:after:p7c.visual",
+            "p7_flag_category_click:after:p7c.touchscreen",
+            "p7_flag_category_click:after:p7c.reachband"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_flag_counts",
+          "page": 7,
+          "claim": "15 banks received a visual-only status-cue flag, 11 received a touchscreen-only authentication flag, and 9 received a flag against the audit's selected reach-band reference.",
+          "anchor_type": "value",
+          "expected_observation": "The three flag counts (15, 11, 9) are shown against their respective barrier types.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "15 received a visual-only status-cue flag, 11 received a touchscreen-only authentication flag, and 9 received a flag against the audit's selected reach-band reference",
+          "required_state_ids": [
+            "baseline",
+            "p7_flag_category_click:after:p7c.visual",
+            "p7_flag_category_click:after:p7c.touchscreen",
+            "p7_flag_category_click:after:p7c.reachband"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_flags_not_violations",
+          "page": 7,
+          "claim": "These flags are design flags for discussion, not legal violations.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states plainly that the flags are for discussion, not legal violations.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "these are design flags for discussion, not legal violations",
+          "required_state_ids": [
+            "baseline",
+            "p7_flag_category_click:after:p7c.visual",
+            "p7_flag_category_click:after:p7c.touchscreen",
+            "p7_flag_category_click:after:p7c.reachband"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_flag_category_click:after:p7c.visual",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7c.visual",
+            "label": "15 visual-only status-cue flags"
+          },
+          {
+            "state_id": "p7_flag_category_click:after:p7c.touchscreen",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7c.touchscreen",
+            "label": "11 touchscreen-only authentication flags"
+          },
+          {
+            "state_id": "p7_flag_category_click:after:p7c.reachband",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7c.reachband",
+            "label": "9 reach-band flags"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_flag_category_click",
+            "page": 7,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_flag_category_click:after:p7c.visual",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7c.visual",
+                "label": "15 visual-only status-cue flags"
+              },
+              {
+                "state_id": "p7_flag_category_click:after:p7c.touchscreen",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7c.touchscreen",
+                "label": "11 touchscreen-only authentication flags"
+              },
+              {
+                "state_id": "p7_flag_category_click:after:p7c.reachband",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7c.reachband",
+                "label": "9 reach-band flags"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_flag_category_click:after:p7c.visual",
+              "p7_flag_category_click:after:p7c.touchscreen",
+              "p7_flag_category_click:after:p7c.reachband"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_flag_category_click:after:p7c.visual",
+          "p7_flag_category_click:after:p7c.touchscreen",
+          "p7_flag_category_click:after:p7c.reachband"
+        ],
+        "anchor_bindings": {
+          "p7_audit_scope": [
+            "baseline",
+            "p7_flag_category_click:after:p7c.visual",
+            "p7_flag_category_click:after:p7c.touchscreen",
+            "p7_flag_category_click:after:p7c.reachband"
+          ],
+          "p7_flag_counts": [
+            "baseline",
+            "p7_flag_category_click:after:p7c.visual",
+            "p7_flag_category_click:after:p7c.touchscreen",
+            "p7_flag_category_click:after:p7c.reachband"
+          ],
+          "p7_flags_not_violations": [
+            "baseline",
+            "p7_flag_category_click:after:p7c.visual",
+            "p7_flag_category_click:after:p7c.touchscreen",
+            "p7_flag_category_click:after:p7c.reachband"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Present the procurement crosswalk that connects each observed barrier to a specific, testable requirement rather than a generic accessibility slogan",
+        "8. Page 8 | From barrier to testable requirement: Present the procurement crosswalk that connects each observed barrier to a specific, testable requirement rather than a generic accessibility slogan — for example pairing the visual-only status cue with a nonvisual status-cue requirement, the touchscreen-only authentication with an alternative authentication path, and the reach-band flag with a tested compartment-height requirement. Dragging each of the three barrier cards onto its matching requirement card locks the pair, marks it complete, and updates the crosswalk completion tally, so procurement staff leave with barriers mapped to language they can put in a specification."
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_crosswalk",
+          "page": 8,
+          "claim": "The procurement crosswalk connects each observed barrier to a specific, testable requirement rather than a generic accessibility slogan.",
+          "anchor_type": "relationship",
+          "expected_observation": "A crosswalk pairs each observed barrier with a specific testable requirement.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Present the procurement crosswalk that connects each observed barrier to a specific, testable requirement rather than a generic accessibility slogan",
+          "required_state_ids": [
+            "baseline",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_example_pairings",
+          "page": 8,
+          "claim": "Example pairings link the visual-only status cue with a nonvisual status-cue requirement the touchscreen-only authentication with an alternative authentication path, and the reach-band flag with a tested compartment-height requirement.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page shows the two example barrier-to-requirement pairings.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "8. Page 8 | From barrier to testable requirement: Present the procurement crosswalk that connects each observed barrier to a specific, testable requirement rather than a generic accessibility slogan — for example pairing the visual-only status cue with a nonvisual status-cue requirement, the touchscreen-only authentication with an alternative authentication path, and the reach-band flag with a tested compartment-height requirement. Dragging each of the three barrier cards onto its matching requirement card locks the pair, marks it complete, and updates the crosswalk completion tally, so procurement staff leave with barriers mapped to language they can put in a specification.",
+          "required_state_ids": [
+            "baseline",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8_crosswalk_drag.u1",
+            "label": "visual-only status cue"
+          },
+          {
+            "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8_crosswalk_drag.u2",
+            "label": "touchscreen-only authentication"
+          },
+          {
+            "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8_crosswalk_drag.u3",
+            "label": "reach-band flag"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_crosswalk_drag",
+            "page": 8,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8_crosswalk_drag.u1",
+                "label": "visual-only status cue"
+              },
+              {
+                "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8_crosswalk_drag.u2",
+                "label": "touchscreen-only authentication"
+              },
+              {
+                "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8_crosswalk_drag.u3",
+                "label": "reach-band flag"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_crosswalk_drag:mid:p8_crosswalk_drag.u1",
+              "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+              "p8_crosswalk_drag:mid:p8_crosswalk_drag.u2",
+              "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+              "p8_crosswalk_drag:mid:p8_crosswalk_drag.u3",
+              "p8_crosswalk_drag:after:p8_crosswalk_drag.u3"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+          "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+          "p8_crosswalk_drag:after:p8_crosswalk_drag.u3"
+        ],
+        "anchor_bindings": {
+          "p8_crosswalk": [
+            "baseline",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u3"
+          ],
+          "p8_example_pairings": [
+            "baseline",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+            "p8_crosswalk_drag:after:p8_crosswalk_drag.u3"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Close with the single line \"Fix the whole journey, not only the screen,\"",
+        "restate that the flags are design guidance rather than legal findings"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_closing_line",
+          "page": 9,
+          "claim": "The closing states the single line \"Fix the whole journey, not only the screen.\"",
+          "anchor_type": "conclusion",
+          "expected_observation": "The closing line \"Fix the whole journey, not only the screen\" is visible.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Close with the single line \"Fix the whole journey, not only the screen,\"",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_flags_guidance",
+          "page": 9,
+          "claim": "The closing restates that the flags are design guidance rather than legal findings.",
+          "anchor_type": "fact",
+          "expected_observation": "The closing repeats that the flags are design guidance, not legal findings.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "restate that the flags are design guidance rather than legal findings",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_closing_line": [
+            "baseline"
+          ],
+          "p9_flags_guidance": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_stage_reveal",
+      "origin_contract_id": "p2_stage_reveal",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "When the page opens the six stages reveal one after another in order and stay visible once shown, ending on the completed six-stage path so readers can see that access depends on the full sequence, not one screen.",
+      "target": "six retrieval-journey stages",
+      "carrier_scope": "content",
+      "semantic_variable": "revealed journey stage",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 6,
+      "declared_units": [
+        {
+          "unit_id": "p2.stage1",
+          "unit_kind": "step",
+          "label": "locating the bank",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "stage reveal"
+          ]
+        },
+        {
+          "unit_id": "p2.stage2",
+          "unit_kind": "step",
+          "label": "identifying the interface",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "stage reveal"
+          ]
+        },
+        {
+          "unit_id": "p2.stage3",
+          "unit_kind": "step",
+          "label": "authenticating",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "stage reveal"
+          ]
+        },
+        {
+          "unit_id": "p2.stage4",
+          "unit_kind": "step",
+          "label": "locating the compartment",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "stage reveal"
+          ]
+        },
+        {
+          "unit_id": "p2.stage5",
+          "unit_kind": "step",
+          "label": "retrieving the parcel",
+          "ordinal": 5,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "stage reveal"
+          ]
+        },
+        {
+          "unit_id": "p2.stage6",
+          "unit_kind": "step",
+          "label": "resolving an exception",
+          "ordinal": 6,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "stage reveal"
+          ]
+        }
+      ],
+      "required_states": [
+        "stage revealed",
+        "completed six-stage path"
+      ],
+      "required_response_channels": [
+        "stage reveal"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "stage reveal"
+        ],
+        "per_unit": {
+          "p2.stage1": [
+            "stage reveal"
+          ],
+          "p2.stage2": [
+            "stage reveal"
+          ],
+          "p2.stage3": [
+            "stage reveal"
+          ],
+          "p2.stage4": [
+            "stage reveal"
+          ],
+          "p2.stage5": [
+            "stage reveal"
+          ],
+          "p2.stage6": [
+            "stage reveal"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All six stages have revealed in order and remain visible, ending on the completed six-stage path."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.stage1",
+            "label": "locating the bank"
+          },
+          {
+            "id": "p2.stage2",
+            "label": "identifying the interface"
+          },
+          {
+            "id": "p2.stage3",
+            "label": "authenticating"
+          },
+          {
+            "id": "p2.stage4",
+            "label": "locating the compartment"
+          },
+          {
+            "id": "p2.stage5",
+            "label": "retrieving the parcel"
+          },
+          {
+            "id": "p2.stage6",
+            "label": "resolving an exception"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "stage revealed"
+          },
+          {
+            "id": "state-2",
+            "label": "completed six-stage path"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "stage reveal"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All six stages have revealed in order and remain visible, ending on the completed six-stage path."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "All six stages have revealed in order and remain visible, ending on the completed six-stage path.",
+      "semantic_purpose": "Show that access depends on the full sequence of stages, not one screen.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_stage_reveal",
+        "page": 2,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage1",
+            "label": "locating the bank"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage2",
+            "label": "identifying the interface"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage3",
+            "label": "authenticating"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage4",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage4",
+            "label": "locating the compartment"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage5",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage5",
+            "label": "retrieving the parcel"
+          },
+          {
+            "state_id": "p2_stage_reveal:stage:p2.stage6",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.stage6",
+            "label": "resolving an exception"
+          },
+          {
+            "state_id": "p2_stage_reveal:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_stage_reveal:stage:p2.stage1",
+          "p2_stage_reveal:stage:p2.stage2",
+          "p2_stage_reveal:stage:p2.stage3",
+          "p2_stage_reveal:stage:p2.stage4",
+          "p2_stage_reveal:stage:p2.stage5",
+          "p2_stage_reveal:stage:p2.stage6",
+          "p2_stage_reveal:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_persona_click",
+      "origin_contract_id": "p3_persona_click",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Clicking each of the four persona labels in turn updates which stages are flagged as blocking, the short barrier note beside each stage, and the persona summary line together, so readers can compare how the identical locker journey succeeds or fails per persona.",
+      "target": "four persona labels",
+      "carrier_scope": "content",
+      "semantic_variable": "selected persona",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p3.mobility",
+          "unit_kind": "target",
+          "label": "a person with a mobility limitation",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "flagged stages",
+            "barrier note",
+            "persona summary line"
+          ]
+        },
+        {
+          "unit_id": "p3.lowvision",
+          "unit_kind": "target",
+          "label": "a low-vision user",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "flagged stages",
+            "barrier note",
+            "persona summary line"
+          ]
+        },
+        {
+          "unit_id": "p3.blind",
+          "unit_kind": "target",
+          "label": "a blind user relying on nonvisual operation",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "flagged stages",
+            "barrier note",
+            "persona summary line"
+          ]
+        },
+        {
+          "unit_id": "p3.mixed",
+          "unit_kind": "target",
+          "label": "a mixed-access user",
+          "ordinal": 4,
+          "trigger": "click",
+          "expected_response_channels": [
+            "flagged stages",
+            "barrier note",
+            "persona summary line"
+          ]
+        }
+      ],
+      "required_states": [
+        "a person with a mobility limitation",
+        "a low-vision user",
+        "a blind user relying on nonvisual operation",
+        "a mixed-access user"
+      ],
+      "required_response_channels": [
+        "flagged stages",
+        "barrier note",
+        "persona summary line"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "flagged stages",
+          "barrier note",
+          "persona summary line"
+        ],
+        "per_unit": {
+          "p3.mobility": [
+            "flagged stages",
+            "barrier note",
+            "persona summary line"
+          ],
+          "p3.lowvision": [
+            "flagged stages",
+            "barrier note",
+            "persona summary line"
+          ],
+          "p3.blind": [
+            "flagged stages",
+            "barrier note",
+            "persona summary line"
+          ],
+          "p3.mixed": [
+            "flagged stages",
+            "barrier note",
+            "persona summary line"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the four persona labels can be selected and updates the flagged stages, barrier note, and persona summary together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.mobility",
+            "label": "a person with a mobility limitation"
+          },
+          {
+            "id": "p3.lowvision",
+            "label": "a low-vision user"
+          },
+          {
+            "id": "p3.blind",
+            "label": "a blind user relying on nonvisual operation"
+          },
+          {
+            "id": "p3.mixed",
+            "label": "a mixed-access user"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "a person with a mobility limitation"
+          },
+          {
+            "id": "state-2",
+            "label": "a low-vision user"
+          },
+          {
+            "id": "state-3",
+            "label": "a blind user relying on nonvisual operation"
+          },
+          {
+            "id": "state-4",
+            "label": "a mixed-access user"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "flagged stages"
+          },
+          {
+            "id": "channel-2",
+            "label": "barrier note"
+          },
+          {
+            "id": "channel-3",
+            "label": "persona summary line"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the four persona labels can be selected and updates the flagged stages, barrier note, and persona summary together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the four persona labels can be selected and updates the flagged stages, barrier note, and persona summary together.",
+      "semantic_purpose": "Let readers compare how the identical locker journey succeeds or fails per persona.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_persona_click",
+        "page": 3,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_persona_click:after:p3.mobility",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.mobility",
+            "label": "a person with a mobility limitation"
+          },
+          {
+            "state_id": "p3_persona_click:after:p3.lowvision",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.lowvision",
+            "label": "a low-vision user"
+          },
+          {
+            "state_id": "p3_persona_click:after:p3.blind",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.blind",
+            "label": "a blind user relying on nonvisual operation"
+          },
+          {
+            "state_id": "p3_persona_click:after:p3.mixed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.mixed",
+            "label": "a mixed-access user"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_persona_click:after:p3.mobility",
+          "p3_persona_click:after:p3.lowvision",
+          "p3_persona_click:after:p3.blind",
+          "p3_persona_click:after:p3.mixed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_reach_slider",
+      "origin_contract_id": "p4_reach_slider",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Dragging the reach-band slider between a low shelf and a high shelf checkpoint moves the highlighted compartment band, updates the count of compartments that fall outside the selected reach band, and switches the reach note between \"within reference\" and \"outside reference,\" so readers see how compartment height alone can decide whether a parcel is retrievable.",
+      "target": "reach-band slider",
+      "carrier_scope": "content",
+      "semantic_variable": "selected reach band",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p4.low",
+          "unit_kind": "checkpoint",
+          "label": "low shelf",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "highlighted compartment band",
+            "count of compartments outside reach band",
+            "reach note"
+          ]
+        },
+        {
+          "unit_id": "p4.high",
+          "unit_kind": "checkpoint",
+          "label": "high shelf",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "highlighted compartment band",
+            "count of compartments outside reach band",
+            "reach note"
+          ]
+        }
+      ],
+      "required_states": [
+        "within reference",
+        "outside reference"
+      ],
+      "required_response_channels": [
+        "highlighted compartment band",
+        "count of compartments outside reach band",
+        "reach note"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "highlighted compartment band",
+          "count of compartments outside reach band",
+          "reach note"
+        ],
+        "per_unit": {
+          "p4.low": [
+            "highlighted compartment band",
+            "count of compartments outside reach band",
+            "reach note"
+          ],
+          "p4.high": [
+            "highlighted compartment band",
+            "count of compartments outside reach band",
+            "reach note"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Both the low shelf and high shelf checkpoints are reachable and the band, count, and reach note update accordingly."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.low",
+            "label": "low shelf"
+          },
+          {
+            "id": "p4.high",
+            "label": "high shelf"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "within reference"
+          },
+          {
+            "id": "state-2",
+            "label": "outside reference"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "highlighted compartment band"
+          },
+          {
+            "id": "channel-2",
+            "label": "count of compartments outside reach band"
+          },
+          {
+            "id": "channel-3",
+            "label": "reach note"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Both the low shelf and high shelf checkpoints are reachable and the band, count, and reach note update accordingly."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Both the low shelf and high shelf checkpoints are reachable and the band, count, and reach note update accordingly.",
+      "semantic_purpose": "Show how compartment height alone can decide whether a parcel is retrievable.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_reach_slider",
+        "page": 4,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_reach_slider:after:p4.low",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.low",
+            "label": "low shelf"
+          },
+          {
+            "state_id": "p4_reach_slider:after:p4.high",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.high",
+            "label": "high shelf"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_reach_slider:after:p4.low",
+          "p4_reach_slider:after:p4.high"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_stage_hover",
+      "origin_contract_id": "p5_stage_hover",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Hovering each of the six stages in turn switches its detail panel between the digital barrier and the physical barrier for that stage and highlights the matching link on the journey map, so the audience can trace exactly where a smooth digital step still leads to a blocked physical outcome.",
+      "target": "six journey stages on the barrier map",
+      "carrier_scope": "content",
+      "semantic_variable": "hovered stage barrier view",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 6,
+      "declared_units": [
+        {
+          "unit_id": "p5.stage1",
+          "unit_kind": "target",
+          "label": "locating the bank",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "detail panel",
+            "journey map link highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.stage2",
+          "unit_kind": "target",
+          "label": "identifying the interface",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "detail panel",
+            "journey map link highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.stage3",
+          "unit_kind": "target",
+          "label": "authenticating",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "detail panel",
+            "journey map link highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.stage4",
+          "unit_kind": "target",
+          "label": "locating the compartment",
+          "ordinal": 4,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "detail panel",
+            "journey map link highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.stage5",
+          "unit_kind": "target",
+          "label": "retrieving the parcel",
+          "ordinal": 5,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "detail panel",
+            "journey map link highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.stage6",
+          "unit_kind": "target",
+          "label": "resolving an exception",
+          "ordinal": 6,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "detail panel",
+            "journey map link highlight"
+          ]
+        }
+      ],
+      "required_states": [
+        "digital barrier",
+        "physical barrier"
+      ],
+      "required_response_channels": [
+        "detail panel",
+        "journey map link highlight"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "detail panel",
+          "journey map link highlight"
+        ],
+        "per_unit": {
+          "p5.stage1": [
+            "detail panel",
+            "journey map link highlight"
+          ],
+          "p5.stage2": [
+            "detail panel",
+            "journey map link highlight"
+          ],
+          "p5.stage3": [
+            "detail panel",
+            "journey map link highlight"
+          ],
+          "p5.stage4": [
+            "detail panel",
+            "journey map link highlight"
+          ],
+          "p5.stage5": [
+            "detail panel",
+            "journey map link highlight"
+          ],
+          "p5.stage6": [
+            "detail panel",
+            "journey map link highlight"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the six stages can be hovered to switch its detail panel between digital and physical barrier and highlight the matching map link."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.stage1",
+            "label": "locating the bank"
+          },
+          {
+            "id": "p5.stage2",
+            "label": "identifying the interface"
+          },
+          {
+            "id": "p5.stage3",
+            "label": "authenticating"
+          },
+          {
+            "id": "p5.stage4",
+            "label": "locating the compartment"
+          },
+          {
+            "id": "p5.stage5",
+            "label": "retrieving the parcel"
+          },
+          {
+            "id": "p5.stage6",
+            "label": "resolving an exception"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "digital barrier"
+          },
+          {
+            "id": "state-2",
+            "label": "physical barrier"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "detail panel"
+          },
+          {
+            "id": "channel-2",
+            "label": "journey map link highlight"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the six stages can be hovered to switch its detail panel between digital and physical barrier and highlight the matching map link."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the six stages can be hovered to switch its detail panel between digital and physical barrier and highlight the matching map link.",
+      "semantic_purpose": "Let the audience trace where a smooth digital step still leads to a blocked physical outcome.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_stage_hover",
+        "page": 5,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage1",
+            "label": "locating the bank"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage2",
+            "label": "identifying the interface"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage3",
+            "label": "authenticating"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage4",
+            "label": "locating the compartment"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage5",
+            "label": "retrieving the parcel"
+          },
+          {
+            "state_id": "p5_stage_hover:after:p5.stage6",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.stage6",
+            "label": "resolving an exception"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_stage_hover:after:p5.stage1",
+          "p5_stage_hover:after:p5.stage2",
+          "p5_stage_hover:after:p5.stage3",
+          "p5_stage_hover:after:p5.stage4",
+          "p5_stage_hover:after:p5.stage5",
+          "p5_stage_hover:after:p5.stage6"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_exception_steps",
+      "origin_contract_id": "p6_exception_steps",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "A visible Next control steps through the exception simulation one stage at a time; each step updates the current stage marker, the running outcome (on track, blocked, or recovered), and the note on what recovery would require, ending on a readable resolved-or-unresolved state.",
+      "target": "exception simulation",
+      "carrier_scope": "content",
+      "semantic_variable": "current exception stage and outcome",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.ontrack",
+          "unit_kind": "step",
+          "label": "on track",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "current stage marker",
+            "running outcome",
+            "recovery note"
+          ]
+        },
+        {
+          "unit_id": "p6.blocked",
+          "unit_kind": "step",
+          "label": "blocked",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "current stage marker",
+            "running outcome",
+            "recovery note"
+          ]
+        },
+        {
+          "unit_id": "p6.recovered",
+          "unit_kind": "step",
+          "label": "recovered",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "current stage marker",
+            "running outcome",
+            "recovery note"
+          ]
+        }
+      ],
+      "required_states": [
+        "on track",
+        "blocked",
+        "recovered"
+      ],
+      "required_response_channels": [
+        "current stage marker",
+        "running outcome",
+        "recovery note"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "current stage marker",
+          "running outcome",
+          "recovery note"
+        ],
+        "per_unit": {
+          "p6.ontrack": [
+            "current stage marker",
+            "running outcome",
+            "recovery note"
+          ],
+          "p6.blocked": [
+            "current stage marker",
+            "running outcome",
+            "recovery note"
+          ],
+          "p6.recovered": [
+            "current stage marker",
+            "running outcome",
+            "recovery note"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The Next control advances the simulation one stage at a time, ending on a readable resolved-or-unresolved state."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.ontrack",
+            "label": "on track"
+          },
+          {
+            "id": "p6.blocked",
+            "label": "blocked"
+          },
+          {
+            "id": "p6.recovered",
+            "label": "recovered"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "on track"
+          },
+          {
+            "id": "state-2",
+            "label": "blocked"
+          },
+          {
+            "id": "state-3",
+            "label": "recovered"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "current stage marker"
+          },
+          {
+            "id": "channel-2",
+            "label": "running outcome"
+          },
+          {
+            "id": "channel-3",
+            "label": "recovery note"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The Next control advances the simulation one stage at a time, ending on a readable resolved-or-unresolved state."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "The Next control advances the simulation one stage at a time, ending on a readable resolved-or-unresolved state.",
+      "semantic_purpose": "Show that exception handling is part of the accessible journey and what recovery would require.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_exception_steps",
+        "page": 6,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_exception_steps:after:p6.ontrack",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.ontrack",
+            "label": "on track"
+          },
+          {
+            "state_id": "p6_exception_steps:after:p6.blocked",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.blocked",
+            "label": "blocked"
+          },
+          {
+            "state_id": "p6_exception_steps:after:p6.recovered",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.recovered",
+            "label": "recovered"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_exception_steps:after:p6.ontrack",
+          "p6_exception_steps:after:p6.blocked",
+          "p6_exception_steps:after:p6.recovered"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_flag_category_click",
+      "origin_contract_id": "p7_flag_category_click",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "After that settles, clicking each of the three flag categories highlights its bar and reveals the one-line description of what that flag means, so readers can weigh the three barrier types against each other.",
+      "target": "three flag categories",
+      "carrier_scope": "content",
+      "semantic_variable": "selected flag category",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p7c.visual",
+          "unit_kind": "target",
+          "label": "15 visual-only status-cue flags",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "bar highlight",
+            "one-line description"
+          ]
+        },
+        {
+          "unit_id": "p7c.touchscreen",
+          "unit_kind": "target",
+          "label": "11 touchscreen-only authentication flags",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "bar highlight",
+            "one-line description"
+          ]
+        },
+        {
+          "unit_id": "p7c.reachband",
+          "unit_kind": "target",
+          "label": "9 reach-band flags",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "bar highlight",
+            "one-line description"
+          ]
+        }
+      ],
+      "required_states": [
+        "category selected"
+      ],
+      "required_response_channels": [
+        "bar highlight",
+        "one-line description"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "bar highlight",
+          "one-line description"
+        ],
+        "per_unit": {
+          "p7c.visual": [
+            "bar highlight",
+            "one-line description"
+          ],
+          "p7c.touchscreen": [
+            "bar highlight",
+            "one-line description"
+          ],
+          "p7c.reachband": [
+            "bar highlight",
+            "one-line description"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the three flag categories can be clicked to highlight its bar and reveal its one-line description."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7c.visual",
+            "label": "15 visual-only status-cue flags"
+          },
+          {
+            "id": "p7c.touchscreen",
+            "label": "11 touchscreen-only authentication flags"
+          },
+          {
+            "id": "p7c.reachband",
+            "label": "9 reach-band flags"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "category selected"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "bar highlight"
+          },
+          {
+            "id": "channel-2",
+            "label": "one-line description"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the three flag categories can be clicked to highlight its bar and reveal its one-line description."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the three flag categories can be clicked to highlight its bar and reveal its one-line description.",
+      "semantic_purpose": "Let readers weigh the three barrier types against each other.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_flag_category_click",
+        "page": 7,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_flag_category_click:after:p7c.visual",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7c.visual",
+            "label": "15 visual-only status-cue flags"
+          },
+          {
+            "state_id": "p7_flag_category_click:after:p7c.touchscreen",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7c.touchscreen",
+            "label": "11 touchscreen-only authentication flags"
+          },
+          {
+            "state_id": "p7_flag_category_click:after:p7c.reachband",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7c.reachband",
+            "label": "9 reach-band flags"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_flag_category_click:after:p7c.visual",
+          "p7_flag_category_click:after:p7c.touchscreen",
+          "p7_flag_category_click:after:p7c.reachband"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_crosswalk_drag",
+      "origin_contract_id": "p8_crosswalk_drag",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Dragging each of the three barrier cards onto its matching requirement card locks the pair, marks it complete, and updates the crosswalk completion tally, so procurement staff leave with barriers mapped to language they can put in a specification.",
+      "target": "barrier cards",
+      "carrier_scope": "content",
+      "semantic_variable": "matched barrier-requirement pair",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8_crosswalk_drag.u1",
+          "unit_kind": "target",
+          "label": "visual-only status cue",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "locked pair",
+            "completion tally"
+          ]
+        },
+        {
+          "unit_id": "p8_crosswalk_drag.u2",
+          "unit_kind": "target",
+          "label": "touchscreen-only authentication",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "locked pair",
+            "completion tally"
+          ]
+        },
+        {
+          "unit_id": "p8_crosswalk_drag.u3",
+          "unit_kind": "target",
+          "label": "reach-band flag",
+          "ordinal": 3,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "locked pair",
+            "completion tally"
+          ]
+        }
+      ],
+      "required_states": [
+        "pair locked",
+        "pair complete"
+      ],
+      "required_response_channels": [
+        "locked pair",
+        "completion tally"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "locked pair",
+          "completion tally"
+        ],
+        "per_unit": {
+          "p8_crosswalk_drag.u1": [
+            "locked pair",
+            "completion tally"
+          ],
+          "p8_crosswalk_drag.u2": [
+            "locked pair",
+            "completion tally"
+          ],
+          "p8_crosswalk_drag.u3": [
+            "locked pair",
+            "completion tally"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each barrier card can be dragged onto its matching requirement card, locking the pair and updating the crosswalk completion tally."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8_crosswalk_drag.u1",
+            "label": "visual-only status cue"
+          },
+          {
+            "id": "p8_crosswalk_drag.u2",
+            "label": "touchscreen-only authentication"
+          },
+          {
+            "id": "p8_crosswalk_drag.u3",
+            "label": "reach-band flag"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "pair locked"
+          },
+          {
+            "id": "state-2",
+            "label": "pair complete"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "locked pair"
+          },
+          {
+            "id": "channel-2",
+            "label": "completion tally"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each barrier card can be dragged onto its matching requirement card, locking the pair and updating the crosswalk completion tally."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each barrier card can be dragged onto its matching requirement card, locking the pair and updating the crosswalk completion tally.",
+      "semantic_purpose": "Give procurement staff barriers mapped to language they can put in a specification.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_crosswalk_drag",
+        "page": 8,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_crosswalk_drag:mid:p8_crosswalk_drag.u1",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p8_crosswalk_drag.u1",
+            "label": "visual-only status cue操作中"
+          },
+          {
+            "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8_crosswalk_drag.u1",
+            "label": "visual-only status cue"
+          },
+          {
+            "state_id": "p8_crosswalk_drag:mid:p8_crosswalk_drag.u2",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p8_crosswalk_drag.u2",
+            "label": "touchscreen-only authentication操作中"
+          },
+          {
+            "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8_crosswalk_drag.u2",
+            "label": "touchscreen-only authentication"
+          },
+          {
+            "state_id": "p8_crosswalk_drag:mid:p8_crosswalk_drag.u3",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p8_crosswalk_drag.u3",
+            "label": "reach-band flag操作中"
+          },
+          {
+            "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8_crosswalk_drag.u3",
+            "label": "reach-band flag"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_crosswalk_drag:mid:p8_crosswalk_drag.u1",
+          "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+          "p8_crosswalk_drag:mid:p8_crosswalk_drag.u2",
+          "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+          "p8_crosswalk_drag:mid:p8_crosswalk_drag.u3",
+          "p8_crosswalk_drag:after:p8_crosswalk_drag.u3"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_stage_reveal",
+      "page": 2,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_stage_reveal:stage:p2.stage1",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.stage1",
+          "label": "locating the bank"
+        },
+        {
+          "state_id": "p2_stage_reveal:stage:p2.stage2",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.stage2",
+          "label": "identifying the interface"
+        },
+        {
+          "state_id": "p2_stage_reveal:stage:p2.stage3",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.stage3",
+          "label": "authenticating"
+        },
+        {
+          "state_id": "p2_stage_reveal:stage:p2.stage4",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.stage4",
+          "label": "locating the compartment"
+        },
+        {
+          "state_id": "p2_stage_reveal:stage:p2.stage5",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.stage5",
+          "label": "retrieving the parcel"
+        },
+        {
+          "state_id": "p2_stage_reveal:stage:p2.stage6",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.stage6",
+          "label": "resolving an exception"
+        },
+        {
+          "state_id": "p2_stage_reveal:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_stage_reveal:stage:p2.stage1",
+        "p2_stage_reveal:stage:p2.stage2",
+        "p2_stage_reveal:stage:p2.stage3",
+        "p2_stage_reveal:stage:p2.stage4",
+        "p2_stage_reveal:stage:p2.stage5",
+        "p2_stage_reveal:stage:p2.stage6",
+        "p2_stage_reveal:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_persona_click",
+      "page": 3,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_persona_click:after:p3.mobility",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.mobility",
+          "label": "a person with a mobility limitation"
+        },
+        {
+          "state_id": "p3_persona_click:after:p3.lowvision",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.lowvision",
+          "label": "a low-vision user"
+        },
+        {
+          "state_id": "p3_persona_click:after:p3.blind",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.blind",
+          "label": "a blind user relying on nonvisual operation"
+        },
+        {
+          "state_id": "p3_persona_click:after:p3.mixed",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.mixed",
+          "label": "a mixed-access user"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_persona_click:after:p3.mobility",
+        "p3_persona_click:after:p3.lowvision",
+        "p3_persona_click:after:p3.blind",
+        "p3_persona_click:after:p3.mixed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_reach_slider",
+      "page": 4,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_reach_slider:after:p4.low",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.low",
+          "label": "low shelf"
+        },
+        {
+          "state_id": "p4_reach_slider:after:p4.high",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.high",
+          "label": "high shelf"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_reach_slider:after:p4.low",
+        "p4_reach_slider:after:p4.high"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_stage_hover",
+      "page": 5,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_stage_hover:after:p5.stage1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.stage1",
+          "label": "locating the bank"
+        },
+        {
+          "state_id": "p5_stage_hover:after:p5.stage2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.stage2",
+          "label": "identifying the interface"
+        },
+        {
+          "state_id": "p5_stage_hover:after:p5.stage3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.stage3",
+          "label": "authenticating"
+        },
+        {
+          "state_id": "p5_stage_hover:after:p5.stage4",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.stage4",
+          "label": "locating the compartment"
+        },
+        {
+          "state_id": "p5_stage_hover:after:p5.stage5",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.stage5",
+          "label": "retrieving the parcel"
+        },
+        {
+          "state_id": "p5_stage_hover:after:p5.stage6",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.stage6",
+          "label": "resolving an exception"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_stage_hover:after:p5.stage1",
+        "p5_stage_hover:after:p5.stage2",
+        "p5_stage_hover:after:p5.stage3",
+        "p5_stage_hover:after:p5.stage4",
+        "p5_stage_hover:after:p5.stage5",
+        "p5_stage_hover:after:p5.stage6"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_exception_steps",
+      "page": 6,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_exception_steps:after:p6.ontrack",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.ontrack",
+          "label": "on track"
+        },
+        {
+          "state_id": "p6_exception_steps:after:p6.blocked",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.blocked",
+          "label": "blocked"
+        },
+        {
+          "state_id": "p6_exception_steps:after:p6.recovered",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.recovered",
+          "label": "recovered"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_exception_steps:after:p6.ontrack",
+        "p6_exception_steps:after:p6.blocked",
+        "p6_exception_steps:after:p6.recovered"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_flag_category_click",
+      "page": 7,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_flag_category_click:after:p7c.visual",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7c.visual",
+          "label": "15 visual-only status-cue flags"
+        },
+        {
+          "state_id": "p7_flag_category_click:after:p7c.touchscreen",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7c.touchscreen",
+          "label": "11 touchscreen-only authentication flags"
+        },
+        {
+          "state_id": "p7_flag_category_click:after:p7c.reachband",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7c.reachband",
+          "label": "9 reach-band flags"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_flag_category_click:after:p7c.visual",
+        "p7_flag_category_click:after:p7c.touchscreen",
+        "p7_flag_category_click:after:p7c.reachband"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_crosswalk_drag",
+      "page": 8,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_crosswalk_drag:mid:p8_crosswalk_drag.u1",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p8_crosswalk_drag.u1",
+          "label": "visual-only status cue操作中"
+        },
+        {
+          "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8_crosswalk_drag.u1",
+          "label": "visual-only status cue"
+        },
+        {
+          "state_id": "p8_crosswalk_drag:mid:p8_crosswalk_drag.u2",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p8_crosswalk_drag.u2",
+          "label": "touchscreen-only authentication操作中"
+        },
+        {
+          "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8_crosswalk_drag.u2",
+          "label": "touchscreen-only authentication"
+        },
+        {
+          "state_id": "p8_crosswalk_drag:mid:p8_crosswalk_drag.u3",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p8_crosswalk_drag.u3",
+          "label": "reach-band flag操作中"
+        },
+        {
+          "state_id": "p8_crosswalk_drag:after:p8_crosswalk_drag.u3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8_crosswalk_drag.u3",
+          "label": "reach-band flag"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_crosswalk_drag:mid:p8_crosswalk_drag.u1",
+        "p8_crosswalk_drag:after:p8_crosswalk_drag.u1",
+        "p8_crosswalk_drag:mid:p8_crosswalk_drag.u2",
+        "p8_crosswalk_drag:after:p8_crosswalk_drag.u2",
+        "p8_crosswalk_drag:mid:p8_crosswalk_drag.u3",
+        "p8_crosswalk_drag:after:p8_crosswalk_drag.u3"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title_subtitle",
+      "page": 1,
+      "source_span": "Use \"The Last Twenty Centimetres\" as the title with the subtitle \"An accessibility audit of the parcel-locker retrieval journey,\"",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_launch_identity",
+      "page": 1,
+      "source_span": "identify it as a public white-paper launch briefing from an independent urban technology institute",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_six_stage_sequence",
+      "page": 2,
+      "source_span": "Present the journey as six ordered stages — locating the bank, identifying the interface, authenticating, locating the compartment, retrieving the parcel, and resolving an exception",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_single_stage_barrier",
+      "page": 2,
+      "source_span": "a barrier at any single stage can block collection even when every other stage works",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_persona_comparison",
+      "page": 3,
+      "source_span": "the same six stages behave differently for a person with a mobility limitation, a low-vision user, a blind user relying on nonvisual operation, and a mixed-access user",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_etsi_reference",
+      "page": 3,
+      "source_span": "ETSI EN 301 549 sets accessibility requirements for ICT products and services including nonvisual operation of user interfaces",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_ada_reference_scope",
+      "page": 4,
+      "source_span": "the ADA Standards offer reference concepts for reach ranges, clear space, and operable parts but must be read as a United States reference rather than a worldwide law",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_audit_reach_band",
+      "page": 4,
+      "source_span": "this audit measures compartments against its own selected reach-band reference",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_barrier_map",
+      "page": 5,
+      "source_span": "Show the linked physical-and-digital barrier map",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_accessible_app_unreachable",
+      "page": 5,
+      "source_span": "an accessible authentication app can still deliver a parcel to an unreachable or unlabelled compartment",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_wcag_reference",
+      "page": 5,
+      "source_span": "cite WCAG 2.2 as the reference for the web or mobile authentication and exception steps",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_success_vs_failures",
+      "page": 6,
+      "source_span": "Contrast a successful retrieval with two failure paths — a failed touchscreen authentication and an unreachable compartment",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_exception_part_of_journey",
+      "page": 6,
+      "source_span": "exception handling is itself part of the accessible journey, not an afterthought",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_audit_scope",
+      "page": 7,
+      "source_span": "this illustrative heuristic audit covered 24 locker banks",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_flag_counts",
+      "page": 7,
+      "source_span": "15 received a visual-only status-cue flag, 11 received a touchscreen-only authentication flag, and 9 received a flag against the audit's selected reach-band reference",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_flags_not_violations",
+      "page": 7,
+      "source_span": "these are design flags for discussion, not legal violations",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_crosswalk",
+      "page": 8,
+      "source_span": "Present the procurement crosswalk that connects each observed barrier to a specific, testable requirement rather than a generic accessibility slogan",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_example_pairings",
+      "page": 8,
+      "source_span": "8. Page 8 | From barrier to testable requirement: Present the procurement crosswalk that connects each observed barrier to a specific, testable requirement rather than a generic accessibility slogan — for example pairing the visual-only status cue with a nonvisual status-cue requirement, the touchscreen-only authentication with an alternative authentication path, and the reach-band flag with a tested compartment-height requirement. Dragging each of the three barrier cards onto its matching requirement card locks the pair, marks it complete, and updates the crosswalk completion tally, so procurement staff leave with barriers mapped to language they can put in a specification.",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_closing_line",
+      "page": 9,
+      "source_span": "Close with the single line \"Fix the whole journey, not only the screen,\"",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_flags_guidance",
+      "page": 9,
+      "source_span": "restate that the flags are design guidance rather than legal findings",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_stage_reveal",
+      "page": 2,
+      "source_span": "When the page opens the six stages reveal one after another in order and stay visible once shown, ending on the completed six-stage path so readers can see that access depends on the full sequence, not one screen.",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_stage_reveal"
+    },
+    {
+      "requirement_id": "p3_persona_click",
+      "page": 3,
+      "source_span": "Clicking each of the four persona labels in turn updates which stages are flagged as blocking, the short barrier note beside each stage, and the persona summary line together, so readers can compare how the identical locker journey succeeds or fails per persona.",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_persona_click"
+    },
+    {
+      "requirement_id": "p4_reach_slider",
+      "page": 4,
+      "source_span": "Dragging the reach-band slider between a low shelf and a high shelf checkpoint moves the highlighted compartment band, updates the count of compartments that fall outside the selected reach band, and switches the reach note between \"within reference\" and \"outside reference,\" so readers see how compartment height alone can decide whether a parcel is retrievable.",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_reach_slider"
+    },
+    {
+      "requirement_id": "p5_stage_hover",
+      "page": 5,
+      "source_span": "Hovering each of the six stages in turn switches its detail panel between the digital barrier and the physical barrier for that stage and highlights the matching link on the journey map, so the audience can trace exactly where a smooth digital step still leads to a blocked physical outcome.",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_stage_hover"
+    },
+    {
+      "requirement_id": "p6_exception_steps",
+      "page": 6,
+      "source_span": "A visible Next control steps through the exception simulation one stage at a time; each step updates the current stage marker, the running outcome (on track, blocked, or recovered), and the note on what recovery would require, ending on a readable resolved-or-unresolved state.",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_exception_steps"
+    },
+    {
+      "requirement_id": "p7_flag_category_click",
+      "page": 7,
+      "source_span": "After that settles, clicking each of the three flag categories highlights its bar and reveals the one-line description of what that flag means, so readers can weigh the three barrier types against each other.",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_flag_category_click"
+    },
+    {
+      "requirement_id": "p8_crosswalk_drag",
+      "page": 8,
+      "source_span": "Dragging each of the three barrier cards onto its matching requirement card locks the pair, marks it complete, and updates the crosswalk completion tally, so procurement staff leave with barriers mapped to language they can put in a specification.",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_crosswalk_drag"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_stage_reveal",
+        "page": 2,
+        "source_span": "When the page opens the six stages reveal one after another in order and stay visible once shown, ending on the completed six-stage path so readers can see that access depends on the full sequence, not one screen.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_stage_reveal"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_persona_click",
+        "page": 3,
+        "source_span": "Clicking each of the four persona labels in turn updates which stages are flagged as blocking, the short barrier note beside each stage, and the persona summary line together, so readers can compare how the identical locker journey succeeds or fails per persona.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_persona_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_reach_slider",
+        "page": 4,
+        "source_span": "Dragging the reach-band slider between a low shelf and a high shelf checkpoint moves the highlighted compartment band, updates the count of compartments that fall outside the selected reach band, and switches the reach note between \"within reference\" and \"outside reference,\" so readers see how compartment height alone can decide whether a parcel is retrievable.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_reach_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_stage_hover",
+        "page": 5,
+        "source_span": "Hovering each of the six stages in turn switches its detail panel between the digital barrier and the physical barrier for that stage and highlights the matching link on the journey map, so the audience can trace exactly where a smooth digital step still leads to a blocked physical outcome.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_stage_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_exception_steps",
+        "page": 6,
+        "source_span": "A visible Next control steps through the exception simulation one stage at a time; each step updates the current stage marker, the running outcome (on track, blocked, or recovered), and the note on what recovery would require, ending on a readable resolved-or-unresolved state.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_exception_steps"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_flag_category_click",
+        "page": 7,
+        "source_span": "After that settles, clicking each of the three flag categories highlights its bar and reveals the one-line description of what that flag means, so readers can weigh the three barrier types against each other.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_flag_category_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_crosswalk_drag",
+        "page": 8,
+        "source_span": "Dragging each of the three barrier cards onto its matching requirement card locks the pair, marks it complete, and updates the crosswalk completion tally, so procurement staff leave with barriers mapped to language they can put in a specification.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_crosswalk_drag"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "2133ca8c687b8b4e5556e07b2fafe9363a356146dafb2c59b96543fc3f1749b1"
+}

@@ -1,0 +1,1282 @@
+{
+  "case_id": "qbv3_e2_zh_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“不是测温贴”，副标题点明这是一场面向公众的科普——“一枚指示器如何记住冷链的累计受热”；页面中央用一条温度—时间曲线从左侧缓缓画到右侧，画完后停住，提出一个引子问题：一张贴纸只变了颜色，它究竟告诉了我们什么。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“不是测温贴”",
+              "副标题点明这是一场面向公众的科普——“一枚指示器如何记住冷链的累计受热”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜三类信息不是一回事",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜三类信息不是一回事」要求的内容。",
+          "source_span": "2. 第 2 页｜三类信息不是一回事：并排给出“温度计、温度记录仪、时间—温度指示器”三张卡片，说明温度计主要回答“现在多热或多冷”，记录仪保存一段读数，而时间—温度指示器给出与温度历史相关的状态信息。依次悬停三张卡片时，右侧同一段示意温度史上会分别高亮出“此刻一个点、整条曲线、被压缩成的单一状态”，让观众直接看出三者保留的信息量差别。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜三类信息不是一回事",
+              "并排给出“温度计",
+              "温度记录仪",
+              "时间—温度指示器”三张卡片",
+              "说明温度计主要回答“现在多热或多冷”",
+              "记录仪保存一段读数",
+              "而时间—温度指示器给出与温度历史相关的状态信息"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "三张信息卡片：三张卡片悬停时各自在示意温度史上高亮对应的点、整条曲线或单一状态。",
+          "source_span": "依次悬停三张卡片时，右侧同一段示意温度史上会分别高亮出“此刻一个点、整条曲线、被压缩成的单一状态”，让观众直接看出三者保留的信息量差别。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 2 页与「三张信息卡片」相关的主体区域",
+            "target_objects": [
+              "温度计",
+              "温度记录仪",
+              "时间—温度指示器",
+              "示意温度史高亮",
+              "三张信息卡片"
+            ],
+            "trigger_targets": [
+              "温度计",
+              "温度记录仪",
+              "时间—温度指示器"
+            ],
+            "response_targets": [
+              "示意温度史高亮"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "三张卡片悬停时各自在示意温度史上高亮对应的点、整条曲线或单一状态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "温度计",
+              "温度记录仪",
+              "时间—温度指示器"
+            ],
+            "explanation_targets": [],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "示意温度史高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "温度计",
+                "温度记录仪",
+                "时间—温度指示器"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p2.thermometer",
+                  "unit_label": "温度计",
+                  "source_target": "温度计"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p2.recorder",
+                  "unit_label": "温度记录仪",
+                  "source_target": "温度记录仪"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p2.tti",
+                  "unit_label": "时间—温度指示器",
+                  "source_target": "时间—温度指示器"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "此刻一个点",
+              "整条曲线",
+              "被压缩成的单一状态"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.thermometer",
+                "unit_kind": "target",
+                "label": "温度计",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p2.recorder",
+                "unit_kind": "target",
+                "label": "温度记录仪",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p2.tti",
+                "unit_kind": "target",
+                "label": "时间—温度指示器",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜指示器也分很多种",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜指示器也分很多种」要求的内容。",
+          "source_span": "3. 第 3 页｜指示器也分很多种：说明时间—温度指示器是一个技术类别，包含阈值型、部分历史型和积算型等不同响应方式。做成由讲者点击“下一种”手动逐步推进，每点一次切换到一类，当前这类的示意响应曲线与一句“它对温度历史怎么反应”的说明同步更新，三步走完后三类并列停在页面上便于对照。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜指示器也分很多种",
+              "说明时间—温度指示器是一个技术类别",
+              "包含阈值型",
+              "部分历史型和积算型等不同响应方式"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "指示器类型说明：讲者点击“下一种”三次逐类切换，走完后三类并列停留。",
+          "source_span": "做成由讲者点击“下一种”手动逐步推进，每点一次切换到一类，当前这类的示意响应曲线与一句“它对温度历史怎么反应”的说明同步更新，三步走完后三类并列停在页面上便于对照。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 3 页与「指示器类型说明」相关的主体区域",
+            "target_objects": [
+              "讲者点",
+              "示意响应曲线",
+              "反应说明",
+              "指示器类型说明"
+            ],
+            "trigger_targets": [
+              "讲者点"
+            ],
+            "response_targets": [
+              "示意响应曲线",
+              "反应说明"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "讲者点击“下一种”三次逐类切换，走完后三类并列停留。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "讲者点"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.partial",
+                  "unit_label": "部分历史型",
+                  "source_target": "讲者点"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.cumulative",
+                  "unit_label": "积算型",
+                  "source_target": "讲者点"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p3.threshold"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "阈值型",
+              "部分历史型",
+              "积算型"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.threshold",
+                "unit_kind": "step",
+                "label": "阈值型",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.partial",
+                "unit_kind": "step",
+                "label": "部分历史型",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.cumulative",
+                "unit_kind": "step",
+                "label": "积算型",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜同样的终点，不同的经历",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜同样的终点，不同的经历」要求的内容。",
+          "source_span": "4. 第 4 页｜同样的终点，不同的经历：让两个虚拟包装 A 和 B 进入页面后自动分阶段播放各自的冷链过程——A 一路平稳冷藏，B 中途经历一段短时升温再恢复冷藏；每个阶段完成后保留痕迹，最终两者的当前温度回到相同数值。结束时强调：即便最终温度相同，因为此前经历不同，两枚积算型指示器可能呈现不同状态，而且许多积算型指示器的变化被设计成不可逆，专门用来保留累计暴露的结果。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜同样的终点，不同的经历",
+              "结束时强调",
+              "即便最终温度相同",
+              "因为此前经历不同",
+              "两枚积算型指示器可能呈现不同状态",
+              "而且许多积算型指示器的变化被设计成不可逆",
+              "专门用来保留累计暴露的结果"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "包装 A 与包装 B 的冷链过程：两条过程自动分阶段播完，保留痕迹并回到相同的当前温度。",
+          "source_span": "让两个虚拟包装 A 和 B 进入页面后自动分阶段播放各自的冷链过程——A 一路平稳冷藏，B 中途经历一段短时升温再恢复冷藏；每个阶段完成后保留痕迹，最终两者的当前温度回到相同数值。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 4 页与「包装 A 与包装 B 的冷链过程」相关的主体区域",
+            "target_objects": [
+              "各自冷链过程",
+              "保留的阶段痕迹",
+              "当前温度",
+              "包装 A 与包装 B 的冷链过程"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "各自冷链过程",
+              "保留的阶段痕迹",
+              "当前温度"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "两条过程自动分阶段播完，保留痕迹并回到相同的当前温度。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "各自冷链过程",
+                "保留的阶段痕迹",
+                "当前温度"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "A 平稳冷藏",
+              "B 短时升温再恢复冷藏",
+              "最终温度相同"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.pkgA",
+                "unit_kind": "target",
+                "label": "A",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.pkgB",
+                "unit_kind": "target",
+                "label": "B",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜平均温度相同≠结果相同",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜平均温度相同≠结果相同」要求的内容。",
+          "source_span": "5. 第 5 页｜平均温度相同≠结果相同：给出一段可编辑的示意温度史，提供两个可拖拽的手柄，一个调整受热“峰值高度”，一个调整“高温持续区间”。拖动它们时，页面同时显示该温度史的平均温度和一个示意累计受热读数；请设计成即使把两种拖法调到平均温度相同，累计读数也可能不同，用来说明相关反应随温度升高而加快、响应可能是非线性的，不应被简化成通用的“度数乘小时”。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜平均温度相同≠结果相同",
+              "给出一段可编辑的示意温度史"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "示意温度史的两个手柄：拖动两个手柄时平均温度与累计受热读数同步更新，并能演示平均相同而累计不同。",
+          "source_span": "提供两个可拖拽的手柄，一个调整受热“峰值高度”，一个调整“高温持续区间”。拖动它们时，页面同时显示该温度史的平均温度和一个示意累计受热读数",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 5 页与「示意温度史的两个手柄」相关的主体区域",
+            "target_objects": [
+              "峰值高度",
+              "高温持续区间",
+              "平均温度",
+              "示意累计受热读数",
+              "示意温度史的两个手柄"
+            ],
+            "trigger_targets": [
+              "峰值高度",
+              "高温持续区间"
+            ],
+            "response_targets": [
+              "平均温度",
+              "示意累计受热读数"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "拖动两个手柄时平均温度与累计受热读数同步更新，并能演示平均相同而累计不同。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "峰值高度",
+                "高温持续区间"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5.peak",
+                  "unit_label": "峰值高度",
+                  "source_target": "示意温度史的两个手柄",
+                  "destination_target": "峰值高度"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p5.duration",
+                  "unit_label": "高温持续区间",
+                  "source_target": "示意温度史的两个手柄",
+                  "destination_target": "高温持续区间"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "平均温度相同、累计读数不同"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.peak",
+                "unit_kind": "target",
+                "label": "峰值高度",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "示意温度史的两个手柄",
+                "destination_target": "峰值高度"
+              },
+              {
+                "unit_id": "p5.duration",
+                "unit_kind": "target",
+                "label": "高温持续区间",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "示意温度史的两个手柄",
+                "destination_target": "高温持续区间"
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜读懂疫苗瓶上的方块",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜读懂疫苗瓶上的方块」要求的内容。",
+          "source_span": "6. 第 6 页｜读懂疫苗瓶上的方块：介绍疫苗瓶监测标签 VVM 是积算型时间—温度指示器的真实应用，热敏感的内方块会随累计热暴露逐渐变深。放一个“累计热暴露”滑杆，设三个有名称的检查点：内方块比外圈浅（尚未到丢弃点）、与外圈同色（到达丢弃点）、比外圈更深（超过丢弃点）。滑杆移动到每个检查点时，内方块的深浅、判读结论文字，以及一条“还必须结合有效期和规定流程”的提示同时更新，让观众按 WHO 的读法把三种状态区分清楚。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜读懂疫苗瓶上的方块",
+              "介绍疫苗瓶监测标签 VVM 是积算型时间—温度指示器的真实应用",
+              "热敏感的内方块会随累计热暴露逐渐变深"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "累计热暴露滑杆：滑杆到达三个检查点时内方块深浅、判读结论与提示同步更新。",
+          "source_span": "放一个“累计热暴露”滑杆，设三个有名称的检查点：内方块比外圈浅（尚未到丢弃点）、与外圈同色（到达丢弃点）、比外圈更深（超过丢弃点）。滑杆移动到每个检查点时，内方块的深浅、判读结论文字，以及一条“还必须结合有效期和规定流程”的提示同时更新，让观众按 WHO 的读法把三种状态区分清楚。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 6 页与「累计热暴露滑杆」相关的主体区域",
+            "target_objects": [
+              "累计热暴露滑杆",
+              "内方块深浅",
+              "判读结论文字",
+              "有效期与流程提示"
+            ],
+            "trigger_targets": [
+              "累计热暴露滑杆"
+            ],
+            "response_targets": [
+              "内方块深浅",
+              "判读结论文字",
+              "有效期与流程提示"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "滑杆到达三个检查点时内方块深浅、判读结论与提示同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "累计热暴露水平",
+            "declared_checkpoints": [
+              "内方块比外圈浅（尚未到丢弃点）",
+              "与外圈同色（到达丢弃点）",
+              "比外圈更深（超过丢弃点）"
+            ],
+            "linked_state_targets": [
+              "内方块深浅",
+              "判读结论文字",
+              "有效期与流程提示"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "内方块比外圈浅（尚未到丢弃点）",
+                "与外圈同色（到达丢弃点）",
+                "比外圈更深（超过丢弃点）"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.lighter",
+                  "unit_label": "内方块比外圈浅（尚未到丢弃点）",
+                  "source_target": "累计热暴露水平",
+                  "checkpoint": "内方块比外圈浅（尚未到丢弃点）"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.same",
+                  "unit_label": "与外圈同色（到达丢弃点）",
+                  "source_target": "累计热暴露水平",
+                  "checkpoint": "与外圈同色（到达丢弃点）"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.darker",
+                  "unit_label": "比外圈更深（超过丢弃点）",
+                  "source_target": "累计热暴露水平",
+                  "checkpoint": "比外圈更深（超过丢弃点）"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "内方块比外圈浅",
+              "与外圈同色",
+              "比外圈更深"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.lighter",
+                "unit_kind": "checkpoint",
+                "label": "内方块比外圈浅（尚未到丢弃点）",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.same",
+                "unit_kind": "checkpoint",
+                "label": "与外圈同色（到达丢弃点）",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.darker",
+                "unit_kind": "checkpoint",
+                "label": "比外圈更深（超过丢弃点）",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜它能回答什么、不能回答什么",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜它能回答什么、不能回答什么」要求的内容。",
+          "source_span": "7. 第 7 页｜它能回答什么、不能回答什么：摆出四张可点击的卡片——“累计热暴露、完整温度轨迹、冻结损伤、微生物安全”。点击每张卡片翻面，给出该问题它能不能回答的结论：VVM 反映累计热暴露；它通常不能重建每一时刻的温度曲线；它不用于识别冻结损伤，冻敏疫苗需要其他监测和处置流程；它也不代表微生物安全。四张都翻开后停在页面上形成一张“能／不能”对照。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜它能回答什么、不能回答什么",
+              "摆出四张可点击的卡片——“累计热暴露",
+              "完整温度轨迹",
+              "冻结损伤",
+              "微生物安全”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "四张能／不能卡片：四张卡片全部点击翻面，形成一张能／不能对照并停留。",
+          "source_span": "点击每张卡片翻面，给出该问题它能不能回答的结论：VVM 反映累计热暴露；它通常不能重建每一时刻的温度曲线；它不用于识别冻结损伤，冻敏疫苗需要其他监测和处置流程；它也不代表微生物安全。四张都翻开后停在页面上形成一张“能／不能”对照。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 7 页与「四张能／不能卡片」相关的主体区域",
+            "target_objects": [
+              "累计热暴露",
+              "完整温度轨迹",
+              "冻结损伤",
+              "微生物安全",
+              "翻面结论文字",
+              "四张能／不能卡片"
+            ],
+            "trigger_targets": [
+              "累计热暴露",
+              "完整温度轨迹",
+              "冻结损伤",
+              "微生物安全"
+            ],
+            "response_targets": [
+              "翻面结论文字"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "四张卡片全部点击翻面，形成一张能／不能对照并停留。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "累计热暴露",
+                "完整温度轨迹",
+                "冻结损伤",
+                "微生物安全"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.cumulative",
+                  "unit_label": "累计热暴露",
+                  "source_target": "累计热暴露"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.fulltrace",
+                  "unit_label": "完整温度轨迹",
+                  "source_target": "完整温度轨迹"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7.freeze",
+                  "unit_label": "冻结损伤",
+                  "source_target": "冻结损伤"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p7.micro",
+                  "unit_label": "微生物安全",
+                  "source_target": "微生物安全"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "能回答",
+              "不能回答"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.cumulative",
+                "unit_kind": "target",
+                "label": "累计热暴露",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.fulltrace",
+                "unit_kind": "target",
+                "label": "完整温度轨迹",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.freeze",
+                "unit_kind": "target",
+                "label": "冻结损伤",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.micro",
+                "unit_kind": "target",
+                "label": "微生物安全",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜换个产品就换套规则",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜换个产品就换套规则」要求的内容。",
+          "source_span": "8. 第 8 页｜换个产品就换套规则：讲不同热稳定性的疫苗要匹配相应性能的 VVM，一种标签的读法不能任意套到另一种产品；食品包装上的时间—温度指示器只有针对具体食品和目标属性经过验证，才可能支持质量或安全判断。用三个可悬停的示意场景（不同疫苗、生鲜食品、错误移用）呈现，悬停时给出各自需要单独验证或匹配的原因，并说明启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜换个产品就换套规则",
+              "讲不同热稳定性的疫苗要匹配相应性能的 VVM",
+              "一种标签的读法不能任意套到另一种产品"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "三个示意场景：悬停三个场景时各自给出需要单独验证或匹配的原因。",
+          "source_span": "用三个可悬停的示意场景（不同疫苗、生鲜食品、错误移用）呈现，悬停时给出各自需要单独验证或匹配的原因，并说明启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 8 页与「三个示意场景」相关的主体区域",
+            "target_objects": [
+              "不同疫苗",
+              "生鲜食品",
+              "错误移用",
+              "需要单独验证或匹配的原因",
+              "三个示意场景"
+            ],
+            "trigger_targets": [
+              "不同疫苗",
+              "生鲜食品",
+              "错误移用"
+            ],
+            "response_targets": [
+              "需要单独验证或匹配的原因"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停三个场景时各自给出需要单独验证或匹配的原因。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "不同疫苗",
+              "生鲜食品",
+              "错误移用"
+            ],
+            "explanation_targets": [
+              "需要单独验证或匹配的原因"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "不同疫苗",
+                "生鲜食品",
+                "错误移用"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p8.vaccine",
+                  "unit_label": "不同疫苗",
+                  "source_target": "不同疫苗"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p8.food",
+                  "unit_label": "生鲜食品",
+                  "source_target": "生鲜食品"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p8.misuse",
+                  "unit_label": "错误移用",
+                  "source_target": "错误移用"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "悬停三个场景时各自给出需要单独验证或匹配的原因。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.vaccine",
+                "unit_kind": "target",
+                "label": "不同疫苗",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.food",
+                "unit_kind": "target",
+                "label": "生鲜食品",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.misuse",
+                "unit_kind": "target",
+                "label": "错误移用",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束」要求的内容。",
+          "source_span": "9. 第 9 页｜收束：用一句话收拢全场——当前温度、温度记录和累计状态是三种不同的信息，一枚变色标签只回答它被设计去回答的那部分；提醒公众不要把它当成通用安全证明，真实的药品放行、食品安全评估和冷链处置要交给相应机构规程。页面把前面确认过的三类信息通道轻轻汇成一句结语后停住。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束",
+              "用一句话收拢全场——当前温度",
+              "温度记录和累计状态是三种不同的信息",
+              "一枚变色标签只回答它被设计去回答的那部分"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "做成由讲者点击“下一种”手动逐步推进，每点一次切换到一类，当前这类的示意响应曲线与一句“它对温度历史怎么反应”的说明同步更新，三步走完后三类并列停在页面上便于对照。",
+      "object": "指示器类型说明",
+      "expected_motion": "讲者点击“下一种”三次逐类切换，走完后三类并列停留。",
+      "semantic_purpose": "对照阈值型、部分历史型、积算型对温度历史的不同响应方式。",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-AN1",
+      "page": 4,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "让两个虚拟包装 A 和 B 进入页面后自动分阶段播放各自的冷链过程——A 一路平稳冷藏，B 中途经历一段短时升温再恢复冷藏；每个阶段完成后保留痕迹，最终两者的当前温度回到相同数值。",
+      "object": "包装 A 与包装 B 的冷链过程",
+      "expected_motion": "两条过程自动分阶段播完，保留痕迹并回到相同的当前温度。",
+      "semantic_purpose": "说明最终温度相同也可能因经历不同而呈现不同指示状态。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "依次悬停三张卡片时，右侧同一段示意温度史上会分别高亮出“此刻一个点、整条曲线、被压缩成的单一状态”，让观众直接看出三者保留的信息量差别。",
+      "object": "三张信息卡片",
+      "expected_feedback": "三张卡片悬停时各自在示意温度史上高亮对应的点、整条曲线或单一状态。",
+      "semantic_purpose": "让观众直接看出三类工具保留的信息量差别。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "提供两个可拖拽的手柄，一个调整受热“峰值高度”，一个调整“高温持续区间”。拖动它们时，页面同时显示该温度史的平均温度和一个示意累计受热读数",
+      "object": "示意温度史的两个手柄",
+      "expected_feedback": "拖动两个手柄时平均温度与累计受热读数同步更新，并能演示平均相同而累计不同。",
+      "semantic_purpose": "说明响应非线性，平均温度相同不等于累计结果相同。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "放一个“累计热暴露”滑杆，设三个有名称的检查点：内方块比外圈浅（尚未到丢弃点）、与外圈同色（到达丢弃点）、比外圈更深（超过丢弃点）。滑杆移动到每个检查点时，内方块的深浅、判读结论文字，以及一条“还必须结合有效期和规定流程”的提示同时更新，让观众按 WHO 的读法把三种状态区分清楚。",
+      "object": "累计热暴露滑杆",
+      "expected_feedback": "滑杆到达三个检查点时内方块深浅、判读结论与提示同步更新。",
+      "semantic_purpose": "让观众按 WHO 读法区分 VVM 的三种判读状态。",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "点击每张卡片翻面，给出该问题它能不能回答的结论：VVM 反映累计热暴露；它通常不能重建每一时刻的温度曲线；它不用于识别冻结损伤，冻敏疫苗需要其他监测和处置流程；它也不代表微生物安全。四张都翻开后停在页面上形成一张“能／不能”对照。",
+      "object": "四张能／不能卡片",
+      "expected_feedback": "四张卡片全部点击翻面，形成一张能／不能对照并停留。",
+      "semantic_purpose": "厘清 VVM 能回答与不能回答的问题边界。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "用三个可悬停的示意场景（不同疫苗、生鲜食品、错误移用）呈现，悬停时给出各自需要单独验证或匹配的原因，并说明启用方式、放置位置、是否与产品共同经历运输、读取条件都会影响解释。",
+      "object": "三个示意场景",
+      "expected_feedback": "悬停三个场景时各自给出需要单独验证或匹配的原因。",
+      "semantic_purpose": "说明换一种产品就要换一套验证与读法规则。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

@@ -1,0 +1,2791 @@
+{
+  "case_id": "qbv3_p5_en_02",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v7_manual_agent_grounding",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "9 pages"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "9 pages"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Offline single-file delivery",
+      "bindings": {
+        "target": [
+          "9 pages"
+        ],
+        "trigger": "package_audit",
+        "response": "9 pages",
+        "checkpoints": [],
+        "source_span": "9 pages",
+        "requirement": "9 pages",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "9 pages",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 1 | Cover / Opening",
+            "Use \"Mapping the Deep\" as the title with the subtitle \"Photogrammetry of a WWII Convoy Wreck",
+            "identify this as a grant-defense presentation to the National Maritime Heritage Grant Review Committee"
+          ],
+          "location_candidates": [
+            "Main content area on page 1"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 1 | Cover / Opening",
+          "Use \"Mapping the Deep\" as the title with the subtitle \"Photogrammetry of a WWII Convoy Wreck",
+          "identify this as a grant-defense presentation to the National Maritime Heritage Grant Review Committee"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "1. Page 1 | Cover / Opening: Use \"Mapping the Deep\" as the title with the subtitle \"Photogrammetry of a WWII Convoy Wreck,\" and identify this as a grant-defense presentation to the National Maritime Heritage Grant Review Committee; a single sonar sweep passes once across a faint depth grid, then the title and grid hold still.",
+        "page": 1,
+        "target_objects": [
+          "Page 1 | Cover / Opening",
+          "Use \"Mapping the Deep\" as the title with the subtitle \"Photogrammetry of a WWII Convoy Wreck",
+          "identify this as a grant-defense presentation to the National Maritime Heritage Grant Review Committee"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 1"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 2 | The find",
+            "Establish that a WWII merchant shipwreck from the 1942 convoy routes has been located resting at 120 meters depth",
+            "note that this depth places it outside this project's standard-scuba boundary",
+            "Add one supporting line that this is an opportunity to document the site before it degrades further"
+          ],
+          "location_candidates": [
+            "Main content area on page 2"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 2 | The find",
+          "Establish that a WWII merchant shipwreck from the 1942 convoy routes has been located resting at 120 meters depth",
+          "note that this depth places it outside this project's standard-scuba boundary",
+          "Add one supporting line that this is an opportunity to document the site before it degrades further"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "2. Page 2 | The find: Establish that a WWII merchant shipwreck from the 1942 convoy routes has been located resting at 120 meters depth, and note that this depth places it outside this project's standard-scuba boundary. Add one supporting line that this is an opportunity to document the site before it degrades further; clicking each of three markers on the location chart in turn — the wreck's resting position, the 1942 convoy-route line, and the 120-meter depth sounding — reveals that marker's short identifying note and highlights it on the chart, so the committee can confirm what was found, when it sailed, and how deep it lies.",
+        "page": 2,
+        "target_objects": [
+          "Page 2 | The find",
+          "Establish that a WWII merchant shipwreck from the 1942 convoy routes has been located resting at 120 meters depth",
+          "note that this depth places it outside this project's standard-scuba boundary",
+          "Add one supporting line that this is an opportunity to document the site before it degrades further"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 2"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 2,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "the wreck's resting position",
+            "the 1942 convoy-route line",
+            "the 120-meter depth sounding",
+            "identifying note",
+            "chart highlight",
+            "three markers on the location chart"
+          ],
+          "location_candidates": [
+            "the wreck's resting position",
+            "the 1942 convoy-route line",
+            "the 120-meter depth sounding",
+            "identifying note",
+            "chart highlight",
+            "three markers on the location chart",
+            "Page 2 area related to three markers on the location chart"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "identifying note",
+            "chart highlight"
+          ],
+          "expected_observation": "Each of the three markers can be clicked to reveal its note and highlight on the chart."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p2.wreck_position",
+            "unit_kind": "target",
+            "label": "the wreck's resting position",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "identifying note",
+              "chart highlight"
+            ]
+          },
+          {
+            "unit_id": "p2.convoy_line",
+            "unit_kind": "target",
+            "label": "the 1942 convoy-route line",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "identifying note",
+              "chart highlight"
+            ]
+          },
+          {
+            "unit_id": "p2.depth_sounding",
+            "unit_kind": "target",
+            "label": "the 120-meter depth sounding",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "identifying note",
+              "chart highlight"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "the wreck's resting position",
+          "the 1942 convoy-route line",
+          "the 120-meter depth sounding",
+          "identifying note",
+          "chart highlight",
+          "three markers on the location chart"
+        ],
+        "trigger": "click",
+        "response": "Each of the three markers can be clicked to reveal its note and highlight on the chart.",
+        "checkpoints": [],
+        "source_span": "clicking each of three markers on the location chart in turn — the wreck's resting position, the 1942 convoy-route line, and the 120-meter depth sounding — reveals that marker's short identifying note and highlights it on the chart",
+        "page": 2,
+        "target_objects": [
+          "the wreck's resting position",
+          "the 1942 convoy-route line",
+          "the 120-meter depth sounding",
+          "identifying note",
+          "chart highlight",
+          "three markers on the location chart"
+        ],
+        "trigger_targets": [
+          "the wreck's resting position",
+          "the 1942 convoy-route line",
+          "the 120-meter depth sounding"
+        ],
+        "response_targets": [
+          "identifying note",
+          "chart highlight"
+        ],
+        "expected_observation": "Each of the three markers can be clicked to reveal its note and highlight on the chart.",
+        "location_candidates": [
+          "the wreck's resting position",
+          "the 1942 convoy-route line",
+          "the 120-meter depth sounding",
+          "identifying note",
+          "chart highlight",
+          "three markers on the location chart",
+          "Page 2 area related to three markers on the location chart"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "the wreck's resting position",
+            "the 1942 convoy-route line",
+            "the 120-meter depth sounding"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p2.wreck_position",
+              "unit_label": "the wreck's resting position",
+              "source_target": "the wreck's resting position"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p2.convoy_line",
+              "unit_label": "the 1942 convoy-route line",
+              "source_target": "the 1942 convoy-route line"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p2.depth_sounding",
+              "unit_label": "the 120-meter depth sounding",
+              "source_target": "the 120-meter depth sounding"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each of the three markers can be clicked to reveal its note and highlight on the chart.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p2_marker_clicks",
+        "declared_states": [
+          "Each of the three markers can be clicked to reveal its note and highlight on the chart."
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p2.wreck_position",
+            "unit_kind": "target",
+            "label": "the wreck's resting position",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "identifying note",
+              "chart highlight"
+            ]
+          },
+          {
+            "unit_id": "p2.convoy_line",
+            "unit_kind": "target",
+            "label": "the 1942 convoy-route line",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "identifying note",
+              "chart highlight"
+            ]
+          },
+          {
+            "unit_id": "p2.depth_sounding",
+            "unit_kind": "target",
+            "label": "the 120-meter depth sounding",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "identifying note",
+              "chart highlight"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 3 | Why divers can't reach it",
+            "Show a vertical depth scale from the surface down to the 120-meter wreck",
+            "with",
+            "— so the committee sees exactly why an ROV is not optional but required"
+          ],
+          "location_candidates": [
+            "Main content area on page 3"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 3 | Why divers can't reach it",
+          "Show a vertical depth scale from the surface down to the 120-meter wreck",
+          "with",
+          "— so the committee sees exactly why an ROV is not optional but required"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "3. Page 3 | Why divers can't reach it: Show a vertical depth scale from the surface down to the 120-meter wreck, with a slider the reviewer drags down the water column; stopping at the surface, at the project's standard-scuba boundary, and at the 120-meter wreck changes three things together — the feasibility label (inside the planned scuba boundary, beyond the planned scuba boundary, ROV required), the recommended method (scuba versus Remotely Operated Vehicle), and the highlighted band on the scale — so the committee sees exactly why an ROV is not optional but required.",
+        "page": 3,
+        "target_objects": [
+          "Page 3 | Why divers can't reach it",
+          "Show a vertical depth scale from the surface down to the 120-meter wreck",
+          "with",
+          "— so the committee sees exactly why an ROV is not optional but required"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 3"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-HOOK",
+      "template_id": "interaction.slider_or_scrubber",
+      "page": 3,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.slider_range_control",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "value_slider_scrubber",
+          "declared": "slider"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "depth-column slider",
+            "feasibility label",
+            "recommended method",
+            "highlighted band"
+          ],
+          "location_candidates": [
+            "depth-column slider",
+            "feasibility label",
+            "recommended method",
+            "highlighted band",
+            "Page 3 area related to depth-column slider"
+          ]
+        },
+        "temporal_pattern": [
+          "checkpointed"
+        ],
+        "response": {
+          "channels": [
+            "numeric_value",
+            "semantic_text",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "feasibility label",
+            "recommended method",
+            "highlighted band"
+          ],
+          "expected_observation": "All three depth stops display their linked feasibility label, recommended method, and highlighted band."
+        },
+        "relation": {
+          "types": [
+            "checkpoint_correspondence"
+          ],
+          "checkpoints": [
+            "the surface",
+            "the project's standard-scuba boundary",
+            "the 120-meter wreck"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.slider_range_control",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p3_depth_slider.u1",
+            "unit_kind": "checkpoint",
+            "label": "the surface",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "feasibility label",
+              "recommended method",
+              "highlighted band"
+            ]
+          },
+          {
+            "unit_id": "p3_depth_slider.u2",
+            "unit_kind": "checkpoint",
+            "label": "the project's standard-scuba boundary",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "feasibility label",
+              "recommended method",
+              "highlighted band"
+            ]
+          },
+          {
+            "unit_id": "p3_depth_slider.u3",
+            "unit_kind": "checkpoint",
+            "label": "the 120-meter wreck",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "feasibility label",
+              "recommended method",
+              "highlighted band"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Slider or scrubber linkage",
+      "bindings": {
+        "target": [
+          "depth-column slider",
+          "feasibility label",
+          "recommended method",
+          "highlighted band"
+        ],
+        "trigger": "slider",
+        "response": "All three depth stops display their linked feasibility label, recommended method, and highlighted band.",
+        "checkpoints": [
+          "the surface",
+          "the project's standard-scuba boundary",
+          "the 120-meter wreck"
+        ],
+        "source_span": "a slider the reviewer drags down the water column; stopping at the surface, at the project's standard-scuba boundary, and at the 120-meter wreck changes three things together — the feasibility label (inside the planned scuba boundary, beyond the planned scuba boundary, ROV required), the recommended method (scuba versus Remotely Operated Vehicle), and the highlighted band on the scale",
+        "page": 3,
+        "target_objects": [
+          "depth-column slider",
+          "feasibility label",
+          "recommended method",
+          "highlighted band"
+        ],
+        "trigger_targets": [
+          "depth-column slider"
+        ],
+        "response_targets": [
+          "feasibility label",
+          "recommended method",
+          "highlighted band"
+        ],
+        "expected_observation": "All three depth stops display their linked feasibility label, recommended method, and highlighted band.",
+        "location_candidates": [
+          "depth-column slider",
+          "feasibility label",
+          "recommended method",
+          "highlighted band",
+          "Page 3 area related to depth-column slider"
+        ],
+        "action_params": {
+          "mode": "declared_checkpoints",
+          "action": "set_range_value_or_drag_handle",
+          "checkpoints": [
+            "the surface",
+            "the project's standard-scuba boundary",
+            "the 120-meter wreck"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p3_depth_slider.u1",
+              "unit_label": "the surface",
+              "source_target": "depth in the water column",
+              "checkpoint": "the surface"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p3_depth_slider.u2",
+              "unit_label": "the project's standard-scuba boundary",
+              "source_target": "depth in the water column",
+              "checkpoint": "the project's standard-scuba boundary"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p3_depth_slider.u3",
+              "unit_label": "the 120-meter wreck",
+              "source_target": "depth in the water column",
+              "checkpoint": "the 120-meter wreck"
+            }
+          ],
+          "require_all_declared": true,
+          "capture_per_checkpoint": [
+            "control_value",
+            "linked_dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "All three depth stops display their linked feasibility label, recommended method, and highlighted band.",
+          "checkpoints": [
+            {
+              "value": "the surface",
+              "expected_response": "All three depth stops display their linked feasibility label, recommended method, and highlighted band."
+            },
+            {
+              "value": "the project's standard-scuba boundary",
+              "expected_response": "All three depth stops display their linked feasibility label, recommended method, and highlighted band."
+            },
+            {
+              "value": "the 120-meter wreck",
+              "expected_response": "All three depth stops display their linked feasibility label, recommended method, and highlighted band."
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p3_depth_slider",
+        "declared_states": [
+          "inside the planned scuba boundary",
+          "beyond the planned scuba boundary",
+          "ROV required"
+        ],
+        "declared_checkpoints": [
+          "the surface",
+          "the project's standard-scuba boundary",
+          "the 120-meter wreck"
+        ],
+        "controlled_variable": "depth in the water column",
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p3_depth_slider.u1",
+            "unit_kind": "checkpoint",
+            "label": "the surface",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "feasibility label",
+              "recommended method",
+              "highlighted band"
+            ]
+          },
+          {
+            "unit_id": "p3_depth_slider.u2",
+            "unit_kind": "checkpoint",
+            "label": "the project's standard-scuba boundary",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "feasibility label",
+              "recommended method",
+              "highlighted band"
+            ]
+          },
+          {
+            "unit_id": "p3_depth_slider.u3",
+            "unit_kind": "checkpoint",
+            "label": "the 120-meter wreck",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "feasibility label",
+              "recommended method",
+              "highlighted band"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "control_moved",
+          "declared_checkpoints_reached",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "linked_state_updates_at_checkpoints",
+        "control_and_state_semantically_consistent"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 4 | What photogrammetry actually is",
+            "Explain that the technique captures thousands of overlapping 2D photographs",
+            "reconstructs them into a highly accurate 3D model with millimeter-level resolution",
+            "Give the reviewer",
+            "so they understand why exhaustive overlapping coverage matters"
+          ],
+          "location_candidates": [
+            "Main content area on page 4"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 4 | What photogrammetry actually is",
+          "Explain that the technique captures thousands of overlapping 2D photographs",
+          "reconstructs them into a highly accurate 3D model with millimeter-level resolution",
+          "Give the reviewer",
+          "so they understand why exhaustive overlapping coverage matters"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "4. Page 4 | What photogrammetry actually is: Explain that the technique captures thousands of overlapping 2D photographs and reconstructs them into a highly accurate 3D model with millimeter-level resolution. Give the reviewer a slider for the number of overlapping photos captured; at a sparse setting the reconstructed hull shows gaps and coarse patches, at a moderate setting the surface fills in, and at the full overlapping set the model closes to a complete millimeter-resolution surface — the coverage map and the resolution readout update together so they understand why exhaustive overlapping coverage matters.",
+        "page": 4,
+        "target_objects": [
+          "Page 4 | What photogrammetry actually is",
+          "Explain that the technique captures thousands of overlapping 2D photographs",
+          "reconstructs them into a highly accurate 3D model with millimeter-level resolution",
+          "Give the reviewer",
+          "so they understand why exhaustive overlapping coverage matters"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 4"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK",
+      "template_id": "interaction.slider_or_scrubber",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.slider_range_control",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "value_slider_scrubber",
+          "declared": "slider"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "overlapping-photos slider",
+            "coverage map",
+            "resolution readout"
+          ],
+          "location_candidates": [
+            "overlapping-photos slider",
+            "coverage map",
+            "resolution readout",
+            "Page 4 area related to overlapping-photos slider"
+          ]
+        },
+        "temporal_pattern": [
+          "checkpointed"
+        ],
+        "response": {
+          "channels": [
+            "numeric_value",
+            "semantic_text",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "coverage map",
+            "resolution readout"
+          ],
+          "expected_observation": "All three photo-count settings display their linked coverage map and resolution readout."
+        },
+        "relation": {
+          "types": [
+            "checkpoint_correspondence"
+          ],
+          "checkpoints": [
+            "sparse setting",
+            "moderate setting",
+            "full overlapping set"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.slider_range_control",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.sparse",
+            "unit_kind": "checkpoint",
+            "label": "sparse setting",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "coverage map",
+              "resolution readout"
+            ]
+          },
+          {
+            "unit_id": "p4.moderate",
+            "unit_kind": "checkpoint",
+            "label": "moderate setting",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "coverage map",
+              "resolution readout"
+            ]
+          },
+          {
+            "unit_id": "p4.full",
+            "unit_kind": "checkpoint",
+            "label": "full overlapping set",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "coverage map",
+              "resolution readout"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Slider or scrubber linkage",
+      "bindings": {
+        "target": [
+          "overlapping-photos slider",
+          "coverage map",
+          "resolution readout"
+        ],
+        "trigger": "slider",
+        "response": "All three photo-count settings display their linked coverage map and resolution readout.",
+        "checkpoints": [
+          "sparse setting",
+          "moderate setting",
+          "full overlapping set"
+        ],
+        "source_span": "a slider for the number of overlapping photos captured; at a sparse setting the reconstructed hull shows gaps and coarse patches, at a moderate setting the surface fills in, and at the full overlapping set the model closes to a complete millimeter-resolution surface — the coverage map and the resolution readout update together",
+        "page": 4,
+        "target_objects": [
+          "overlapping-photos slider",
+          "coverage map",
+          "resolution readout"
+        ],
+        "trigger_targets": [
+          "overlapping-photos slider"
+        ],
+        "response_targets": [
+          "coverage map",
+          "resolution readout"
+        ],
+        "expected_observation": "All three photo-count settings display their linked coverage map and resolution readout.",
+        "location_candidates": [
+          "overlapping-photos slider",
+          "coverage map",
+          "resolution readout",
+          "Page 4 area related to overlapping-photos slider"
+        ],
+        "action_params": {
+          "mode": "declared_checkpoints",
+          "action": "set_range_value_or_drag_handle",
+          "checkpoints": [
+            "sparse setting",
+            "moderate setting",
+            "full overlapping set"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p4.sparse",
+              "unit_label": "sparse setting",
+              "source_target": "number of overlapping photos captured",
+              "checkpoint": "sparse setting"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p4.moderate",
+              "unit_label": "moderate setting",
+              "source_target": "number of overlapping photos captured",
+              "checkpoint": "moderate setting"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p4.full",
+              "unit_label": "full overlapping set",
+              "source_target": "number of overlapping photos captured",
+              "checkpoint": "full overlapping set"
+            }
+          ],
+          "require_all_declared": true,
+          "capture_per_checkpoint": [
+            "control_value",
+            "linked_dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "All three photo-count settings display their linked coverage map and resolution readout.",
+          "checkpoints": [
+            {
+              "value": "sparse setting",
+              "expected_response": "All three photo-count settings display their linked coverage map and resolution readout."
+            },
+            {
+              "value": "moderate setting",
+              "expected_response": "All three photo-count settings display their linked coverage map and resolution readout."
+            },
+            {
+              "value": "full overlapping set",
+              "expected_response": "All three photo-count settings display their linked coverage map and resolution readout."
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p4_overlap_slider",
+        "declared_states": [
+          "sparse setting",
+          "moderate setting",
+          "full overlapping set"
+        ],
+        "declared_checkpoints": [
+          "sparse setting",
+          "moderate setting",
+          "full overlapping set"
+        ],
+        "controlled_variable": "number of overlapping photos captured",
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.sparse",
+            "unit_kind": "checkpoint",
+            "label": "sparse setting",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "coverage map",
+              "resolution readout"
+            ]
+          },
+          {
+            "unit_id": "p4.moderate",
+            "unit_kind": "checkpoint",
+            "label": "moderate setting",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "coverage map",
+              "resolution readout"
+            ]
+          },
+          {
+            "unit_id": "p4.full",
+            "unit_kind": "checkpoint",
+            "label": "full overlapping set",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "coverage map",
+              "resolution readout"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "control_moved",
+          "declared_checkpoints_reached",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "linked_state_updates_at_checkpoints",
+        "control_and_state_semantically_consistent"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 5 | The 3D deliverable",
+            "Build a real-time",
+            "operable 3D scene with Three",
+            "js showing a point-cloud reconstruction of a partial section of the wreck — hull plating",
+            "deck feature",
+            "cargo outlines —",
+            "demonstrating that the funded output is a genuinely inspectable spatial model rather than a flat photograph"
+          ],
+          "location_candidates": [
+            "Main content area on page 5"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 5 | The 3D deliverable",
+          "Build a real-time",
+          "operable 3D scene with Three",
+          "js showing a point-cloud reconstruction of a partial section of the wreck — hull plating",
+          "deck feature",
+          "cargo outlines —",
+          "demonstrating that the funded output is a genuinely inspectable spatial model rather than a flat photograph"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "5. Page 5 | The 3D deliverable: Build a real-time, operable 3D scene with Three.js showing a point-cloud reconstruction of a partial section of the wreck — hull plating, a deck feature, and cargo outlines — that the reviewer can drag to orbit around and view from bow, beam, and above; as the viewpoint turns, the labelled features and the depth-color shading stay legible, demonstrating that the funded output is a genuinely inspectable spatial model rather than a flat photograph.",
+        "page": 5,
+        "target_objects": [
+          "Page 5 | The 3D deliverable",
+          "Build a real-time",
+          "operable 3D scene with Three",
+          "js showing a point-cloud reconstruction of a partial section of the wreck — hull plating",
+          "deck feature",
+          "cargo outlines —",
+          "demonstrating that the funded output is a genuinely inspectable spatial model rather than a flat photograph"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 5"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "interaction.drag_object_or_surface",
+      "page": 5,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "direct_drag",
+          "declared": "drag"
+        },
+        "carrier": {
+          "type": "interactive_object_or_surface",
+          "declared_targets": [
+            "point-cloud wreck reconstruction",
+            "labelled features",
+            "depth-color shading"
+          ],
+          "location_candidates": [
+            "point-cloud wreck reconstruction",
+            "labelled features",
+            "depth-color shading",
+            "Page 5 area related to point-cloud wreck reconstruction"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "object_or_surface_transform"
+          ],
+          "declared_targets": [
+            "labelled features",
+            "depth-color shading"
+          ],
+          "expected_observation": "The model can be orbited to bow, beam, and above views while features and shading stay legible."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": [
+            "bow",
+            "beam",
+            "above"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.drag_surface_or_object",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p5.bow",
+            "unit_kind": "checkpoint",
+            "label": "bow",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "labelled features",
+              "depth-color shading"
+            ]
+          },
+          {
+            "unit_id": "p5.beam",
+            "unit_kind": "checkpoint",
+            "label": "beam",
+            "ordinal": 2,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "labelled features",
+              "depth-color shading"
+            ]
+          },
+          {
+            "unit_id": "p5.above",
+            "unit_kind": "checkpoint",
+            "label": "above",
+            "ordinal": 3,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "labelled features",
+              "depth-color shading"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Object or surface drag",
+      "bindings": {
+        "target": [
+          "point-cloud wreck reconstruction",
+          "labelled features",
+          "depth-color shading"
+        ],
+        "trigger": "drag",
+        "response": "The model can be orbited to bow, beam, and above views while features and shading stay legible.",
+        "checkpoints": [
+          "bow",
+          "beam",
+          "above"
+        ],
+        "source_span": "that the reviewer can drag to orbit around and view from bow, beam, and above; as the viewpoint turns, the labelled features and the depth-color shading stay legible",
+        "page": 5,
+        "target_objects": [
+          "point-cloud wreck reconstruction",
+          "labelled features",
+          "depth-color shading"
+        ],
+        "trigger_targets": [
+          "point-cloud wreck reconstruction"
+        ],
+        "response_targets": [
+          "labelled features",
+          "depth-color shading"
+        ],
+        "expected_observation": "The model can be orbited to bow, beam, and above views while features and shading stay legible.",
+        "location_candidates": [
+          "point-cloud wreck reconstruction",
+          "labelled features",
+          "depth-color shading",
+          "Page 5 area related to point-cloud wreck reconstruction"
+        ],
+        "action_params": {
+          "mode": "exact_declared_operations",
+          "action": "execute_operation_plan",
+          "targets": [
+            "point-cloud wreck reconstruction"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p5.bow",
+              "unit_label": "bow",
+              "source_target": "point-cloud wreck reconstruction",
+              "destination_target": "bow"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p5.beam",
+              "unit_label": "beam",
+              "source_target": "point-cloud wreck reconstruction",
+              "destination_target": "beam"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p5.above",
+              "unit_label": "above",
+              "source_target": "point-cloud wreck reconstruction",
+              "destination_target": "above"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "mid",
+            "after"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The model can be orbited to bow, beam, and above views while features and shading stay legible.",
+          "checkpoints": [
+            {
+              "value": "bow",
+              "expected_response": "The model can be orbited to bow, beam, and above views while features and shading stay legible."
+            },
+            {
+              "value": "beam",
+              "expected_response": "The model can be orbited to bow, beam, and above views while features and shading stay legible."
+            },
+            {
+              "value": "above",
+              "expected_response": "The model can be orbited to bow, beam, and above views while features and shading stay legible."
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "spatial_scene",
+        "origin_contract_id": "p5_3d_orbit",
+        "declared_states": [
+          "bow",
+          "beam",
+          "above"
+        ],
+        "declared_checkpoints": [
+          "bow",
+          "beam",
+          "above"
+        ],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p5.bow",
+            "unit_kind": "checkpoint",
+            "label": "bow",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "labelled features",
+              "depth-color shading"
+            ]
+          },
+          {
+            "unit_id": "p5.beam",
+            "unit_kind": "checkpoint",
+            "label": "beam",
+            "ordinal": 2,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "labelled features",
+              "depth-color shading"
+            ]
+          },
+          {
+            "unit_id": "p5.above",
+            "unit_kind": "checkpoint",
+            "label": "above",
+            "ordinal": 3,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "labelled features",
+              "depth-color shading"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "drag_target_located",
+          "pointer_sequence_accepted",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_or_view_changes",
+        "released_state_matches_request"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 6 | The survey plan",
+            "Present the ROV flying a systematic \"mowing the lawn\" pattern of parallel overlapping passes across the wreck"
+          ],
+          "location_candidates": [
+            "Main content area on page 6"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 6 | The survey plan",
+          "Present the ROV flying a systematic \"mowing the lawn\" pattern of parallel overlapping passes across the wreck"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "6. Page 6 | The survey plan: Present the ROV flying a systematic \"mowing the lawn\" pattern of parallel overlapping passes across the wreck; a Next control advances the ROV one pass at a time, and with each pass the flown track, the growing coverage footprint, and the count of captured photo strips update together, ending on a fully covered wreck that shows how the complete photo set is gathered.",
+        "page": 6,
+        "target_objects": [
+          "Page 6 | The survey plan",
+          "Present the ROV flying a systematic \"mowing the lawn\" pattern of parallel overlapping passes across the wreck"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 6"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "process.manual_step",
+      "page": 6,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.manual_step_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "manual_process_step",
+          "declared": "manual-step"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "Next",
+            "flown track",
+            "coverage footprint",
+            "count of captured photo strips",
+            "ROV mowing-the-lawn survey passes"
+          ],
+          "location_candidates": [
+            "Next",
+            "flown track",
+            "coverage footprint",
+            "count of captured photo strips",
+            "ROV mowing-the-lawn survey passes",
+            "Page 6 area related to ROV mowing-the-lawn survey passes"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence",
+          "repeated"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "flown track",
+            "coverage footprint",
+            "count of captured photo strips"
+          ],
+          "expected_observation": "Advancing pass by pass ends on a fully covered wreck with the complete photo set gathered."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.manual_step_sequence",
+          "requirements": [
+            "target_resolution_trace",
+            "step_click_log",
+            "process_frames",
+            "dom_states"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p6.one_pass",
+            "unit_kind": "step",
+            "label": "one pass",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "flown track",
+              "coverage footprint",
+              "count of captured photo strips"
+            ]
+          },
+          {
+            "unit_id": "p6.fully_covered",
+            "unit_kind": "step",
+            "label": "fully covered wreck",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "flown track",
+              "coverage footprint",
+              "count of captured photo strips"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Manual step process",
+      "bindings": {
+        "target": [
+          "Next",
+          "flown track",
+          "coverage footprint",
+          "count of captured photo strips",
+          "ROV mowing-the-lawn survey passes"
+        ],
+        "trigger": "manual-step",
+        "response": "Advancing pass by pass ends on a fully covered wreck with the complete photo set gathered.",
+        "checkpoints": [],
+        "source_span": "a Next control advances the ROV one pass at a time, and with each pass the flown track, the growing coverage footprint, and the count of captured photo strips update together, ending on a fully covered wreck",
+        "page": 6,
+        "target_objects": [
+          "Next",
+          "flown track",
+          "coverage footprint",
+          "count of captured photo strips",
+          "ROV mowing-the-lawn survey passes"
+        ],
+        "trigger_targets": [
+          "Next"
+        ],
+        "response_targets": [
+          "flown track",
+          "coverage footprint",
+          "count of captured photo strips"
+        ],
+        "expected_observation": "Advancing pass by pass ends on a fully covered wreck with the complete photo set gathered.",
+        "location_candidates": [
+          "Next",
+          "flown track",
+          "coverage footprint",
+          "count of captured photo strips",
+          "ROV mowing-the-lawn survey passes",
+          "Page 6 area related to ROV mowing-the-lawn survey passes"
+        ],
+        "action_params": {
+          "mode": "adaptive_until_terminal_or_no_change",
+          "action": "click_ranked_manual_step_target",
+          "targets": [
+            "Next"
+          ],
+          "target_mode": "query_declared_or_presenter_control_family",
+          "minimum_distinct_states": 3,
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 1,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p6.fully_covered",
+              "unit_label": "fully covered wreck",
+              "source_target": "Next"
+            }
+          ],
+          "initial_observation_unit_ids": [
+            "p6.one_pass"
+          ],
+          "capture_per_state": [
+            "clicked_target",
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Advancing pass by pass ends on a fully covered wreck with the complete photo set gathered.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "step_click_log",
+          "process_frames",
+          "dom_states"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_survey_passes",
+        "declared_states": [
+          "one pass",
+          "fully covered wreck"
+        ],
+        "declared_checkpoints": [],
+        "control_family": "presenter_manual_step",
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p6.one_pass",
+            "unit_kind": "step",
+            "label": "one pass",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "flown track",
+              "coverage footprint",
+              "count of captured photo strips"
+            ]
+          },
+          {
+            "unit_id": "p6.fully_covered",
+            "unit_kind": "step",
+            "label": "fully covered wreck",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "flown track",
+              "coverage footprint",
+              "count of captured photo strips"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "runtime_and_navigation_valid",
+          "accepted_steps_detected"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_progresses",
+        "declared_states_are_distinct",
+        "state_semantics_match_request",
+        "reset_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 7 | Chapter transition",
+            "Use \"Why the survey must never touch the wreck\" to bridge into the stakes",
+            "noting the site is believed to hold unexploded ordnance",
+            "historical cargo from the 1942 convoy routes"
+          ],
+          "location_candidates": [
+            "Main content area on page 7"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 7 | Chapter transition",
+          "Use \"Why the survey must never touch the wreck\" to bridge into the stakes",
+          "noting the site is believed to hold unexploded ordnance",
+          "historical cargo from the 1942 convoy routes"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "7. Page 7 | Chapter transition: Use \"Why the survey must never touch the wreck\" to bridge into the stakes, noting the site is believed to hold unexploded ordnance and historical cargo from the 1942 convoy routes; the point about a non-contact, photo-only survey becomes the reason the ROV approach is a way to reduce physical contact with the wreck while preserving a study record.",
+        "page": 7,
+        "target_objects": [
+          "Page 7 | Chapter transition",
+          "Use \"Why the survey must never touch the wreck\" to bridge into the stakes",
+          "noting the site is believed to hold unexploded ordnance",
+          "historical cargo from the 1942 convoy routes"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 7"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 8 | Budget and logistics",
+            "State the two hard numbers — the survey requires 4 days of ship time",
+            "total request is $150",
+            "000 — laid out as a funded expedition plan"
+          ],
+          "location_candidates": [
+            "Main content area on page 8"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 8 | Budget and logistics",
+          "State the two hard numbers — the survey requires 4 days of ship time",
+          "total request is $150",
+          "000 — laid out as a funded expedition plan"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "8. Page 8 | Budget and logistics: State the two hard numbers — the survey requires 4 days of ship time and the total request is $150,000 — laid out as a funded expedition plan; hovering the ship-time entry, the ROV-operations entry, and the data-processing entry in turn reveals a short cost note and highlights that portion of the budget total, so the committee can trace where the grant goes.",
+        "page": 8,
+        "target_objects": [
+          "Page 8 | Budget and logistics",
+          "State the two hard numbers — the survey requires 4 days of ship time",
+          "total request is $150",
+          "000 — laid out as a funded expedition plan"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 8"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-HOOK",
+      "template_id": "interaction.hover_semantic",
+      "page": 8,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "hover_enter_leave",
+          "declared": "hover"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "the ship-time entry",
+            "the ROV-operations entry",
+            "the data-processing entry",
+            "cost note",
+            "budget-total highlight",
+            "budget entries"
+          ],
+          "location_candidates": [
+            "the ship-time entry",
+            "the ROV-operations entry",
+            "the data-processing entry",
+            "cost note",
+            "budget-total highlight",
+            "budget entries",
+            "Page 8 area related to budget entries"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition",
+          "reversible"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "numeric_value",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "cost note",
+            "budget-total highlight"
+          ],
+          "expected_observation": "Each of the three budget entries reveals its cost note and highlights its portion of the total on hover."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.hover_tooltip_or_highlight",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p8.ship_time",
+            "unit_kind": "target",
+            "label": "the ship-time entry",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "cost note",
+              "budget-total highlight"
+            ]
+          },
+          {
+            "unit_id": "p8.rov_ops",
+            "unit_kind": "target",
+            "label": "the ROV-operations entry",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "cost note",
+              "budget-total highlight"
+            ]
+          },
+          {
+            "unit_id": "p8.data_processing",
+            "unit_kind": "target",
+            "label": "the data-processing entry",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "cost note",
+              "budget-total highlight"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic hover response",
+      "bindings": {
+        "target": [
+          "the ship-time entry",
+          "the ROV-operations entry",
+          "the data-processing entry",
+          "cost note",
+          "budget-total highlight",
+          "budget entries"
+        ],
+        "trigger": "hover",
+        "response": "Each of the three budget entries reveals its cost note and highlights its portion of the total on hover.",
+        "checkpoints": [],
+        "source_span": "hovering the ship-time entry, the ROV-operations entry, and the data-processing entry in turn reveals a short cost note and highlights that portion of the budget total",
+        "page": 8,
+        "target_objects": [
+          "the ship-time entry",
+          "the ROV-operations entry",
+          "the data-processing entry",
+          "cost note",
+          "budget-total highlight",
+          "budget entries"
+        ],
+        "trigger_targets": [
+          "the ship-time entry",
+          "the ROV-operations entry",
+          "the data-processing entry"
+        ],
+        "response_targets": [
+          "cost note",
+          "budget-total highlight"
+        ],
+        "expected_observation": "Each of the three budget entries reveals its cost note and highlights its portion of the total on hover.",
+        "location_candidates": [
+          "the ship-time entry",
+          "the ROV-operations entry",
+          "the data-processing entry",
+          "cost note",
+          "budget-total highlight",
+          "budget entries",
+          "Page 8 area related to budget entries"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "hover_target",
+          "targets": [
+            "the ship-time entry",
+            "the ROV-operations entry",
+            "the data-processing entry"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "hover",
+              "unit_id": "p8.ship_time",
+              "unit_label": "the ship-time entry",
+              "source_target": "the ship-time entry"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "hover",
+              "unit_id": "p8.rov_ops",
+              "unit_label": "the ROV-operations entry",
+              "source_target": "the ROV-operations entry"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "hover",
+              "unit_id": "p8.data_processing",
+              "unit_label": "the data-processing entry",
+              "source_target": "the data-processing entry"
+            }
+          ],
+          "phases": [
+            "before",
+            "hover"
+          ],
+          "ambient_baseline": true
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each of the three budget entries reveals its cost note and highlights its portion of the total on hover.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p8_budget_hover",
+        "declared_states": [
+          "Each of the three budget entries reveals its cost note and highlights its portion of the total on hover."
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p8.ship_time",
+            "unit_kind": "target",
+            "label": "the ship-time entry",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "cost note",
+              "budget-total highlight"
+            ]
+          },
+          {
+            "unit_id": "p8.rov_ops",
+            "unit_kind": "target",
+            "label": "the ROV-operations entry",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "cost note",
+              "budget-total highlight"
+            ]
+          },
+          {
+            "unit_id": "p8.data_processing",
+            "unit_kind": "target",
+            "label": "the data-processing entry",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "cost note",
+              "budget-total highlight"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "hover_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_hovered_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit",
+        "mouseleave_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P9-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 9,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 9 | Closing / The ask",
+            "Close by asking the committee to award the $150",
+            "000 grant to fund the ROV expedition",
+            "data processing",
+            "restating that this delivers a millimeter-level 3D model of the site for future study"
+          ],
+          "location_candidates": [
+            "Main content area on page 9"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 9 | Closing / The ask",
+          "Close by asking the committee to award the $150",
+          "000 grant to fund the ROV expedition",
+          "data processing",
+          "restating that this delivers a millimeter-level 3D model of the site for future study"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "9. Page 9 | Closing / The ask: Close by asking the committee to award the $150,000 grant to fund the ROV expedition and data processing, restating that this delivers a millimeter-level 3D model of the site for future study; the depth thread from the earlier pages resolves into a single confident call to action.",
+        "page": 9,
+        "target_objects": [
+          "Page 9 | Closing / The ask",
+          "Close by asking the committee to award the $150",
+          "000 grant to fund the ROV expedition",
+          "data processing",
+          "restating that this delivers a millimeter-level 3D model of the site for future study"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 9"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 9
+        },
+        "expectations": {
+          "before": "page 9 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-IN1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-AN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-IN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-IN1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-AN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-IN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1616 @@
+{
+  "case_id": "qbv3_r1_en_02",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track.",
+    "Atoms from one source span aggregate inside their contract group; do not encode a fixed template/free ratio."
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_en": "Page 1 | Cover / Opening",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_en": "Page 2 | Why a restore drill, not a storage report",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_en": "Page 3 | The restore dependency chain",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_en": "data flow along dependency links",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "with data flowing along the links so viewers see restoration as a series of dependencies",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G3",
+      "page": 3,
+      "label_en": "seven dependency-chain nodes",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "Hovering each of the seven nodes in turn updates its plain-language explanation, highlights everything downstream that depends on it, and switches a status marker together, so the audience can compare how a catalog failure differs from a fixity failure or a key-access failure.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK-2"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_en": "Page 4 | Fault-injection walkthrough",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_en": "ordered restore-attempt stages",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "A visible Next control advances one stage at a time; each advance reveals whether that control detected or missed the injected fault, keeps the completed stages visible as a running log, and updates the current stage and the accumulated detected-versus-missed tally together, ending on a clear terminal summary of what a single pass can and cannot prove.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_en": "Page 5 | Drill outcomes across three tape generations",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_en": "three outcome categories",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "Clicking each of these three outcome categories filters the package grid so that the count, the highlighted packages, and the intervention note change together, letting the committee inspect the met, manual-repair, and key-blocked groups one at a time.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_en": "Page 6 | The blocked and manual cases up close",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_en": "amber pulse on blocked and manual items",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "Let a slow amber pulse continue to mark the blocked and manual items so the risk stays visually present while each case is read.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G3",
+      "page": 6,
+      "label_en": "seven problem packages",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "Add a slider that scrubs through these seven problem packages one at a time — first the two key-blocked cases, then the five manual-repair cases; moving the slider to each case updates the highlighted package, its failed-control label (recovery-key access or catalog metadata), and its assigned remediation category together, so the committee can inspect every weak case in turn.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK-2"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_en": "Page 7 | Chapter transition",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_en": "Page 8 | Current versus proposed controls",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_en": "draggable remediation cards",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "dragging a remediation card onto a failure point marks that point as addressed, updates the count of remaining single points of failure, and reveals a short rationale together, so the audience can see which fixes remove which risks before committing.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_en": "Page 9 | Closing / decision",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"Can We Restore What We Preserved?\" as the title and identify this as an internal restore-drill retrospective for the annual resilience and continuity review; let a single tape reel wind gently at the edge and then hold still with the title.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"Can We Restore What We Preserved",
+              "\" as the title",
+              "identify this as an internal restore-drill retrospective for the annual resilience",
+              "continuity review"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Why a restore drill, not a storage report",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Why a restore drill, not a storage report.",
+          "source_span": "2. Page 2 | Why a restore drill, not a storage report: State that the NDSA Levels of Digital Preservation organize preservation practice around five dimensions — storage, integrity, control, metadata, and content — and that ISO 16363 provides audit criteria for trustworthy digital repositories including organizational and technical risk-management controls. Make the key point that a meaningful restore drill tests catalog discovery, tape-media retrieval and readability, checksum fixity, recovery-key access, package reconstruction, rendering validation, and documentation capture as seven separate dependencies rather than as one success or failure.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Why a restore drill, not a storage report",
+              "State that the NDSA Levels of Digital Preservation organize preservation practice around five dimensions — storage",
+              "integrity",
+              "control",
+              "metadata",
+              "content —",
+              "that ISO 16363 provides audit criteria for trustworthy digital repositories including organizational",
+              "technical risk-management controls",
+              "the key point that a meaningful restore drill tests catalog discovery",
+              "tape-media retrieval"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The restore dependency chain",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The restore dependency chain.",
+          "source_span": "3. Page 3 | The restore dependency chain: Show the chain of seven controls — catalog discovery, tape-media retrieval and readability, checksum fixity, recovery-key access, package reconstruction, rendering validation, and documentation capture — with data flowing along the links so viewers see restoration as a series of dependencies. Hovering each of the seven nodes in turn updates its plain-language explanation, highlights everything downstream that depends on it, and switches a status marker together, so the audience can compare how a catalog failure differs from a fixity failure or a key-access failure.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The restore dependency chain",
+              "Show the chain of seven controls — catalog discovery",
+              "tape-media retrieval",
+              "readability",
+              "checksum fixity",
+              "recovery-key access",
+              "package reconstruction",
+              "rendering validation",
+              "documentation capture —"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "data flow along dependency links: Data continues flowing along the chain links while the page is active.",
+          "source_span": "with data flowing along the links so viewers see restoration as a series of dependencies",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 3 area related to data flow along dependency links",
+            "target_objects": [
+              "data flow along links",
+              "data flow along dependency links"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "data flow along links"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "Data continues flowing along the chain links while the page is active.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "data flow along links"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "Data continues flowing along the chain links while the page is active."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "data flow position along the chain",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.links",
+                "unit_kind": "target",
+                "label": "the links",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P3-HOOK"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "seven dependency-chain nodes: Each of the seven nodes can be hovered and shows its explanation, downstream highlight, and status marker.",
+          "source_span": "Hovering each of the seven nodes in turn updates its plain-language explanation, highlights everything downstream that depends on it, and switches a status marker together, so the audience can compare how a catalog failure differs from a fixity failure or a key-access failure.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 3 area related to seven dependency-chain nodes",
+            "target_objects": [
+              "catalog discovery",
+              "tape-media retrieval and readability",
+              "checksum fixity",
+              "recovery-key access",
+              "package reconstruction",
+              "rendering validation",
+              "documentation capture",
+              "plain-language explanation",
+              "downstream dependency highlight",
+              "status marker",
+              "seven dependency-chain nodes"
+            ],
+            "trigger_targets": [
+              "catalog discovery",
+              "tape-media retrieval and readability",
+              "checksum fixity",
+              "recovery-key access",
+              "package reconstruction",
+              "rendering validation",
+              "documentation capture"
+            ],
+            "response_targets": [
+              "plain-language explanation",
+              "downstream dependency highlight",
+              "status marker"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the seven nodes can be hovered and shows its explanation, downstream highlight, and status marker.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "catalog discovery",
+              "tape-media retrieval and readability",
+              "checksum fixity",
+              "recovery-key access",
+              "package reconstruction",
+              "rendering validation",
+              "documentation capture"
+            ],
+            "explanation_targets": [
+              "plain-language explanation",
+              "status marker"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "downstream dependency highlight"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "catalog discovery",
+                "tape-media retrieval and readability",
+                "checksum fixity",
+                "recovery-key access",
+                "package reconstruction",
+                "rendering validation",
+                "documentation capture"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 7,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p3.catalog_discovery",
+                  "unit_label": "catalog discovery",
+                  "source_target": "catalog discovery"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p3.media_readability",
+                  "unit_label": "tape-media retrieval and readability",
+                  "source_target": "tape-media retrieval and readability"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p3.checksum_fixity",
+                  "unit_label": "checksum fixity",
+                  "source_target": "checksum fixity"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p3.recovery_key_access",
+                  "unit_label": "recovery-key access",
+                  "source_target": "recovery-key access"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "hover",
+                  "unit_id": "p3.package_reconstruction",
+                  "unit_label": "package reconstruction",
+                  "source_target": "package reconstruction"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "hover",
+                  "unit_id": "p3.rendering_validation",
+                  "unit_label": "rendering validation",
+                  "source_target": "rendering validation"
+                },
+                {
+                  "operation_id": "operation-7",
+                  "ordinal": 7,
+                  "action": "hover",
+                  "unit_id": "p3.documentation_capture",
+                  "unit_label": "documentation capture",
+                  "source_target": "documentation capture"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "catalog discovery",
+              "tape-media retrieval and readability",
+              "checksum fixity",
+              "recovery-key access",
+              "package reconstruction",
+              "rendering validation",
+              "documentation capture"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 7,
+            "declared_units": [
+              {
+                "unit_id": "p3.catalog_discovery",
+                "unit_kind": "target",
+                "label": "catalog discovery",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.media_readability",
+                "unit_kind": "target",
+                "label": "tape-media retrieval and readability",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.checksum_fixity",
+                "unit_kind": "target",
+                "label": "checksum fixity",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.recovery_key_access",
+                "unit_kind": "target",
+                "label": "recovery-key access",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.package_reconstruction",
+                "unit_kind": "target",
+                "label": "package reconstruction",
+                "ordinal": 5,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.rendering_validation",
+                "unit_kind": "target",
+                "label": "rendering validation",
+                "ordinal": 6,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.documentation_capture",
+                "unit_kind": "target",
+                "label": "documentation capture",
+                "ordinal": 7,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Fault-injection walkthrough",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Fault-injection walkthrough.",
+          "source_span": "4. Page 4 | Fault-injection walkthrough: Walk through one restore attempt as an ordered journey across the same seven dependencies, injecting a fault at each stage. A visible Next control advances one stage at a time; each advance reveals whether that control detected or missed the injected fault, keeps the completed stages visible as a running log, and updates the current stage and the accumulated detected-versus-missed tally together, ending on a clear terminal summary of what a single pass can and cannot prove.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Fault-injection walkthrough",
+              "Walk through one restore attempt as an ordered journey across the same seven dependencies",
+              "injecting a fault at each stage"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "ordered restore-attempt stages: Advancing through all stages ends on the terminal summary of what a single pass can and cannot prove.",
+          "source_span": "A visible Next control advances one stage at a time; each advance reveals whether that control detected or missed the injected fault, keeps the completed stages visible as a running log, and updates the current stage and the accumulated detected-versus-missed tally together, ending on a clear terminal summary of what a single pass can and cannot prove.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 4 area related to ordered restore-attempt stages",
+            "target_objects": [
+              "Next",
+              "detected-or-missed result",
+              "running log of completed stages",
+              "current stage",
+              "detected-versus-missed tally",
+              "ordered restore-attempt stages"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "detected-or-missed result",
+              "running log of completed stages",
+              "current stage",
+              "detected-versus-missed tally"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "Advancing through all stages ends on the terminal summary of what a single pass can and cannot prove.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 6,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.media_readability",
+                  "unit_label": "tape-media retrieval and readability",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.checksum_fixity",
+                  "unit_label": "checksum fixity",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4.recovery_key_access",
+                  "unit_label": "recovery-key access",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p4.package_reconstruction",
+                  "unit_label": "package reconstruction",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p4.rendering_validation",
+                  "unit_label": "rendering validation",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "click",
+                  "unit_id": "p4.documentation_capture",
+                  "unit_label": "documentation capture",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p4.catalog_discovery"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "catalog discovery",
+              "tape-media retrieval and readability",
+              "checksum fixity",
+              "recovery-key access",
+              "package reconstruction",
+              "rendering validation",
+              "documentation capture"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 7,
+            "declared_units": [
+              {
+                "unit_id": "p4.catalog_discovery",
+                "unit_kind": "step",
+                "label": "catalog discovery",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.media_readability",
+                "unit_kind": "step",
+                "label": "tape-media retrieval and readability",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.checksum_fixity",
+                "unit_kind": "step",
+                "label": "checksum fixity",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.recovery_key_access",
+                "unit_kind": "step",
+                "label": "recovery-key access",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.package_reconstruction",
+                "unit_kind": "step",
+                "label": "package reconstruction",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.rendering_validation",
+                "unit_kind": "step",
+                "label": "rendering validation",
+                "ordinal": 6,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.documentation_capture",
+                "unit_kind": "step",
+                "label": "documentation capture",
+                "ordinal": 7,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Drill outcomes across three tape generations",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Drill outcomes across three tape generations.",
+          "source_span": "5. Page 5 | Drill outcomes across three tape generations: Present the illustrative result that the drill covered 36 preservation packages across three LTO generations, of which 29 met an illustrative eight-hour recovery target, 5 required manual catalog repair, and 2 remained blocked by recovery-key access. Clicking each of these three outcome categories filters the package grid so that the count, the highlighted packages, and the intervention note change together, letting the committee inspect the met, manual-repair, and key-blocked groups one at a time.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Drill outcomes across three tape generations",
+              "Present the illustrative result that the drill covered 36 preservation packages across three LTO generations",
+              "of which 29 met an illustrative eight-hour recovery target",
+              "5 required manual catalog repair",
+              "2 remained blocked by recovery-key access"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "three outcome categories: Each of the three categories can be clicked and updates the count, highlighted packages, and intervention note.",
+          "source_span": "Clicking each of these three outcome categories filters the package grid so that the count, the highlighted packages, and the intervention note change together, letting the committee inspect the met, manual-repair, and key-blocked groups one at a time.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 5 area related to three outcome categories",
+            "target_objects": [
+              "met",
+              "manual-repair",
+              "key-blocked",
+              "count",
+              "highlighted packages",
+              "intervention note",
+              "three outcome categories"
+            ],
+            "trigger_targets": [
+              "met",
+              "manual-repair",
+              "key-blocked"
+            ],
+            "response_targets": [
+              "count",
+              "highlighted packages",
+              "intervention note"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Each of the three categories can be clicked and updates the count, highlighted packages, and intervention note.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "met",
+                "manual-repair",
+                "key-blocked"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.met",
+                  "unit_label": "met",
+                  "source_target": "met"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.manual_repair",
+                  "unit_label": "manual-repair",
+                  "source_target": "manual-repair"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.key_blocked",
+                  "unit_label": "key-blocked",
+                  "source_target": "key-blocked"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "met",
+              "manual-repair",
+              "key-blocked"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p5.met",
+                "unit_kind": "target",
+                "label": "met",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.manual_repair",
+                "unit_kind": "target",
+                "label": "manual-repair",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.key_blocked",
+                "unit_kind": "target",
+                "label": "key-blocked",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | The blocked and manual cases up close",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | The blocked and manual cases up close.",
+          "source_span": "6. Page 6 | The blocked and manual cases up close: Focus on the 2 packages blocked by recovery-key access and the 5 needing manual catalog repair, framing these as the concrete custody and metadata weaknesses the review must address. Add a slider that scrubs through these seven problem packages one at a time — first the two key-blocked cases, then the five manual-repair cases; moving the slider to each case updates the highlighted package, its failed-control label (recovery-key access or catalog metadata), and its assigned remediation category together, so the committee can inspect every weak case in turn. Let a slow amber pulse continue to mark the blocked and manual items so the risk stays visually present while each case is read.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | The blocked and manual cases up close",
+              "Focus on the 2 packages blocked by recovery-key access",
+              "5 needing manual catalog repair",
+              "framing these as the concrete custody",
+              "metadata weaknesses the review must address"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "amber pulse on blocked and manual items: The slow amber pulse continues to mark the blocked and manual items while the page is active.",
+          "source_span": "Let a slow amber pulse continue to mark the blocked and manual items so the risk stays visually present while each case is read.",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 6 area related to amber pulse on blocked and manual items",
+            "target_objects": [
+              "amber pulse marking",
+              "amber pulse on blocked and manual items"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "amber pulse marking"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "The slow amber pulse continues to mark the blocked and manual items while the page is active.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "amber pulse marking"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "The slow amber pulse continues to mark the blocked and manual items while the page is active."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "risk visibility of blocked and manual items",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.blocked_manual_items",
+                "unit_kind": "target",
+                "label": "the blocked and manual items",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P6-HOOK"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "seven problem packages: The slider can reach every problem case and each updates the highlighted package, failed-control label, and remediation category.",
+          "source_span": "Add a slider that scrubs through these seven problem packages one at a time — first the two key-blocked cases, then the five manual-repair cases; moving the slider to each case updates the highlighted package, its failed-control label (recovery-key access or catalog metadata), and its assigned remediation category together, so the committee can inspect every weak case in turn.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 6 area related to seven problem packages",
+            "target_objects": [
+              "seven problem packages",
+              "highlighted package",
+              "failed-control label",
+              "assigned remediation category"
+            ],
+            "trigger_targets": [
+              "seven problem packages"
+            ],
+            "response_targets": [
+              "highlighted package",
+              "failed-control label",
+              "assigned remediation category"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "The slider can reach every problem case and each updates the highlighted package, failed-control label, and remediation category.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "selected problem package",
+            "declared_checkpoints": [
+              "seven problem packages 1",
+              "seven problem packages 2",
+              "seven problem packages 3",
+              "seven problem packages 4",
+              "seven problem packages 5",
+              "seven problem packages 6",
+              "seven problem packages 7"
+            ],
+            "linked_state_targets": [
+              "highlighted package",
+              "failed-control label",
+              "assigned remediation category"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "seven problem packages 1",
+                "seven problem packages 2",
+                "seven problem packages 3",
+                "seven problem packages 4",
+                "seven problem packages 5",
+                "seven problem packages 6",
+                "seven problem packages 7"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 7,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.key_blocked_cases.1",
+                  "unit_label": "seven problem packages 1",
+                  "source_target": "selected problem package",
+                  "checkpoint": "seven problem packages 1"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.key_blocked_cases.2",
+                  "unit_label": "seven problem packages 2",
+                  "source_target": "selected problem package",
+                  "checkpoint": "seven problem packages 2"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.key_blocked_cases.3",
+                  "unit_label": "seven problem packages 3",
+                  "source_target": "selected problem package",
+                  "checkpoint": "seven problem packages 3"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "drag",
+                  "unit_id": "p6.key_blocked_cases.4",
+                  "unit_label": "seven problem packages 4",
+                  "source_target": "selected problem package",
+                  "checkpoint": "seven problem packages 4"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "drag",
+                  "unit_id": "p6.key_blocked_cases.5",
+                  "unit_label": "seven problem packages 5",
+                  "source_target": "selected problem package",
+                  "checkpoint": "seven problem packages 5"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "drag",
+                  "unit_id": "p6.key_blocked_cases.6",
+                  "unit_label": "seven problem packages 6",
+                  "source_target": "selected problem package",
+                  "checkpoint": "seven problem packages 6"
+                },
+                {
+                  "operation_id": "operation-7",
+                  "ordinal": 7,
+                  "action": "drag",
+                  "unit_id": "p6.key_blocked_cases.7",
+                  "unit_label": "seven problem packages 7",
+                  "source_target": "selected problem package",
+                  "checkpoint": "seven problem packages 7"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "key-blocked cases",
+              "manual-repair cases"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 7,
+            "declared_units": [
+              {
+                "unit_id": "p6.key_blocked_cases.1",
+                "unit_kind": "checkpoint",
+                "label": "seven problem packages 1",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.key_blocked_cases.2",
+                "unit_kind": "checkpoint",
+                "label": "seven problem packages 2",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.key_blocked_cases.3",
+                "unit_kind": "checkpoint",
+                "label": "seven problem packages 3",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.key_blocked_cases.4",
+                "unit_kind": "checkpoint",
+                "label": "seven problem packages 4",
+                "ordinal": 4,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.key_blocked_cases.5",
+                "unit_kind": "checkpoint",
+                "label": "seven problem packages 5",
+                "ordinal": 5,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.key_blocked_cases.6",
+                "unit_kind": "checkpoint",
+                "label": "seven problem packages 6",
+                "ordinal": 6,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.key_blocked_cases.7",
+                "unit_kind": "checkpoint",
+                "label": "seven problem packages 7",
+                "ordinal": 7,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Chapter transition",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Chapter transition.",
+          "source_span": "7. Page 7 | Chapter transition: Use \"From what the drill found to what we must fix\" to move from findings to remediation; let the confirmed weak points — catalog repair, key custody, and media refresh — converge into the decision entry for the next section.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Chapter transition",
+              "Use \"From what the drill found to what we must fix\" to move from findings to remediation"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | Current versus proposed controls",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | Current versus proposed controls.",
+          "source_span": "8. Page 8 | Current versus proposed controls: Map each identified single point of failure to a candidate remediation. Present draggable remediation cards and a set of target failure points; dragging a remediation card onto a failure point marks that point as addressed, updates the count of remaining single points of failure, and reveals a short rationale together, so the audience can see which fixes remove which risks before committing.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | Current versus proposed controls",
+              "Map each identified single point of failure to a candidate remediation",
+              "Present draggable remediation cards",
+              "set of target failure points"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "draggable remediation cards: Dragging a remediation card onto a failure point marks it addressed, updates the remaining single-points-of-failure count, and reveals a rationale.",
+          "source_span": "dragging a remediation card onto a failure point marks that point as addressed, updates the count of remaining single points of failure, and reveals a short rationale together, so the audience can see which fixes remove which risks before committing.",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 8 area related to draggable remediation cards",
+            "target_objects": [
+              "remediation card",
+              "point marked as addressed",
+              "count of remaining single points of failure",
+              "short rationale",
+              "draggable remediation cards"
+            ],
+            "trigger_targets": [
+              "remediation card"
+            ],
+            "response_targets": [
+              "point marked as addressed",
+              "count of remaining single points of failure",
+              "short rationale"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "Dragging a remediation card onto a failure point marks it addressed, updates the remaining single-points-of-failure count, and reveals a rationale.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "remediation card"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p8.remediation_card",
+                  "unit_label": "remediation card",
+                  "source_target": "remediation card",
+                  "destination_target": "failure point"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "addressed"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.remediation_card",
+                "unit_kind": "target",
+                "label": "remediation card",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "remediation card",
+                "destination_target": "failure point"
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing / decision",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing / decision.",
+          "source_span": "9. Page 9 | Closing / decision: Close on the four choices the review must make — catalog integrity repair, recovery-key custody, media refresh, and the next restore-drill design — leaving the priority ranking as the open decision for the room; keep this page light with a settled final state.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing / decision",
+              "Close on the four choices the review must make — catalog integrity repair",
+              "recovery-key custody",
+              "media refresh"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

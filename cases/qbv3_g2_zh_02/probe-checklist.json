@@ -1,0 +1,1173 @@
+{
+  "case_id": "qbv3_g2_zh_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：标题“沿冬至光线进入梅肖韦”，副标题点明这是给预约导览访客、考古学生与遗产爱好者在入内前做的空间说明；再用一句话交代梅肖韦是奥克尼的新石器时代墓冢，也是“新石器时代奥克尼中心”世界遗产的组成部分之一。暖橙方位线从页底缓缓延伸指向标题，落定后保持静止。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "标题“沿冬至光线进入梅肖韦”",
+              "副标题点明这是给预约导览访客",
+              "考古学生与遗产爱好者在入内前做的空间说明"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜遗址与朝向",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜遗址与朝向」要求的内容。",
+          "source_span": "2. 第 2 页｜遗址与朝向：展示地表覆土墓丘的轮廓与它所在的世界遗产背景，说明这座墓冢由一条长入口通道、中央墓室和三个侧室构成，入口通道朝向与仲冬前后的落日方向存在著名对应关系。补充提示：这种对应是解释方位的工具，实际是否有阳光照入取决于具体日期、天气和现场条件。方位线从入口指向内部，帮助观众建立“外—内”方向感。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜遗址与朝向",
+              "展示地表覆土墓丘的轮廓与它所在的世界遗产背景",
+              "说明这座墓冢由一条长入口通道",
+              "中央墓室和三个侧室构成",
+              "入口通道朝向与仲冬前后的落日方向存在著名对应关系",
+              "补充提示",
+              "这种对应是解释方位的工具",
+              "实际是否有阳光照入取决于具体日期",
+              "天气和现场条件",
+              "方位线从入口指向内部"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜三维剖切漫游（核心页）",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜三维剖切漫游（核心页）」要求的内容。",
+          "source_span": "3. 第 3 页｜三维剖切漫游（核心页）：用 Three.js 实时构建一个可操作的三维场景，把地表墓丘逐层剖开，露出长通道、中央墓室和沿墓室排布的三个侧室入口，严格按官方平面与遗址记录呈现石砌结构，不添加任何未经证实的家具、遗体或陈设。观众可用鼠标拖动旋转视角环视整座结构；无论从哪个角度看，通道、中央室与三个侧室的相对位置都应保持清晰可辨，让访客在进入前就看懂“先走一条低矮长通道，再进入中央方室，三间侧室开在周围”。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜三维剖切漫游（核心页）",
+              "用 Three",
+              "js 实时构建一个可操作的三维场景",
+              "把地表墓丘逐层剖开",
+              "露出长通道",
+              "中央墓室和沿墓室排布的三个侧室入口",
+              "严格按官方平面与遗址记录呈现石砌结构",
+              "不添加任何未经证实的家具",
+              "遗体或陈设",
+              "让访客在进入前就看懂“先走一条低矮长通道"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "可操作的三维剖切场景：拖动旋转视角后，通道、中央室与三个侧室的相对位置从任意角度都保持清晰可辨。",
+          "source_span": "观众可用鼠标拖动旋转视角环视整座结构；无论从哪个角度看，通道、中央室与三个侧室的相对位置都应保持清晰可辨",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 3 页与「可操作的三维剖切场景」相关的主体区域",
+            "target_objects": [
+              "长通道",
+              "中央墓室",
+              "三个侧室入口",
+              "相对位置清晰可辨",
+              "可操作的三维剖切场景"
+            ],
+            "trigger_targets": [
+              "长通道",
+              "中央墓室",
+              "三个侧室入口"
+            ],
+            "response_targets": [
+              "相对位置清晰可辨"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "拖动旋转视角后，通道、中央室与三个侧室的相对位置从任意角度都保持清晰可辨。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "长通道",
+                "中央墓室",
+                "三个侧室入口"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p3.passage",
+                  "unit_label": "长通道",
+                  "source_target": "可操作的三维剖切场景",
+                  "destination_target": "长通道"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p3.central",
+                  "unit_label": "中央墓室",
+                  "source_target": "可操作的三维剖切场景",
+                  "destination_target": "中央墓室"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p3.sidecells",
+                  "unit_label": "三个侧室入口",
+                  "source_target": "可操作的三维剖切场景",
+                  "destination_target": "三个侧室入口"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "拖动旋转视角后，通道、中央室与三个侧室的相对位置从任意角度都保持清晰可辨。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.passage",
+                "unit_kind": "target",
+                "label": "长通道",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "可操作的三维剖切场景",
+                "destination_target": "长通道"
+              },
+              {
+                "unit_id": "p3.central",
+                "unit_kind": "target",
+                "label": "中央墓室",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "可操作的三维剖切场景",
+                "destination_target": "中央墓室"
+              },
+              {
+                "unit_id": "p3.sidecells",
+                "unit_kind": "target",
+                "label": "三个侧室入口",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "可操作的三维剖切场景",
+                "destination_target": "三个侧室入口"
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜低矮通道的访客视角",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜低矮通道的访客视角」要求的内容。",
+          "source_span": "4. 第 4 页｜低矮通道的访客视角：以第一人称视角沿入口通道向内推进，随鼠标左右移动控制视线朝向（看向通道顶、看向前方出口、看向脚下地面），让访客直观感到通道低矮、狭窄、需要弯腰前行。明确写出健康与身体条件提示：通道低矮狭窄可能不适合部分访客，具体可进入状态以场所公告为准。视角变化时，通道净高与两侧石壁的贴近感随之改变，帮助观众预判入内体验。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜低矮通道的访客视角",
+              "以第一人称视角沿入口通道向内推进",
+              "明确写出健康与身体条件提示",
+              "通道低矮狭窄可能不适合部分访客",
+              "具体可进入状态以场所公告为准",
+              "视角变化时",
+              "通道净高与两侧石壁的贴近感随之改变",
+              "帮助观众预判入内体验"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.mousemove_scene",
+          "check": "第一人称通道视角：鼠标左右移动可切换三种视线朝向，通道净高与石壁贴近感随之改变。",
+          "source_span": "随鼠标左右移动控制视线朝向（看向通道顶、看向前方出口、看向脚下地面），让访客直观感到通道低矮、狭窄、需要弯腰前行",
+          "structured": {
+            "strategy_id": "interaction.pointer_position_field",
+            "location": "第 4 页与「第一人称通道视角」相关的主体区域",
+            "target_objects": [
+              "看向通道顶",
+              "看向前方出口",
+              "看向脚下地面",
+              "通道净高",
+              "两侧石壁的贴近感",
+              "第一人称通道视角"
+            ],
+            "trigger_targets": [
+              "看向通道顶",
+              "看向前方出口",
+              "看向脚下地面"
+            ],
+            "response_targets": [
+              "通道净高",
+              "两侧石壁的贴近感"
+            ],
+            "trigger": "move_pointer_over_declared_surface",
+            "expected_observation": "鼠标左右移动可切换三种视线朝向，通道净高与石壁贴近感随之改变。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "move_pointer_over_surface",
+              "targets": [
+                "看向通道顶",
+                "看向前方出口",
+                "看向脚下地面"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "mousemove",
+                  "unit_id": "p4.top",
+                  "unit_label": "看向通道顶",
+                  "source_target": "看向通道顶"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "mousemove",
+                  "unit_id": "p4.front",
+                  "unit_label": "看向前方出口",
+                  "source_target": "看向前方出口"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "mousemove",
+                  "unit_id": "p4.floor",
+                  "unit_label": "看向脚下地面",
+                  "source_target": "看向脚下地面"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "看向通道顶",
+              "看向前方出口",
+              "看向脚下地面"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.top",
+                "unit_kind": "checkpoint",
+                "label": "看向通道顶",
+                "ordinal": 1,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              },
+              {
+                "unit_id": "p4.front",
+                "unit_kind": "checkpoint",
+                "label": "看向前方出口",
+                "ordinal": 2,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              },
+              {
+                "unit_id": "p4.floor",
+                "unit_kind": "checkpoint",
+                "label": "看向脚下地面",
+                "ordinal": 3,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜中央墓室与三个侧室",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜中央墓室与三个侧室」要求的内容。",
+          "source_span": "5. 第 5 页｜中央墓室与三个侧室：并排或环列标出中央墓室和三个侧室入口，给出它们的相对方位与石砌结构说明。依次悬停三个侧室时，右侧的结构说明、该侧室在平面上的位置高亮与朝向标注同步切换到对应侧室，观众可逐一比较三间侧室的位置差异；说明只依据官方记录，不描述任何原始遗体、祭品或仪式摆放。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜中央墓室与三个侧室",
+              "并排或环列标出中央墓室和三个侧室入口",
+              "给出它们的相对方位与石砌结构说明"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "三个侧室：依次悬停三个侧室时，结构说明、平面位置高亮与朝向标注同步切换到对应侧室。",
+          "source_span": "依次悬停三个侧室时，右侧的结构说明、该侧室在平面上的位置高亮与朝向标注同步切换到对应侧室，观众可逐一比较三间侧室的位置差异",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 5 页与「三个侧室」相关的主体区域",
+            "target_objects": [
+              "三个侧室 1",
+              "三个侧室 2",
+              "三个侧室 3",
+              "结构说明",
+              "平面位置高亮",
+              "朝向标注",
+              "三个侧室"
+            ],
+            "trigger_targets": [
+              "三个侧室 1",
+              "三个侧室 2",
+              "三个侧室 3"
+            ],
+            "response_targets": [
+              "结构说明",
+              "平面位置高亮",
+              "朝向标注"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "依次悬停三个侧室时，结构说明、平面位置高亮与朝向标注同步切换到对应侧室。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "三个侧室 1",
+              "三个侧室 2",
+              "三个侧室 3"
+            ],
+            "explanation_targets": [
+              "结构说明",
+              "朝向标注"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "平面位置高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "三个侧室 1",
+                "三个侧室 2",
+                "三个侧室 3"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p5.sidecells.1",
+                  "unit_label": "三个侧室 1",
+                  "source_target": "三个侧室 1"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p5.sidecells.2",
+                  "unit_label": "三个侧室 2",
+                  "source_target": "三个侧室 2"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p5.sidecells.3",
+                  "unit_label": "三个侧室 3",
+                  "source_target": "三个侧室 3"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "依次悬停三个侧室时，结构说明、平面位置高亮与朝向标注同步切换到对应侧室。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.sidecells.1",
+                "unit_kind": "target",
+                "label": "三个侧室 1",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.sidecells.2",
+                "unit_kind": "target",
+                "label": "三个侧室 2",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.sidecells.3",
+                "unit_kind": "target",
+                "label": "三个侧室 3",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜冬至光线沿通道推进",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜冬至光线沿通道推进」要求的内容。",
+          "source_span": "6. 第 6 页｜冬至光线沿通道推进：一束代表仲冬落日方向的暖光从入口沿长通道持续向内推进，作为方位解释而非光照承诺。提供一个“天气/条件”滑杆，至少设“晴朗、薄云、阴雨”三个有名称的检查点；拖动滑杆时，光束能推进的距离、抵达中央墓室的程度，以及一行状态说明同步变化——晴朗时光可推进较深，阴雨时明显减弱甚至无法抵达。页面须明确说明：即使在冬至，也不能保证某次导览一定看到阳光照入中央室。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜冬至光线沿通道推进",
+              "页面须明确说明",
+              "即使在冬至",
+              "也不能保证某次导览一定看到阳光照入中央室"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "暖光：暖光持续从入口沿长通道向内推进，表达仲冬落日方向。",
+          "source_span": "一束代表仲冬落日方向的暖光从入口沿长通道持续向内推进，作为方位解释而非光照承诺",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 6 页与「暖光」相关的主体区域",
+            "target_objects": [
+              "沿长通道向内推进",
+              "暖光"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "沿长通道向内推进"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "暖光持续从入口沿长通道向内推进，表达仲冬落日方向。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "沿长通道向内推进"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "暖光持续从入口沿长通道向内推进，表达仲冬落日方向。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "光束推进位置",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.beam",
+                "unit_kind": "target",
+                "label": "暖光",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "天气/条件滑杆：拖动滑杆到三个检查点，光束推进距离、抵达中央墓室程度与状态说明相应变化。",
+          "source_span": "提供一个“天气/条件”滑杆，至少设“晴朗、薄云、阴雨”三个有名称的检查点；拖动滑杆时，光束能推进的距离、抵达中央墓室的程度，以及一行状态说明同步变化——晴朗时光可推进较深，阴雨时明显减弱甚至无法抵达",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 6 页与「天气/条件滑杆」相关的主体区域",
+            "target_objects": [
+              "天气/条件滑杆",
+              "光束能推进的距离",
+              "抵达中央墓室的程度",
+              "一行状态说明"
+            ],
+            "trigger_targets": [
+              "天气/条件滑杆"
+            ],
+            "response_targets": [
+              "光束能推进的距离",
+              "抵达中央墓室的程度",
+              "一行状态说明"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "拖动滑杆到三个检查点，光束推进距离、抵达中央墓室程度与状态说明相应变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "天气条件",
+            "declared_checkpoints": [
+              "晴朗",
+              "薄云",
+              "阴雨"
+            ],
+            "linked_state_targets": [
+              "光束能推进的距离",
+              "抵达中央墓室的程度",
+              "一行状态说明"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "晴朗",
+                "薄云",
+                "阴雨"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.clear",
+                  "unit_label": "晴朗",
+                  "source_target": "天气条件",
+                  "checkpoint": "晴朗"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.thincloud",
+                  "unit_label": "薄云",
+                  "source_target": "天气条件",
+                  "checkpoint": "薄云"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.rain",
+                  "unit_label": "阴雨",
+                  "source_target": "天气条件",
+                  "checkpoint": "阴雨"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "晴朗",
+              "薄云",
+              "阴雨"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.clear",
+                "unit_kind": "checkpoint",
+                "label": "晴朗",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.thincloud",
+                "unit_kind": "checkpoint",
+                "label": "薄云",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.rain",
+                "unit_kind": "checkpoint",
+                "label": "阴雨",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜三个时间层",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜三个时间层」要求的内容。",
+          "source_span": "7. 第 7 页｜三个时间层：点击“新石器建造 / 诺斯人活动 / 现代保护”三个层标签逐一切换，任一时刻只呈现一个层。切换时，三维/平面示意中被点亮的遗存范围与该层的文字解释同时改变：新石器层对应墓冢的建造与结构，诺斯层对应后来进入并留下的卢恩铭文，现代层对应保护与参观管理措施。三个层必须分别标注、互不混淆，避免把不同年代的痕迹当成同一时期。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜三个时间层",
+              "新石器层对应墓冢的建造与结构",
+              "诺斯层对应后来进入并留下的卢恩铭文",
+              "现代层对应保护与参观管理措施",
+              "三个层必须分别标注",
+              "互不混淆",
+              "避免把不同年代的痕迹当成同一时期"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "三个时间层标签：点击三个层标签逐一切换，任一时刻只显示一个层，点亮范围与文字解释同步改变。",
+          "source_span": "点击“新石器建造 / 诺斯人活动 / 现代保护”三个层标签逐一切换，任一时刻只呈现一个层。切换时，三维/平面示意中被点亮的遗存范围与该层的文字解释同时改变",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 7 页与「三个时间层标签」相关的主体区域",
+            "target_objects": [
+              "新石器建造",
+              "诺斯人活动",
+              "现代保护",
+              "被点亮的遗存范围",
+              "该层的文字解释",
+              "三个时间层标签"
+            ],
+            "trigger_targets": [
+              "新石器建造",
+              "诺斯人活动",
+              "现代保护"
+            ],
+            "response_targets": [
+              "被点亮的遗存范围",
+              "该层的文字解释"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击三个层标签逐一切换，任一时刻只显示一个层，点亮范围与文字解释同步改变。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "新石器建造",
+                "诺斯人活动",
+                "现代保护"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.neolithic",
+                  "unit_label": "新石器建造",
+                  "source_target": "新石器建造"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.norse",
+                  "unit_label": "诺斯人活动",
+                  "source_target": "诺斯人活动"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7.modern",
+                  "unit_label": "现代保护",
+                  "source_target": "现代保护"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "新石器建造",
+              "诺斯人活动",
+              "现代保护"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.neolithic",
+                "unit_kind": "target",
+                "label": "新石器建造",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.norse",
+                "unit_kind": "target",
+                "label": "诺斯人活动",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.modern",
+                "unit_kind": "target",
+                "label": "现代保护",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜诺斯卢恩铭文",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜诺斯卢恩铭文」要求的内容。",
+          "source_span": "8. 第 8 页｜诺斯卢恩铭文：聚焦墓室内保存的诺斯卢恩铭文，明确说明它们属于墓冢建造年代之后的使用与进入痕迹，绝不能当作新石器时代的刻画。用一句话点出这些铭文让梅肖韦成为记录多重历史的空间，并与前一页的“诺斯人活动”时间层相互呼应。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜诺斯卢恩铭文",
+              "聚焦墓室内保存的诺斯卢恩铭文",
+              "明确说明它们属于墓冢建造年代之后的使用与进入痕迹",
+              "绝不能当作新石器时代的刻画",
+              "用一句话点出这些铭文让梅肖韦成为记录多重历史的空间",
+              "并与前一页的“诺斯人活动”时间层相互呼应"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜退出路线与参观须知",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜退出路线与参观须知」要求的内容。",
+          "source_span": "9. 第 9 页｜退出路线与参观须知：说明导览的退出路径回到入口通道与地表，并集中给出参观约束：通常需预约、有容量与通道条件限制，低矮狭窄通道可能影响部分访客，具体集合点、可进入状态及无障碍与健康提示以 Historic Environment Scotland 公告为准。方位线最终折返回入口，收束整场导览。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜退出路线与参观须知",
+              "说明导览的退出路径回到入口通道与地表",
+              "并集中给出参观约束",
+              "通常需预约",
+              "有容量与通道条件限制",
+              "低矮狭窄通道可能影响部分访客",
+              "具体集合点",
+              "可进入状态及无障碍与健康提示以 Historic Environment Scotland 公告为准",
+              "方位线最终折返回入口",
+              "收束整场导览"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P6-CA1",
+      "page": 6,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "一束代表仲冬落日方向的暖光从入口沿长通道持续向内推进，作为方位解释而非光照承诺",
+      "object": "暖光",
+      "expected_motion": "暖光持续从入口沿长通道向内推进，表达仲冬落日方向。",
+      "semantic_purpose": "以持续推进的光束表达冬至方位而非承诺光照。",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "观众可用鼠标拖动旋转视角环视整座结构；无论从哪个角度看，通道、中央室与三个侧室的相对位置都应保持清晰可辨",
+      "object": "可操作的三维剖切场景",
+      "expected_feedback": "拖动旋转视角后，通道、中央室与三个侧室的相对位置从任意角度都保持清晰可辨。",
+      "semantic_purpose": "让访客在进入前建立墓冢内部的三维空间方位。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "随鼠标左右移动控制视线朝向（看向通道顶、看向前方出口、看向脚下地面），让访客直观感到通道低矮、狭窄、需要弯腰前行",
+      "object": "第一人称通道视角",
+      "expected_feedback": "鼠标左右移动可切换三种视线朝向，通道净高与石壁贴近感随之改变。",
+      "semantic_purpose": "让访客提前感受低矮狭窄通道的入内体验。",
+      "strategy_id": "interaction.pointer_position_field",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "依次悬停三个侧室时，右侧的结构说明、该侧室在平面上的位置高亮与朝向标注同步切换到对应侧室，观众可逐一比较三间侧室的位置差异",
+      "object": "三个侧室",
+      "expected_feedback": "依次悬停三个侧室时，结构说明、平面位置高亮与朝向标注同步切换到对应侧室。",
+      "semantic_purpose": "让访客逐一比较三间侧室的位置差异。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "提供一个“天气/条件”滑杆，至少设“晴朗、薄云、阴雨”三个有名称的检查点；拖动滑杆时，光束能推进的距离、抵达中央墓室的程度，以及一行状态说明同步变化——晴朗时光可推进较深，阴雨时明显减弱甚至无法抵达",
+      "object": "天气/条件滑杆",
+      "expected_feedback": "拖动滑杆到三个检查点，光束推进距离、抵达中央墓室程度与状态说明相应变化。",
+      "semantic_purpose": "解释天气条件如何影响光线沿通道推进的程度，同时避免光照承诺。",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK-2"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "点击“新石器建造 / 诺斯人活动 / 现代保护”三个层标签逐一切换，任一时刻只呈现一个层。切换时，三维/平面示意中被点亮的遗存范围与该层的文字解释同时改变",
+      "object": "三个时间层标签",
+      "expected_feedback": "点击三个层标签逐一切换，任一时刻只显示一个层，点亮范围与文字解释同步改变。",
+      "semantic_purpose": "区分新石器建造、诺斯人活动与现代保护三个时间层，避免混淆年代。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

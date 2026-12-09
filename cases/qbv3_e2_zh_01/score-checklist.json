@@ -1,0 +1,1428 @@
+{
+  "case_id": "qbv3_e2_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜空船为什么危险",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_zh": "侧视的空船",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "让侧视的空船在水面上持续轻微地左右摇摆、螺旋桨半露并空转，直观表现失稳与打滑的状态。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜压载舱藏在哪",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "货轮三维剖面场景",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "观众可以拖动鼠标旋转和倾斜视角，从侧面、底部、斜上方观察舱体位置关系，视角转动时船体轮廓与各舱分区始终保持可辨认。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G3",
+      "page": 3,
+      "label_zh": "压载水舱体",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "点击“双层底舱”或“边舱”时，对应舱体高亮，并弹出说明它在船体中的位置与作用。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-H2-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK-2"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜注水如何压低重心",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "压载水注入量滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "用一个“压载水注入量”滑杆控制从空舱到满舱的注水过程，设“空载、半载、满载”三个有名称的检查点；拖动滑杆时，舱内水体逐格上升、蓝色吃水线随之下沉、船体重心标记向下移动，三者同步变化，让观众看清多灌海水如何把重心压低、让船坐稳。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜偷渡的乘客",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "舱体水样局部放大镜",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.mousemove_scene",
+      "strategy_id": "interaction.pointer_position_field",
+      "source_span": "当鼠标在舱体水样上移动时，局部放大镜跟随移动并逐步放大，露出水中原本看不见的微小生物，鼠标移到哪里就把哪一处的水样放大呈现。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜D-1",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "深海压载水置换过程",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "进入本页后自动按顺序播放至少两个阶段：先抽排沿岸水、再注入大洋水，已完成的阶段保留，最终停在“换水完成”的可读状态，并用颜色区分排出的沿岸水与新注入的大洋水。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜D-1 与 D-2 的差别",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "D-1与D-2处理方案切换",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "对比两代做法，可在三个状态间点击切换——“D-1 深海置换”“D-2 紫外线杀菌”“D-2 电解杀菌”；每次切换时同步改变三处反馈：中间的处理示意动画（换水／紫外照射／电解）、右侧“排出水中残留活体生物”的多寡指示、以及顶部标注当前对应的管理标准名称，让观众理解 D-2 处理系统是在排放前直接杀灭生物、比单纯换水更彻底。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜斑马贻贝的真实教训",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "斑马贻贝在五大湖扩散的时间线",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "提供一个“继续”按钮，由我逐步推进它在五大湖扩散的时间线，每点一步就点亮一处新水域并更新“已扩散范围”的累计说明，把“从一个落脚点到遍布湖区”的过程一步步讲出来。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜收束",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“看不见的呼吸：巨轮压载水的故事”，副标题说明这是一场面向公众的海洋保护科普直播，用一个问题开场“一艘空船，为什么反而更危险？”；深蓝水面从页底缓缓漫起，标题落定后保持平静。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“看不见的呼吸",
+              "巨轮压载水的故事”",
+              "副标题说明这是一场面向公众的海洋保护科普直播",
+              "用一个问题开场“一艘空船",
+              "为什么反而更危险"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜空船为什么危险",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜空船为什么危险」要求的内容。",
+          "source_span": "2. 第 2 页｜空船为什么危险：讲清空载船舶吃水过浅会带来的两个后果——螺旋桨部分露出水面导致空转、推进失效，船体因重心偏高而失稳、易横摇；用一句结论点明“这就是船必须往舱里灌海水的原因”。让侧视的空船在水面上持续轻微地左右摇摆、螺旋桨半露并空转，直观表现失稳与打滑的状态。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜空船为什么危险",
+              "讲清空载船舶吃水过浅会带来的两个后果——螺旋桨部分露出水面导致空转",
+              "推进失效",
+              "船体因重心偏高而失稳",
+              "易横摇"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "侧视的空船：入场后画面持续保持空船轻微摇摆与螺旋桨空转的运动。",
+          "source_span": "让侧视的空船在水面上持续轻微地左右摇摆、螺旋桨半露并空转，直观表现失稳与打滑的状态。",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 2 页与「侧视的空船」相关的主体区域",
+            "target_objects": [
+              "船体左右摇摆",
+              "螺旋桨半露空转",
+              "侧视的空船"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "船体左右摇摆",
+              "螺旋桨半露空转"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "入场后画面持续保持空船轻微摇摆与螺旋桨空转的运动。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "船体左右摇摆",
+                "螺旋桨半露空转"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "船体左右摇摆",
+              "螺旋桨半露空转"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "空船的失稳与打滑状态",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.hull",
+                "unit_kind": "target",
+                "label": "空船",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜压载舱藏在哪",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜压载舱藏在哪」要求的内容。",
+          "source_span": "3. 第 3 页｜压载舱藏在哪：用 Three.js 实时构建一艘货轮的三维剖面场景，展示压载水舱在船体底部的空间分布——贯通船底的双层底舱，以及两侧的边舱；观众可以拖动鼠标旋转和倾斜视角，从侧面、底部、斜上方观察舱体位置关系，视角转动时船体轮廓与各舱分区始终保持可辨认。点击“双层底舱”或“边舱”时，对应舱体高亮，并弹出说明它在船体中的位置与作用。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜压载舱藏在哪",
+              "用 Three",
+              "js 实时构建一艘货轮的三维剖面场景",
+              "展示压载水舱在船体底部的空间分布——贯通船底的双层底舱",
+              "以及两侧的边舱"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "货轮三维剖面场景：可拖动旋转到侧面、底部、斜上方各视角，且船体轮廓与各舱分区始终可辨认。",
+          "source_span": "观众可以拖动鼠标旋转和倾斜视角，从侧面、底部、斜上方观察舱体位置关系，视角转动时船体轮廓与各舱分区始终保持可辨认。",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 3 页与「货轮三维剖面场景」相关的主体区域",
+            "target_objects": [
+              "货轮三维剖面场景",
+              "船体轮廓",
+              "各舱分区"
+            ],
+            "trigger_targets": [
+              "货轮三维剖面场景"
+            ],
+            "response_targets": [
+              "船体轮廓",
+              "各舱分区"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "可拖动旋转到侧面、底部、斜上方各视角，且船体轮廓与各舱分区始终可辨认。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "货轮三维剖面场景"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p3.side",
+                  "unit_label": "侧面",
+                  "source_target": "货轮三维剖面场景",
+                  "destination_target": "侧面"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p3.bottom",
+                  "unit_label": "底部",
+                  "source_target": "货轮三维剖面场景",
+                  "destination_target": "底部"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p3.topdown",
+                  "unit_label": "斜上方",
+                  "source_target": "货轮三维剖面场景",
+                  "destination_target": "斜上方"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "侧面",
+              "底部",
+              "斜上方"
+            ],
+            "declared_checkpoints": [
+              "侧面",
+              "底部",
+              "斜上方"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.side",
+                "unit_kind": "checkpoint",
+                "label": "侧面",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "货轮三维剖面场景",
+                "destination_target": "侧面"
+              },
+              {
+                "unit_id": "p3.bottom",
+                "unit_kind": "checkpoint",
+                "label": "底部",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "货轮三维剖面场景",
+                "destination_target": "底部"
+              },
+              {
+                "unit_id": "p3.topdown",
+                "unit_kind": "checkpoint",
+                "label": "斜上方",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "货轮三维剖面场景",
+                "destination_target": "斜上方"
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        },
+        {
+          "id": "P3-H2-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "压载水舱体：点击双层底舱或边舱后对应舱体高亮并弹出位置与作用说明。",
+          "source_span": "点击“双层底舱”或“边舱”时，对应舱体高亮，并弹出说明它在船体中的位置与作用。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 3 页与「压载水舱体」相关的主体区域",
+            "target_objects": [
+              "双层底舱",
+              "边舱",
+              "舱体高亮",
+              "位置与作用说明",
+              "压载水舱体"
+            ],
+            "trigger_targets": [
+              "双层底舱",
+              "边舱"
+            ],
+            "response_targets": [
+              "舱体高亮",
+              "位置与作用说明"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击双层底舱或边舱后对应舱体高亮并弹出位置与作用说明。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "双层底舱",
+                "边舱"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.double_bottom",
+                  "unit_label": "双层底舱",
+                  "source_target": "双层底舱"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.wing_tank",
+                  "unit_label": "边舱",
+                  "source_target": "边舱"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "双层底舱高亮",
+              "边舱高亮"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.double_bottom",
+                "unit_kind": "target",
+                "label": "双层底舱",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.wing_tank",
+                "unit_kind": "target",
+                "label": "边舱",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜注水如何压低重心",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜注水如何压低重心」要求的内容。",
+          "source_span": "4. 第 4 页｜注水如何压低重心：在同一艘三维剖面船上，用一个“压载水注入量”滑杆控制从空舱到满舱的注水过程，设“空载、半载、满载”三个有名称的检查点；拖动滑杆时，舱内水体逐格上升、蓝色吃水线随之下沉、船体重心标记向下移动，三者同步变化，让观众看清多灌海水如何把重心压低、让船坐稳。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜注水如何压低重心",
+              "在同一艘三维剖面船上"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "压载水注入量滑杆：三个检查点都能到达，舱内水体、吃水线与重心标记同步变化。",
+          "source_span": "用一个“压载水注入量”滑杆控制从空舱到满舱的注水过程，设“空载、半载、满载”三个有名称的检查点；拖动滑杆时，舱内水体逐格上升、蓝色吃水线随之下沉、船体重心标记向下移动，三者同步变化，让观众看清多灌海水如何把重心压低、让船坐稳。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 4 页与「压载水注入量滑杆」相关的主体区域",
+            "target_objects": [
+              "压载水注入量滑杆",
+              "舱内水体",
+              "蓝色吃水线",
+              "船体重心标记"
+            ],
+            "trigger_targets": [
+              "压载水注入量滑杆"
+            ],
+            "response_targets": [
+              "舱内水体",
+              "蓝色吃水线",
+              "船体重心标记"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "三个检查点都能到达，舱内水体、吃水线与重心标记同步变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "压载水注入量",
+            "declared_checkpoints": [
+              "空载",
+              "半载",
+              "满载"
+            ],
+            "linked_state_targets": [
+              "舱内水体",
+              "蓝色吃水线",
+              "船体重心标记"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "空载",
+                "半载",
+                "满载"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.empty",
+                  "unit_label": "空载",
+                  "source_target": "压载水注入量",
+                  "checkpoint": "空载"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4.half",
+                  "unit_label": "半载",
+                  "source_target": "压载水注入量",
+                  "checkpoint": "半载"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p4.full",
+                  "unit_label": "满载",
+                  "source_target": "压载水注入量",
+                  "checkpoint": "满载"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "空载",
+              "半载",
+              "满载"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.empty",
+                "unit_kind": "checkpoint",
+                "label": "空载",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p4.half",
+                "unit_kind": "checkpoint",
+                "label": "半载",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p4.full",
+                "unit_kind": "checkpoint",
+                "label": "满载",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜偷渡的乘客",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜偷渡的乘客」要求的内容。",
+          "source_span": "5. 第 5 页｜偷渡的乘客：说明压载水在装货港灌入时，会连同沿岸水中的浮游生物、幼虫和微生物一起被吸进舱里，跟着船跨越大洋；点明这些生物在异地排出后可能没有天敌而大量繁殖。当鼠标在舱体水样上移动时，局部放大镜跟随移动并逐步放大，露出水中原本看不见的微小生物，鼠标移到哪里就把哪一处的水样放大呈现。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜偷渡的乘客",
+              "说明压载水在装货港灌入时",
+              "会连同沿岸水中的浮游生物",
+              "幼虫和微生物一起被吸进舱里",
+              "跟着船跨越大洋"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.mousemove_scene",
+          "check": "舱体水样局部放大镜：放大镜随鼠标移动并逐步放大，露出对应位置水中的微小生物。",
+          "source_span": "当鼠标在舱体水样上移动时，局部放大镜跟随移动并逐步放大，露出水中原本看不见的微小生物，鼠标移到哪里就把哪一处的水样放大呈现。",
+          "structured": {
+            "strategy_id": "interaction.pointer_position_field",
+            "location": "第 5 页与「舱体水样局部放大镜」相关的主体区域",
+            "target_objects": [
+              "局部放大镜",
+              "放大镜位置",
+              "水中微小生物",
+              "舱体水样局部放大镜"
+            ],
+            "trigger_targets": [
+              "局部放大镜"
+            ],
+            "response_targets": [
+              "放大镜位置",
+              "水中微小生物"
+            ],
+            "trigger": "move_pointer_over_declared_surface",
+            "expected_observation": "放大镜随鼠标移动并逐步放大，露出对应位置水中的微小生物。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "move_pointer_over_surface",
+              "targets": [
+                "局部放大镜"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "mousemove",
+                  "unit_id": "p5.magnifier",
+                  "unit_label": "局部放大镜",
+                  "source_target": "局部放大镜"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "随鼠标放大水样"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.magnifier",
+                "unit_kind": "target",
+                "label": "局部放大镜",
+                "ordinal": 1,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜D-1",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜D-1」要求的内容。",
+          "source_span": "6. 第 6 页｜D-1：到深海去换水：介绍 D-1 标准，即深海压载水置换法——船在远离海岸的深水区把沿岸海水抽出、换入大洋海水，让沿岸生物在不适合它们生存的环境中被排走。进入本页后自动按顺序播放至少两个阶段：先抽排沿岸水、再注入大洋水，已完成的阶段保留，最终停在“换水完成”的可读状态，并用颜色区分排出的沿岸水与新注入的大洋水。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜D-1",
+              "到深海去换水",
+              "介绍 D-1 标准",
+              "即深海压载水置换法——船在远离海岸的深水区把沿岸海水抽出",
+              "换入大洋海水",
+              "让沿岸生物在不适合它们生存的环境中被排走"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "深海压载水置换过程：自动按顺序播放抽排与注入两阶段，已完成阶段保留，最终停在“换水完成”的可读状态。",
+          "source_span": "进入本页后自动按顺序播放至少两个阶段：先抽排沿岸水、再注入大洋水，已完成的阶段保留，最终停在“换水完成”的可读状态，并用颜色区分排出的沿岸水与新注入的大洋水。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 6 页与「深海压载水置换过程」相关的主体区域",
+            "target_objects": [
+              "阶段动画",
+              "沿岸水与大洋水颜色区分",
+              "深海压载水置换过程"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "阶段动画",
+              "沿岸水与大洋水颜色区分"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "自动按顺序播放抽排与注入两阶段，已完成阶段保留，最终停在“换水完成”的可读状态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "阶段动画",
+                "沿岸水与大洋水颜色区分"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "抽排沿岸水",
+              "注入大洋水",
+              "换水完成"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.pump_out",
+                "unit_kind": "step",
+                "label": "抽排沿岸水",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.pump_in",
+                "unit_kind": "step",
+                "label": "注入大洋水",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜D-1 与 D-2 的差别",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜D-1 与 D-2 的差别」要求的内容。",
+          "source_span": "7. 第 7 页｜D-1 与 D-2 的差别：对比两代做法，可在三个状态间点击切换——“D-1 深海置换”“D-2 紫外线杀菌”“D-2 电解杀菌”；每次切换时同步改变三处反馈：中间的处理示意动画（换水／紫外照射／电解）、右侧“排出水中残留活体生物”的多寡指示、以及顶部标注当前对应的管理标准名称，让观众理解 D-2 处理系统是在排放前直接杀灭生物、比单纯换水更彻底。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜D-1 与 D-2 的差别"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "D-1与D-2处理方案切换：三个状态都能点击切换，且处理动画、残留活体生物指示与标准名称三处同步更新。",
+          "source_span": "对比两代做法，可在三个状态间点击切换——“D-1 深海置换”“D-2 紫外线杀菌”“D-2 电解杀菌”；每次切换时同步改变三处反馈：中间的处理示意动画（换水／紫外照射／电解）、右侧“排出水中残留活体生物”的多寡指示、以及顶部标注当前对应的管理标准名称，让观众理解 D-2 处理系统是在排放前直接杀灭生物、比单纯换水更彻底。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 7 页与「D-1与D-2处理方案切换」相关的主体区域",
+            "target_objects": [
+              "D-1 深海置换",
+              "D-2 紫外线杀菌",
+              "D-2 电解杀菌",
+              "处理示意动画",
+              "排出水中残留活体生物指示",
+              "当前管理标准名称",
+              "D-1与D-2处理方案切换"
+            ],
+            "trigger_targets": [
+              "D-1 深海置换",
+              "D-2 紫外线杀菌",
+              "D-2 电解杀菌"
+            ],
+            "response_targets": [
+              "处理示意动画",
+              "排出水中残留活体生物指示",
+              "当前管理标准名称"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "三个状态都能点击切换，且处理动画、残留活体生物指示与标准名称三处同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "D-1 深海置换",
+                "D-2 紫外线杀菌",
+                "D-2 电解杀菌"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.d1",
+                  "unit_label": "D-1 深海置换",
+                  "source_target": "D-1 深海置换"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.d2_uv",
+                  "unit_label": "D-2 紫外线杀菌",
+                  "source_target": "D-2 紫外线杀菌"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7.d2_electro",
+                  "unit_label": "D-2 电解杀菌",
+                  "source_target": "D-2 电解杀菌"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "D-1 深海置换",
+              "D-2 紫外线杀菌",
+              "D-2 电解杀菌"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.d1",
+                "unit_kind": "target",
+                "label": "D-1 深海置换",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.d2_uv",
+                "unit_kind": "target",
+                "label": "D-2 紫外线杀菌",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.d2_electro",
+                "unit_kind": "target",
+                "label": "D-2 电解杀菌",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜斑马贻贝的真实教训",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜斑马贻贝的真实教训」要求的内容。",
+          "source_span": "8. 第 8 页｜斑马贻贝的真实教训：讲述斑马贻贝随压载水入侵北美五大湖的历史事实，说明外来物种一旦定居就极难清除；提供一个“继续”按钮，由我逐步推进它在五大湖扩散的时间线，每点一步就点亮一处新水域并更新“已扩散范围”的累计说明，把“从一个落脚点到遍布湖区”的过程一步步讲出来。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜斑马贻贝的真实教训",
+              "讲述斑马贻贝随压载水入侵北美五大湖的历史事实",
+              "说明外来物种一旦定居就极难清除"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "斑马贻贝在五大湖扩散的时间线：每点一次“继续”点亮一处新水域并更新累计说明，直到呈现遍布湖区的终态。",
+          "source_span": "提供一个“继续”按钮，由我逐步推进它在五大湖扩散的时间线，每点一步就点亮一处新水域并更新“已扩散范围”的累计说明，把“从一个落脚点到遍布湖区”的过程一步步讲出来。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 8 页与「斑马贻贝在五大湖扩散的时间线」相关的主体区域",
+            "target_objects": [
+              "继续",
+              "点亮的新水域",
+              "已扩散范围累计说明",
+              "斑马贻贝在五大湖扩散的时间线"
+            ],
+            "trigger_targets": [
+              "继续"
+            ],
+            "response_targets": [
+              "点亮的新水域",
+              "已扩散范围累计说明"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "每点一次“继续”点亮一处新水域并更新累计说明，直到呈现遍布湖区的终态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "继续"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 0,
+              "operations": [],
+              "initial_observation_unit_ids": [
+                "p8.continue"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "继续"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.continue",
+                "unit_kind": "step",
+                "label": "继续",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束」要求的内容。",
+          "source_span": "9. 第 9 页｜收束：用一句话收尾——“船必须吞吐海水才能站稳，而人类要负责把随船的生命留在原地”；并列回顾三条要点：压载水维持稳性、未处理海水带来生物入侵、D-1 与 D-2 是两道防线，作为直播的收尾落点。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束",
+              "用一句话收尾——“船必须吞吐海水才能站稳",
+              "而人类要负责把随船的生命留在原地”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

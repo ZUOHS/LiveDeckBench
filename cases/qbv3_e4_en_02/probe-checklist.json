@@ -1,0 +1,1377 @@
+{
+  "case_id": "qbv3_e4_en_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "Output a single HTML file",
+      "source_span": "one HTML file",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use “A Seed Packet Is Not Yet an Accession” as the title and identify this as onboarding for new accession, seed-processing, and data-management technicians at our plant genetic resources facility; keep only the title and that one-line audience note, with a restrained title entrance over a plain paper ground.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use “A Seed Packet Is Not Yet an Accession” as the title",
+              "identify this as onboarding for new accession",
+              "seed-processing",
+              "data-management technicians at our plant genetic resources facility"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | What a received lot still lacks",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | What a received lot still lacks.",
+          "source_span": "2. Page 2 | What a received lot still lacks: State plainly that a received seed lot requires documented identity, provenance, and collection or donor information before it can be managed as a genebank accession, and note as a supporting point that the physical packet and its records must stay linked from the very first moment. A received packet drifts into view and holds, while an “unverified” marker keeps pulsing beside it to signal that the lot is not yet an accession until its documentation is complete.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | What a received lot still lacks",
+              "State plainly that a received seed lot requires documented identity",
+              "provenance",
+              "collection",
+              "donor information before it can be managed as a genebank accession",
+              "note as a supporting point that the physical packet",
+              "its records must stay linked from the very first moment"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "unverified marker beside the received packet: The marker keeps pulsing while the page is current to signal the lot is not yet an accession.",
+          "source_span": "A received packet drifts into view and holds, while an “unverified” marker keeps pulsing beside it to signal that the lot is not yet an accession until its documentation is complete.",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 2 area related to unverified marker beside the received packet",
+            "target_objects": [
+              "pulsing unverified marker",
+              "unverified marker beside the received packet"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "pulsing unverified marker"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "The marker keeps pulsing while the page is current to signal the lot is not yet an accession.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "pulsing unverified marker"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "unverified"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "verification status of the lot",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.marker",
+                "unit_kind": "target",
+                "label": "“unverified” marker",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The path from receipt to storage",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The path from receipt to storage.",
+          "source_span": "3. Page 3 | The path from receipt to storage: Present the typical workflow — receipt, registration, applicable legal or plant-health checks, cleaning, drying, initial quality or viability assessment, packaging, and storage — and make clear this is the ordered route each lot travels. Use a visible Next control to step through these stages in order; each advance marks the current stage active, keeps every completed stage visible behind it, and updates a running record summary, so trainees can see how far a given lot has progressed and stops on the “stored” terminal state.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The path from receipt to storage",
+              "Present the typical workflow — receipt",
+              "registration",
+              "applicable legal",
+              "plant-health checks",
+              "cleaning",
+              "drying",
+              "initial quality",
+              "viability assessment",
+              "packaging"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "workflow stage sequence: Stepping through with the Next control reaches and stops on the “stored” terminal state.",
+          "source_span": "Use a visible Next control to step through these stages in order; each advance marks the current stage active, keeps every completed stage visible behind it, and updates a running record summary, so trainees can see how far a given lot has progressed and stops on the “stored” terminal state.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 3 area related to workflow stage sequence",
+            "target_objects": [
+              "Next",
+              "current stage active",
+              "completed stages visible",
+              "running record summary",
+              "workflow stage sequence"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "current stage active",
+              "completed stages visible",
+              "running record summary"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "Stepping through with the Next control reaches and stops on the “stored” terminal state.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 7,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.registration",
+                  "unit_label": "registration",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.checks",
+                  "unit_label": "applicable legal or plant-health checks",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p3.cleaning",
+                  "unit_label": "cleaning",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p3.drying",
+                  "unit_label": "drying",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p3.assessment",
+                  "unit_label": "initial quality or viability assessment",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "click",
+                  "unit_id": "p3.packaging",
+                  "unit_label": "packaging",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-7",
+                  "ordinal": 7,
+                  "action": "click",
+                  "unit_id": "p3.storage",
+                  "unit_label": "storage",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p3.receipt"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "receipt",
+              "registration",
+              "applicable legal or plant-health checks",
+              "cleaning",
+              "drying",
+              "initial quality or viability assessment",
+              "packaging",
+              "storage"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 8,
+            "declared_units": [
+              {
+                "unit_id": "p3.receipt",
+                "unit_kind": "step",
+                "label": "receipt",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.registration",
+                "unit_kind": "step",
+                "label": "registration",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.checks",
+                "unit_kind": "step",
+                "label": "applicable legal or plant-health checks",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.cleaning",
+                "unit_kind": "step",
+                "label": "cleaning",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.drying",
+                "unit_kind": "step",
+                "label": "drying",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.assessment",
+                "unit_kind": "step",
+                "label": "initial quality or viability assessment",
+                "ordinal": 6,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.packaging",
+                "unit_kind": "step",
+                "label": "packaging",
+                "ordinal": 7,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.storage",
+                "unit_kind": "step",
+                "label": "storage",
+                "ordinal": 8,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Three kinds of number, three different jobs",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Three kinds of number, three different jobs.",
+          "source_span": "4. Page 4 | Three kinds of number, three different jobs: Explain that collection numbers, donor identifiers, and institutional accession numbers each have a distinct role and must never be silently substituted for one another. Clicking each of the three identifier chips in turn updates its definition, its role in the record, and a caution note about what goes wrong if it is swapped for another, so all three are compared clearly.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Three kinds of number, three different jobs",
+              "Explain that collection numbers",
+              "donor identifiers",
+              "institutional accession numbers each have a distinct role",
+              "must never be silently substituted for one another"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "three identifier chips: Each of the three chips can be clicked to reveal its linked definition, role, and caution note.",
+          "source_span": "Clicking each of the three identifier chips in turn updates its definition, its role in the record, and a caution note about what goes wrong if it is swapped for another, so all three are compared clearly.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 4 area related to three identifier chips",
+            "target_objects": [
+              "collection numbers",
+              "donor identifiers",
+              "institutional accession numbers",
+              "definition",
+              "role in the record",
+              "caution note",
+              "three identifier chips"
+            ],
+            "trigger_targets": [
+              "collection numbers",
+              "donor identifiers",
+              "institutional accession numbers"
+            ],
+            "response_targets": [
+              "definition",
+              "role in the record",
+              "caution note"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Each of the three chips can be clicked to reveal its linked definition, role, and caution note.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "collection numbers",
+                "donor identifiers",
+                "institutional accession numbers"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.collection",
+                  "unit_label": "collection numbers",
+                  "source_target": "collection numbers"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.donor",
+                  "unit_label": "donor identifiers",
+                  "source_target": "donor identifiers"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4.accession",
+                  "unit_label": "institutional accession numbers",
+                  "source_target": "institutional accession numbers"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "collection number selected",
+              "donor identifier selected",
+              "institutional accession number selected"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p4.collection",
+                "unit_kind": "target",
+                "label": "collection numbers",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.donor",
+                "unit_kind": "target",
+                "label": "donor identifiers",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.accession",
+                "unit_kind": "target",
+                "label": "institutional accession numbers",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Branching a lot without losing its parent",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Branching a lot without losing its parent.",
+          "source_span": "5. Page 5 | Branching a lot without losing its parent: Show that accession identifiers and records must stay traceable across subsamples, safety duplicates, tests, distributions, and regeneration events. Drag the parent lot onto the test-sample, safety-duplicate, and stored-unit destinations in turn; each drop draws a lineage line back to the parent, adds the new subsample to the record tree, and updates a visible traceability count, so branching never breaks the link to the original material.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Branching a lot without losing its parent",
+              "Show that accession identifiers",
+              "records must stay traceable across subsamples",
+              "safety duplicates",
+              "tests",
+              "distributions",
+              "regeneration events"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "parent lot dragged to branching destinations: Each of the three destinations can receive the parent lot and draw its lineage line, tree entry, and count.",
+          "source_span": "Drag the parent lot onto the test-sample, safety-duplicate, and stored-unit destinations in turn; each drop draws a lineage line back to the parent, adds the new subsample to the record tree, and updates a visible traceability count, so branching never breaks the link to the original material.",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 5 area related to parent lot dragged to branching destinations",
+            "target_objects": [
+              "test-sample",
+              "safety-duplicate",
+              "stored-unit",
+              "lineage line",
+              "record tree",
+              "traceability count",
+              "parent lot dragged to branching destinations"
+            ],
+            "trigger_targets": [
+              "test-sample",
+              "safety-duplicate",
+              "stored-unit"
+            ],
+            "response_targets": [
+              "lineage line",
+              "record tree",
+              "traceability count"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "Each of the three destinations can receive the parent lot and draw its lineage line, tree entry, and count.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "test-sample",
+                "safety-duplicate",
+                "stored-unit"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5.test",
+                  "unit_label": "test-sample",
+                  "source_target": "parent lot",
+                  "destination_target": "test-sample"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p5.safety",
+                  "unit_label": "safety-duplicate",
+                  "source_target": "parent lot",
+                  "destination_target": "safety-duplicate"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p5.stored",
+                  "unit_label": "stored-unit",
+                  "source_target": "parent lot",
+                  "destination_target": "stored-unit"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "test-sample branched",
+              "safety-duplicate branched",
+              "stored-unit branched"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p5.test",
+                "unit_kind": "target",
+                "label": "test-sample",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "parent lot",
+                "destination_target": "test-sample"
+              },
+              {
+                "unit_id": "p5.safety",
+                "unit_kind": "target",
+                "label": "safety-duplicate",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "parent lot",
+                "destination_target": "safety-duplicate"
+              },
+              {
+                "unit_id": "p5.stored",
+                "unit_kind": "target",
+                "label": "stored-unit",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "parent lot",
+                "destination_target": "stored-unit"
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Records and material move together",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Records and material move together.",
+          "source_span": "6. Page 6 | Records and material move together: Reinforce that changing a lot’s physical status requires a matching documentation event, not a quiet change on the shelf. Move a status slider across the received, evidence-reviewed, and storage-ready checkpoints; at each checkpoint the physical status label, the required documentation event, and a lock indicator change together, so trainees see that a lot cannot advance to the next state until its corresponding record exists.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Records and material move together",
+              "Reinforce that changing a lot’s physical status requires a matching documentation event",
+              "not a quiet change on the shelf"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "status slider: Each of the three checkpoints is reachable and shows its linked status label, documentation event, and lock state.",
+          "source_span": "Move a status slider across the received, evidence-reviewed, and storage-ready checkpoints; at each checkpoint the physical status label, the required documentation event, and a lock indicator change together, so trainees see that a lot cannot advance to the next state until its corresponding record exists.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 6 area related to status slider",
+            "target_objects": [
+              "status slider",
+              "physical status label",
+              "required documentation event",
+              "lock indicator"
+            ],
+            "trigger_targets": [
+              "status slider"
+            ],
+            "response_targets": [
+              "physical status label",
+              "required documentation event",
+              "lock indicator"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Each of the three checkpoints is reachable and shows its linked status label, documentation event, and lock state.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "physical status and its matching documentation state",
+            "declared_checkpoints": [
+              "received",
+              "evidence-reviewed",
+              "storage-ready"
+            ],
+            "linked_state_targets": [
+              "physical status label",
+              "required documentation event",
+              "lock indicator"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "received",
+                "evidence-reviewed",
+                "storage-ready"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.received",
+                  "unit_label": "received",
+                  "source_target": "physical status and its matching documentation state",
+                  "checkpoint": "received"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.reviewed",
+                  "unit_label": "evidence-reviewed",
+                  "source_target": "physical status and its matching documentation state",
+                  "checkpoint": "evidence-reviewed"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.storageready",
+                  "unit_label": "storage-ready",
+                  "source_target": "physical status and its matching documentation state",
+                  "checkpoint": "storage-ready"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "received",
+              "evidence-reviewed",
+              "storage-ready"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6.received",
+                "unit_kind": "checkpoint",
+                "label": "received",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.reviewed",
+                "unit_kind": "checkpoint",
+                "label": "evidence-reviewed",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.storageready",
+                "unit_kind": "checkpoint",
+                "label": "storage-ready",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Routing the exceptions",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Routing the exceptions.",
+          "source_span": "7. Page 7 | Routing the exceptions: Make clear that missing provenance, uncertain identity, non-orthodox storage behavior, and a legal hold are not the same problem and must each go down their own lane. Hover the four exception lanes in turn; the explanation, the correct routing action, and the highlighted lane update together, so each exception is matched to the right response instead of being forced back into the normal flow.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Routing the exceptions",
+              "clear that missing provenance",
+              "uncertain identity",
+              "non-orthodox storage behavior",
+              "legal hold are not the same problem",
+              "must each go down their own lane"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "four exception lanes: Hovering each of the four lanes reveals its explanation, correct routing action, and highlight.",
+          "source_span": "Hover the four exception lanes in turn; the explanation, the correct routing action, and the highlighted lane update together, so each exception is matched to the right response instead of being forced back into the normal flow.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 7 area related to four exception lanes",
+            "target_objects": [
+              "missing provenance",
+              "uncertain identity",
+              "non-orthodox storage behavior",
+              "a legal hold",
+              "explanation",
+              "correct routing action",
+              "highlighted lane",
+              "four exception lanes"
+            ],
+            "trigger_targets": [
+              "missing provenance",
+              "uncertain identity",
+              "non-orthodox storage behavior",
+              "a legal hold"
+            ],
+            "response_targets": [
+              "explanation",
+              "correct routing action",
+              "highlighted lane"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Hovering each of the four lanes reveals its explanation, correct routing action, and highlight.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "missing provenance",
+              "uncertain identity",
+              "non-orthodox storage behavior",
+              "a legal hold"
+            ],
+            "explanation_targets": [
+              "explanation",
+              "correct routing action"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "highlighted lane"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "missing provenance",
+                "uncertain identity",
+                "non-orthodox storage behavior",
+                "a legal hold"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p7.provenance",
+                  "unit_label": "missing provenance",
+                  "source_target": "missing provenance"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p7.identity",
+                  "unit_label": "uncertain identity",
+                  "source_target": "uncertain identity"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p7.nonorthodox",
+                  "unit_label": "non-orthodox storage behavior",
+                  "source_target": "non-orthodox storage behavior"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p7.legalhold",
+                  "unit_label": "a legal hold",
+                  "source_target": "a legal hold"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "missing provenance active",
+              "uncertain identity active",
+              "non-orthodox storage behavior active",
+              "legal hold active"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p7.provenance",
+                "unit_kind": "target",
+                "label": "missing provenance",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.identity",
+                "unit_kind": "target",
+                "label": "uncertain identity",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.nonorthodox",
+                "unit_kind": "target",
+                "label": "non-orthodox storage behavior",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.legalhold",
+                "unit_kind": "target",
+                "label": "a legal hold",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | Not every seed stores the same way",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | Not every seed stores the same way.",
+          "source_span": "8. Page 8 | Not every seed stores the same way: State that not all seed material tolerates conventional dry, cold storage, and that seed behavior and species-specific guidance determine whether an exception route is needed; add as a supporting point that exact drying conditions, storage temperatures, test methods, and monitoring intervals depend on institutional policy and the biology of the material rather than any single universal figure. As the page settles, an orthodox lot advances stage by stage down the dry, cold-storage lane while a non-orthodox lot peels off partway into the exception lane, and both completed paths stay visible side by side so the divergence between the two storage routes reads at a glance.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | Not every seed stores the same way",
+              "State that not all seed material tolerates conventional dry",
+              "cold storage",
+              "that seed behavior",
+              "species-specific guidance determine whether an exception route is needed"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "orthodox and non-orthodox lot paths: Both paths finish and stay visible side by side after the page settles.",
+          "source_span": "As the page settles, an orthodox lot advances stage by stage down the dry, cold-storage lane while a non-orthodox lot peels off partway into the exception lane, and both completed paths stay visible side by side so the divergence between the two storage routes reads at a glance.",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 8 area related to orthodox and non-orthodox lot paths",
+            "target_objects": [
+              "dry cold-storage lane path",
+              "exception lane path",
+              "orthodox and non-orthodox lot paths"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "dry cold-storage lane path",
+              "exception lane path"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "Both paths finish and stay visible side by side after the page settles.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "dry cold-storage lane path",
+                "exception lane path"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "orthodox lot completed dry cold-storage path",
+              "non-orthodox lot completed exception path"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p8.orthodox",
+                "unit_kind": "target",
+                "label": "orthodox lot",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p8.nonorthodox",
+                "unit_kind": "target",
+                "label": "non-orthodox lot",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing commitment",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing commitment.",
+          "source_span": "9. Page 9 | Closing commitment: Close on the core rule for the job — preserve the link between material and records, route exceptions correctly, and never advance, merge, distribute, or dispose of a lot without the institution’s policy and records — as a short, memorable summary with a light settling entrance.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing commitment",
+              "Close on the core rule for the job — preserve the link between material",
+              "records",
+              "route exceptions correctly",
+              "never advance",
+              "merge",
+              "distribute",
+              "dispose of a lot without the institution’s policy",
+              "records — as a short",
+              "memorable summary with a light settling entrance"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-CA1",
+      "page": 2,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "A received packet drifts into view and holds, while an “unverified” marker keeps pulsing beside it to signal that the lot is not yet an accession until its documentation is complete.",
+      "object": "unverified marker beside the received packet",
+      "expected_motion": "The marker keeps pulsing while the page is current to signal the lot is not yet an accession.",
+      "semantic_purpose": "Signal that the lot is not yet an accession until its documentation is complete.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "Use a visible Next control to step through these stages in order; each advance marks the current stage active, keeps every completed stage visible behind it, and updates a running record summary, so trainees can see how far a given lot has progressed and stops on the “stored” terminal state.",
+      "object": "workflow stage sequence",
+      "expected_motion": "Stepping through with the Next control reaches and stops on the “stored” terminal state.",
+      "semantic_purpose": "Show how far a given lot has progressed along the ordered receipt-to-storage route.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P8-AN1",
+      "page": 8,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "As the page settles, an orthodox lot advances stage by stage down the dry, cold-storage lane while a non-orthodox lot peels off partway into the exception lane, and both completed paths stay visible side by side so the divergence between the two storage routes reads at a glance.",
+      "object": "orthodox and non-orthodox lot paths",
+      "expected_motion": "Both paths finish and stay visible side by side after the page settles.",
+      "semantic_purpose": "Make the divergence between the two storage routes read at a glance.",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Clicking each of the three identifier chips in turn updates its definition, its role in the record, and a caution note about what goes wrong if it is swapped for another, so all three are compared clearly.",
+      "object": "three identifier chips",
+      "expected_feedback": "Each of the three chips can be clicked to reveal its linked definition, role, and caution note.",
+      "semantic_purpose": "Compare the three identifier types and warn what goes wrong when one is swapped for another.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Drag the parent lot onto the test-sample, safety-duplicate, and stored-unit destinations in turn; each drop draws a lineage line back to the parent, adds the new subsample to the record tree, and updates a visible traceability count, so branching never breaks the link to the original material.",
+      "object": "parent lot dragged to branching destinations",
+      "expected_feedback": "Each of the three destinations can receive the parent lot and draw its lineage line, tree entry, and count.",
+      "semantic_purpose": "Show that branching a lot never breaks its link to the original material.",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Move a status slider across the received, evidence-reviewed, and storage-ready checkpoints; at each checkpoint the physical status label, the required documentation event, and a lock indicator change together, so trainees see that a lot cannot advance to the next state until its corresponding record exists.",
+      "object": "status slider",
+      "expected_feedback": "Each of the three checkpoints is reachable and shows its linked status label, documentation event, and lock state.",
+      "semantic_purpose": "Show that a lot cannot advance until its corresponding record exists.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hover the four exception lanes in turn; the explanation, the correct routing action, and the highlighted lane update together, so each exception is matched to the right response instead of being forced back into the normal flow.",
+      "object": "four exception lanes",
+      "expected_feedback": "Hovering each of the four lanes reveals its explanation, correct routing action, and highlight.",
+      "semantic_purpose": "Match each exception to the right response instead of forcing it back into the normal flow.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

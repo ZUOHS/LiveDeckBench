@@ -1,0 +1,2848 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_e4_zh_01",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "high_interaction",
+  "query_sha256": "7aa63ee30ca31b83ea9bc899fc2fef8a162e14310569420434a43c7885d2d55f",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "货物没超重，为什么叉车仍会前翻？"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_question",
+          "page": 1,
+          "claim": "货物没超重，为什么叉车仍会前翻？",
+          "anchor_type": "entity",
+          "expected_observation": "封面显示核心问题。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "货物没超重，为什么叉车仍会前翻？",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_question": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "叉车可看作以前轮中心为支点的杠杆系统",
+        "货物一侧的力矩与车体配重一侧相互制衡"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_fulcrum",
+          "page": 2,
+          "claim": "叉车可看作以前轮中心为支点的杠杆系统",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明前轮中心是杠杆支点。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "叉车可看作以前轮中心为支点的杠杆系统",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_balance",
+          "page": 2,
+          "claim": "货物一侧的力矩与车体配重一侧相互制衡",
+          "anchor_type": "relationship",
+          "expected_observation": "页面呈现货物力矩与配重力矩的制衡关系。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "货物一侧的力矩与车体配重一侧相互制衡",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_force_balance",
+            "page": 2,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_force_balance:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p2_fulcrum": [
+            "baseline"
+          ],
+          "p2_balance": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "货物重心到货叉垂直段前壁的水平距离",
+        "它不是货物总长，也不是货叉长度"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_definition",
+          "page": 3,
+          "claim": "货物重心到货叉垂直段前壁的水平距离",
+          "anchor_type": "fact",
+          "expected_observation": "页面给出载荷中心距定义。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "货物重心到货叉垂直段前壁的水平距离",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_not_lengths",
+          "page": 3,
+          "claim": "它不是货物总长，也不是货叉长度",
+          "anchor_type": "comparison",
+          "expected_observation": "页面区分载荷中心距、货物总长和货叉长度。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "它不是货物总长，也不是货叉长度",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p3_definition": [
+            "baseline"
+          ],
+          "p3_not_lengths": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "贴近叉背”拖到“前移到货叉端部",
+        "不虚构任何品牌叉车的具体数值"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_two_positions",
+          "page": 4,
+          "claim": "贴近叉背”拖到“前移到货叉端部",
+          "anchor_type": "comparison",
+          "expected_observation": "页面显示两个有名称的货物位置。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "贴近叉背”拖到“前移到货叉端部",
+          "required_state_ids": [
+            "baseline",
+            "p4_cargo_drag:after:p4.cargo"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_no_brand_values",
+          "page": 4,
+          "claim": "不虚构任何品牌叉车的具体数值",
+          "anchor_type": "fact",
+          "expected_observation": "页面不使用虚构品牌载荷数据。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "不虚构任何品牌叉车的具体数值",
+          "required_state_ids": [
+            "baseline",
+            "p4_cargo_drag:after:p4.cargo"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_cargo_drag:after:p4.cargo",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.cargo",
+            "label": "货物卡片"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_cargo_drag",
+            "page": 4,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_cargo_drag:after:p4.cargo",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.cargo",
+                "label": "货物卡片"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_cargo_drag:mid:p4.cargo",
+              "p4_cargo_drag:after:p4.cargo"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_cargo_drag:after:p4.cargo"
+        ],
+        "anchor_bindings": {
+          "p4_two_positions": [
+            "baseline",
+            "p4_cargo_drag:after:p4.cargo"
+          ],
+          "p4_no_brand_values": [
+            "baseline",
+            "p4_cargo_drag:after:p4.cargo"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "长度增大为何会降低实际起重量",
+        "较短货物”“较长货物”“尺寸不明"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_length_effect",
+          "page": 5,
+          "claim": "长度增大为何会降低实际起重量",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明长度增加与降容关系。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "长度增大为何会降低实际起重量",
+          "required_state_ids": [
+            "baseline",
+            "p5_case_hover:after:p5.short",
+            "p5_case_hover:after:p5.long",
+            "p5_case_hover:after:p5.unknown"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_three_cases",
+          "page": 5,
+          "claim": "较短货物”“较长货物”“尺寸不明",
+          "anchor_type": "comparison",
+          "expected_observation": "页面呈现三种货物状态。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "较短货物”“较长货物”“尺寸不明",
+          "required_state_ids": [
+            "baseline",
+            "p5_case_hover:after:p5.short",
+            "p5_case_hover:after:p5.long",
+            "p5_case_hover:after:p5.unknown"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_case_hover:after:p5.short",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.short",
+            "label": "较短货物"
+          },
+          {
+            "state_id": "p5_case_hover:after:p5.long",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.long",
+            "label": "较长货物"
+          },
+          {
+            "state_id": "p5_case_hover:after:p5.unknown",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.unknown",
+            "label": "尺寸不明"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_case_hover",
+            "page": 5,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_case_hover:after:p5.short",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.short",
+                "label": "较短货物"
+              },
+              {
+                "state_id": "p5_case_hover:after:p5.long",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.long",
+                "label": "较长货物"
+              },
+              {
+                "state_id": "p5_case_hover:after:p5.unknown",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.unknown",
+                "label": "尺寸不明"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_case_hover:after:p5.short",
+              "p5_case_hover:after:p5.long",
+              "p5_case_hover:after:p5.unknown"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_case_hover:after:p5.short",
+          "p5_case_hover:after:p5.long",
+          "p5_case_hover:after:p5.unknown"
+        ],
+        "anchor_bindings": {
+          "p5_length_effect": [
+            "baseline",
+            "p5_case_hover:after:p5.short",
+            "p5_case_hover:after:p5.long",
+            "p5_case_hover:after:p5.unknown"
+          ],
+          "p5_three_cases": [
+            "baseline",
+            "p5_case_hover:after:p5.short",
+            "p5_case_hover:after:p5.long",
+            "p5_case_hover:after:p5.unknown"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "高位举升时门架轻微前倾会放大重心前移并增加前翻风险",
+        "不把它写成某个型号的固定极限"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_tilt_risk",
+          "page": 6,
+          "claim": "高位举升时门架轻微前倾会放大重心前移并增加前翻风险",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明高位前倾风险。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "高位举升时门架轻微前倾会放大重心前移并增加前翻风险",
+          "required_state_ids": [
+            "baseline",
+            "p6_mast_states:after:p6.low",
+            "p6_mast_states:after:p6.high"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_no_fixed_limit",
+          "page": 6,
+          "claim": "不把它写成某个型号的固定极限",
+          "anchor_type": "fact",
+          "expected_observation": "页面避免虚构通用型号极限。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "不把它写成某个型号的固定极限",
+          "required_state_ids": [
+            "baseline",
+            "p6_mast_states:after:p6.low",
+            "p6_mast_states:after:p6.high"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_mast_states:after:p6.low",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.low",
+            "label": "低位直立"
+          },
+          {
+            "state_id": "p6_mast_states:after:p6.high",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.high",
+            "label": "高位前倾"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_mast_states",
+            "page": 6,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_mast_states:after:p6.low",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.low",
+                "label": "低位直立"
+              },
+              {
+                "state_id": "p6_mast_states:after:p6.high",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.high",
+                "label": "高位前倾"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_mast_states:after:p6.low",
+              "p6_mast_states:after:p6.high"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_mast_states:after:p6.low",
+          "p6_mast_states:after:p6.high"
+        ],
+        "anchor_bindings": {
+          "p6_tilt_risk": [
+            "baseline",
+            "p6_mast_states:after:p6.low",
+            "p6_mast_states:after:p6.high"
+          ],
+          "p6_no_fixed_limit": [
+            "baseline",
+            "p6_mast_states:after:p6.low",
+            "p6_mast_states:after:p6.high"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求",
+        "可继续”“先查曲线”“立即停止"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_three_requests",
+          "page": 7,
+          "claim": "重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求",
+          "anchor_type": "comparison",
+          "expected_observation": "页面呈现三张作业卡。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求",
+          "required_state_ids": [
+            "baseline",
+            "p7_sort_requests:after:p7.unknown",
+            "p7_sort_requests:after:p7.long",
+            "p7_sort_requests:after:p7.tilt"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p7_three_gates",
+          "page": 7,
+          "claim": "可继续”“先查曲线”“立即停止",
+          "anchor_type": "visual_structure",
+          "expected_observation": "页面呈现三个判断区。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "可继续”“先查曲线”“立即停止",
+          "required_state_ids": [
+            "baseline",
+            "p7_sort_requests:after:p7.unknown",
+            "p7_sort_requests:after:p7.long",
+            "p7_sort_requests:after:p7.tilt"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_sort_requests:after:p7.unknown",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.unknown",
+            "label": "重量已知但尺寸不明"
+          },
+          {
+            "state_id": "p7_sort_requests:after:p7.long",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.long",
+            "label": "较长货物仍按额定载重处理"
+          },
+          {
+            "state_id": "p7_sort_requests:after:p7.tilt",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.tilt",
+            "label": "高位前倾请求"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_sort_requests",
+            "page": 7,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_sort_requests:after:p7.unknown",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.unknown",
+                "label": "重量已知但尺寸不明"
+              },
+              {
+                "state_id": "p7_sort_requests:after:p7.long",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.long",
+                "label": "较长货物仍按额定载重处理"
+              },
+              {
+                "state_id": "p7_sort_requests:after:p7.tilt",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.tilt",
+                "label": "高位前倾请求"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_sort_requests:mid:p7.unknown",
+              "p7_sort_requests:after:p7.unknown",
+              "p7_sort_requests:mid:p7.long",
+              "p7_sort_requests:after:p7.long",
+              "p7_sort_requests:mid:p7.tilt",
+              "p7_sort_requests:after:p7.tilt"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_sort_requests:after:p7.unknown",
+          "p7_sort_requests:after:p7.long",
+          "p7_sort_requests:after:p7.tilt"
+        ],
+        "anchor_bindings": {
+          "p7_three_requests": [
+            "baseline",
+            "p7_sort_requests:after:p7.unknown",
+            "p7_sort_requests:after:p7.long",
+            "p7_sort_requests:after:p7.tilt"
+          ],
+          "p7_three_gates": [
+            "baseline",
+            "p7_sort_requests:after:p7.unknown",
+            "p7_sort_requests:after:p7.long",
+            "p7_sort_requests:after:p7.tilt"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "货物重量”“货物深度”“载荷中心”“门架姿态”“当前车辆载荷曲线",
+        "可以进入下一步现场判断”，而不是直接宣称安全"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_five_checks",
+          "page": 8,
+          "claim": "货物重量”“货物深度”“载荷中心”“门架姿态”“当前车辆载荷曲线",
+          "anchor_type": "sequence",
+          "expected_observation": "页面列出五项确认。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "货物重量”“货物深度”“载荷中心”“门架姿态”“当前车辆载荷曲线",
+          "required_state_ids": [
+            "baseline",
+            "p8_precheck:after:p8.weight",
+            "p8_precheck:after:p8.depth",
+            "p8_precheck:after:p8.center",
+            "p8_precheck:after:p8.mast",
+            "p8_precheck:after:p8.chart"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_boundary",
+          "page": 8,
+          "claim": "可以进入下一步现场判断”，而不是直接宣称安全",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面区分证据齐备与安全结论。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "可以进入下一步现场判断”，而不是直接宣称安全",
+          "required_state_ids": [
+            "baseline",
+            "p8_precheck:after:p8.weight",
+            "p8_precheck:after:p8.depth",
+            "p8_precheck:after:p8.center",
+            "p8_precheck:after:p8.mast",
+            "p8_precheck:after:p8.chart"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.weight",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.weight",
+            "label": "货物重量"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.depth",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.depth",
+            "label": "货物深度"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.center",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.center",
+            "label": "载荷中心"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.mast",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.mast",
+            "label": "门架姿态"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.chart",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.chart",
+            "label": "当前车辆载荷曲线"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_precheck",
+            "page": 8,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_precheck:after:p8.weight",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.weight",
+                "label": "货物重量"
+              },
+              {
+                "state_id": "p8_precheck:after:p8.depth",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.depth",
+                "label": "货物深度"
+              },
+              {
+                "state_id": "p8_precheck:after:p8.center",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.center",
+                "label": "载荷中心"
+              },
+              {
+                "state_id": "p8_precheck:after:p8.mast",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.mast",
+                "label": "门架姿态"
+              },
+              {
+                "state_id": "p8_precheck:after:p8.chart",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.chart",
+                "label": "当前车辆载荷曲线"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_precheck:after:p8.weight",
+              "p8_precheck:after:p8.depth",
+              "p8_precheck:after:p8.center",
+              "p8_precheck:after:p8.mast",
+              "p8_precheck:after:p8.chart"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_precheck:after:p8.weight",
+          "p8_precheck:after:p8.depth",
+          "p8_precheck:after:p8.center",
+          "p8_precheck:after:p8.mast",
+          "p8_precheck:after:p8.chart"
+        ],
+        "anchor_bindings": {
+          "p8_five_checks": [
+            "baseline",
+            "p8_precheck:after:p8.weight",
+            "p8_precheck:after:p8.depth",
+            "p8_precheck:after:p8.center",
+            "p8_precheck:after:p8.mast",
+            "p8_precheck:after:p8.chart"
+          ],
+          "p8_boundary": [
+            "baseline",
+            "p8_precheck:after:p8.weight",
+            "p8_precheck:after:p8.depth",
+            "p8_precheck:after:p8.center",
+            "p8_precheck:after:p8.mast",
+            "p8_precheck:after:p8.chart"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "额定载重不能脱离载荷中心理解、货物越长越要查曲线、高位前倾请求必须停下来重新判断"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_close",
+          "page": 9,
+          "claim": "额定载重不能脱离载荷中心理解、货物越长越要查曲线、高位前倾请求必须停下来重新判断",
+          "anchor_type": "conclusion",
+          "expected_observation": "收束页显示三条原则。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "额定载重不能脱离载荷中心理解、货物越长越要查曲线、高位前倾请求必须停下来重新判断",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_close": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_force_balance",
+      "origin_contract_id": "p2_force_balance",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "货物力矩箭头和配重箭头在内容落定后保持轻微的反向摆动，并随重心位置显示哪一侧更接近失衡。",
+      "target": "叉车两侧力矩",
+      "carrier_scope": "content",
+      "semantic_variable": "力矩平衡状态",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p2.force",
+          "unit_kind": "target",
+          "label": "货物力矩箭头",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "两侧箭头反向摆动",
+            "失衡侧提示"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "两侧箭头反向摆动",
+        "失衡侧提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "两侧箭头反向摆动",
+          "失衡侧提示"
+        ],
+        "per_unit": {
+          "p2.force": [
+            "两侧箭头反向摆动",
+            "失衡侧提示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "两侧箭头持续表达相反力矩，失衡提示随重心位置一致变化。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.force",
+            "label": "货物力矩箭头"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "两侧箭头反向摆动"
+          },
+          {
+            "id": "channel-2",
+            "label": "失衡侧提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "两侧箭头持续表达相反力矩，失衡提示随重心位置一致变化。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "两侧箭头持续表达相反力矩，失衡提示随重心位置一致变化。",
+      "semantic_purpose": "把叉车平衡原理变成可观察关系。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_force_balance",
+        "page": 2,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_force_balance:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p2.force",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_force_balance:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_cargo_drag",
+      "origin_contract_id": "p4_cargo_drag",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让驾驶员把“货物卡片”从“贴近叉背”拖到“前移到货叉端部”两个有业务意义的落点；拖动时载荷中心线、相对稳定余量和前轮支点警示同步变化，但不虚构任何品牌叉车的具体数值。",
+      "target": "货物在货叉上的位置",
+      "carrier_scope": "content",
+      "semantic_variable": "货物前后位置",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p4.cargo",
+          "unit_kind": "target",
+          "label": "货物卡片",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "载荷中心线",
+            "相对稳定余量",
+            "前轮支点警示"
+          ],
+          "source_target": "贴近叉背",
+          "destination_target": "前移到货叉端部"
+        }
+      ],
+      "required_states": [
+        "贴近叉背",
+        "前移到货叉端部"
+      ],
+      "required_response_channels": [
+        "载荷中心线",
+        "相对稳定余量",
+        "前轮支点警示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "载荷中心线",
+          "相对稳定余量",
+          "前轮支点警示"
+        ],
+        "per_unit": {
+          "p4.cargo": [
+            "载荷中心线",
+            "相对稳定余量",
+            "前轮支点警示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "货物可拖到两个落点，三项反馈随位置同步变化。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.cargo",
+            "label": "货物卡片"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "贴近叉背"
+          },
+          {
+            "id": "state-2",
+            "label": "前移到货叉端部"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "载荷中心线"
+          },
+          {
+            "id": "channel-2",
+            "label": "相对稳定余量"
+          },
+          {
+            "id": "channel-3",
+            "label": "前轮支点警示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "货物可拖到两个落点，三项反馈随位置同步变化。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "货物可拖到两个落点，三项反馈随位置同步变化。",
+      "semantic_purpose": "让驾驶员看到距离如何改变稳定性。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_cargo_drag",
+        "page": 4,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_cargo_drag:mid:p4.cargo",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p4.cargo",
+            "label": "货物卡片操作中"
+          },
+          {
+            "state_id": "p4_cargo_drag:after:p4.cargo",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.cargo",
+            "label": "货物卡片"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_cargo_drag:mid:p4.cargo",
+          "p4_cargo_drag:after:p4.cargo"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_case_hover",
+      "origin_contract_id": "p5_case_hover",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "依次悬停时，右侧同时切换载荷中心示意、是否需要降容或停下核对的判断，以及应查阅的当前车辆载荷曲线位置，让驾驶员看到长度增大为何会降低实际起重量。",
+      "target": "三种货物长度工况",
+      "carrier_scope": "content",
+      "semantic_variable": "当前货物长度状态",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.short",
+          "unit_kind": "target",
+          "label": "较短货物",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "载荷中心示意",
+            "降容或停下核对判断",
+            "载荷曲线位置"
+          ]
+        },
+        {
+          "unit_id": "p5.long",
+          "unit_kind": "target",
+          "label": "较长货物",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "载荷中心示意",
+            "降容或停下核对判断",
+            "载荷曲线位置"
+          ]
+        },
+        {
+          "unit_id": "p5.unknown",
+          "unit_kind": "target",
+          "label": "尺寸不明",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "载荷中心示意",
+            "降容或停下核对判断",
+            "载荷曲线位置"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "载荷中心示意",
+        "降容或停下核对判断",
+        "载荷曲线位置"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "载荷中心示意",
+          "降容或停下核对判断",
+          "载荷曲线位置"
+        ],
+        "per_unit": {
+          "p5.short": [
+            "载荷中心示意",
+            "降容或停下核对判断",
+            "载荷曲线位置"
+          ],
+          "p5.long": [
+            "载荷中心示意",
+            "降容或停下核对判断",
+            "载荷曲线位置"
+          ],
+          "p5.unknown": [
+            "载荷中心示意",
+            "降容或停下核对判断",
+            "载荷曲线位置"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三个工况都可悬停并同步切换三类反馈。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.short",
+            "label": "较短货物"
+          },
+          {
+            "id": "p5.long",
+            "label": "较长货物"
+          },
+          {
+            "id": "p5.unknown",
+            "label": "尺寸不明"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "载荷中心示意"
+          },
+          {
+            "id": "channel-2",
+            "label": "降容或停下核对判断"
+          },
+          {
+            "id": "channel-3",
+            "label": "载荷曲线位置"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三个工况都可悬停并同步切换三类反馈。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三个工况都可悬停并同步切换三类反馈。",
+      "semantic_purpose": "比较同重不同长度时的作业判断。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_case_hover",
+        "page": 5,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_case_hover:after:p5.short",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.short",
+            "label": "较短货物"
+          },
+          {
+            "state_id": "p5_case_hover:after:p5.long",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.long",
+            "label": "较长货物"
+          },
+          {
+            "state_id": "p5_case_hover:after:p5.unknown",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.unknown",
+            "label": "尺寸不明"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_case_hover:after:p5.short",
+          "p5_case_hover:after:p5.long",
+          "p5_case_hover:after:p5.unknown"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_mast_states",
+      "origin_contract_id": "p6_mast_states",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击“低位直立”和“高位前倾”两种状态时，门架姿态、合成重心位置和前轮支点警示同时切换，不把它写成某个型号的固定极限。",
+      "target": "门架姿态对比",
+      "carrier_scope": "content",
+      "semantic_variable": "门架状态",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p6.low",
+          "unit_kind": "target",
+          "label": "低位直立",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "门架姿态",
+            "合成重心位置",
+            "前轮支点警示"
+          ]
+        },
+        {
+          "unit_id": "p6.high",
+          "unit_kind": "target",
+          "label": "高位前倾",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "门架姿态",
+            "合成重心位置",
+            "前轮支点警示"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "门架姿态",
+        "合成重心位置",
+        "前轮支点警示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "门架姿态",
+          "合成重心位置",
+          "前轮支点警示"
+        ],
+        "per_unit": {
+          "p6.low": [
+            "门架姿态",
+            "合成重心位置",
+            "前轮支点警示"
+          ],
+          "p6.high": [
+            "门架姿态",
+            "合成重心位置",
+            "前轮支点警示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "两种状态可切换且三项反馈一致变化。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.low",
+            "label": "低位直立"
+          },
+          {
+            "id": "p6.high",
+            "label": "高位前倾"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "门架姿态"
+          },
+          {
+            "id": "channel-2",
+            "label": "合成重心位置"
+          },
+          {
+            "id": "channel-3",
+            "label": "前轮支点警示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "两种状态可切换且三项反馈一致变化。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "两种状态可切换且三项反馈一致变化。",
+      "semantic_purpose": "说明高位前倾如何放大重心前移。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_mast_states",
+        "page": 6,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_mast_states:after:p6.low",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.low",
+            "label": "低位直立"
+          },
+          {
+            "state_id": "p6_mast_states:after:p6.high",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.high",
+            "label": "高位前倾"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_mast_states:after:p6.low",
+          "p6_mast_states:after:p6.high"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_sort_requests",
+      "origin_contract_id": "p7_sort_requests",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让驾驶员拖动“重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求”三张作业卡，分别放进“可继续”“先查曲线”“立即停止”三个判断区；放错时只指出缺少的证据，放对后显示相应理由。",
+      "target": "三张作业请求卡",
+      "carrier_scope": "content",
+      "semantic_variable": "作业请求分类",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p7.unknown",
+          "unit_kind": "target",
+          "label": "重量已知但尺寸不明",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "所在判断区",
+            "缺失证据或正确理由"
+          ]
+        },
+        {
+          "unit_id": "p7.long",
+          "unit_kind": "target",
+          "label": "较长货物仍按额定载重处理",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "所在判断区",
+            "缺失证据或正确理由"
+          ]
+        },
+        {
+          "unit_id": "p7.tilt",
+          "unit_kind": "target",
+          "label": "高位前倾请求",
+          "ordinal": 3,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "所在判断区",
+            "缺失证据或正确理由"
+          ]
+        }
+      ],
+      "required_states": [
+        "可继续",
+        "先查曲线",
+        "立即停止"
+      ],
+      "required_response_channels": [
+        "所在判断区",
+        "缺失证据或正确理由"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "所在判断区",
+          "缺失证据或正确理由"
+        ],
+        "per_unit": {
+          "p7.unknown": [
+            "所在判断区",
+            "缺失证据或正确理由"
+          ],
+          "p7.long": [
+            "所在判断区",
+            "缺失证据或正确理由"
+          ],
+          "p7.tilt": [
+            "所在判断区",
+            "缺失证据或正确理由"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三张卡都可拖放，错误和正确落点得到不同反馈。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.unknown",
+            "label": "重量已知但尺寸不明"
+          },
+          {
+            "id": "p7.long",
+            "label": "较长货物仍按额定载重处理"
+          },
+          {
+            "id": "p7.tilt",
+            "label": "高位前倾请求"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "可继续"
+          },
+          {
+            "id": "state-2",
+            "label": "先查曲线"
+          },
+          {
+            "id": "state-3",
+            "label": "立即停止"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "所在判断区"
+          },
+          {
+            "id": "channel-2",
+            "label": "缺失证据或正确理由"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三张卡都可拖放，错误和正确落点得到不同反馈。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三张卡都可拖放，错误和正确落点得到不同反馈。",
+      "semantic_purpose": "训练按证据分流而不是凭感觉举升。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_sort_requests",
+        "page": 7,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_sort_requests:mid:p7.unknown",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p7.unknown",
+            "label": "重量已知但尺寸不明操作中"
+          },
+          {
+            "state_id": "p7_sort_requests:after:p7.unknown",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.unknown",
+            "label": "重量已知但尺寸不明"
+          },
+          {
+            "state_id": "p7_sort_requests:mid:p7.long",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p7.long",
+            "label": "较长货物仍按额定载重处理操作中"
+          },
+          {
+            "state_id": "p7_sort_requests:after:p7.long",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.long",
+            "label": "较长货物仍按额定载重处理"
+          },
+          {
+            "state_id": "p7_sort_requests:mid:p7.tilt",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p7.tilt",
+            "label": "高位前倾请求操作中"
+          },
+          {
+            "state_id": "p7_sort_requests:after:p7.tilt",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.tilt",
+            "label": "高位前倾请求"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_sort_requests:mid:p7.unknown",
+          "p7_sort_requests:after:p7.unknown",
+          "p7_sort_requests:mid:p7.long",
+          "p7_sort_requests:after:p7.long",
+          "p7_sort_requests:mid:p7.tilt",
+          "p7_sort_requests:after:p7.tilt"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_precheck",
+      "origin_contract_id": "p8_precheck",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "每点一项，旁边显示它从哪里确认以及尚缺什么；只有五项都被确认，页面才显示“可以进入下一步现场判断”，而不是直接宣称安全。",
+      "target": "举升前五项确认",
+      "carrier_scope": "content",
+      "semantic_variable": "已确认项目",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p8.weight",
+          "unit_kind": "target",
+          "label": "货物重量",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ]
+        },
+        {
+          "unit_id": "p8.depth",
+          "unit_kind": "target",
+          "label": "货物深度",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ]
+        },
+        {
+          "unit_id": "p8.center",
+          "unit_kind": "target",
+          "label": "载荷中心",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ]
+        },
+        {
+          "unit_id": "p8.mast",
+          "unit_kind": "target",
+          "label": "门架姿态",
+          "ordinal": 4,
+          "trigger": "click",
+          "expected_response_channels": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ]
+        },
+        {
+          "unit_id": "p8.chart",
+          "unit_kind": "target",
+          "label": "当前车辆载荷曲线",
+          "ordinal": 5,
+          "trigger": "click",
+          "expected_response_channels": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ]
+        }
+      ],
+      "required_states": [
+        "未确认",
+        "部分确认",
+        "五项确认"
+      ],
+      "required_response_channels": [
+        "确认来源",
+        "缺失信息",
+        "下一步状态"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "确认来源",
+          "缺失信息",
+          "下一步状态"
+        ],
+        "per_unit": {
+          "p8.weight": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ],
+          "p8.depth": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ],
+          "p8.center": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ],
+          "p8.mast": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ],
+          "p8.chart": [
+            "确认来源",
+            "缺失信息",
+            "下一步状态"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "五项分别可点，全部确认后才出现进入现场判断的状态。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.weight",
+            "label": "货物重量"
+          },
+          {
+            "id": "p8.depth",
+            "label": "货物深度"
+          },
+          {
+            "id": "p8.center",
+            "label": "载荷中心"
+          },
+          {
+            "id": "p8.mast",
+            "label": "门架姿态"
+          },
+          {
+            "id": "p8.chart",
+            "label": "当前车辆载荷曲线"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "未确认"
+          },
+          {
+            "id": "state-2",
+            "label": "部分确认"
+          },
+          {
+            "id": "state-3",
+            "label": "五项确认"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "确认来源"
+          },
+          {
+            "id": "channel-2",
+            "label": "缺失信息"
+          },
+          {
+            "id": "channel-3",
+            "label": "下一步状态"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "五项分别可点，全部确认后才出现进入现场判断的状态。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "五项分别可点，全部确认后才出现进入现场判断的状态。",
+      "semantic_purpose": "区分证据齐备和安全结论。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_precheck",
+        "page": 8,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.weight",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.weight",
+            "label": "货物重量"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.depth",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.depth",
+            "label": "货物深度"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.center",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.center",
+            "label": "载荷中心"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.mast",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.mast",
+            "label": "门架姿态"
+          },
+          {
+            "state_id": "p8_precheck:after:p8.chart",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.chart",
+            "label": "当前车辆载荷曲线"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_precheck:after:p8.weight",
+          "p8_precheck:after:p8.depth",
+          "p8_precheck:after:p8.center",
+          "p8_precheck:after:p8.mast",
+          "p8_precheck:after:p8.chart"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_force_balance",
+      "page": 2,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_force_balance:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p2.force",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_force_balance:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_cargo_drag",
+      "page": 4,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_cargo_drag:mid:p4.cargo",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p4.cargo",
+          "label": "货物卡片操作中"
+        },
+        {
+          "state_id": "p4_cargo_drag:after:p4.cargo",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.cargo",
+          "label": "货物卡片"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_cargo_drag:mid:p4.cargo",
+        "p4_cargo_drag:after:p4.cargo"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_case_hover",
+      "page": 5,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_case_hover:after:p5.short",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.short",
+          "label": "较短货物"
+        },
+        {
+          "state_id": "p5_case_hover:after:p5.long",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.long",
+          "label": "较长货物"
+        },
+        {
+          "state_id": "p5_case_hover:after:p5.unknown",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.unknown",
+          "label": "尺寸不明"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_case_hover:after:p5.short",
+        "p5_case_hover:after:p5.long",
+        "p5_case_hover:after:p5.unknown"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_mast_states",
+      "page": 6,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_mast_states:after:p6.low",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.low",
+          "label": "低位直立"
+        },
+        {
+          "state_id": "p6_mast_states:after:p6.high",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.high",
+          "label": "高位前倾"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_mast_states:after:p6.low",
+        "p6_mast_states:after:p6.high"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_sort_requests",
+      "page": 7,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_sort_requests:mid:p7.unknown",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p7.unknown",
+          "label": "重量已知但尺寸不明操作中"
+        },
+        {
+          "state_id": "p7_sort_requests:after:p7.unknown",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.unknown",
+          "label": "重量已知但尺寸不明"
+        },
+        {
+          "state_id": "p7_sort_requests:mid:p7.long",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p7.long",
+          "label": "较长货物仍按额定载重处理操作中"
+        },
+        {
+          "state_id": "p7_sort_requests:after:p7.long",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.long",
+          "label": "较长货物仍按额定载重处理"
+        },
+        {
+          "state_id": "p7_sort_requests:mid:p7.tilt",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p7.tilt",
+          "label": "高位前倾请求操作中"
+        },
+        {
+          "state_id": "p7_sort_requests:after:p7.tilt",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.tilt",
+          "label": "高位前倾请求"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_sort_requests:mid:p7.unknown",
+        "p7_sort_requests:after:p7.unknown",
+        "p7_sort_requests:mid:p7.long",
+        "p7_sort_requests:after:p7.long",
+        "p7_sort_requests:mid:p7.tilt",
+        "p7_sort_requests:after:p7.tilt"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_precheck",
+      "page": 8,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_precheck:after:p8.weight",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.weight",
+          "label": "货物重量"
+        },
+        {
+          "state_id": "p8_precheck:after:p8.depth",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.depth",
+          "label": "货物深度"
+        },
+        {
+          "state_id": "p8_precheck:after:p8.center",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.center",
+          "label": "载荷中心"
+        },
+        {
+          "state_id": "p8_precheck:after:p8.mast",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.mast",
+          "label": "门架姿态"
+        },
+        {
+          "state_id": "p8_precheck:after:p8.chart",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.chart",
+          "label": "当前车辆载荷曲线"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_precheck:after:p8.weight",
+        "p8_precheck:after:p8.depth",
+        "p8_precheck:after:p8.center",
+        "p8_precheck:after:p8.mast",
+        "p8_precheck:after:p8.chart"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_question",
+      "page": 1,
+      "source_span": "货物没超重，为什么叉车仍会前翻？",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_fulcrum",
+      "page": 2,
+      "source_span": "叉车可看作以前轮中心为支点的杠杆系统",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_balance",
+      "page": 2,
+      "source_span": "货物一侧的力矩与车体配重一侧相互制衡",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_definition",
+      "page": 3,
+      "source_span": "货物重心到货叉垂直段前壁的水平距离",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_not_lengths",
+      "page": 3,
+      "source_span": "它不是货物总长，也不是货叉长度",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_two_positions",
+      "page": 4,
+      "source_span": "贴近叉背”拖到“前移到货叉端部",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_no_brand_values",
+      "page": 4,
+      "source_span": "不虚构任何品牌叉车的具体数值",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_length_effect",
+      "page": 5,
+      "source_span": "长度增大为何会降低实际起重量",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_three_cases",
+      "page": 5,
+      "source_span": "较短货物”“较长货物”“尺寸不明",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_tilt_risk",
+      "page": 6,
+      "source_span": "高位举升时门架轻微前倾会放大重心前移并增加前翻风险",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_no_fixed_limit",
+      "page": 6,
+      "source_span": "不把它写成某个型号的固定极限",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_three_requests",
+      "page": 7,
+      "source_span": "重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_three_gates",
+      "page": 7,
+      "source_span": "可继续”“先查曲线”“立即停止",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_five_checks",
+      "page": 8,
+      "source_span": "货物重量”“货物深度”“载荷中心”“门架姿态”“当前车辆载荷曲线",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_boundary",
+      "page": 8,
+      "source_span": "可以进入下一步现场判断”，而不是直接宣称安全",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_close",
+      "page": 9,
+      "source_span": "额定载重不能脱离载荷中心理解、货物越长越要查曲线、高位前倾请求必须停下来重新判断",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 9,
+      "source_span": "第 9 页｜收束：留下三句话——额定载重不能脱离载荷中心理解、货物越长越要查曲线、高位前倾请求必须停下来重新判断；",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "p2_force_balance",
+      "page": 2,
+      "source_span": "货物力矩箭头和配重箭头在内容落定后保持轻微的反向摆动，并随重心位置显示哪一侧更接近失衡。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_force_balance"
+    },
+    {
+      "requirement_id": "p4_cargo_drag",
+      "page": 4,
+      "source_span": "让驾驶员把“货物卡片”从“贴近叉背”拖到“前移到货叉端部”两个有业务意义的落点；拖动时载荷中心线、相对稳定余量和前轮支点警示同步变化，但不虚构任何品牌叉车的具体数值。",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_cargo_drag"
+    },
+    {
+      "requirement_id": "p5_case_hover",
+      "page": 5,
+      "source_span": "依次悬停时，右侧同时切换载荷中心示意、是否需要降容或停下核对的判断，以及应查阅的当前车辆载荷曲线位置，让驾驶员看到长度增大为何会降低实际起重量。",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_case_hover"
+    },
+    {
+      "requirement_id": "p6_mast_states",
+      "page": 6,
+      "source_span": "点击“低位直立”和“高位前倾”两种状态时，门架姿态、合成重心位置和前轮支点警示同时切换，不把它写成某个型号的固定极限。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_mast_states"
+    },
+    {
+      "requirement_id": "p7_sort_requests",
+      "page": 7,
+      "source_span": "让驾驶员拖动“重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求”三张作业卡，分别放进“可继续”“先查曲线”“立即停止”三个判断区；放错时只指出缺少的证据，放对后显示相应理由。",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_sort_requests"
+    },
+    {
+      "requirement_id": "p8_precheck",
+      "page": 8,
+      "source_span": "每点一项，旁边显示它从哪里确认以及尚缺什么；只有五项都被确认，页面才显示“可以进入下一步现场判断”，而不是直接宣称安全。",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_precheck"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_force_balance",
+        "page": 2,
+        "source_span": "货物力矩箭头和配重箭头在内容落定后保持轻微的反向摆动，并随重心位置显示哪一侧更接近失衡。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_force_balance"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_cargo_drag",
+        "page": 4,
+        "source_span": "让驾驶员把“货物卡片”从“贴近叉背”拖到“前移到货叉端部”两个有业务意义的落点；拖动时载荷中心线、相对稳定余量和前轮支点警示同步变化，但不虚构任何品牌叉车的具体数值。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_cargo_drag"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_case_hover",
+        "page": 5,
+        "source_span": "依次悬停时，右侧同时切换载荷中心示意、是否需要降容或停下核对的判断，以及应查阅的当前车辆载荷曲线位置，让驾驶员看到长度增大为何会降低实际起重量。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_case_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_mast_states",
+        "page": 6,
+        "source_span": "点击“低位直立”和“高位前倾”两种状态时，门架姿态、合成重心位置和前轮支点警示同时切换，不把它写成某个型号的固定极限。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_mast_states"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_sort_requests",
+        "page": 7,
+        "source_span": "让驾驶员拖动“重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求”三张作业卡，分别放进“可继续”“先查曲线”“立即停止”三个判断区；放错时只指出缺少的证据，放对后显示相应理由。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_sort_requests"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_precheck",
+        "page": 8,
+        "source_span": "每点一项，旁边显示它从哪里确认以及尚缺什么；只有五项都被确认，页面才显示“可以进入下一步现场判断”，而不是直接宣称安全。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_precheck"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "7a5380c67dc805978bade554272736a3eecfacc004f2fc55bc07091f0ca9e07b"
+}

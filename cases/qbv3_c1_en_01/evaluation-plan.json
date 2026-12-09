@@ -1,0 +1,3072 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_c1_en_01",
+  "lang": "en",
+  "page_count": 9,
+  "difficulty_track": "spatial_3d",
+  "query_sha256": "81265a19a3ca4741e0862dcc33ec71e9eb33cf8c06a3a4a425ed6bcfa038e98b",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "identify this as the coordinator's briefing for our volunteer observing teams"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_briefing_identity",
+          "page": 1,
+          "claim": "This deck is the coordinator's briefing for the volunteer observing teams running tonight's occultation campaign.",
+          "anchor_type": "entity",
+          "expected_observation": "The cover presents the title \"When the Star Blinks\" with its subtitle and identifies the deck as the coordinator's briefing for volunteer observing teams.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "identify this as the coordinator's briefing for our volunteer observing teams",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_briefing_identity": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "an asteroid occultation happens when an asteroid passes in front of a background star as seen from one particular location, so the star briefly disappears and then reappears",
+        "these precisely timed disappearance and reappearance moments are exactly what our observers must capture"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_occultation_definition",
+          "page": 2,
+          "claim": "An asteroid occultation happens when an asteroid passes in front of a background star as seen from one location, so the star briefly disappears and then reappears.",
+          "anchor_type": "fact",
+          "expected_observation": "The settled page states that the star disappears and reappears as the asteroid passes in front of it from one particular location.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "an asteroid occultation happens when an asteroid passes in front of a background star as seen from one particular location, so the star briefly disappears and then reappears",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_timing_is_measurement",
+          "page": 2,
+          "claim": "The precisely timed disappearance and reappearance moments are exactly what observers must capture.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states that the timed disappearance and reappearance moments are what observers must record.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "these precisely timed disappearance and reappearance moments are exactly what our observers must capture",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_star_wink",
+            "page": 2,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_star_wink:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p2_occultation_definition": [
+            "baseline"
+          ],
+          "p2_timing_is_measurement": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the distant star, the asteroid, its moving shadow corridor, and our separated ground stations form one connected line",
+        "only stations standing inside the sweeping corridor will witness the blink",
+        "the depth from the far star to the near ground stays legible"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_connected_line",
+          "page": 3,
+          "claim": "The distant star, the asteroid, its moving shadow corridor, and the separated ground stations form one connected line.",
+          "anchor_type": "relationship",
+          "expected_observation": "The scene shows the star, asteroid, shadow corridor, and ground stations arranged along one connected line.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the distant star, the asteroid, its moving shadow corridor, and our separated ground stations form one connected line",
+          "required_state_ids": [
+            "baseline",
+            "p3_orbit_scene:after:p3.markers"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_inside_corridor_only",
+          "page": 3,
+          "claim": "Only stations standing inside the sweeping corridor will witness the blink.",
+          "anchor_type": "fact",
+          "expected_observation": "The page makes clear that only stations inside the shadow corridor see the blink.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "only stations standing inside the sweeping corridor will witness the blink",
+          "required_state_ids": [
+            "baseline",
+            "p3_orbit_scene:after:p3.markers"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_depth_ordering",
+          "page": 3,
+          "claim": "The arrangement conveys depth ordering from the far star to the near ground.",
+          "anchor_type": "relationship",
+          "expected_observation": "The settled scene keeps the depth from the far star down to the near ground legible.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the depth from the far star to the near ground stays legible",
+          "required_state_ids": [
+            "baseline",
+            "p3_orbit_scene:after:p3.markers"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_orbit_scene:after:p3.markers",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.markers",
+            "label": "six station markers"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_orbit_scene",
+            "page": 3,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_orbit_scene:after:p3.markers",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.markers",
+                "label": "six station markers"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_orbit_scene:mid:p3.markers",
+              "p3_orbit_scene:after:p3.markers"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_orbit_scene:after:p3.markers"
+        ],
+        "anchor_bindings": {
+          "p3_connected_line": [
+            "baseline",
+            "p3_orbit_scene:after:p3.markers"
+          ],
+          "p3_inside_corridor_only": [
+            "baseline",
+            "p3_orbit_scene:after:p3.markers"
+          ],
+          "p3_depth_ordering": [
+            "baseline",
+            "p3_orbit_scene:after:p3.markers"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "20:10 check-in, 20:25 clock and recorder verification, 20:45 deployment to six stations, a protected recording window from 21:28 to 21:31, and 21:45 data handoff",
+        "as our illustrative schedule for the night"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_schedule_sequence",
+          "page": 4,
+          "claim": "Tonight's fixed sequence is 20:10 check-in, 20:25 clock and recorder verification, 20:45 deployment to six stations, a protected recording window from 21:28 to 21:31, and 21:45 data handoff.",
+          "anchor_type": "sequence",
+          "expected_observation": "The timeline lists the five labelled checkpoints with their times in order.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "20:10 check-in, 20:25 clock and recorder verification, 20:45 deployment to six stations, a protected recording window from 21:28 to 21:31, and 21:45 data handoff",
+          "required_state_ids": [
+            "baseline",
+            "p4_timeline_slider:after:p4.t1",
+            "p4_timeline_slider:after:p4.t2",
+            "p4_timeline_slider:after:p4.t3",
+            "p4_timeline_slider:after:p4.t4",
+            "p4_timeline_slider:after:p4.t5"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p4_illustrative_schedule",
+          "page": 4,
+          "claim": "The schedule is an illustrative event schedule for the night, not a published prediction.",
+          "anchor_type": "fact",
+          "expected_observation": "The page frames the times as the illustrative schedule for the night.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "as our illustrative schedule for the night",
+          "required_state_ids": [
+            "baseline",
+            "p4_timeline_slider:after:p4.t1",
+            "p4_timeline_slider:after:p4.t2",
+            "p4_timeline_slider:after:p4.t3",
+            "p4_timeline_slider:after:p4.t4",
+            "p4_timeline_slider:after:p4.t5"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t1",
+            "label": "20:10 check-in"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t2",
+            "label": "20:25 clock and recorder verification"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t3",
+            "label": "20:45 deployment to six stations"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t4",
+            "label": "protected recording window from 21:28 to 21:31"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t5",
+            "label": "21:45 data handoff"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_timeline_slider",
+            "page": 4,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_timeline_slider:after:p4.t1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.t1",
+                "label": "20:10 check-in"
+              },
+              {
+                "state_id": "p4_timeline_slider:after:p4.t2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.t2",
+                "label": "20:25 clock and recorder verification"
+              },
+              {
+                "state_id": "p4_timeline_slider:after:p4.t3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.t3",
+                "label": "20:45 deployment to six stations"
+              },
+              {
+                "state_id": "p4_timeline_slider:after:p4.t4",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.t4",
+                "label": "protected recording window from 21:28 to 21:31"
+              },
+              {
+                "state_id": "p4_timeline_slider:after:p4.t5",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.t5",
+                "label": "21:45 data handoff"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_timeline_slider:after:p4.t1",
+              "p4_timeline_slider:after:p4.t2",
+              "p4_timeline_slider:after:p4.t3",
+              "p4_timeline_slider:after:p4.t4",
+              "p4_timeline_slider:after:p4.t5"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_timeline_slider:after:p4.t1",
+          "p4_timeline_slider:after:p4.t2",
+          "p4_timeline_slider:after:p4.t3",
+          "p4_timeline_slider:after:p4.t4",
+          "p4_timeline_slider:after:p4.t5"
+        ],
+        "anchor_bindings": {
+          "p4_schedule_sequence": [
+            "baseline",
+            "p4_timeline_slider:after:p4.t1",
+            "p4_timeline_slider:after:p4.t2",
+            "p4_timeline_slider:after:p4.t3",
+            "p4_timeline_slider:after:p4.t4",
+            "p4_timeline_slider:after:p4.t5"
+          ],
+          "p4_illustrative_schedule": [
+            "baseline",
+            "p4_timeline_slider:after:p4.t1",
+            "p4_timeline_slider:after:p4.t2",
+            "p4_timeline_slider:after:p4.t3",
+            "p4_timeline_slider:after:p4.t4",
+            "p4_timeline_slider:after:p4.t5"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the six field stations, each with its observing role, equipment, and its own readiness checks — clock verified, recorder tested, sightline clear",
+        "no team deploys until its checks are complete"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_six_station_roles",
+          "page": 5,
+          "claim": "The six field stations each have an observing role, equipment, and their own readiness checks: clock verified, recorder tested, sightline clear.",
+          "anchor_type": "entity",
+          "expected_observation": "Six stations are shown, each with role, equipment, and the three readiness checks.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the six field stations, each with its observing role, equipment, and its own readiness checks — clock verified, recorder tested, sightline clear",
+          "required_state_ids": [
+            "baseline",
+            "p5_station_cards:after:p5.cards"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_no_deploy_until_ready",
+          "page": 5,
+          "claim": "No team deploys until its checks are complete.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states deployment waits until each station's checks are complete.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "no team deploys until its checks are complete",
+          "required_state_ids": [
+            "baseline",
+            "p5_station_cards:after:p5.cards"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_station_cards:after:p5.cards",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.cards",
+            "label": "six station cards"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_station_cards",
+            "page": 5,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_station_cards:after:p5.cards",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.cards",
+                "label": "six station cards"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_station_cards:after:p5.cards"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_station_cards:after:p5.cards"
+        ],
+        "anchor_bindings": {
+          "p5_six_station_roles": [
+            "baseline",
+            "p5_station_cards:after:p5.cards"
+          ],
+          "p5_no_deploy_until_ready": [
+            "baseline",
+            "p5_station_cards:after:p5.cards"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the 20:25 clock and recorder verification aligns every station to a common time reference",
+        "so that disappearance and reappearance times from different sites can later be compared meaningfully"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_common_time_reference",
+          "page": 6,
+          "claim": "The 20:25 clock and recorder verification aligns every station to a common time reference.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page explains the 20:25 verification puts all stations on a common time reference.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the 20:25 clock and recorder verification aligns every station to a common time reference",
+          "required_state_ids": [
+            "baseline",
+            "p6_sync_process:stage:p6.s1",
+            "p6_sync_process:stage:p6.s2",
+            "p6_sync_process:stage:p6.s3",
+            "p6_sync_process:stage:p6.s4",
+            "p6_sync_process:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_comparable_timings",
+          "page": 6,
+          "claim": "A common time reference lets disappearance and reappearance times from different sites be compared meaningfully later.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page states that shared time makes cross-site disappearance and reappearance times comparable.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "so that disappearance and reappearance times from different sites can later be compared meaningfully",
+          "required_state_ids": [
+            "baseline",
+            "p6_sync_process:stage:p6.s1",
+            "p6_sync_process:stage:p6.s2",
+            "p6_sync_process:stage:p6.s3",
+            "p6_sync_process:stage:p6.s4",
+            "p6_sync_process:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_sync_process:stage:p6.s1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s1",
+            "label": "reference signal acquired"
+          },
+          {
+            "state_id": "p6_sync_process:stage:p6.s2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s2",
+            "label": "station clocks compared"
+          },
+          {
+            "state_id": "p6_sync_process:stage:p6.s3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s3",
+            "label": "offsets noted"
+          },
+          {
+            "state_id": "p6_sync_process:stage:p6.s4",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s4",
+            "label": "recorders confirmed"
+          },
+          {
+            "state_id": "p6_sync_process:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_sync_process",
+            "page": 6,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_sync_process:stage:p6.s1",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.s1",
+                "label": "reference signal acquired"
+              },
+              {
+                "state_id": "p6_sync_process:stage:p6.s2",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.s2",
+                "label": "station clocks compared"
+              },
+              {
+                "state_id": "p6_sync_process:stage:p6.s3",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.s3",
+                "label": "offsets noted"
+              },
+              {
+                "state_id": "p6_sync_process:stage:p6.s4",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p6.s4",
+                "label": "recorders confirmed"
+              },
+              {
+                "state_id": "p6_sync_process:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_sync_process:stage:p6.s1",
+              "p6_sync_process:stage:p6.s2",
+              "p6_sync_process:stage:p6.s3",
+              "p6_sync_process:stage:p6.s4",
+              "p6_sync_process:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_sync_process:stage:p6.s1",
+          "p6_sync_process:stage:p6.s2",
+          "p6_sync_process:stage:p6.s3",
+          "p6_sync_process:stage:p6.s4",
+          "p6_sync_process:settled"
+        ],
+        "anchor_bindings": {
+          "p6_common_time_reference": [
+            "baseline",
+            "p6_sync_process:stage:p6.s1",
+            "p6_sync_process:stage:p6.s2",
+            "p6_sync_process:stage:p6.s3",
+            "p6_sync_process:stage:p6.s4",
+            "p6_sync_process:settled"
+          ],
+          "p6_comparable_timings": [
+            "baseline",
+            "p6_sync_process:stage:p6.s1",
+            "p6_sync_process:stage:p6.s2",
+            "p6_sync_process:stage:p6.s3",
+            "p6_sync_process:stage:p6.s4",
+            "p6_sync_process:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Use \"From briefing to a room that goes silent\" to mark the shift from planning into the protected recording window"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_transition_to_quiet",
+          "page": 7,
+          "claim": "The deck shifts from planning into the protected recording window, marked as a change in operating discipline.",
+          "anchor_type": "conclusion",
+          "expected_observation": "A transition slide titled \"From briefing to a room that goes silent\" signals the move into the protected recording window.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"From briefing to a room that goes silent\" to mark the shift from planning into the protected recording window",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p7_transition_to_quiet": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "from 21:28 to 21:31 all stations record continuously and without interruption around the expected moment",
+        "this window is our recording discipline rather than a guaranteed astronomical event"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_continuous_recording_window",
+          "page": 8,
+          "claim": "From 21:28 to 21:31 all stations record continuously and without interruption around the expected moment.",
+          "anchor_type": "fact",
+          "expected_observation": "The page establishes uninterrupted recording by all stations across the 21:28–21:31 window.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "from 21:28 to 21:31 all stations record continuously and without interruption around the expected moment",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_discipline_not_event",
+          "page": 8,
+          "claim": "The window is recording discipline, not a guaranteed astronomical event.",
+          "anchor_type": "fact",
+          "expected_observation": "The page frames the window as recording discipline rather than a guaranteed astronomical event.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this window is our recording discipline rather than a guaranteed astronomical event",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_recording_pulse",
+            "page": 8,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_recording_pulse:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p8_continuous_recording_window": [
+            "baseline"
+          ],
+          "p8_discipline_not_event": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "at 21:45 each team hands off its timed recording with its metadata",
+        "separated stations' timings can form chords across the asteroid's projected silhouette while well-timed non-detections constrain its boundary — so both a positive timing and a clean non-detection are valuable"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_handoff_metadata",
+          "page": 9,
+          "claim": "At 21:45 each team hands off its timed recording with its metadata.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states each team hands off its timed recording with metadata at 21:45.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "at 21:45 each team hands off its timed recording with its metadata",
+          "required_state_ids": [
+            "baseline",
+            "p9_report_builder:after:p9.report"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_chords_and_nondetections",
+          "page": 9,
+          "claim": "Separated stations' timings can form chords across the asteroid's projected silhouette while well-timed non-detections constrain its boundary, so both a positive timing and a clean non-detection are valuable.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page explains chords and boundary-constraining non-detections and that both positive timings and clean non-detections are valuable.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "separated stations' timings can form chords across the asteroid's projected silhouette while well-timed non-detections constrain its boundary — so both a positive timing and a clean non-detection are valuable",
+          "required_state_ids": [
+            "baseline",
+            "p9_report_builder:after:p9.report"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_report_builder:after:p9.report",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.report",
+            "label": "illustrative station report"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p9_report_builder",
+            "page": 9,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p9_report_builder:after:p9.report",
+                "role": "after",
+                "required": true,
+                "unit_id": "p9.report",
+                "label": "illustrative station report"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p9_report_builder:after:p9.report"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p9_report_builder:after:p9.report"
+        ],
+        "anchor_bindings": {
+          "p9_handoff_metadata": [
+            "baseline",
+            "p9_report_builder:after:p9.report"
+          ],
+          "p9_chords_and_nondetections": [
+            "baseline",
+            "p9_report_builder:after:p9.report"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_star_wink",
+      "origin_contract_id": "p2_star_wink",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Let a looping, sustained animation show the star winking out as the silhouette crosses it and returning as the silhouette clears, so the audience sees the blink itself is the measurement.",
+      "target": "background star and crossing silhouette",
+      "carrier_scope": "content",
+      "semantic_variable": "star visibility during the blink",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p2.wink",
+          "unit_kind": "target",
+          "label": "the star",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "local_motion_or_transition"
+          ]
+        }
+      ],
+      "required_states": [
+        "star visible",
+        "star winked out",
+        "star returned"
+      ],
+      "required_response_channels": [
+        "star brightness winking out and returning"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "star brightness winking out and returning"
+        ],
+        "per_unit": {
+          "p2.wink": [
+            "local_motion_or_transition"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The looping animation continues to show the star winking out as the silhouette crosses and returning as it clears while the page is active."
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.wink",
+            "label": "the star"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "star visible"
+          },
+          {
+            "id": "state-2",
+            "label": "star winked out"
+          },
+          {
+            "id": "state-3",
+            "label": "star returned"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "star brightness winking out and returning"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The looping animation continues to show the star winking out as the silhouette crosses and returning as it clears while the page is active."
+          }
+        ]
+      },
+      "completion_condition": "The looping animation continues to show the star winking out as the silhouette crosses and returning as it clears while the page is active.",
+      "semantic_purpose": "Show that the blink itself is the measurement.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_star_wink",
+        "page": 2,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_star_wink:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p2.wink",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_star_wink:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_orbit_scene",
+      "origin_contract_id": "p3_orbit_scene",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Build this central view as a real-time interactive 3D scene with Three.js: let the viewer drag to orbit the arrangement and change viewpoint, so the depth from the far star to the near ground stays legible while the shadow corridor sweeps across the six station markers and reveals which stations fall inside or outside it.",
+      "target": "the star-asteroid-corridor-stations arrangement",
+      "carrier_scope": "spatial_scene",
+      "semantic_variable": "viewpoint on the alignment and corridor coverage",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p3.markers",
+          "unit_kind": "target",
+          "label": "six station markers",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "object_or_surface_transform"
+          ],
+          "source_target": "the star-asteroid-corridor-stations arrangement",
+          "destination_target": "six station markers"
+        }
+      ],
+      "required_states": [
+        "stations inside corridor",
+        "stations outside corridor"
+      ],
+      "required_response_channels": [
+        "viewpoint orbit",
+        "inside/outside corridor reveal"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "viewpoint orbit",
+          "inside/outside corridor reveal"
+        ],
+        "per_unit": {
+          "p3.markers": [
+            "object_or_surface_transform"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The viewer can drag to orbit the arrangement while the shadow corridor sweeps across the six markers and shows which fall inside or outside."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.markers",
+            "label": "six station markers"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "stations inside corridor"
+          },
+          {
+            "id": "state-2",
+            "label": "stations outside corridor"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "viewpoint orbit"
+          },
+          {
+            "id": "channel-2",
+            "label": "inside/outside corridor reveal"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The viewer can drag to orbit the arrangement while the shadow corridor sweeps across the six markers and shows which fall inside or outside."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "The viewer can drag to orbit the arrangement while the shadow corridor sweeps across the six markers and shows which fall inside or outside.",
+      "semantic_purpose": "Keep the depth from the far star to the near ground legible and reveal which stations lie inside the corridor.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_orbit_scene",
+        "page": 3,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_orbit_scene:mid:p3.markers",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p3.markers",
+            "label": "six station markers操作中"
+          },
+          {
+            "state_id": "p3_orbit_scene:after:p3.markers",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.markers",
+            "label": "six station markers"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_orbit_scene:mid:p3.markers",
+          "p3_orbit_scene:after:p3.markers"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_timeline_slider",
+      "origin_contract_id": "p4_timeline_slider",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Give the audience a slider that scrubs across these labelled checkpoints; at each stop the highlighted phase, the field's operating state, and the short \"what your team does now\" note update together so anyone can find their moment.",
+      "target": "run-of-show timeline slider",
+      "carrier_scope": "content",
+      "semantic_variable": "current schedule checkpoint",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p4.t1",
+          "unit_kind": "checkpoint",
+          "label": "20:10 check-in",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p4.t2",
+          "unit_kind": "checkpoint",
+          "label": "20:25 clock and recorder verification",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p4.t3",
+          "unit_kind": "checkpoint",
+          "label": "20:45 deployment to six stations",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p4.t4",
+          "unit_kind": "checkpoint",
+          "label": "protected recording window from 21:28 to 21:31",
+          "ordinal": 4,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p4.t5",
+          "unit_kind": "checkpoint",
+          "label": "21:45 data handoff",
+          "ordinal": 5,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        }
+      ],
+      "required_states": [
+        "20:10 check-in",
+        "20:25 clock and recorder verification",
+        "20:45 deployment to six stations",
+        "protected recording window from 21:28 to 21:31",
+        "21:45 data handoff"
+      ],
+      "required_response_channels": [
+        "highlighted phase",
+        "field's operating state",
+        "what your team does now"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "highlighted phase",
+          "field's operating state",
+          "what your team does now"
+        ],
+        "per_unit": {
+          "p4.t1": [
+            "semantic_text"
+          ],
+          "p4.t2": [
+            "semantic_text"
+          ],
+          "p4.t3": [
+            "semantic_text"
+          ],
+          "p4.t4": [
+            "semantic_text"
+          ],
+          "p4.t5": [
+            "semantic_text"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each labelled checkpoint is reachable and updates the highlighted phase, operating state, and team note together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.t1",
+            "label": "20:10 check-in"
+          },
+          {
+            "id": "p4.t2",
+            "label": "20:25 clock and recorder verification"
+          },
+          {
+            "id": "p4.t3",
+            "label": "20:45 deployment to six stations"
+          },
+          {
+            "id": "p4.t4",
+            "label": "protected recording window from 21:28 to 21:31"
+          },
+          {
+            "id": "p4.t5",
+            "label": "21:45 data handoff"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "20:10 check-in"
+          },
+          {
+            "id": "state-2",
+            "label": "20:25 clock and recorder verification"
+          },
+          {
+            "id": "state-3",
+            "label": "20:45 deployment to six stations"
+          },
+          {
+            "id": "state-4",
+            "label": "protected recording window from 21:28 to 21:31"
+          },
+          {
+            "id": "state-5",
+            "label": "21:45 data handoff"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "highlighted phase"
+          },
+          {
+            "id": "channel-2",
+            "label": "field's operating state"
+          },
+          {
+            "id": "channel-3",
+            "label": "what your team does now"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each labelled checkpoint is reachable and updates the highlighted phase, operating state, and team note together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each labelled checkpoint is reachable and updates the highlighted phase, operating state, and team note together.",
+      "semantic_purpose": "Let anyone find their own moment in the shared sequence.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_timeline_slider",
+        "page": 4,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t1",
+            "label": "20:10 check-in"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t2",
+            "label": "20:25 clock and recorder verification"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t3",
+            "label": "20:45 deployment to six stations"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t4",
+            "label": "protected recording window from 21:28 to 21:31"
+          },
+          {
+            "state_id": "p4_timeline_slider:after:p4.t5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.t5",
+            "label": "21:45 data handoff"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_timeline_slider:after:p4.t1",
+          "p4_timeline_slider:after:p4.t2",
+          "p4_timeline_slider:after:p4.t3",
+          "p4_timeline_slider:after:p4.t4",
+          "p4_timeline_slider:after:p4.t5"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_station_cards",
+      "origin_contract_id": "p5_station_cards",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Let the audience click any of the six station cards so that its highlight, its detailed check list showing complete versus pending items, and the overall ready-station tally all change together, making it obvious which stations still block deployment.",
+      "target": "station cards",
+      "carrier_scope": "content",
+      "semantic_variable": "selected station and its readiness",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 6,
+      "declared_units": [
+        {
+          "unit_id": "p5.cards.1",
+          "unit_kind": "target",
+          "label": "six station cards 1",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.cards.2",
+          "unit_kind": "target",
+          "label": "six station cards 2",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.cards.3",
+          "unit_kind": "target",
+          "label": "six station cards 3",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.cards.4",
+          "unit_kind": "target",
+          "label": "six station cards 4",
+          "ordinal": 4,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.cards.5",
+          "unit_kind": "target",
+          "label": "six station cards 5",
+          "ordinal": 5,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p5.cards.6",
+          "unit_kind": "target",
+          "label": "six station cards 6",
+          "ordinal": 6,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        }
+      ],
+      "required_states": [
+        "complete items",
+        "pending items"
+      ],
+      "required_response_channels": [
+        "card highlight",
+        "detailed check list complete versus pending",
+        "ready-station tally"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "card highlight",
+          "detailed check list complete versus pending",
+          "ready-station tally"
+        ],
+        "per_unit": {
+          "p5.cards.1": [
+            "visual_highlight"
+          ],
+          "p5.cards.2": [
+            "visual_highlight"
+          ],
+          "p5.cards.3": [
+            "visual_highlight"
+          ],
+          "p5.cards.4": [
+            "visual_highlight"
+          ],
+          "p5.cards.5": [
+            "visual_highlight"
+          ],
+          "p5.cards.6": [
+            "visual_highlight"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Selecting any of the six cards updates its highlight, its complete-versus-pending check list, and the overall ready-station tally together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.cards.1",
+            "label": "six station cards 1"
+          },
+          {
+            "id": "p5.cards.2",
+            "label": "six station cards 2"
+          },
+          {
+            "id": "p5.cards.3",
+            "label": "six station cards 3"
+          },
+          {
+            "id": "p5.cards.4",
+            "label": "six station cards 4"
+          },
+          {
+            "id": "p5.cards.5",
+            "label": "six station cards 5"
+          },
+          {
+            "id": "p5.cards.6",
+            "label": "six station cards 6"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "complete items"
+          },
+          {
+            "id": "state-2",
+            "label": "pending items"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "card highlight"
+          },
+          {
+            "id": "channel-2",
+            "label": "detailed check list complete versus pending"
+          },
+          {
+            "id": "channel-3",
+            "label": "ready-station tally"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Selecting any of the six cards updates its highlight, its complete-versus-pending check list, and the overall ready-station tally together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Selecting any of the six cards updates its highlight, its complete-versus-pending check list, and the overall ready-station tally together.",
+      "semantic_purpose": "Make obvious which stations still block deployment.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_station_cards",
+        "page": 5,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_station_cards:after:p5.cards.1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.cards.1",
+            "label": "six station cards 1"
+          },
+          {
+            "state_id": "p5_station_cards:after:p5.cards.2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.cards.2",
+            "label": "six station cards 2"
+          },
+          {
+            "state_id": "p5_station_cards:after:p5.cards.3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.cards.3",
+            "label": "six station cards 3"
+          },
+          {
+            "state_id": "p5_station_cards:after:p5.cards.4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.cards.4",
+            "label": "six station cards 4"
+          },
+          {
+            "state_id": "p5_station_cards:after:p5.cards.5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.cards.5",
+            "label": "six station cards 5"
+          },
+          {
+            "state_id": "p5_station_cards:after:p5.cards.6",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.cards.6",
+            "label": "six station cards 6"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_station_cards:after:p5.cards.1",
+          "p5_station_cards:after:p5.cards.2",
+          "p5_station_cards:after:p5.cards.3",
+          "p5_station_cards:after:p5.cards.4",
+          "p5_station_cards:after:p5.cards.5",
+          "p5_station_cards:after:p5.cards.6"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_sync_process",
+      "origin_contract_id": "p6_sync_process",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Run an auto-staged process that advances through the named stages — reference signal acquired, station clocks compared, offsets noted, recorders confirmed — keeping each completed stage visible and stopping on a clear \"all stations synchronized\" state.",
+      "target": "clock and recorder synchronization stages",
+      "carrier_scope": "content",
+      "semantic_variable": "synchronization stage",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p6.s1",
+          "unit_kind": "step",
+          "label": "reference signal acquired",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p6.s2",
+          "unit_kind": "step",
+          "label": "station clocks compared",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p6.s3",
+          "unit_kind": "step",
+          "label": "offsets noted",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p6.s4",
+          "unit_kind": "step",
+          "label": "recorders confirmed",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        }
+      ],
+      "required_states": [
+        "reference signal acquired",
+        "station clocks compared",
+        "offsets noted",
+        "recorders confirmed",
+        "all stations synchronized"
+      ],
+      "required_response_channels": [
+        "stage completion visible"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "stage completion visible"
+        ],
+        "per_unit": {
+          "p6.s1": [
+            "process_state"
+          ],
+          "p6.s2": [
+            "process_state"
+          ],
+          "p6.s3": [
+            "process_state"
+          ],
+          "p6.s4": [
+            "process_state"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The process advances through the four named stages, keeps each completed stage visible, and stops on the \"all stations synchronized\" state."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.s1",
+            "label": "reference signal acquired"
+          },
+          {
+            "id": "p6.s2",
+            "label": "station clocks compared"
+          },
+          {
+            "id": "p6.s3",
+            "label": "offsets noted"
+          },
+          {
+            "id": "p6.s4",
+            "label": "recorders confirmed"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "reference signal acquired"
+          },
+          {
+            "id": "state-2",
+            "label": "station clocks compared"
+          },
+          {
+            "id": "state-3",
+            "label": "offsets noted"
+          },
+          {
+            "id": "state-4",
+            "label": "recorders confirmed"
+          },
+          {
+            "id": "state-5",
+            "label": "all stations synchronized"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "stage completion visible"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The process advances through the four named stages, keeps each completed stage visible, and stops on the \"all stations synchronized\" state."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "The process advances through the four named stages, keeps each completed stage visible, and stops on the \"all stations synchronized\" state.",
+      "semantic_purpose": "Show how every station is brought onto one time reference.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_sync_process",
+        "page": 6,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_sync_process:stage:p6.s1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s1",
+            "label": "reference signal acquired"
+          },
+          {
+            "state_id": "p6_sync_process:stage:p6.s2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s2",
+            "label": "station clocks compared"
+          },
+          {
+            "state_id": "p6_sync_process:stage:p6.s3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s3",
+            "label": "offsets noted"
+          },
+          {
+            "state_id": "p6_sync_process:stage:p6.s4",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p6.s4",
+            "label": "recorders confirmed"
+          },
+          {
+            "state_id": "p6_sync_process:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_sync_process:stage:p6.s1",
+          "p6_sync_process:stage:p6.s2",
+          "p6_sync_process:stage:p6.s3",
+          "p6_sync_process:stage:p6.s4",
+          "p6_sync_process:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_recording_pulse",
+      "origin_contract_id": "p8_recording_pulse",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Hold the page visually quiet with a single sustained motion — a steady \"recording\" pulse and a slow sweep across the window — so the calm, uninterrupted state is unmistakable and no one is tempted to intervene.",
+      "target": "recording pulse and window sweep",
+      "carrier_scope": "content",
+      "semantic_variable": "ongoing recording state",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p8.pulse",
+          "unit_kind": "target",
+          "label": "recording",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "local_motion_or_transition"
+          ]
+        }
+      ],
+      "required_states": [
+        "recording pulse active",
+        "window sweep advancing"
+      ],
+      "required_response_channels": [
+        "steady recording pulse",
+        "slow sweep across the window"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "steady recording pulse",
+          "slow sweep across the window"
+        ],
+        "per_unit": {
+          "p8.pulse": [
+            "local_motion_or_transition"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "A single quiet sustained motion of a recording pulse and slow window sweep continues while the page is active."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.pulse",
+            "label": "recording"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "recording pulse active"
+          },
+          {
+            "id": "state-2",
+            "label": "window sweep advancing"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "steady recording pulse"
+          },
+          {
+            "id": "channel-2",
+            "label": "slow sweep across the window"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "A single quiet sustained motion of a recording pulse and slow window sweep continues while the page is active."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "A single quiet sustained motion of a recording pulse and slow window sweep continues while the page is active.",
+      "semantic_purpose": "Make the calm, uninterrupted recording state unmistakable so no one intervenes.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_recording_pulse",
+        "page": 8,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_recording_pulse:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p8.pulse",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_recording_pulse:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p9_report_builder",
+      "origin_contract_id": "p9_report_builder",
+      "contract_role": "equal",
+      "page": 9,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Give the audience a Next control that adds one illustrative station report at a time; with each step a new positive chord or a boundary-constraining non-detection appears across the silhouette and the count of contributing stations updates alongside it, showing how the collective picture would build up once the data is processed.",
+      "target": "illustrative station reports on the silhouette",
+      "carrier_scope": "content",
+      "semantic_variable": "accumulated station reports across the silhouette",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p9.report",
+          "unit_kind": "step",
+          "label": "illustrative station report",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        }
+      ],
+      "required_states": [
+        "positive chord added",
+        "boundary-constraining non-detection added"
+      ],
+      "required_response_channels": [
+        "new positive chord or boundary-constraining non-detection",
+        "count of contributing stations"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "new positive chord or boundary-constraining non-detection",
+          "count of contributing stations"
+        ],
+        "per_unit": {
+          "p9.report": [
+            "process_state"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each Next press adds one report so a new chord or non-detection appears across the silhouette and the contributing-station count updates."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p9.report",
+            "label": "illustrative station report"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "positive chord added"
+          },
+          {
+            "id": "state-2",
+            "label": "boundary-constraining non-detection added"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "new positive chord or boundary-constraining non-detection"
+          },
+          {
+            "id": "channel-2",
+            "label": "count of contributing stations"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each Next press adds one report so a new chord or non-detection appears across the silhouette and the contributing-station count updates."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each Next press adds one report so a new chord or non-detection appears across the silhouette and the contributing-station count updates.",
+      "semantic_purpose": "Show how the collective picture would build once the data is processed.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p9_report_builder",
+        "page": 9,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_report_builder:after:p9.report",
+            "role": "after",
+            "required": true,
+            "unit_id": "p9.report",
+            "label": "illustrative station report"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p9_report_builder:after:p9.report"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_star_wink",
+      "page": 2,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_star_wink:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p2.wink",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_star_wink:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_orbit_scene",
+      "page": 3,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_orbit_scene:mid:p3.markers",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p3.markers",
+          "label": "six station markers操作中"
+        },
+        {
+          "state_id": "p3_orbit_scene:after:p3.markers",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.markers",
+          "label": "six station markers"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_orbit_scene:mid:p3.markers",
+        "p3_orbit_scene:after:p3.markers"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_timeline_slider",
+      "page": 4,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_timeline_slider:after:p4.t1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.t1",
+          "label": "20:10 check-in"
+        },
+        {
+          "state_id": "p4_timeline_slider:after:p4.t2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.t2",
+          "label": "20:25 clock and recorder verification"
+        },
+        {
+          "state_id": "p4_timeline_slider:after:p4.t3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.t3",
+          "label": "20:45 deployment to six stations"
+        },
+        {
+          "state_id": "p4_timeline_slider:after:p4.t4",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.t4",
+          "label": "protected recording window from 21:28 to 21:31"
+        },
+        {
+          "state_id": "p4_timeline_slider:after:p4.t5",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.t5",
+          "label": "21:45 data handoff"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_timeline_slider:after:p4.t1",
+        "p4_timeline_slider:after:p4.t2",
+        "p4_timeline_slider:after:p4.t3",
+        "p4_timeline_slider:after:p4.t4",
+        "p4_timeline_slider:after:p4.t5"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_station_cards",
+      "page": 5,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_station_cards:after:p5.cards.1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.cards.1",
+          "label": "six station cards 1"
+        },
+        {
+          "state_id": "p5_station_cards:after:p5.cards.2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.cards.2",
+          "label": "six station cards 2"
+        },
+        {
+          "state_id": "p5_station_cards:after:p5.cards.3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.cards.3",
+          "label": "six station cards 3"
+        },
+        {
+          "state_id": "p5_station_cards:after:p5.cards.4",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.cards.4",
+          "label": "six station cards 4"
+        },
+        {
+          "state_id": "p5_station_cards:after:p5.cards.5",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.cards.5",
+          "label": "six station cards 5"
+        },
+        {
+          "state_id": "p5_station_cards:after:p5.cards.6",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.cards.6",
+          "label": "six station cards 6"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_station_cards:after:p5.cards.1",
+        "p5_station_cards:after:p5.cards.2",
+        "p5_station_cards:after:p5.cards.3",
+        "p5_station_cards:after:p5.cards.4",
+        "p5_station_cards:after:p5.cards.5",
+        "p5_station_cards:after:p5.cards.6"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_sync_process",
+      "page": 6,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_sync_process:stage:p6.s1",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.s1",
+          "label": "reference signal acquired"
+        },
+        {
+          "state_id": "p6_sync_process:stage:p6.s2",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.s2",
+          "label": "station clocks compared"
+        },
+        {
+          "state_id": "p6_sync_process:stage:p6.s3",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.s3",
+          "label": "offsets noted"
+        },
+        {
+          "state_id": "p6_sync_process:stage:p6.s4",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p6.s4",
+          "label": "recorders confirmed"
+        },
+        {
+          "state_id": "p6_sync_process:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_sync_process:stage:p6.s1",
+        "p6_sync_process:stage:p6.s2",
+        "p6_sync_process:stage:p6.s3",
+        "p6_sync_process:stage:p6.s4",
+        "p6_sync_process:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_recording_pulse",
+      "page": 8,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_recording_pulse:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p8.pulse",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_recording_pulse:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p9_report_builder",
+      "page": 9,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p9_report_builder:after:p9.report",
+          "role": "after",
+          "required": true,
+          "unit_id": "p9.report",
+          "label": "illustrative station report"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p9_report_builder:after:p9.report"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_briefing_identity",
+      "page": 1,
+      "source_span": "identify this as the coordinator's briefing for our volunteer observing teams",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_occultation_definition",
+      "page": 2,
+      "source_span": "an asteroid occultation happens when an asteroid passes in front of a background star as seen from one particular location, so the star briefly disappears and then reappears",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_timing_is_measurement",
+      "page": 2,
+      "source_span": "these precisely timed disappearance and reappearance moments are exactly what our observers must capture",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_connected_line",
+      "page": 3,
+      "source_span": "the distant star, the asteroid, its moving shadow corridor, and our separated ground stations form one connected line",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_inside_corridor_only",
+      "page": 3,
+      "source_span": "only stations standing inside the sweeping corridor will witness the blink",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_depth_ordering",
+      "page": 3,
+      "source_span": "the depth from the far star to the near ground stays legible",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_schedule_sequence",
+      "page": 4,
+      "source_span": "20:10 check-in, 20:25 clock and recorder verification, 20:45 deployment to six stations, a protected recording window from 21:28 to 21:31, and 21:45 data handoff",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_illustrative_schedule",
+      "page": 4,
+      "source_span": "as our illustrative schedule for the night",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_six_station_roles",
+      "page": 5,
+      "source_span": "the six field stations, each with its observing role, equipment, and its own readiness checks — clock verified, recorder tested, sightline clear",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_no_deploy_until_ready",
+      "page": 5,
+      "source_span": "no team deploys until its checks are complete",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_common_time_reference",
+      "page": 6,
+      "source_span": "the 20:25 clock and recorder verification aligns every station to a common time reference",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_comparable_timings",
+      "page": 6,
+      "source_span": "so that disappearance and reappearance times from different sites can later be compared meaningfully",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_transition_to_quiet",
+      "page": 7,
+      "source_span": "Use \"From briefing to a room that goes silent\" to mark the shift from planning into the protected recording window",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_continuous_recording_window",
+      "page": 8,
+      "source_span": "from 21:28 to 21:31 all stations record continuously and without interruption around the expected moment",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_discipline_not_event",
+      "page": 8,
+      "source_span": "this window is our recording discipline rather than a guaranteed astronomical event",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_handoff_metadata",
+      "page": 9,
+      "source_span": "at 21:45 each team hands off its timed recording with its metadata",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_chords_and_nondetections",
+      "page": 9,
+      "source_span": "separated stations' timings can form chords across the asteroid's projected silhouette while well-timed non-detections constrain its boundary — so both a positive timing and a clean non-detection are valuable",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_star_wink",
+      "page": 2,
+      "source_span": "Let a looping, sustained animation show the star winking out as the silhouette crosses it and returning as the silhouette clears, so the audience sees the blink itself is the measurement.",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_star_wink"
+    },
+    {
+      "requirement_id": "p3_orbit_scene",
+      "page": 3,
+      "source_span": "Build this central view as a real-time interactive 3D scene with Three.js: let the viewer drag to orbit the arrangement and change viewpoint, so the depth from the far star to the near ground stays legible while the shadow corridor sweeps across the six station markers and reveals which stations fall inside or outside it.",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_orbit_scene"
+    },
+    {
+      "requirement_id": "p4_timeline_slider",
+      "page": 4,
+      "source_span": "Give the audience a slider that scrubs across these labelled checkpoints; at each stop the highlighted phase, the field's operating state, and the short \"what your team does now\" note update together so anyone can find their moment.",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_timeline_slider"
+    },
+    {
+      "requirement_id": "p5_station_cards",
+      "page": 5,
+      "source_span": "Let the audience click any of the six station cards so that its highlight, its detailed check list showing complete versus pending items, and the overall ready-station tally all change together, making it obvious which stations still block deployment.",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_station_cards"
+    },
+    {
+      "requirement_id": "p6_sync_process",
+      "page": 6,
+      "source_span": "Run an auto-staged process that advances through the named stages — reference signal acquired, station clocks compared, offsets noted, recorders confirmed — keeping each completed stage visible and stopping on a clear \"all stations synchronized\" state.",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_sync_process"
+    },
+    {
+      "requirement_id": "p8_recording_pulse",
+      "page": 8,
+      "source_span": "Hold the page visually quiet with a single sustained motion — a steady \"recording\" pulse and a slow sweep across the window — so the calm, uninterrupted state is unmistakable and no one is tempted to intervene.",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_recording_pulse"
+    },
+    {
+      "requirement_id": "p9_report_builder",
+      "page": 9,
+      "source_span": "Give the audience a Next control that adds one illustrative station report at a time; with each step a new positive chord or a boundary-constraining non-detection appears across the silhouette and the count of contributing stations updates alongside it, showing how the collective picture would build up once the data is processed.",
+      "owner": "declared_dynamic",
+      "owner_id": "p9_report_builder"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_star_wink",
+        "page": 2,
+        "source_span": "Let a looping, sustained animation show the star winking out as the silhouette crosses it and returning as the silhouette clears, so the audience sees the blink itself is the measurement.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_star_wink"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_orbit_scene",
+        "page": 3,
+        "source_span": "Build this central view as a real-time interactive 3D scene with Three.js: let the viewer drag to orbit the arrangement and change viewpoint, so the depth from the far star to the near ground stays legible while the shadow corridor sweeps across the six station markers and reveals which stations fall inside or outside it.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_orbit_scene"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_timeline_slider",
+        "page": 4,
+        "source_span": "Give the audience a slider that scrubs across these labelled checkpoints; at each stop the highlighted phase, the field's operating state, and the short \"what your team does now\" note update together so anyone can find their moment.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_timeline_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_station_cards",
+        "page": 5,
+        "source_span": "Let the audience click any of the six station cards so that its highlight, its detailed check list showing complete versus pending items, and the overall ready-station tally all change together, making it obvious which stations still block deployment.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_station_cards"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_sync_process",
+        "page": 6,
+        "source_span": "Run an auto-staged process that advances through the named stages — reference signal acquired, station clocks compared, offsets noted, recorders confirmed — keeping each completed stage visible and stopping on a clear \"all stations synchronized\" state.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_sync_process"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_recording_pulse",
+        "page": 8,
+        "source_span": "Hold the page visually quiet with a single sustained motion — a steady \"recording\" pulse and a slow sweep across the window — so the calm, uninterrupted state is unmistakable and no one is tempted to intervene.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_recording_pulse"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p9_report_builder",
+        "page": 9,
+        "source_span": "Give the audience a Next control that adds one illustrative station report at a time; with each step a new positive chord or a boundary-constraining non-detection appears across the silhouette and the count of contributing stations updates alongside it, showing how the collective picture would build up once the data is processed.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p9_report_builder"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "selection_closure_adapter_version": "hard_selection_adapter_v3_exact_selection_closure",
+  "plan_sha256": "0db69731b32759820bdbc184cec128a1e02daa1b6de8d44ce40b6ca25677e25d"
+}

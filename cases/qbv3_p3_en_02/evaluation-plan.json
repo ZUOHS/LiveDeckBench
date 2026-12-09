@@ -1,0 +1,2699 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_p3_en_02",
+  "lang": "en",
+  "page_count": 9,
+  "difficulty_track": "spatial_3d",
+  "query_sha256": "8c0aa00109001ef6695bdf1c7c81a28afadebea3ce355f2675fb82ac869aae8a",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Use \"ClearApproach: Winter Medevac Readiness\" as the title",
+        "identify this as a capital-planning proposal for the hospital board and Chief of Emergency Medicine"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "The cover title is \"ClearApproach: Winter Medevac Readiness\".",
+          "anchor_type": "entity",
+          "expected_observation": "The settled cover shows the exact title text.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"ClearApproach: Winter Medevac Readiness\" as the title",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_audience",
+          "page": 1,
+          "claim": "The deck is identified as a capital-planning proposal for the hospital board and the Chief of Emergency Medicine.",
+          "anchor_type": "entity",
+          "expected_observation": "The cover names the proposal type and its intended board/Chief audience.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "identify this as a capital-planning proposal for the hospital board and Chief of Emergency Medicine",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_audience": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "manual snow removal on an elevated helipad is dangerous for the staff sent out to clear it",
+        "it delays critical medevac flights when minutes matter",
+        "a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_manual_danger",
+          "page": 2,
+          "claim": "Manual snow removal on an elevated helipad is dangerous for the staff sent to clear it.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states the staff-safety hazard of manual clearing on the elevated pad.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "manual snow removal on an elevated helipad is dangerous for the staff sent out to clear it",
+          "required_state_ids": [
+            "baseline",
+            "p2_hazard_hover:after:p2.worker",
+            "p2_hazard_hover:after:p2.hmark",
+            "p2_hazard_hover:after:p2.clock"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_flight_delay",
+          "page": 2,
+          "claim": "Manual clearing delays critical medevac flights when minutes matter.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page states that manual clearing delays time-critical medevac flights.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "it delays critical medevac flights when minutes matter",
+          "required_state_ids": [
+            "baseline",
+            "p2_hazard_hover:after:p2.worker",
+            "p2_hazard_hover:after:p2.hmark",
+            "p2_hazard_hover:after:p2.clock"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_hazard_points",
+          "page": 2,
+          "claim": "Three hazard points are shown: a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "The settled page presents the three distinct hazard points together.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock",
+          "required_state_ids": [
+            "baseline",
+            "p2_hazard_hover:after:p2.worker",
+            "p2_hazard_hover:after:p2.hmark",
+            "p2_hazard_hover:after:p2.clock"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_hazard_hover:after:p2.worker",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.worker",
+            "label": "a worker at the exposed pad edge"
+          },
+          {
+            "state_id": "p2_hazard_hover:after:p2.hmark",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.hmark",
+            "label": "the snow-covered \"H\" marking"
+          },
+          {
+            "state_id": "p2_hazard_hover:after:p2.clock",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.clock",
+            "label": "the delayed-arrival clock"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_hazard_hover",
+            "page": 2,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_hazard_hover:after:p2.worker",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.worker",
+                "label": "a worker at the exposed pad edge"
+              },
+              {
+                "state_id": "p2_hazard_hover:after:p2.hmark",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.hmark",
+                "label": "the snow-covered \"H\" marking"
+              },
+              {
+                "state_id": "p2_hazard_hover:after:p2.clock",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.clock",
+                "label": "the delayed-arrival clock"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_hazard_hover:after:p2.worker",
+              "p2_hazard_hover:after:p2.hmark",
+              "p2_hazard_hover:after:p2.clock"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_hazard_hover:after:p2.worker",
+          "p2_hazard_hover:after:p2.hmark",
+          "p2_hazard_hover:after:p2.clock"
+        ],
+        "anchor_bindings": {
+          "p2_manual_danger": [
+            "baseline",
+            "p2_hazard_hover:after:p2.worker",
+            "p2_hazard_hover:after:p2.hmark",
+            "p2_hazard_hover:after:p2.clock"
+          ],
+          "p2_flight_delay": [
+            "baseline",
+            "p2_hazard_hover:after:p2.worker",
+            "p2_hazard_hover:after:p2.hmark",
+            "p2_hazard_hover:after:p2.clock"
+          ],
+          "p2_hazard_points": [
+            "baseline",
+            "p2_hazard_hover:after:p2.worker",
+            "p2_hazard_hover:after:p2.hmark",
+            "p2_hazard_hover:after:p2.clock"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "chemical de-icers can corrode the aluminum airframes of the helicopters we depend on",
+        "which is why we rule them out for this surface"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_corrosion",
+          "page": 3,
+          "claim": "Chemical de-icers can corrode the aluminum airframes of the helicopters relied upon.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page states that chemical de-icers corrode aluminum helicopter airframes.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "chemical de-icers can corrode the aluminum airframes of the helicopters we depend on",
+          "required_state_ids": [
+            "baseline",
+            "p3_airframe_toggle:after:p3.applied",
+            "p3_airframe_toggle:after:p3.nocontact"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_ruleout",
+          "page": 3,
+          "claim": "Because of that corrosion risk, chemical de-icers are ruled out for this surface.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page states that chemical de-icers are excluded for the pad.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "which is why we rule them out for this surface",
+          "required_state_ids": [
+            "baseline",
+            "p3_airframe_toggle:after:p3.applied",
+            "p3_airframe_toggle:after:p3.nocontact"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_airframe_toggle:after:p3.applied",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.applied",
+            "label": "chemical de-icer applied"
+          },
+          {
+            "state_id": "p3_airframe_toggle:after:p3.nocontact",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.nocontact",
+            "label": "no chemical contact"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_airframe_toggle",
+            "page": 3,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_airframe_toggle:after:p3.applied",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.applied",
+                "label": "chemical de-icer applied"
+              },
+              {
+                "state_id": "p3_airframe_toggle:after:p3.nocontact",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.nocontact",
+                "label": "no chemical contact"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_airframe_toggle:after:p3.applied",
+              "p3_airframe_toggle:after:p3.nocontact"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_airframe_toggle:after:p3.applied",
+          "p3_airframe_toggle:after:p3.nocontact"
+        ],
+        "anchor_bindings": {
+          "p3_corrosion": [
+            "baseline",
+            "p3_airframe_toggle:after:p3.applied",
+            "p3_airframe_toggle:after:p3.nocontact"
+          ],
+          "p3_ruleout": [
+            "baseline",
+            "p3_airframe_toggle:after:p3.applied",
+            "p3_airframe_toggle:after:p3.nocontact"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the active FAA Advisory Circular 150/5390-2D provides heliport design standards and says a heliport exposed to winter weather should be designed around the snow- and ice-control methods and equipment that will be used",
+        "bridge from the winter problem to the proposed heated-pad approach, without presenting the proposal as an FAA mandate or guarantee of an always-clear surface"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_faa_standard",
+          "page": 4,
+          "claim": "Active FAA Advisory Circular 150/5390-2D provides heliport design standards and says winter-weather heliports should accommodate the snow- and ice-control methods and equipment to be used.",
+          "anchor_type": "fact",
+          "expected_observation": "The page names active FAA AC 150/5390-2D and accurately frames its snow- and ice-control design guidance.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the active FAA Advisory Circular 150/5390-2D provides heliport design standards and says a heliport exposed to winter weather should be designed around the snow- and ice-control methods and equipment that will be used",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_reliable_surface",
+          "page": 4,
+          "claim": "The current FAA design guidance motivates evaluating the heated-pad approach without making it an FAA mandate or performance guarantee.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page connects the guidance to the proposal while visibly avoiding a mandate or always-clear guarantee.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "bridge from the winter problem to the proposed heated-pad approach, without presenting the proposal as an FAA mandate or guarantee of an always-clear surface",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p4_faa_standard": [
+            "baseline"
+          ],
+          "p4_reliable_surface": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the PEX tubing embedded directly in the concrete",
+        "heated glycol pumped through it",
+        "a warm-to-cool heat gradient rising toward the surface"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_pex_tubing",
+          "page": 5,
+          "claim": "PEX tubing is embedded directly in the concrete landing pad.",
+          "anchor_type": "entity",
+          "expected_observation": "The cutaway shows PEX tubing embedded in the concrete pad.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the PEX tubing embedded directly in the concrete",
+          "required_state_ids": [
+            "baseline",
+            "p5_orbit_scene:after:p5.orbit",
+            "p5_orbit_scene:after:p5.tilt"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_glycol",
+          "page": 5,
+          "claim": "Heated glycol is pumped through the embedded tubing.",
+          "anchor_type": "fact",
+          "expected_observation": "The scene shows heated glycol moving through the tubing.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "heated glycol pumped through it",
+          "required_state_ids": [
+            "baseline",
+            "p5_orbit_scene:after:p5.orbit",
+            "p5_orbit_scene:after:p5.tilt"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_gradient",
+          "page": 5,
+          "claim": "A warm-to-cool heat gradient rises toward the pad surface.",
+          "anchor_type": "relationship",
+          "expected_observation": "The scene shows a warm-to-cool gradient rising from the tubing to the surface.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a warm-to-cool heat gradient rising toward the surface",
+          "required_state_ids": [
+            "baseline",
+            "p5_orbit_scene:after:p5.orbit",
+            "p5_orbit_scene:after:p5.tilt"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_orbit_scene:after:p5.orbit",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.orbit",
+            "label": "orbit"
+          },
+          {
+            "state_id": "p5_orbit_scene:after:p5.tilt",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.tilt",
+            "label": "tilt"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_heat_flow",
+            "page": 5,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_heat_flow:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_orbit_scene",
+            "page": 5,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_orbit_scene:after:p5.orbit",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.orbit",
+                "label": "orbit"
+              },
+              {
+                "state_id": "p5_orbit_scene:after:p5.tilt",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.tilt",
+                "label": "tilt"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_orbit_scene:mid:p5.orbit",
+              "p5_orbit_scene:after:p5.orbit",
+              "p5_orbit_scene:mid:p5.tilt",
+              "p5_orbit_scene:after:p5.tilt"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_orbit_scene:after:p5.orbit",
+          "p5_orbit_scene:after:p5.tilt"
+        ],
+        "anchor_bindings": {
+          "p5_pex_tubing": [
+            "baseline",
+            "p5_orbit_scene:after:p5.orbit",
+            "p5_orbit_scene:after:p5.tilt"
+          ],
+          "p5_glycol": [
+            "baseline",
+            "p5_orbit_scene:after:p5.orbit",
+            "p5_orbit_scene:after:p5.tilt"
+          ],
+          "p5_gradient": [
+            "baseline",
+            "p5_orbit_scene:after:p5.orbit",
+            "p5_orbit_scene:after:p5.tilt"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the system melts snow at a rate of 1 inch per hour at a -10°C ambient temperature",
+        "6. Page 6 | How fast it clears: Present the melting performance, anchored on the illustrative figure that the system melts snow at a rate of 1 inch per hour at a -10°C ambient temperature. A slider moves between three named elapsed-time checkpoints — 0 hours, 1 hour, and 3 hours — while ambient temperature stays fixed at -10°C and the illustrative starting snow depth is stated as 3 inches; at each checkpoint, elapsed time, remaining snow depth, and pad status update together. Label this as an illustrative calculation that can be reproduced from the stated 1 inch per hour rate."
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_melt_rate",
+          "page": 6,
+          "claim": "The system melts snow at a rate of 1 inch per hour at a -10°C ambient temperature.",
+          "anchor_type": "value",
+          "expected_observation": "The page shows the 1 inch/hour melt rate at -10°C figure.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the system melts snow at a rate of 1 inch per hour at a -10°C ambient temperature",
+          "required_state_ids": [
+            "baseline",
+            "p6_temp_slider:after:p6_temp_slider.u1",
+            "p6_temp_slider:after:p6_temp_slider.u2",
+            "p6_temp_slider:after:p6_temp_slider.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_hard_cold",
+          "page": 6,
+          "claim": "The pad still clears even in hard cold.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page conveys that clearing continues in severe cold.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "6. Page 6 | How fast it clears: Present the melting performance, anchored on the illustrative figure that the system melts snow at a rate of 1 inch per hour at a -10°C ambient temperature. A slider moves between three named elapsed-time checkpoints — 0 hours, 1 hour, and 3 hours — while ambient temperature stays fixed at -10°C and the illustrative starting snow depth is stated as 3 inches; at each checkpoint, elapsed time, remaining snow depth, and pad status update together. Label this as an illustrative calculation that can be reproduced from the stated 1 inch per hour rate.",
+          "required_state_ids": [
+            "baseline",
+            "p6_temp_slider:after:p6_temp_slider.u1",
+            "p6_temp_slider:after:p6_temp_slider.u2",
+            "p6_temp_slider:after:p6_temp_slider.u3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_temp_slider:after:p6_temp_slider.u1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6_temp_slider.u1",
+            "label": "0 hours"
+          },
+          {
+            "state_id": "p6_temp_slider:after:p6_temp_slider.u2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6_temp_slider.u2",
+            "label": "1 hour"
+          },
+          {
+            "state_id": "p6_temp_slider:after:p6_temp_slider.u3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6_temp_slider.u3",
+            "label": "3 hours"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_temp_slider",
+            "page": 6,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_temp_slider:after:p6_temp_slider.u1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6_temp_slider.u1",
+                "label": "0 hours"
+              },
+              {
+                "state_id": "p6_temp_slider:after:p6_temp_slider.u2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6_temp_slider.u2",
+                "label": "1 hour"
+              },
+              {
+                "state_id": "p6_temp_slider:after:p6_temp_slider.u3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6_temp_slider.u3",
+                "label": "3 hours"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_temp_slider:after:p6_temp_slider.u1",
+              "p6_temp_slider:after:p6_temp_slider.u2",
+              "p6_temp_slider:after:p6_temp_slider.u3"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_temp_slider:after:p6_temp_slider.u1",
+          "p6_temp_slider:after:p6_temp_slider.u2",
+          "p6_temp_slider:after:p6_temp_slider.u3"
+        ],
+        "anchor_bindings": {
+          "p6_melt_rate": [
+            "baseline",
+            "p6_temp_slider:after:p6_temp_slider.u1",
+            "p6_temp_slider:after:p6_temp_slider.u2",
+            "p6_temp_slider:after:p6_temp_slider.u3"
+          ],
+          "p6_hard_cold": [
+            "baseline",
+            "p6_temp_slider:after:p6_temp_slider.u1",
+            "p6_temp_slider:after:p6_temp_slider.u2",
+            "p6_temp_slider:after:p6_temp_slider.u3"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Compare a manual-shoveling response against the heated pad for an incoming medevac flight",
+        "the growing delay of manual clearing versus the earlier readiness of the heated pad accumulates stage by stage and stays on screen"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_compare",
+          "page": 7,
+          "claim": "The page compares a manual-shoveling response against the heated pad for an incoming medevac flight.",
+          "anchor_type": "comparison",
+          "expected_observation": "Both a manual lane and a heated-pad lane are shown for an incoming medevac.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Compare a manual-shoveling response against the heated pad for an incoming medevac flight",
+          "required_state_ids": [
+            "baseline",
+            "p7_readiness_steps:after:p7.stages"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_delay_accum",
+          "page": 7,
+          "claim": "The growing delay of manual clearing versus the earlier readiness of the heated pad accumulates and stays on screen.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The accumulated manual delay contrasted with heated-pad readiness remains visible.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the growing delay of manual clearing versus the earlier readiness of the heated pad accumulates stage by stage and stays on screen",
+          "required_state_ids": [
+            "baseline",
+            "p7_readiness_steps:after:p7.stages"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_readiness_steps:after:p7.stages",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.stages",
+            "label": "the arrival stages"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_readiness_steps",
+            "page": 7,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_readiness_steps:after:p7.stages",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.stages",
+                "label": "the arrival stages"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_readiness_steps:after:p7.stages"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_readiness_steps:after:p7.stages"
+        ],
+        "anchor_bindings": {
+          "p7_compare": [
+            "baseline",
+            "p7_readiness_steps:after:p7.stages"
+          ],
+          "p7_delay_accum": [
+            "baseline",
+            "p7_readiness_steps:after:p7.stages"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "approve the capital expenditure to support more reliable winter medevac access",
+        "carry the risk of delayed flights and staff exposure through another season"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_approve",
+          "page": 8,
+          "claim": "One option is to approve the capital expenditure to support more reliable winter medevac access.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page states the approve-and-guarantee-access option.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "approve the capital expenditure to support more reliable winter medevac access",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_carry_risk",
+          "page": 8,
+          "claim": "The other option is to carry the risk of delayed flights and staff exposure through another season.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page states the carry-the-risk alternative through another season.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "carry the risk of delayed flights and staff exposure through another season",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p8_approve": [
+            "baseline"
+          ],
+          "p8_carry_risk": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Close with a direct request to approve installation of the radiant heating system before winter"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_ask",
+          "page": 9,
+          "claim": "The closing makes a direct request to approve installation of the radiant heating system before winter.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The final page states the direct ask to approve installation before winter.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Close with a direct request to approve installation of the radiant heating system before winter",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_ask": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_hazard_hover",
+      "origin_contract_id": "p2_hazard_hover",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Hovering the three hazard points in turn — a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock — updates a short hazard note, flips the pad's readiness indicator, and highlights that point, so the board can weigh all three risks together.",
+      "target": "three rooftop hazard points",
+      "carrier_scope": "content",
+      "semantic_variable": "active hazard point",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.worker",
+          "unit_kind": "target",
+          "label": "a worker at the exposed pad edge",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "short hazard note",
+            "readiness indicator",
+            "point highlight"
+          ]
+        },
+        {
+          "unit_id": "p2.hmark",
+          "unit_kind": "target",
+          "label": "the snow-covered \"H\" marking",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "short hazard note",
+            "readiness indicator",
+            "point highlight"
+          ]
+        },
+        {
+          "unit_id": "p2.clock",
+          "unit_kind": "target",
+          "label": "the delayed-arrival clock",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "short hazard note",
+            "readiness indicator",
+            "point highlight"
+          ]
+        }
+      ],
+      "required_states": [
+        "worker-at-pad-edge hazard active",
+        "snow-covered H marking hazard active",
+        "delayed-arrival clock hazard active"
+      ],
+      "required_response_channels": [
+        "short hazard note",
+        "readiness indicator",
+        "point highlight"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "short hazard note",
+          "readiness indicator",
+          "point highlight"
+        ],
+        "per_unit": {
+          "p2.worker": [
+            "short hazard note",
+            "readiness indicator",
+            "point highlight"
+          ],
+          "p2.hmark": [
+            "short hazard note",
+            "readiness indicator",
+            "point highlight"
+          ],
+          "p2.clock": [
+            "short hazard note",
+            "readiness indicator",
+            "point highlight"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the three hazard points can be hovered and updates its linked hazard note, readiness indicator, and highlight."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.worker",
+            "label": "a worker at the exposed pad edge"
+          },
+          {
+            "id": "p2.hmark",
+            "label": "the snow-covered \"H\" marking"
+          },
+          {
+            "id": "p2.clock",
+            "label": "the delayed-arrival clock"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "worker-at-pad-edge hazard active"
+          },
+          {
+            "id": "state-2",
+            "label": "snow-covered H marking hazard active"
+          },
+          {
+            "id": "state-3",
+            "label": "delayed-arrival clock hazard active"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "short hazard note"
+          },
+          {
+            "id": "channel-2",
+            "label": "readiness indicator"
+          },
+          {
+            "id": "channel-3",
+            "label": "point highlight"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the three hazard points can be hovered and updates its linked hazard note, readiness indicator, and highlight."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the three hazard points can be hovered and updates its linked hazard note, readiness indicator, and highlight.",
+      "semantic_purpose": "Let the board weigh all three winter-rooftop risks together.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_hazard_hover",
+        "page": 2,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_hazard_hover:after:p2.worker",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.worker",
+            "label": "a worker at the exposed pad edge"
+          },
+          {
+            "state_id": "p2_hazard_hover:after:p2.hmark",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.hmark",
+            "label": "the snow-covered \"H\" marking"
+          },
+          {
+            "state_id": "p2_hazard_hover:after:p2.clock",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.clock",
+            "label": "the delayed-arrival clock"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_hazard_hover:after:p2.worker",
+          "p2_hazard_hover:after:p2.hmark",
+          "p2_hazard_hover:after:p2.clock"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_airframe_toggle",
+      "origin_contract_id": "p3_airframe_toggle",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Clicking between \"chemical de-icer applied\" and \"no chemical contact\" switches the airframe surface between a corroded and a clean condition, making the trade-off visible at a glance.",
+      "target": "airframe surface",
+      "carrier_scope": "content",
+      "semantic_variable": "chemical contact state",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p3.applied",
+          "unit_kind": "checkpoint",
+          "label": "chemical de-icer applied",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "airframe surface condition"
+          ]
+        },
+        {
+          "unit_id": "p3.nocontact",
+          "unit_kind": "checkpoint",
+          "label": "no chemical contact",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "airframe surface condition"
+          ]
+        }
+      ],
+      "required_states": [
+        "corroded",
+        "clean"
+      ],
+      "required_response_channels": [
+        "airframe surface condition"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "airframe surface condition"
+        ],
+        "per_unit": {
+          "p3.applied": [
+            "airframe surface condition"
+          ],
+          "p3.nocontact": [
+            "airframe surface condition"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Both toggle states are reachable and show their corroded or clean airframe condition."
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.applied",
+            "label": "chemical de-icer applied"
+          },
+          {
+            "id": "p3.nocontact",
+            "label": "no chemical contact"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "corroded"
+          },
+          {
+            "id": "state-2",
+            "label": "clean"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "airframe surface condition"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Both toggle states are reachable and show their corroded or clean airframe condition."
+          }
+        ]
+      },
+      "completion_condition": "Both toggle states are reachable and show their corroded or clean airframe condition.",
+      "semantic_purpose": "Make the corrosion trade-off of chemical de-icers visible at a glance.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_airframe_toggle",
+        "page": 3,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_airframe_toggle:after:p3.applied",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.applied",
+            "label": "chemical de-icer applied"
+          },
+          {
+            "state_id": "p3_airframe_toggle:after:p3.nocontact",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.nocontact",
+            "label": "no chemical contact"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_airframe_toggle:after:p3.applied",
+          "p3_airframe_toggle:after:p3.nocontact"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_heat_flow",
+      "origin_contract_id": "p5_heat_flow",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Build an operable real-time Three.js scene of the concrete landing pad, showing the PEX tubing embedded directly in the concrete with heated glycol pumped through it and a warm-to-cool heat gradient rising toward the surface.",
+      "target": "heated glycol flow and rising heat gradient",
+      "carrier_scope": "spatial_scene",
+      "semantic_variable": "heat distribution in the pad",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p5.gradient",
+          "unit_kind": "target",
+          "label": "heat gradient",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "heat gradient",
+            "glycol flow"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "heat gradient",
+        "glycol flow"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "heat gradient",
+          "glycol flow"
+        ],
+        "per_unit": {
+          "p5.gradient": [
+            "heat gradient",
+            "glycol flow"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Glycol flow and the warm-to-cool gradient rising toward the surface continue while the page is active."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.gradient",
+            "label": "heat gradient"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "heat gradient"
+          },
+          {
+            "id": "channel-2",
+            "label": "glycol flow"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Glycol flow and the warm-to-cool gradient rising toward the surface continue while the page is active."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Glycol flow and the warm-to-cool gradient rising toward the surface continue while the page is active.",
+      "semantic_purpose": "Convey that heat continuously spreads from the tubing up through the pad.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_heat_flow",
+        "page": 5,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_heat_flow:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p5.gradient",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_heat_flow:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_orbit_scene",
+      "origin_contract_id": "p5_orbit_scene",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Dragging to orbit and tilt the viewpoint reveals the tubing layout and the heat distribution from different angles, and the routing of the loops and the gradient from the tubing up to the pad surface must stay legible as the view changes, so the board understands exactly how heat reaches the snow.",
+      "target": "concrete landing pad cutaway scene",
+      "carrier_scope": "spatial_scene",
+      "semantic_variable": "viewpoint angle",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p5.orbit",
+          "unit_kind": "target",
+          "label": "orbit",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "tubing layout",
+            "heat distribution"
+          ]
+        },
+        {
+          "unit_id": "p5.tilt",
+          "unit_kind": "target",
+          "label": "tilt",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "tubing layout",
+            "heat distribution"
+          ]
+        }
+      ],
+      "required_states": [
+        "orbited viewpoint",
+        "tilted viewpoint"
+      ],
+      "required_response_channels": [
+        "tubing layout",
+        "heat distribution"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "tubing layout",
+          "heat distribution"
+        ],
+        "per_unit": {
+          "p5.orbit": [
+            "tubing layout",
+            "heat distribution"
+          ],
+          "p5.tilt": [
+            "tubing layout",
+            "heat distribution"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Orbiting and tilting the viewpoint keeps the loop routing and heat gradient from tubing to surface legible from different angles."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.orbit",
+            "label": "orbit"
+          },
+          {
+            "id": "p5.tilt",
+            "label": "tilt"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "orbited viewpoint"
+          },
+          {
+            "id": "state-2",
+            "label": "tilted viewpoint"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "tubing layout"
+          },
+          {
+            "id": "channel-2",
+            "label": "heat distribution"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Orbiting and tilting the viewpoint keeps the loop routing and heat gradient from tubing to surface legible from different angles."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Orbiting and tilting the viewpoint keeps the loop routing and heat gradient from tubing to surface legible from different angles.",
+      "semantic_purpose": "Show the board exactly how heat reaches the snow through the embedded tubing.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_orbit_scene",
+        "page": 5,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_orbit_scene:mid:p5.orbit",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.orbit",
+            "label": "orbit操作中"
+          },
+          {
+            "state_id": "p5_orbit_scene:after:p5.orbit",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.orbit",
+            "label": "orbit"
+          },
+          {
+            "state_id": "p5_orbit_scene:mid:p5.tilt",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.tilt",
+            "label": "tilt操作中"
+          },
+          {
+            "state_id": "p5_orbit_scene:after:p5.tilt",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.tilt",
+            "label": "tilt"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_orbit_scene:mid:p5.orbit",
+          "p5_orbit_scene:after:p5.orbit",
+          "p5_orbit_scene:mid:p5.tilt",
+          "p5_orbit_scene:after:p5.tilt"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_temp_slider",
+      "origin_contract_id": "p6_temp_slider",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "A slider moves between three named elapsed-time checkpoints — 0 hours, 1 hour, and 3 hours — while ambient temperature stays fixed at -10°C and the illustrative starting snow depth is stated as 3 inches; at each checkpoint, elapsed time, remaining snow depth, and pad status update together. Label this as an illustrative calculation that can be reproduced from the stated 1 inch per hour rate.",
+      "target": "elapsed-time slider",
+      "carrier_scope": "content",
+      "semantic_variable": "elapsed time at fixed -10°C",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6_temp_slider.u1",
+          "unit_kind": "checkpoint",
+          "label": "0 hours",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "elapsed time",
+            "remaining snow depth",
+            "pad status"
+          ]
+        },
+        {
+          "unit_id": "p6_temp_slider.u2",
+          "unit_kind": "checkpoint",
+          "label": "1 hour",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "elapsed time",
+            "remaining snow depth",
+            "pad status"
+          ]
+        },
+        {
+          "unit_id": "p6_temp_slider.u3",
+          "unit_kind": "checkpoint",
+          "label": "3 hours",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "elapsed time",
+            "remaining snow depth",
+            "pad status"
+          ]
+        }
+      ],
+      "required_states": [
+        "0 hours",
+        "1 hour",
+        "3 hours"
+      ],
+      "required_response_channels": [
+        "elapsed time",
+        "remaining snow depth",
+        "pad status"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "elapsed time",
+          "remaining snow depth",
+          "pad status"
+        ],
+        "per_unit": {
+          "p6_temp_slider.u1": [
+            "elapsed time",
+            "remaining snow depth",
+            "pad status"
+          ],
+          "p6_temp_slider.u2": [
+            "elapsed time",
+            "remaining snow depth",
+            "pad status"
+          ],
+          "p6_temp_slider.u3": [
+            "elapsed time",
+            "remaining snow depth",
+            "pad status"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All three elapsed-time checkpoints update remaining snow depth and pad status from the stated illustrative inputs."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6_temp_slider.u1",
+            "label": "0 hours"
+          },
+          {
+            "id": "p6_temp_slider.u2",
+            "label": "1 hour"
+          },
+          {
+            "id": "p6_temp_slider.u3",
+            "label": "3 hours"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "0 hours"
+          },
+          {
+            "id": "state-2",
+            "label": "1 hour"
+          },
+          {
+            "id": "state-3",
+            "label": "3 hours"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "elapsed time"
+          },
+          {
+            "id": "channel-2",
+            "label": "remaining snow depth"
+          },
+          {
+            "id": "channel-3",
+            "label": "pad status"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All three elapsed-time checkpoints update remaining snow depth and pad status from the stated illustrative inputs."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "All three elapsed-time checkpoints update remaining snow depth and pad status from the stated illustrative inputs.",
+      "semantic_purpose": "Make the stated 1 inch per hour example reproducible without inventing a temperature-response curve.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_temp_slider",
+        "page": 6,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_temp_slider:after:p6_temp_slider.u1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6_temp_slider.u1",
+            "label": "0 hours"
+          },
+          {
+            "state_id": "p6_temp_slider:after:p6_temp_slider.u2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6_temp_slider.u2",
+            "label": "1 hour"
+          },
+          {
+            "state_id": "p6_temp_slider:after:p6_temp_slider.u3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6_temp_slider.u3",
+            "label": "3 hours"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_temp_slider:after:p6_temp_slider.u1",
+          "p6_temp_slider:after:p6_temp_slider.u2",
+          "p6_temp_slider:after:p6_temp_slider.u3"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_readiness_steps",
+      "origin_contract_id": "p7_readiness_steps",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "A visible Next control steps through the arrival stages; each advance moves the shared arrival clock, updates the pad status in both the manual lane and the heated lane, and marks which lane is flight-ready at that moment, so the growing delay of manual clearing versus the earlier readiness of the heated pad accumulates stage by stage and stays on screen.",
+      "target": "medevac arrival timeline across manual and heated lanes",
+      "carrier_scope": "content",
+      "semantic_variable": "arrival stage",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p7.stages",
+          "unit_kind": "step",
+          "label": "the arrival stages",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "shared arrival clock",
+            "manual lane pad status",
+            "heated lane pad status",
+            "flight-ready lane marker"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "shared arrival clock",
+        "manual lane pad status",
+        "heated lane pad status",
+        "flight-ready lane marker"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "shared arrival clock",
+          "manual lane pad status",
+          "heated lane pad status",
+          "flight-ready lane marker"
+        ],
+        "per_unit": {
+          "p7.stages": [
+            "shared arrival clock",
+            "manual lane pad status",
+            "heated lane pad status",
+            "flight-ready lane marker"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each Next advance moves the shared clock, updates both lane statuses, marks the flight-ready lane, and the accumulated contrast stays on screen."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.stages",
+            "label": "the arrival stages"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "shared arrival clock"
+          },
+          {
+            "id": "channel-2",
+            "label": "manual lane pad status"
+          },
+          {
+            "id": "channel-3",
+            "label": "heated lane pad status"
+          },
+          {
+            "id": "channel-4",
+            "label": "flight-ready lane marker"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each Next advance moves the shared clock, updates both lane statuses, marks the flight-ready lane, and the accumulated contrast stays on screen."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each Next advance moves the shared clock, updates both lane statuses, marks the flight-ready lane, and the accumulated contrast stays on screen.",
+      "semantic_purpose": "Show the growing manual delay against the heated pad's immediate readiness.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_readiness_steps",
+        "page": 7,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_readiness_steps:after:p7.stages",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.stages",
+            "label": "the arrival stages"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_readiness_steps:after:p7.stages"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_hazard_hover",
+      "page": 2,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_hazard_hover:after:p2.worker",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.worker",
+          "label": "a worker at the exposed pad edge"
+        },
+        {
+          "state_id": "p2_hazard_hover:after:p2.hmark",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.hmark",
+          "label": "the snow-covered \"H\" marking"
+        },
+        {
+          "state_id": "p2_hazard_hover:after:p2.clock",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.clock",
+          "label": "the delayed-arrival clock"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_hazard_hover:after:p2.worker",
+        "p2_hazard_hover:after:p2.hmark",
+        "p2_hazard_hover:after:p2.clock"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_airframe_toggle",
+      "page": 3,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_airframe_toggle:after:p3.applied",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.applied",
+          "label": "chemical de-icer applied"
+        },
+        {
+          "state_id": "p3_airframe_toggle:after:p3.nocontact",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.nocontact",
+          "label": "no chemical contact"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_airframe_toggle:after:p3.applied",
+        "p3_airframe_toggle:after:p3.nocontact"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_heat_flow",
+      "page": 5,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_heat_flow:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p5.gradient",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_heat_flow:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_orbit_scene",
+      "page": 5,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_orbit_scene:mid:p5.orbit",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.orbit",
+          "label": "orbit操作中"
+        },
+        {
+          "state_id": "p5_orbit_scene:after:p5.orbit",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.orbit",
+          "label": "orbit"
+        },
+        {
+          "state_id": "p5_orbit_scene:mid:p5.tilt",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.tilt",
+          "label": "tilt操作中"
+        },
+        {
+          "state_id": "p5_orbit_scene:after:p5.tilt",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.tilt",
+          "label": "tilt"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_orbit_scene:mid:p5.orbit",
+        "p5_orbit_scene:after:p5.orbit",
+        "p5_orbit_scene:mid:p5.tilt",
+        "p5_orbit_scene:after:p5.tilt"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_temp_slider",
+      "page": 6,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_temp_slider:after:p6_temp_slider.u1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6_temp_slider.u1",
+          "label": "0 hours"
+        },
+        {
+          "state_id": "p6_temp_slider:after:p6_temp_slider.u2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6_temp_slider.u2",
+          "label": "1 hour"
+        },
+        {
+          "state_id": "p6_temp_slider:after:p6_temp_slider.u3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6_temp_slider.u3",
+          "label": "3 hours"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_temp_slider:after:p6_temp_slider.u1",
+        "p6_temp_slider:after:p6_temp_slider.u2",
+        "p6_temp_slider:after:p6_temp_slider.u3"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_readiness_steps",
+      "page": 7,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_readiness_steps:after:p7.stages",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.stages",
+          "label": "the arrival stages"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_readiness_steps:after:p7.stages"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "Use \"ClearApproach: Winter Medevac Readiness\" as the title",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_audience",
+      "page": 1,
+      "source_span": "identify this as a capital-planning proposal for the hospital board and Chief of Emergency Medicine",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_manual_danger",
+      "page": 2,
+      "source_span": "manual snow removal on an elevated helipad is dangerous for the staff sent out to clear it",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_flight_delay",
+      "page": 2,
+      "source_span": "it delays critical medevac flights when minutes matter",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_hazard_points",
+      "page": 2,
+      "source_span": "a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_corrosion",
+      "page": 3,
+      "source_span": "chemical de-icers can corrode the aluminum airframes of the helicopters we depend on",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_ruleout",
+      "page": 3,
+      "source_span": "which is why we rule them out for this surface",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_faa_standard",
+      "page": 4,
+      "source_span": "the active FAA Advisory Circular 150/5390-2D provides heliport design standards and says a heliport exposed to winter weather should be designed around the snow- and ice-control methods and equipment that will be used",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_reliable_surface",
+      "page": 4,
+      "source_span": "bridge from the winter problem to the proposed heated-pad approach, without presenting the proposal as an FAA mandate or guarantee of an always-clear surface",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_pex_tubing",
+      "page": 5,
+      "source_span": "the PEX tubing embedded directly in the concrete",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_glycol",
+      "page": 5,
+      "source_span": "heated glycol pumped through it",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_gradient",
+      "page": 5,
+      "source_span": "a warm-to-cool heat gradient rising toward the surface",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_melt_rate",
+      "page": 6,
+      "source_span": "the system melts snow at a rate of 1 inch per hour at a -10°C ambient temperature",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_hard_cold",
+      "page": 6,
+      "source_span": "6. Page 6 | How fast it clears: Present the melting performance, anchored on the illustrative figure that the system melts snow at a rate of 1 inch per hour at a -10°C ambient temperature. A slider moves between three named elapsed-time checkpoints — 0 hours, 1 hour, and 3 hours — while ambient temperature stays fixed at -10°C and the illustrative starting snow depth is stated as 3 inches; at each checkpoint, elapsed time, remaining snow depth, and pad status update together. Label this as an illustrative calculation that can be reproduced from the stated 1 inch per hour rate.",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_compare",
+      "page": 7,
+      "source_span": "Compare a manual-shoveling response against the heated pad for an incoming medevac flight",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_delay_accum",
+      "page": 7,
+      "source_span": "the growing delay of manual clearing versus the earlier readiness of the heated pad accumulates stage by stage and stays on screen",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_approve",
+      "page": 8,
+      "source_span": "approve the capital expenditure to support more reliable winter medevac access",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_carry_risk",
+      "page": 8,
+      "source_span": "carry the risk of delayed flights and staff exposure through another season",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_ask",
+      "page": 9,
+      "source_span": "Close with a direct request to approve installation of the radiant heating system before winter",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_hazard_hover",
+      "page": 2,
+      "source_span": "Hovering the three hazard points in turn — a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock — updates a short hazard note, flips the pad's readiness indicator, and highlights that point, so the board can weigh all three risks together.",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_hazard_hover"
+    },
+    {
+      "requirement_id": "p3_airframe_toggle",
+      "page": 3,
+      "source_span": "Clicking between \"chemical de-icer applied\" and \"no chemical contact\" switches the airframe surface between a corroded and a clean condition, making the trade-off visible at a glance.",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_airframe_toggle"
+    },
+    {
+      "requirement_id": "p5_heat_flow",
+      "page": 5,
+      "source_span": "Build an operable real-time Three.js scene of the concrete landing pad, showing the PEX tubing embedded directly in the concrete with heated glycol pumped through it and a warm-to-cool heat gradient rising toward the surface.",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_heat_flow"
+    },
+    {
+      "requirement_id": "p5_orbit_scene",
+      "page": 5,
+      "source_span": "Dragging to orbit and tilt the viewpoint reveals the tubing layout and the heat distribution from different angles, and the routing of the loops and the gradient from the tubing up to the pad surface must stay legible as the view changes, so the board understands exactly how heat reaches the snow.",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_orbit_scene"
+    },
+    {
+      "requirement_id": "p6_temp_slider",
+      "page": 6,
+      "source_span": "A slider moves between three named elapsed-time checkpoints — 0 hours, 1 hour, and 3 hours — while ambient temperature stays fixed at -10°C and the illustrative starting snow depth is stated as 3 inches; at each checkpoint, elapsed time, remaining snow depth, and pad status update together. Label this as an illustrative calculation that can be reproduced from the stated 1 inch per hour rate.",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_temp_slider"
+    },
+    {
+      "requirement_id": "p7_readiness_steps",
+      "page": 7,
+      "source_span": "A visible Next control steps through the arrival stages; each advance moves the shared arrival clock, updates the pad status in both the manual lane and the heated lane, and marks which lane is flight-ready at that moment, so the growing delay of manual clearing versus the earlier readiness of the heated pad accumulates stage by stage and stays on screen.",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_readiness_steps"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_hazard_hover",
+        "page": 2,
+        "source_span": "Hovering the three hazard points in turn — a worker at the exposed pad edge, the snow-covered \"H\" marking, and the delayed-arrival clock — updates a short hazard note, flips the pad's readiness indicator, and highlights that point, so the board can weigh all three risks together.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_hazard_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_airframe_toggle",
+        "page": 3,
+        "source_span": "Clicking between \"chemical de-icer applied\" and \"no chemical contact\" switches the airframe surface between a corroded and a clean condition, making the trade-off visible at a glance.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_airframe_toggle"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_orbit_scene",
+        "page": 5,
+        "source_span": "Dragging to orbit and tilt the viewpoint reveals the tubing layout and the heat distribution from different angles, and the routing of the loops and the gradient from the tubing up to the pad surface must stay legible as the view changes, so the board understands exactly how heat reaches the snow.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_orbit_scene"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_heat_flow",
+        "page": 5,
+        "source_span": "Build an operable real-time Three.js scene of the concrete landing pad, showing the PEX tubing embedded directly in the concrete with heated glycol pumped through it and a warm-to-cool heat gradient rising toward the surface.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_heat_flow"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_temp_slider",
+        "page": 6,
+        "source_span": "A slider moves between three named elapsed-time checkpoints — 0 hours, 1 hour, and 3 hours — while ambient temperature stays fixed at -10°C and the illustrative starting snow depth is stated as 3 inches; at each checkpoint, elapsed time, remaining snow depth, and pad status update together. Label this as an illustrative calculation that can be reproduced from the stated 1 inch per hour rate.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_temp_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_readiness_steps",
+        "page": 7,
+        "source_span": "A visible Next control steps through the arrival stages; each advance moves the shared arrival clock, updates the pad status in both the manual lane and the heated lane, and marks which lane is flight-ready at that moment, so the growing delay of manual clearing versus the earlier readiness of the heated pad accumulates stage by stage and stays on screen.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_readiness_steps"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "7c74a0b00c8b34c92be6d25234808ff3305131e53c7ce31fa732f9084fe9ba5a"
+}

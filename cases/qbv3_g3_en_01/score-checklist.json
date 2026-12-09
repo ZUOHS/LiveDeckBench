@@ -1,0 +1,1730 @@
+{
+  "case_id": "qbv3_g3_en_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track.",
+    "Atoms from one source span aggregate inside their contract group; do not encode a fixed template/free ratio."
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_en": "Page 1 | Cover / Opening",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_en": "Page 2 | The first four moves",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_en": "the four opening moves",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "a visible Next control advances through these four moves one at a time, keeping each completed move on screen and updating a running \"scene status\" summary, and it stops on the state where the incident is documented and assessed",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_en": "Page 3 | Triage board — route each item",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_en": "intake pile of arriving wet books",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "Throughout the page the intake pile keeps receiving freshly arriving wet books that drift in and settle onto the stack, a steady visual reminder that the incident is still unfolding and the wet count is climbing while sorting proceeds.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G3",
+      "page": 3,
+      "label_en": "labelled practice book",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "Let the responder drag each labelled practice book from the intake pile into one of three routing lanes — hold for air-drying, prepare for freezing, or escalate to a specialist; as a book lands, its lane assignment, its line on the shared documentation record, and its branch indicator all update together, so the group sees how exposure, material, and quantity decide the route.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK-2"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_en": "Page 4 | Air-drying branch",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_en": "air-drying sequence stages",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "Clicking each stage of the air-drying sequence in turn reveals that stage's handling instruction and adds it to a visible drying checklist, so the accumulated procedure stays on screen as a reference.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_en": "Page 5 | Freezing-preparation branch",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_en": "freezing preparation steps",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "Hovering each preparation step shows its detailed note and marks it complete on the packing record, while the running item count and the freezing-prep status update alongside it.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_en": "Page 6 | When capacity runs out",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_en": "capacity load slider",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "Provide a slider that moves from a small, within-capacity load, through a threshold mixed state, to a load well beyond capacity; at the small setting the recommendation reads \"continue controlled air-drying,\" at the threshold it reads \"split the batch,\" and at the large setting it reads \"stabilize the overflow by freezing,\" with the capacity gauge and the routing recommendation changing together at each checkpoint.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_en": "Page 7 | Material-specific cautions",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_en": "material type",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "Hovering each of these four material types in turn swaps in that material's specific handling caution and highlights which branch it belongs to, so responders can compare the four side by side without assuming a single procedure.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_en": "Page 8 | Chapter transition — know your limits",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_en": "Page 9 | Documentation handoff chain",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    },
+    {
+      "id": "P9-G2",
+      "page": 9,
+      "label_en": "documentation handoff chain",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "A Next control walks the chain link by link; each advance confirms that link's entry and carries the earlier entries forward, so the completed handoff record is fully visible at the end.",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P9-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P9-HOOK"
+      ]
+    },
+    {
+      "id": "P10-G1",
+      "page": 10,
+      "label_en": "Page 10 | Closing",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P10-C1"
+      ],
+      "selection_ids": [
+        "SEL-P10-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "10 pages",
+      "source_span": "10 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"Wet-Book Triage: Air-Dry or Freeze?\" as the title and identify this as a clean-water emergency drill for branch staff and facilities responders working with expendable practice books; a thin water line rises gently from the bottom of the page, then the title and line hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"Wet-Book Triage",
+              "Air-Dry",
+              "Freeze",
+              "\" as the title",
+              "identify this as a clean-water emergency drill for branch staff",
+              "facilities responders working with expendable practice books"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | The first four moves",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | The first four moves.",
+          "source_span": "2. Page 2 | The first four moves: State that the response opens with life safety, source control performed only by qualified personnel, incident documentation, and an assessment of how many items are wet and what materials are involved; a visible Next control advances through these four moves one at a time, keeping each completed move on screen and updating a running \"scene status\" summary, and it stops on the state where the incident is documented and assessed.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | The first four moves",
+              "State that the response opens with life safety",
+              "source control performed only by qualified personnel",
+              "incident documentation",
+              "assessment of how many items are wet",
+              "what materials are involved"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "the four opening moves: Advances through all four moves and stops on the documented-and-assessed state.",
+          "source_span": "a visible Next control advances through these four moves one at a time, keeping each completed move on screen and updating a running \"scene status\" summary, and it stops on the state where the incident is documented and assessed",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 2 area related to the four opening moves",
+            "target_objects": [
+              "Next",
+              "completed moves retained on screen",
+              "running scene status summary",
+              "the four opening moves"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "completed moves retained on screen",
+              "running scene status summary"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "Advances through all four moves and stops on the documented-and-assessed state.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p2.source_control",
+                  "unit_label": "source control",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p2.incident_documentation",
+                  "unit_label": "incident documentation",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p2.assessment",
+                  "unit_label": "assessment",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p2.life_safety"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "life safety",
+              "source control",
+              "incident documentation",
+              "assessment"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.life_safety",
+                "unit_kind": "step",
+                "label": "life safety",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.source_control",
+                "unit_kind": "step",
+                "label": "source control",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.incident_documentation",
+                "unit_kind": "step",
+                "label": "incident documentation",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.assessment",
+                "unit_kind": "step",
+                "label": "assessment",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | Triage board — route each item",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | Triage board — route each item.",
+          "source_span": "3. Page 3 | Triage board — route each item: Show that each practice book is sorted by its water exposure, its material type, and the overall incident scale before any treatment begins. Let the responder drag each labelled practice book from the intake pile into one of three routing lanes — hold for air-drying, prepare for freezing, or escalate to a specialist; as a book lands, its lane assignment, its line on the shared documentation record, and its branch indicator all update together, so the group sees how exposure, material, and quantity decide the route. Throughout the page the intake pile keeps receiving freshly arriving wet books that drift in and settle onto the stack, a steady visual reminder that the incident is still unfolding and the wet count is climbing while sorting proceeds.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | Triage board — route each item",
+              "Show that each practice book is sorted by its water exposure",
+              "its material type",
+              "overall incident scale before any treatment begins"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "intake pile of arriving wet books: New wet books keep arriving onto the stack and the wet count keeps climbing while the page is active.",
+          "source_span": "Throughout the page the intake pile keeps receiving freshly arriving wet books that drift in and settle onto the stack, a steady visual reminder that the incident is still unfolding and the wet count is climbing while sorting proceeds.",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 3 area related to intake pile of arriving wet books",
+            "target_objects": [
+              "wet count",
+              "intake pile of arriving wet books"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "wet count"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "New wet books keep arriving onto the stack and the wet count keeps climbing while the page is active.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "wet count"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "New wet books keep arriving onto the stack and the wet count keeps climbing while the page is active."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "incident wet count",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.intake_pile",
+                "unit_kind": "target",
+                "label": "intake pile",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P3-HOOK"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "labelled practice book: Each book can be dragged into a lane and its lane assignment, record line, and branch indicator update together.",
+          "source_span": "Let the responder drag each labelled practice book from the intake pile into one of three routing lanes — hold for air-drying, prepare for freezing, or escalate to a specialist; as a book lands, its lane assignment, its line on the shared documentation record, and its branch indicator all update together, so the group sees how exposure, material, and quantity decide the route.",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "Page 3 area related to labelled practice book",
+            "target_objects": [
+              "hold for air-drying",
+              "prepare for freezing",
+              "escalate to a specialist",
+              "lane assignment",
+              "shared documentation record line",
+              "branch indicator",
+              "labelled practice book"
+            ],
+            "trigger_targets": [
+              "hold for air-drying",
+              "prepare for freezing",
+              "escalate to a specialist"
+            ],
+            "response_targets": [
+              "lane assignment",
+              "shared documentation record line",
+              "branch indicator"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "Each book can be dragged into a lane and its lane assignment, record line, and branch indicator update together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "hold for air-drying",
+                "prepare for freezing",
+                "escalate to a specialist"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p3.lane_airdry",
+                  "unit_label": "hold for air-drying",
+                  "source_target": "intake pile",
+                  "destination_target": "hold for air-drying"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p3.lane_freeze",
+                  "unit_label": "prepare for freezing",
+                  "source_target": "intake pile",
+                  "destination_target": "prepare for freezing"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p3.lane_escalate",
+                  "unit_label": "escalate to a specialist",
+                  "source_target": "intake pile",
+                  "destination_target": "escalate to a specialist"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "hold for air-drying",
+              "prepare for freezing",
+              "escalate to a specialist"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.lane_airdry",
+                "unit_kind": "target",
+                "label": "hold for air-drying",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "intake pile",
+                "destination_target": "hold for air-drying"
+              },
+              {
+                "unit_id": "p3.lane_freeze",
+                "unit_kind": "target",
+                "label": "prepare for freezing",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "intake pile",
+                "destination_target": "prepare for freezing"
+              },
+              {
+                "unit_id": "p3.lane_escalate",
+                "unit_kind": "target",
+                "label": "escalate to a specialist",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "intake pile",
+                "destination_target": "escalate to a specialist"
+              }
+            ]
+          },
+          "contract_group": "P3-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Air-drying branch",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Air-drying branch.",
+          "source_span": "4. Page 4 | Air-drying branch: Explain that small quantities of lightly wet, clean-water items may be routed to controlled air-drying, with handling, interleaving, and monitoring carried out as the cited preservation guidance directs. Clicking each stage of the air-drying sequence in turn reveals that stage's handling instruction and adds it to a visible drying checklist, so the accumulated procedure stays on screen as a reference.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Air-drying branch",
+              "Explain that small quantities of lightly wet",
+              "clean-water items may be routed to controlled air-drying",
+              "handling",
+              "interleaving",
+              "monitoring carried out as the cited preservation guidance directs"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "air-drying sequence stages: Each stage can be clicked to reveal its instruction and the accumulated checklist stays on screen.",
+          "source_span": "Clicking each stage of the air-drying sequence in turn reveals that stage's handling instruction and adds it to a visible drying checklist, so the accumulated procedure stays on screen as a reference.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 4 area related to air-drying sequence stages",
+            "target_objects": [
+              "handling",
+              "interleaving",
+              "monitoring",
+              "stage handling instruction",
+              "drying checklist",
+              "air-drying sequence stages"
+            ],
+            "trigger_targets": [
+              "handling",
+              "interleaving",
+              "monitoring"
+            ],
+            "response_targets": [
+              "stage handling instruction",
+              "drying checklist"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Each stage can be clicked to reveal its instruction and the accumulated checklist stays on screen.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "handling",
+                "interleaving",
+                "monitoring"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.handling",
+                  "unit_label": "handling",
+                  "source_target": "handling"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.interleaving",
+                  "unit_label": "interleaving",
+                  "source_target": "interleaving"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4.monitoring",
+                  "unit_label": "monitoring",
+                  "source_target": "monitoring"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "handling",
+              "interleaving",
+              "monitoring"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.handling",
+                "unit_kind": "step",
+                "label": "handling",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.interleaving",
+                "unit_kind": "step",
+                "label": "interleaving",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.monitoring",
+                "unit_kind": "step",
+                "label": "monitoring",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Freezing-preparation branch",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Freezing-preparation branch.",
+          "source_span": "5. Page 5 | Freezing-preparation branch: Explain that larger quantities, or items whose treatment must be delayed, may be stabilized by freezing when the cited guidance recommends it, with items identified, packed, and labelled before transfer. Hovering each preparation step shows its detailed note and marks it complete on the packing record, while the running item count and the freezing-prep status update alongside it.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Freezing-preparation branch",
+              "Explain that larger quantities",
+              "items whose treatment must be delayed",
+              "may be stabilized by freezing when the cited guidance recommends it",
+              "items identified",
+              "packed",
+              "labelled before transfer"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "freezing preparation steps: Hovering each step reveals its note, marks it complete on the packing record, and updates the item count and freezing-prep status.",
+          "source_span": "Hovering each preparation step shows its detailed note and marks it complete on the packing record, while the running item count and the freezing-prep status update alongside it.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 5 area related to freezing preparation steps",
+            "target_objects": [
+              "identified",
+              "packed",
+              "labelled",
+              "detailed note",
+              "packing record",
+              "running item count",
+              "freezing-prep status",
+              "freezing preparation steps"
+            ],
+            "trigger_targets": [
+              "identified",
+              "packed",
+              "labelled"
+            ],
+            "response_targets": [
+              "detailed note",
+              "packing record",
+              "running item count",
+              "freezing-prep status"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Hovering each step reveals its note, marks it complete on the packing record, and updates the item count and freezing-prep status.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "identified",
+              "packed",
+              "labelled"
+            ],
+            "explanation_targets": [
+              "detailed note",
+              "packing record",
+              "freezing-prep status"
+            ],
+            "numeric_feedback_targets": [
+              "running item count"
+            ],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "identified",
+                "packed",
+                "labelled"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p5.identified",
+                  "unit_label": "identified",
+                  "source_target": "identified"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p5.packed",
+                  "unit_label": "packed",
+                  "source_target": "packed"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p5.labelled",
+                  "unit_label": "labelled",
+                  "source_target": "labelled"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "identified",
+              "packed",
+              "labelled"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.identified",
+                "unit_kind": "step",
+                "label": "identified",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p5.packed",
+                "unit_kind": "step",
+                "label": "packed",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p5.labelled",
+                "unit_kind": "step",
+                "label": "labelled",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | When capacity runs out",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | When capacity runs out.",
+          "source_span": "6. Page 6 | When capacity runs out: Make clear that an air-drying operation that starts out manageable can be forced to escalate as more wet items arrive or drying space fills. Provide a slider that moves from a small, within-capacity load, through a threshold mixed state, to a load well beyond capacity; at the small setting the recommendation reads \"continue controlled air-drying,\" at the threshold it reads \"split the batch,\" and at the large setting it reads \"stabilize the overflow by freezing,\" with the capacity gauge and the routing recommendation changing together at each checkpoint.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | When capacity runs out",
+              "clear that an air-drying operation that starts out manageable can be forced to escalate as more wet items arrive",
+              "drying space fills"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "capacity load slider: All three load checkpoints are reachable and show their linked recommendation and capacity gauge state.",
+          "source_span": "Provide a slider that moves from a small, within-capacity load, through a threshold mixed state, to a load well beyond capacity; at the small setting the recommendation reads \"continue controlled air-drying,\" at the threshold it reads \"split the batch,\" and at the large setting it reads \"stabilize the overflow by freezing,\" with the capacity gauge and the routing recommendation changing together at each checkpoint.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 6 area related to capacity load slider",
+            "target_objects": [
+              "capacity load slider",
+              "capacity gauge",
+              "routing recommendation"
+            ],
+            "trigger_targets": [
+              "capacity load slider"
+            ],
+            "response_targets": [
+              "capacity gauge",
+              "routing recommendation"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "All three load checkpoints are reachable and show their linked recommendation and capacity gauge state.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "drying capacity load",
+            "declared_checkpoints": [
+              "small",
+              "threshold",
+              "large"
+            ],
+            "linked_state_targets": [
+              "capacity gauge",
+              "routing recommendation"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "small",
+                "threshold",
+                "large"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.small",
+                  "unit_label": "small",
+                  "source_target": "drying capacity load",
+                  "checkpoint": "small"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.threshold",
+                  "unit_label": "threshold",
+                  "source_target": "drying capacity load",
+                  "checkpoint": "threshold"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.large",
+                  "unit_label": "large",
+                  "source_target": "drying capacity load",
+                  "checkpoint": "large"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "continue controlled air-drying",
+              "split the batch",
+              "stabilize the overflow by freezing"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.small",
+                "unit_kind": "checkpoint",
+                "label": "small",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.threshold",
+                "unit_kind": "checkpoint",
+                "label": "threshold",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.large",
+                "unit_kind": "checkpoint",
+                "label": "large",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Material-specific cautions",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Material-specific cautions.",
+          "source_span": "7. Page 7 | Material-specific cautions: State plainly that bindings, coated papers, photographs, and audiovisual materials do not all follow the same route and each needs its own caution. Hovering each of these four material types in turn swaps in that material's specific handling caution and highlights which branch it belongs to, so responders can compare the four side by side without assuming a single procedure.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Material-specific cautions",
+              "State plainly that bindings",
+              "coated papers",
+              "photographs",
+              "audiovisual materials do not all follow the same route",
+              "each needs its own caution"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "material type: Hovering each of the four materials shows its caution and highlights its branch.",
+          "source_span": "Hovering each of these four material types in turn swaps in that material's specific handling caution and highlights which branch it belongs to, so responders can compare the four side by side without assuming a single procedure.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 7 area related to material type",
+            "target_objects": [
+              "bindings",
+              "coated papers",
+              "photographs",
+              "audiovisual materials",
+              "specific handling caution",
+              "branch highlight",
+              "material type"
+            ],
+            "trigger_targets": [
+              "bindings",
+              "coated papers",
+              "photographs",
+              "audiovisual materials"
+            ],
+            "response_targets": [
+              "specific handling caution",
+              "branch highlight"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Hovering each of the four materials shows its caution and highlights its branch.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "bindings",
+              "coated papers",
+              "photographs",
+              "audiovisual materials"
+            ],
+            "explanation_targets": [
+              "specific handling caution"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "branch highlight"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "bindings",
+                "coated papers",
+                "photographs",
+                "audiovisual materials"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p7.bindings",
+                  "unit_label": "bindings",
+                  "source_target": "bindings"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p7.coated_papers",
+                  "unit_label": "coated papers",
+                  "source_target": "coated papers"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p7.photographs",
+                  "unit_label": "photographs",
+                  "source_target": "photographs"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p7.audiovisual_materials",
+                  "unit_label": "audiovisual materials",
+                  "source_target": "audiovisual materials"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "bindings",
+              "coated papers",
+              "photographs",
+              "audiovisual materials"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.bindings",
+                "unit_kind": "target",
+                "label": "bindings",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.coated_papers",
+                "unit_kind": "target",
+                "label": "coated papers",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.photographs",
+                "unit_kind": "target",
+                "label": "photographs",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.audiovisual_materials",
+                "unit_kind": "target",
+                "label": "audiovisual materials",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | Chapter transition — know your limits",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | Chapter transition — know your limits.",
+          "source_span": "8. Page 8 | Chapter transition — know your limits: Use \"This drill is clean water and expendable books only\" to draw the line; a single caution panel reminds the group that any real contaminated-water, mold, electrical, or structural hazard is escalated to specialists rather than handled at the table, and the water line from the cover reappears as the divider into the handoff section.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | Chapter transition — know your limits",
+              "Use \"This drill is clean water",
+              "expendable books only\" to draw the line"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Documentation handoff chain",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Documentation handoff chain.",
+          "source_span": "9. Page 9 | Documentation handoff chain: Show the unbroken record that connects item identification, the treatment decision, the packing record, and recovery monitoring. A Next control walks the chain link by link; each advance confirms that link's entry and carries the earlier entries forward, so the completed handoff record is fully visible at the end.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Documentation handoff chain",
+              "Show the unbroken record that connects item identification",
+              "treatment decision",
+              "packing record",
+              "recovery monitoring"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "documentation handoff chain: Advances through all links and the completed handoff record is fully visible at the end.",
+          "source_span": "A Next control walks the chain link by link; each advance confirms that link's entry and carries the earlier entries forward, so the completed handoff record is fully visible at the end.",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 9 area related to documentation handoff chain",
+            "target_objects": [
+              "Next",
+              "confirmed link entry",
+              "carried-forward earlier entries",
+              "documentation handoff chain"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "confirmed link entry",
+              "carried-forward earlier entries"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "Advances through all links and the completed handoff record is fully visible at the end.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p9.treatment_decision",
+                  "unit_label": "treatment decision",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p9.packing_record",
+                  "unit_label": "packing record",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p9.recovery_monitoring",
+                  "unit_label": "recovery monitoring",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p9.item_identification"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "item identification",
+              "treatment decision",
+              "packing record",
+              "recovery monitoring"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p9.item_identification",
+                "unit_kind": "step",
+                "label": "item identification",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.treatment_decision",
+                "unit_kind": "step",
+                "label": "treatment decision",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.packing_record",
+                "unit_kind": "step",
+                "label": "packing record",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.recovery_monitoring",
+                "unit_kind": "step",
+                "label": "recovery monitoring",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P9-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "page_title": "Page 10 | Closing",
+      "items": [
+        {
+          "id": "P10-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 10 content: Page 10 | Closing.",
+          "source_span": "10. Page 10 | Closing: Close on the drill's takeaway — classify the incident, pick air-drying or freezing by exposure, material, and capacity, and document the handoff — while noting that stabilization buys time and does not promise complete recovery or freedom from distortion; the water line settles to a low, steady level.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 10",
+            "target_objects": [
+              "Page 10 | Closing",
+              "Close on the drill's takeaway — classify the incident",
+              "pick air-drying",
+              "freezing by exposure",
+              "material",
+              "capacity",
+              "document the handoff — while noting that stabilization buys time",
+              "does not promise complete recovery",
+              "freedom from distortion"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P10-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P10-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

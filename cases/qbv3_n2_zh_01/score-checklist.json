@@ -1,0 +1,1150 @@
+{
+  "case_id": "qbv3_n2_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜看见薄片的前提",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜同一视场，两种光路",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "单偏光／正交偏光切换开关",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "设一个“单偏光／正交偏光”切换开关，点击后同一区域从单偏光的浅色矿物、解理、突起感平滑过渡到正交偏光的暗底加彩色晶粒；视场画面、侧栏“当前光路”标签和一句现象说明三处同步改变，让观众确认颜色变化来自光路切换而不是换了另一块岩石。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜旋转载物台里的消光",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "旋转角度滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "放一个绕视场的旋转角度滑杆，从 0°拖到 360°，标出 0°、45°、90°三个命名检查点；拖动时视场里几枚不同取向的晶粒按各自方向依次变暗、消光再复亮，同时侧栏的“当前角度”读数、“正在消光的晶粒”列表和一条明暗强度曲线一起更新，让观众看清消光是方向性的、且随旋转周期性重复，而各向同性区域始终保持暗色。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜干涉色不是矿物的固定颜色",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "同一枚晶粒的干涉色演示",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "用三段自动播放的分阶段演示，依次改变“厚度”“双折射”“取向”一个变量、其余不动，同一枚晶粒的干涉色随之偏移，播放完停在可阅读的对照态，说明同一矿物在不同切面和方向下颜色会不同。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜色阶与 Michel-Lévy 图",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "视场里的带干涉色晶粒",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "依次悬停每一枚晶粒时，右侧图上对应的光程差／厚度关系区高亮，并给出该处的色阶位置说明，但不给出任何矿物名称，让观众看懂颜色如何映射到色阶结构。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜四种视觉母题",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "四个视觉母题按钮",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "设四个母题按钮，点击任一按钮时视场按该母题重组、只强调对应纹理，标题和标注同步切到当前母题；四个母题之间没有先后故事线，只是并列的节奏切换。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜单偏光与正交偏光并置",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜收束",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：大标题“交叉偏光下：岩石薄片的旋转色场”，副标题说明这是一场以显微光学条件变化为母题、不做矿物鉴定的概念展演；一个圆形视场从暗场中央缓缓亮起、浮现零散干涉色斑后安静落定，只承载主题承诺与展览定位。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "大标题“交叉偏光下",
+              "岩石薄片的旋转色场”",
+              "副标题说明这是一场以显微光学条件变化为母题",
+              "不做矿物鉴定的概念展演"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜看见薄片的前提",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜看见薄片的前提」要求的内容。",
+          "source_span": "2. 第 2 页｜看见薄片的前提：说明常规岩相薄片通常被磨制到约 30 微米厚，使多数造岩矿物能够透射光线（具体标本厚度以来源元数据为准）；再点明单偏光观察呈现矿物的颜色、突起感、解理和多色性，正交偏光则突出干涉色、消光和双晶。用一段自上而下的光线穿过薄片的示意入场，帮助观众理解“薄到能透光”这件事。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜看见薄片的前提",
+              "说明常规岩相薄片通常被磨制到约 30 微米厚",
+              "使多数造岩矿物能够透射光线（具体标本厚度以来源元数据为准）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜同一视场，两种光路",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜同一视场，两种光路」要求的内容。",
+          "source_span": "3. 第 3 页｜同一视场，两种光路：在同一块视场上并置说明正交偏光使用方向互相垂直的起偏器与检偏器，各向同性材料通常保持暗色，各向异性矿物会随方向改变亮度和颜色。设一个“单偏光／正交偏光”切换开关，点击后同一区域从单偏光的浅色矿物、解理、突起感平滑过渡到正交偏光的暗底加彩色晶粒；视场画面、侧栏“当前光路”标签和一句现象说明三处同步改变，让观众确认颜色变化来自光路切换而不是换了另一块岩石。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜同一视场，两种光路",
+              "在同一块视场上并置说明正交偏光使用方向互相垂直的起偏器与检偏器",
+              "各向同性材料通常保持暗色",
+              "各向异性矿物会随方向改变亮度和颜色"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "单偏光／正交偏光切换开关：两种光路都能切换到位，且视场画面、当前光路标签与现象说明三处同步改变。",
+          "source_span": "设一个“单偏光／正交偏光”切换开关，点击后同一区域从单偏光的浅色矿物、解理、突起感平滑过渡到正交偏光的暗底加彩色晶粒；视场画面、侧栏“当前光路”标签和一句现象说明三处同步改变，让观众确认颜色变化来自光路切换而不是换了另一块岩石。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 3 页与「单偏光／正交偏光切换开关」相关的主体区域",
+            "target_objects": [
+              "单偏光",
+              "正交偏光",
+              "视场画面",
+              "当前光路",
+              "现象说明",
+              "单偏光／正交偏光切换开关"
+            ],
+            "trigger_targets": [
+              "单偏光",
+              "正交偏光"
+            ],
+            "response_targets": [
+              "视场画面",
+              "当前光路",
+              "现象说明"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "两种光路都能切换到位，且视场画面、当前光路标签与现象说明三处同步改变。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "单偏光",
+                "正交偏光"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.ppl",
+                  "unit_label": "单偏光",
+                  "source_target": "单偏光"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.xpl",
+                  "unit_label": "正交偏光",
+                  "source_target": "正交偏光"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "单偏光",
+              "正交偏光"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.ppl",
+                "unit_kind": "checkpoint",
+                "label": "单偏光",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3.xpl",
+                "unit_kind": "checkpoint",
+                "label": "正交偏光",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜旋转载物台里的消光",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜旋转载物台里的消光」要求的内容。",
+          "source_span": "4. 第 4 页｜旋转载物台里的消光：这是核心的旋转色场页。说明旋转载物台时许多各向异性晶粒会在特定方向进入消光，一周内明暗变化可重复出现。放一个绕视场的旋转角度滑杆，从 0°拖到 360°，标出 0°、45°、90°三个命名检查点；拖动时视场里几枚不同取向的晶粒按各自方向依次变暗、消光再复亮，同时侧栏的“当前角度”读数、“正在消光的晶粒”列表和一条明暗强度曲线一起更新，让观众看清消光是方向性的、且随旋转周期性重复，而各向同性区域始终保持暗色。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜旋转载物台里的消光",
+              "这是核心的旋转色场页",
+              "说明旋转载物台时许多各向异性晶粒会在特定方向进入消光",
+              "一周内明暗变化可重复出现"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "旋转角度滑杆：滑杆可从0°拖到360°并到达三个命名检查点，晶粒依次变暗消光复亮，当前角度读数、正在消光的晶粒列表和明暗强度曲线同步更新。",
+          "source_span": "放一个绕视场的旋转角度滑杆，从 0°拖到 360°，标出 0°、45°、90°三个命名检查点；拖动时视场里几枚不同取向的晶粒按各自方向依次变暗、消光再复亮，同时侧栏的“当前角度”读数、“正在消光的晶粒”列表和一条明暗强度曲线一起更新，让观众看清消光是方向性的、且随旋转周期性重复，而各向同性区域始终保持暗色。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 4 页与「旋转角度滑杆」相关的主体区域",
+            "target_objects": [
+              "旋转角度滑杆",
+              "当前角度",
+              "正在消光的晶粒",
+              "明暗强度曲线"
+            ],
+            "trigger_targets": [
+              "旋转角度滑杆"
+            ],
+            "response_targets": [
+              "当前角度",
+              "正在消光的晶粒",
+              "明暗强度曲线"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "滑杆可从0°拖到360°并到达三个命名检查点，晶粒依次变暗消光复亮，当前角度读数、正在消光的晶粒列表和明暗强度曲线同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "旋转角度",
+            "declared_checkpoints": [
+              "0°",
+              "45°",
+              "90°"
+            ],
+            "linked_state_targets": [
+              "当前角度",
+              "正在消光的晶粒",
+              "明暗强度曲线"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "0°",
+                "45°",
+                "90°"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.deg0",
+                  "unit_label": "0°",
+                  "source_target": "旋转角度",
+                  "checkpoint": "0°"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4.deg45",
+                  "unit_label": "45°",
+                  "source_target": "旋转角度",
+                  "checkpoint": "45°"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p4.deg90",
+                  "unit_label": "90°",
+                  "source_target": "旋转角度",
+                  "checkpoint": "90°"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "0°",
+              "45°",
+              "90°"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.deg0",
+                "unit_kind": "checkpoint",
+                "label": "0°",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p4.deg45",
+                "unit_kind": "checkpoint",
+                "label": "45°",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p4.deg90",
+                "unit_kind": "checkpoint",
+                "label": "90°",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜干涉色不是矿物的固定颜色",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜干涉色不是矿物的固定颜色」要求的内容。",
+          "source_span": "5. 第 5 页｜干涉色不是矿物的固定颜色：讲清干涉色由双折射、薄片厚度和晶体取向共同影响，因此不能为每种矿物指定一个恒定 RGB 颜色。用三段自动播放的分阶段演示，依次改变“厚度”“双折射”“取向”一个变量、其余不动，同一枚晶粒的干涉色随之偏移，播放完停在可阅读的对照态，说明同一矿物在不同切面和方向下颜色会不同。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜干涉色不是矿物的固定颜色",
+              "讲清干涉色由双折射",
+              "薄片厚度和晶体取向共同影响",
+              "因此不能为每种矿物指定一个恒定 RGB 颜色"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "同一枚晶粒的干涉色演示：三段演示依次各改变一个变量、其余不动，干涉色随之偏移，最后停在可阅读的对照态。",
+          "source_span": "用三段自动播放的分阶段演示，依次改变“厚度”“双折射”“取向”一个变量、其余不动，同一枚晶粒的干涉色随之偏移，播放完停在可阅读的对照态，说明同一矿物在不同切面和方向下颜色会不同。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 5 页与「同一枚晶粒的干涉色演示」相关的主体区域",
+            "target_objects": [
+              "同一枚晶粒的干涉色",
+              "同一枚晶粒的干涉色演示"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "同一枚晶粒的干涉色"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "三段演示依次各改变一个变量、其余不动，干涉色随之偏移，最后停在可阅读的对照态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "同一枚晶粒的干涉色"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "厚度",
+              "双折射",
+              "取向"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.thickness",
+                "unit_kind": "step",
+                "label": "厚度",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.birefringence",
+                "unit_kind": "step",
+                "label": "双折射",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.orientation",
+                "unit_kind": "step",
+                "label": "取向",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜色阶与 Michel-Lévy 图",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜色阶与 Michel-Lévy 图」要求的内容。",
+          "source_span": "6. 第 6 页｜色阶与 Michel-Lévy 图：说明 Michel-Lévy 图表用于联系光程差、薄片厚度和双折射，可当作色阶结构图而不是矿物自动识别器。左侧是视场里几枚带干涉色的晶粒，右侧是 Michel-Lévy 色阶图；依次悬停每一枚晶粒时，右侧图上对应的光程差／厚度关系区高亮，并给出该处的色阶位置说明，但不给出任何矿物名称，让观众看懂颜色如何映射到色阶结构。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜色阶与 Michel-Lévy 图",
+              "说明 Michel-Lévy 图表用于联系光程差",
+              "薄片厚度和双折射",
+              "可当作色阶结构图而不是矿物自动识别器",
+              "左侧是视场里几枚带干涉色的晶粒",
+              "右侧是 Michel-Lévy 色阶图"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "视场里的带干涉色晶粒：依次悬停晶粒时，右侧图上对应的光程差／厚度关系区高亮并给出该处色阶位置说明，且不给出矿物名称。",
+          "source_span": "依次悬停每一枚晶粒时，右侧图上对应的光程差／厚度关系区高亮，并给出该处的色阶位置说明，但不给出任何矿物名称，让观众看懂颜色如何映射到色阶结构。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 6 页与「视场里的带干涉色晶粒」相关的主体区域",
+            "target_objects": [
+              "每一枚晶粒",
+              "光程差／厚度关系区",
+              "色阶位置说明",
+              "视场里的带干涉色晶粒"
+            ],
+            "trigger_targets": [
+              "每一枚晶粒"
+            ],
+            "response_targets": [
+              "光程差／厚度关系区",
+              "色阶位置说明"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "依次悬停晶粒时，右侧图上对应的光程差／厚度关系区高亮并给出该处色阶位置说明，且不给出矿物名称。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "每一枚晶粒"
+            ],
+            "explanation_targets": [
+              "光程差／厚度关系区",
+              "色阶位置说明"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "每一枚晶粒"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p6.grain",
+                  "unit_label": "每一枚晶粒",
+                  "source_target": "每一枚晶粒"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "依次悬停晶粒时，右侧图上对应的光程差／厚度关系区高亮并给出该处色阶位置说明，且不给出矿物名称。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.grain",
+                "unit_kind": "target",
+                "label": "每一枚晶粒",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜四种视觉母题",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜四种视觉母题」要求的内容。",
+          "source_span": "7. 第 7 页｜四种视觉母题：把双晶条带、环带结构、解理线、晶粒边界作为四类独立视觉母题呈现，每个母题下保留标本名称和观察模式的标注。设四个母题按钮，点击任一按钮时视场按该母题重组、只强调对应纹理，标题和标注同步切到当前母题；四个母题之间没有先后故事线，只是并列的节奏切换。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜四种视觉母题",
+              "把双晶条带",
+              "环带结构",
+              "解理线",
+              "晶粒边界作为四类独立视觉母题呈现",
+              "每个母题下保留标本名称和观察模式的标注"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "四个视觉母题按钮：点击任一母题按钮时视场按该母题重组并只强调对应纹理，标题和标注同步切到当前母题。",
+          "source_span": "设四个母题按钮，点击任一按钮时视场按该母题重组、只强调对应纹理，标题和标注同步切到当前母题；四个母题之间没有先后故事线，只是并列的节奏切换。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 7 页与「四个视觉母题按钮」相关的主体区域",
+            "target_objects": [
+              "双晶条带",
+              "环带结构",
+              "解理线",
+              "晶粒边界",
+              "视场纹理",
+              "标题",
+              "标注",
+              "四个视觉母题按钮"
+            ],
+            "trigger_targets": [
+              "双晶条带",
+              "环带结构",
+              "解理线",
+              "晶粒边界"
+            ],
+            "response_targets": [
+              "视场纹理",
+              "标题",
+              "标注"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击任一母题按钮时视场按该母题重组并只强调对应纹理，标题和标注同步切到当前母题。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "双晶条带",
+                "环带结构",
+                "解理线",
+                "晶粒边界"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.twinning",
+                  "unit_label": "双晶条带",
+                  "source_target": "双晶条带"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.zoning",
+                  "unit_label": "环带结构",
+                  "source_target": "环带结构"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7.cleavage",
+                  "unit_label": "解理线",
+                  "source_target": "解理线"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p7.boundary",
+                  "unit_label": "晶粒边界",
+                  "source_target": "晶粒边界"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "双晶条带",
+              "环带结构",
+              "解理线",
+              "晶粒边界"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.twinning",
+                "unit_kind": "target",
+                "label": "双晶条带",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.zoning",
+                "unit_kind": "target",
+                "label": "环带结构",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.cleavage",
+                "unit_kind": "target",
+                "label": "解理线",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.boundary",
+                "unit_kind": "target",
+                "label": "晶粒边界",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜单偏光与正交偏光并置",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜单偏光与正交偏光并置」要求的内容。",
+          "source_span": "8. 第 8 页｜单偏光与正交偏光并置：并排放同一区域的单偏光图与正交偏光图，强调这是光学条件变化而非两块不同岩石，左图看颜色、解理与突起，右图看干涉色、消光与双晶；用一条连线标出两图中同一晶粒的对应位置，帮助观众把两种模式对上号。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜单偏光与正交偏光并置",
+              "并排放同一区域的单偏光图与正交偏光图",
+              "强调这是光学条件变化而非两块不同岩石",
+              "左图看颜色",
+              "解理与突起",
+              "右图看干涉色",
+              "消光与双晶"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束」要求的内容。",
+          "source_span": "9. 第 9 页｜收束：用一句“岩石内部的色彩，取决于光怎么进来、样品朝哪个方向”收束整场展演，把前面出现的切换、旋转、色阶与四母题汇成一句留白式结语，并列出参考来源，不再新增密集内容。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束",
+              "用一句“岩石内部的色彩",
+              "取决于光怎么进来",
+              "样品朝哪个方向”收束整场展演",
+              "把前面出现的切换",
+              "旋转",
+              "色阶与四母题汇成一句留白式结语",
+              "并列出参考来源",
+              "不再新增密集内容"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

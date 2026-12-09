@@ -1,0 +1,3067 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_g1_en_01",
+  "lang": "en",
+  "page_count": 9,
+  "difficulty_track": "high_interaction",
+  "query_sha256": "e9c8e74e380ec0779bebcbc13aa183456baaed3f661c4e7808d1652fc2028d96",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Use \"The Causeway Clock: One Tidal Day on Holy Island\" as the title with a subtitle marking this as our final pre-departure briefing"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_briefing_topic",
+          "page": 1,
+          "claim": "The deck is the final pre-departure briefing titled \"The Causeway Clock: One Tidal Day on Holy Island\".",
+          "anchor_type": "entity",
+          "expected_observation": "The cover shows the given title and a subtitle marking it as the final pre-departure briefing.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"The Causeway Clock: One Tidal Day on Holy Island\" as the title with a subtitle marking this as our final pre-departure briefing",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_briefing_topic": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Holy Island is reached by a tidal road causeway",
+        "Northumberland County Council publishes safe-crossing windows for specific dates",
+        "a low-looking tide or a road that appears dry is not a safe substitute for the official window"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_tidal_causeway",
+          "page": 2,
+          "claim": "Holy Island is reached by a tidal road causeway.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states that Holy Island is accessed via a tidal road causeway.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Holy Island is reached by a tidal road causeway",
+          "required_state_ids": [
+            "baseline",
+            "p2_misleading_cues:after:p2.water_low",
+            "p2_misleading_cues:after:p2.road_dry",
+            "p2_misleading_cues:after:p2.car_crossed"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_council_windows",
+          "page": 2,
+          "claim": "Northumberland County Council publishes safe-crossing windows for specific dates.",
+          "anchor_type": "fact",
+          "expected_observation": "The page attributes date-specific safe-crossing windows to Northumberland County Council.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Northumberland County Council publishes safe-crossing windows for specific dates",
+          "required_state_ids": [
+            "baseline",
+            "p2_misleading_cues:after:p2.water_low",
+            "p2_misleading_cues:after:p2.road_dry",
+            "p2_misleading_cues:after:p2.car_crossed"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_official_only",
+          "page": 2,
+          "claim": "The official published window is the only safe basis for crossing; a low-looking tide or apparently dry road does not replace it.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page stresses that visual judgements about the tide or road cannot substitute for the official window.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a low-looking tide or a road that appears dry is not a safe substitute for the official window",
+          "required_state_ids": [
+            "baseline",
+            "p2_misleading_cues:after:p2.water_low",
+            "p2_misleading_cues:after:p2.road_dry",
+            "p2_misleading_cues:after:p2.car_crossed"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_misleading_cues:after:p2.water_low",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.water_low",
+            "label": "the water looks low"
+          },
+          {
+            "state_id": "p2_misleading_cues:after:p2.road_dry",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.road_dry",
+            "label": "the road looks dry"
+          },
+          {
+            "state_id": "p2_misleading_cues:after:p2.car_crossed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.car_crossed",
+            "label": "another car just crossed"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_misleading_cues",
+            "page": 2,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_misleading_cues:after:p2.water_low",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.water_low",
+                "label": "the water looks low"
+              },
+              {
+                "state_id": "p2_misleading_cues:after:p2.road_dry",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.road_dry",
+                "label": "the road looks dry"
+              },
+              {
+                "state_id": "p2_misleading_cues:after:p2.car_crossed",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.car_crossed",
+                "label": "another car just crossed"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_misleading_cues:after:p2.water_low",
+              "p2_misleading_cues:after:p2.road_dry",
+              "p2_misleading_cues:after:p2.car_crossed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_misleading_cues:after:p2.water_low",
+          "p2_misleading_cues:after:p2.road_dry",
+          "p2_misleading_cues:after:p2.car_crossed"
+        ],
+        "anchor_bindings": {
+          "p2_tidal_causeway": [
+            "baseline",
+            "p2_misleading_cues:after:p2.water_low",
+            "p2_misleading_cues:after:p2.road_dry",
+            "p2_misleading_cues:after:p2.car_crossed"
+          ],
+          "p2_council_windows": [
+            "baseline",
+            "p2_misleading_cues:after:p2.water_low",
+            "p2_misleading_cues:after:p2.road_dry",
+            "p2_misleading_cues:after:p2.car_crossed"
+          ],
+          "p2_official_only": [
+            "baseline",
+            "p2_misleading_cues:after:p2.water_low",
+            "p2_misleading_cues:after:p2.road_dry",
+            "p2_misleading_cues:after:p2.car_crossed"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Present the schedule skeleton as an ordered chain of mainland arrival buffer, outbound crossing, island visit block, return buffer, and final crossing.",
+        "updates a running \"time committed so far\" summary so the group sees how the day is assembled"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_five_blocks",
+          "page": 3,
+          "claim": "The day's schedule skeleton is an ordered chain of mainland arrival buffer, outbound crossing, island visit block, return buffer, and final crossing.",
+          "anchor_type": "sequence",
+          "expected_observation": "The five blocks appear in the stated order forming the schedule skeleton.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Present the schedule skeleton as an ordered chain of mainland arrival buffer, outbound crossing, island visit block, return buffer, and final crossing.",
+          "required_state_ids": [
+            "baseline",
+            "p3_block_stepper:after:p3.mainland_buffer",
+            "p3_block_stepper:after:p3.outbound_crossing",
+            "p3_block_stepper:after:p3.island_visit",
+            "p3_block_stepper:after:p3.return_buffer",
+            "p3_block_stepper:after:p3.final_crossing"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_time_committed",
+          "page": 3,
+          "claim": "A running \"time committed so far\" summary shows how the day accumulates as blocks are assembled.",
+          "anchor_type": "value",
+          "expected_observation": "A summary of time committed so far is visible alongside the blocks.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "updates a running \"time committed so far\" summary so the group sees how the day is assembled",
+          "required_state_ids": [
+            "baseline",
+            "p3_block_stepper:after:p3.mainland_buffer",
+            "p3_block_stepper:after:p3.outbound_crossing",
+            "p3_block_stepper:after:p3.island_visit",
+            "p3_block_stepper:after:p3.return_buffer",
+            "p3_block_stepper:after:p3.final_crossing"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.mainland_buffer",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.mainland_buffer",
+            "label": "mainland arrival buffer"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.outbound_crossing",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.outbound_crossing",
+            "label": "outbound crossing"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.island_visit",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.island_visit",
+            "label": "island visit block"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.return_buffer",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.return_buffer",
+            "label": "return buffer"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.final_crossing",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.final_crossing",
+            "label": "final crossing"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_block_stepper",
+            "page": 3,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_block_stepper:after:p3.mainland_buffer",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.mainland_buffer",
+                "label": "mainland arrival buffer"
+              },
+              {
+                "state_id": "p3_block_stepper:after:p3.outbound_crossing",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.outbound_crossing",
+                "label": "outbound crossing"
+              },
+              {
+                "state_id": "p3_block_stepper:after:p3.island_visit",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.island_visit",
+                "label": "island visit block"
+              },
+              {
+                "state_id": "p3_block_stepper:after:p3.return_buffer",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.return_buffer",
+                "label": "return buffer"
+              },
+              {
+                "state_id": "p3_block_stepper:after:p3.final_crossing",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.final_crossing",
+                "label": "final crossing"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_block_stepper:after:p3.mainland_buffer",
+              "p3_block_stepper:after:p3.outbound_crossing",
+              "p3_block_stepper:after:p3.island_visit",
+              "p3_block_stepper:after:p3.return_buffer",
+              "p3_block_stepper:after:p3.final_crossing"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_block_stepper:after:p3.mainland_buffer",
+          "p3_block_stepper:after:p3.outbound_crossing",
+          "p3_block_stepper:after:p3.island_visit",
+          "p3_block_stepper:after:p3.return_buffer",
+          "p3_block_stepper:after:p3.final_crossing"
+        ],
+        "anchor_bindings": {
+          "p3_five_blocks": [
+            "baseline",
+            "p3_block_stepper:after:p3.mainland_buffer",
+            "p3_block_stepper:after:p3.outbound_crossing",
+            "p3_block_stepper:after:p3.island_visit",
+            "p3_block_stepper:after:p3.return_buffer",
+            "p3_block_stepper:after:p3.final_crossing"
+          ],
+          "p3_time_committed": [
+            "baseline",
+            "p3_block_stepper:after:p3.mainland_buffer",
+            "p3_block_stepper:after:p3.outbound_crossing",
+            "p3_block_stepper:after:p3.island_visit",
+            "p3_block_stepper:after:p3.return_buffer",
+            "p3_block_stepper:after:p3.final_crossing"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Explain that the entire schedule is rewritten by whichever date we actually travel.",
+        "loads that date's official outbound and return safe-crossing windows"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_date_rewrites_schedule",
+          "page": 4,
+          "claim": "The entire schedule is rewritten by whichever date the group actually travels.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page explains that the schedule depends on the chosen travel date.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Explain that the entire schedule is rewritten by whichever date we actually travel.",
+          "required_state_ids": [
+            "baseline",
+            "p4_date_selector:after:p4.date_buttons"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_official_windows",
+          "page": 4,
+          "claim": "Each candidate date has official outbound and return safe-crossing windows loaded for it.",
+          "anchor_type": "value",
+          "expected_observation": "Score only whether every selected date displays both outbound and return windows and the same displayed windows drive the itinerary and feasibility state; do not verify the times against an external timetable that is not frozen in the query.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "loads that date's official outbound and return safe-crossing windows",
+          "required_state_ids": [
+            "baseline",
+            "p4_date_selector:after:p4.date_buttons"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_date_selector:after:p4.date_buttons",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.date_buttons",
+            "label": "three candidate travel-date buttons"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_date_selector",
+            "page": 4,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_date_selector:after:p4.date_buttons",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.date_buttons",
+                "label": "three candidate travel-date buttons"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_date_selector:after:p4.date_buttons"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_date_selector:after:p4.date_buttons"
+        ],
+        "anchor_bindings": {
+          "p4_date_rewrites_schedule": [
+            "baseline",
+            "p4_date_selector:after:p4.date_buttons"
+          ],
+          "p4_official_windows": [
+            "baseline",
+            "p4_date_selector:after:p4.date_buttons"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Show the day as a timeline where water advances across the causeway and the open road window narrows toward the return crossing.",
+        "between the morning opening and the evening close, with at least the outbound-open point and the final-close point labelled"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_window_narrows",
+          "page": 5,
+          "claim": "As the tidal day progresses, water advances across the causeway and the open-road window narrows toward the return crossing.",
+          "anchor_type": "relationship",
+          "expected_observation": "A timeline shows water advancing and the safe road window shrinking toward the return crossing.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Show the day as a timeline where water advances across the causeway and the open road window narrows toward the return crossing.",
+          "required_state_ids": [
+            "baseline",
+            "p5_time_scrubber:after:p5.outbound_open",
+            "p5_time_scrubber:after:p5.final_close"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_bounding_points",
+          "page": 5,
+          "claim": "The day runs between the morning opening and the evening close, with the outbound-open and final-close points labelled.",
+          "anchor_type": "value",
+          "expected_observation": "Score only whether the labelled opening and closing points match the page's own selected-date timeline and remain consistent with Page 4; do not judge their external timetable accuracy.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "between the morning opening and the evening close, with at least the outbound-open point and the final-close point labelled",
+          "required_state_ids": [
+            "baseline",
+            "p5_time_scrubber:after:p5.outbound_open",
+            "p5_time_scrubber:after:p5.final_close"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_time_scrubber:after:p5.outbound_open",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.outbound_open",
+            "label": "outbound-open point"
+          },
+          {
+            "state_id": "p5_time_scrubber:after:p5.final_close",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.final_close",
+            "label": "final-close point"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_time_scrubber",
+            "page": 5,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_time_scrubber:after:p5.outbound_open",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.outbound_open",
+                "label": "outbound-open point"
+              },
+              {
+                "state_id": "p5_time_scrubber:after:p5.final_close",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.final_close",
+                "label": "final-close point"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_time_scrubber:after:p5.outbound_open",
+              "p5_time_scrubber:after:p5.final_close"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_time_scrubber:after:p5.outbound_open",
+          "p5_time_scrubber:after:p5.final_close"
+        ],
+        "anchor_bindings": {
+          "p5_window_narrows": [
+            "baseline",
+            "p5_time_scrubber:after:p5.outbound_open",
+            "p5_time_scrubber:after:p5.final_close"
+          ],
+          "p5_bounding_points": [
+            "baseline",
+            "p5_time_scrubber:after:p5.outbound_open",
+            "p5_time_scrubber:after:p5.final_close"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Frame the decision gate around when our minibus actually reaches the mainland side",
+        "one of three states — proceed as planned, shorten the island visit, or cancel today's crossing"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_decision_gate",
+          "page": 6,
+          "claim": "The go/shorten/cancel decision is framed around when the minibus actually reaches the mainland side.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page ties the decision to the minibus's mainland arrival time.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Frame the decision gate around when our minibus actually reaches the mainland side",
+          "required_state_ids": [
+            "baseline",
+            "p6_arrival_decision:after:p6.early",
+            "p6_arrival_decision:after:p6.late"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_three_outcomes",
+          "page": 6,
+          "claim": "The possible outcomes are proceed as planned, shorten the island visit, or cancel today's crossing.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "Three distinct outcome states are represented on the page.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "one of three states — proceed as planned, shorten the island visit, or cancel today's crossing",
+          "required_state_ids": [
+            "baseline",
+            "p6_arrival_decision:after:p6.early",
+            "p6_arrival_decision:after:p6.late"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_arrival_decision:after:p6.early",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.early",
+            "label": "early"
+          },
+          {
+            "state_id": "p6_arrival_decision:after:p6.late",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.late",
+            "label": "late"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_arrival_decision",
+            "page": 6,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_arrival_decision:after:p6.early",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.early",
+                "label": "early"
+              },
+              {
+                "state_id": "p6_arrival_decision:after:p6.late",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.late",
+                "label": "late"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_arrival_decision:after:p6.early",
+              "p6_arrival_decision:after:p6.late"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_closing_pressure",
+            "page": 6,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_closing_pressure:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_arrival_decision:after:p6.early",
+          "p6_arrival_decision:after:p6.late"
+        ],
+        "anchor_bindings": {
+          "p6_decision_gate": [
+            "baseline",
+            "p6_arrival_decision:after:p6.early",
+            "p6_arrival_decision:after:p6.late"
+          ],
+          "p6_three_outcomes": [
+            "baseline",
+            "p6_arrival_decision:after:p6.early",
+            "p6_arrival_decision:after:p6.late"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "List the optional island activities as removable items against the return countdown to the final crossing.",
+        "as lower-priority items fall past the return-buffer boundary they are marked as dropped"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_removable_activities",
+          "page": 7,
+          "claim": "Optional island activities are listed as removable items measured against the return countdown to the final crossing.",
+          "anchor_type": "entity",
+          "expected_observation": "A list of optional island activities appears as removable items against the return countdown.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "List the optional island activities as removable items against the return countdown to the final crossing.",
+          "required_state_ids": [
+            "baseline",
+            "p7_priority_drag:after:p7.activities"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p7_drop_boundary",
+          "page": 7,
+          "claim": "Lower-priority items that fall past the return-buffer boundary are dropped and only surviving plans remain.",
+          "anchor_type": "relationship",
+          "expected_observation": "Score only whether dropped and surviving activities follow the return boundary and projected finish time visibly declared on the page; do not impose an unstated real-world itinerary.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "as lower-priority items fall past the return-buffer boundary they are marked as dropped",
+          "required_state_ids": [
+            "baseline",
+            "p7_priority_drag:after:p7.activities"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_priority_drag:after:p7.activities",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.activities",
+            "label": "optional island activities"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_priority_drag",
+            "page": 7,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_priority_drag:after:p7.activities",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.activities",
+                "label": "optional island activities"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_priority_drag:mid:p7.activities",
+              "p7_priority_drag:after:p7.activities"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_priority_drag:after:p7.activities"
+        ],
+        "anchor_bindings": {
+          "p7_removable_activities": [
+            "baseline",
+            "p7_priority_drag:after:p7.activities"
+          ],
+          "p7_drop_boundary": [
+            "baseline",
+            "p7_priority_drag:after:p7.activities"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the confirmed date, the two locked crossing windows, and the go/shorten/cancel rule converge into a single approval line",
+        "Use \"We follow the clock, not the coastline\" to connect the mechanics to the group's decision"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_approval_line",
+          "page": 8,
+          "claim": "The confirmed date, the two locked crossing windows, and the go/shorten/cancel rule converge into a single approval line.",
+          "anchor_type": "conclusion",
+          "expected_observation": "A single approval line combines the confirmed date, the two locked windows, and the decision rule.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the confirmed date, the two locked crossing windows, and the go/shorten/cancel rule converge into a single approval line",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_clock_theme",
+          "page": 8,
+          "claim": "The plan follows the published clock rather than the appearance of the coastline.",
+          "anchor_type": "fact",
+          "expected_observation": "The page connects the mechanics to the group's decision under the \"follow the clock, not the coastline\" theme.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"We follow the clock, not the coastline\" to connect the mechanics to the group's decision",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p8_approval_line": [
+            "baseline"
+          ],
+          "p8_clock_theme": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Close with the one rule to remember — we cross only inside the published window",
+        "point travelers to check the official crossing times and general tide-safety guidance again the night before we leave."
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_one_rule",
+          "page": 9,
+          "claim": "The one rule to remember is that the group crosses only inside the published window.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The closing page states the single rule to cross only inside the published window.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Close with the one rule to remember — we cross only inside the published window",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_recheck",
+          "page": 9,
+          "claim": "Travelers are told to check the official crossing times and general tide-safety guidance again the night before departure.",
+          "anchor_type": "fact",
+          "expected_observation": "The page directs travelers to recheck the official crossing times and tide-safety guidance the night before.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "point travelers to check the official crossing times and general tide-safety guidance again the night before we leave.",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_one_rule": [
+            "baseline"
+          ],
+          "p9_recheck": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_misleading_cues",
+      "origin_contract_id": "p2_misleading_cues",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Let travelers hover three misleading cues in turn — \"the water looks low,\" \"the road looks dry,\" and \"another car just crossed\" — and for each cue the caption, a risk marker, and a short explanation switch together to show why that judgement can strand a vehicle.",
+      "target": "three misleading crossing cues",
+      "carrier_scope": "content",
+      "semantic_variable": "selected misleading cue",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.water_low",
+          "unit_kind": "target",
+          "label": "the water looks low",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p2.road_dry",
+          "unit_kind": "target",
+          "label": "the road looks dry",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p2.car_crossed",
+          "unit_kind": "target",
+          "label": "another car just crossed",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        }
+      ],
+      "required_states": [
+        "the water looks low",
+        "the road looks dry",
+        "another car just crossed"
+      ],
+      "required_response_channels": [
+        "caption",
+        "risk marker",
+        "short explanation"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "caption",
+          "risk marker",
+          "short explanation"
+        ],
+        "per_unit": {
+          "p2.water_low": [
+            "semantic_text"
+          ],
+          "p2.road_dry": [
+            "semantic_text"
+          ],
+          "p2.car_crossed": [
+            "semantic_text"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the three cues can be hovered and switches its caption, risk marker, and explanation together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.water_low",
+            "label": "the water looks low"
+          },
+          {
+            "id": "p2.road_dry",
+            "label": "the road looks dry"
+          },
+          {
+            "id": "p2.car_crossed",
+            "label": "another car just crossed"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "the water looks low"
+          },
+          {
+            "id": "state-2",
+            "label": "the road looks dry"
+          },
+          {
+            "id": "state-3",
+            "label": "another car just crossed"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "caption"
+          },
+          {
+            "id": "channel-2",
+            "label": "risk marker"
+          },
+          {
+            "id": "channel-3",
+            "label": "short explanation"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the three cues can be hovered and switches its caption, risk marker, and explanation together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the three cues can be hovered and switches its caption, risk marker, and explanation together.",
+      "semantic_purpose": "Explain why each visual judgement can strand a vehicle instead of the official window.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_misleading_cues",
+        "page": 2,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_misleading_cues:after:p2.water_low",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.water_low",
+            "label": "the water looks low"
+          },
+          {
+            "state_id": "p2_misleading_cues:after:p2.road_dry",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.road_dry",
+            "label": "the road looks dry"
+          },
+          {
+            "state_id": "p2_misleading_cues:after:p2.car_crossed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.car_crossed",
+            "label": "another car just crossed"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_misleading_cues:after:p2.water_low",
+          "p2_misleading_cues:after:p2.road_dry",
+          "p2_misleading_cues:after:p2.car_crossed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_block_stepper",
+      "origin_contract_id": "p3_block_stepper",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "A visible Next control steps through the five blocks one at a time; each step reveals that block's purpose, keeps the earlier blocks visible in sequence, and updates a running \"time committed so far\" summary so the group sees how the day is assembled.",
+      "target": "five schedule blocks",
+      "carrier_scope": "content",
+      "semantic_variable": "current schedule block",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p3.mainland_buffer",
+          "unit_kind": "step",
+          "label": "mainland arrival buffer",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p3.outbound_crossing",
+          "unit_kind": "step",
+          "label": "outbound crossing",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p3.island_visit",
+          "unit_kind": "step",
+          "label": "island visit block",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p3.return_buffer",
+          "unit_kind": "step",
+          "label": "return buffer",
+          "ordinal": 4,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p3.final_crossing",
+          "unit_kind": "step",
+          "label": "final crossing",
+          "ordinal": 5,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        }
+      ],
+      "required_states": [
+        "mainland arrival buffer",
+        "outbound crossing",
+        "island visit block",
+        "return buffer",
+        "final crossing"
+      ],
+      "required_response_channels": [
+        "block purpose",
+        "earlier blocks visible in sequence",
+        "time committed so far summary"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "block purpose",
+          "earlier blocks visible in sequence",
+          "time committed so far summary"
+        ],
+        "per_unit": {
+          "p3.mainland_buffer": [
+            "process_state"
+          ],
+          "p3.outbound_crossing": [
+            "process_state"
+          ],
+          "p3.island_visit": [
+            "process_state"
+          ],
+          "p3.return_buffer": [
+            "process_state"
+          ],
+          "p3.final_crossing": [
+            "process_state"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The Next control advances through all five blocks in order, keeping earlier blocks visible and updating the committed-time summary."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.mainland_buffer",
+            "label": "mainland arrival buffer"
+          },
+          {
+            "id": "p3.outbound_crossing",
+            "label": "outbound crossing"
+          },
+          {
+            "id": "p3.island_visit",
+            "label": "island visit block"
+          },
+          {
+            "id": "p3.return_buffer",
+            "label": "return buffer"
+          },
+          {
+            "id": "p3.final_crossing",
+            "label": "final crossing"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "mainland arrival buffer"
+          },
+          {
+            "id": "state-2",
+            "label": "outbound crossing"
+          },
+          {
+            "id": "state-3",
+            "label": "island visit block"
+          },
+          {
+            "id": "state-4",
+            "label": "return buffer"
+          },
+          {
+            "id": "state-5",
+            "label": "final crossing"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "block purpose"
+          },
+          {
+            "id": "channel-2",
+            "label": "earlier blocks visible in sequence"
+          },
+          {
+            "id": "channel-3",
+            "label": "time committed so far summary"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The Next control advances through all five blocks in order, keeping earlier blocks visible and updating the committed-time summary."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "The Next control advances through all five blocks in order, keeping earlier blocks visible and updating the committed-time summary.",
+      "semantic_purpose": "Show how the day is assembled block by block.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_block_stepper",
+        "page": 3,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.mainland_buffer",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.mainland_buffer",
+            "label": "mainland arrival buffer"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.outbound_crossing",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.outbound_crossing",
+            "label": "outbound crossing"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.island_visit",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.island_visit",
+            "label": "island visit block"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.return_buffer",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.return_buffer",
+            "label": "return buffer"
+          },
+          {
+            "state_id": "p3_block_stepper:after:p3.final_crossing",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.final_crossing",
+            "label": "final crossing"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_block_stepper:after:p3.mainland_buffer",
+          "p3_block_stepper:after:p3.outbound_crossing",
+          "p3_block_stepper:after:p3.island_visit",
+          "p3_block_stepper:after:p3.return_buffer",
+          "p3_block_stepper:after:p3.final_crossing"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_date_selector",
+      "origin_contract_id": "p4_date_selector",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Clicking any of three candidate travel-date buttons loads that date's official outbound and return safe-crossing windows, and together the two crossing windows, the fitted itinerary block times, and a feasibility badge (comfortable, tight, or not viable) all change to match the selected date.",
+      "target": "candidate travel-date buttons",
+      "carrier_scope": "content",
+      "semantic_variable": "selected travel date",
+      "trigger": "click",
+      "unit_quantifier": "any",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p4.date_buttons.1",
+          "unit_kind": "target",
+          "label": "three candidate travel-date buttons 1",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p4.date_buttons.2",
+          "unit_kind": "target",
+          "label": "three candidate travel-date buttons 2",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p4.date_buttons.3",
+          "unit_kind": "target",
+          "label": "three candidate travel-date buttons 3",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        }
+      ],
+      "required_states": [
+        "comfortable",
+        "tight",
+        "not viable"
+      ],
+      "required_response_channels": [
+        "two crossing windows",
+        "fitted itinerary block times",
+        "feasibility badge"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "two crossing windows",
+          "fitted itinerary block times",
+          "feasibility badge"
+        ],
+        "per_unit": {
+          "p4.date_buttons.1": [
+            "semantic_text"
+          ],
+          "p4.date_buttons.2": [
+            "semantic_text"
+          ],
+          "p4.date_buttons.3": [
+            "semantic_text"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Clicking a candidate date loads its official windows and updates the crossing windows, block times, and feasibility badge together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.date_buttons.1",
+            "label": "three candidate travel-date buttons 1"
+          },
+          {
+            "id": "p4.date_buttons.2",
+            "label": "three candidate travel-date buttons 2"
+          },
+          {
+            "id": "p4.date_buttons.3",
+            "label": "three candidate travel-date buttons 3"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "comfortable"
+          },
+          {
+            "id": "state-2",
+            "label": "tight"
+          },
+          {
+            "id": "state-3",
+            "label": "not viable"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "two crossing windows"
+          },
+          {
+            "id": "channel-2",
+            "label": "fitted itinerary block times"
+          },
+          {
+            "id": "channel-3",
+            "label": "feasibility badge"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Clicking a candidate date loads its official windows and updates the crossing windows, block times, and feasibility badge together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Clicking a candidate date loads its official windows and updates the crossing windows, block times, and feasibility badge together.",
+      "semantic_purpose": "Show how the chosen date rewrites the crossing windows and feasibility of the itinerary.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_date_selector",
+        "page": 4,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_date_selector:after:p4.date_buttons.1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.date_buttons.1",
+            "label": "three candidate travel-date buttons 1"
+          },
+          {
+            "state_id": "p4_date_selector:after:p4.date_buttons.2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.date_buttons.2",
+            "label": "three candidate travel-date buttons 2"
+          },
+          {
+            "state_id": "p4_date_selector:after:p4.date_buttons.3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.date_buttons.3",
+            "label": "three candidate travel-date buttons 3"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_date_selector:after:p4.date_buttons.1",
+          "p4_date_selector:after:p4.date_buttons.2",
+          "p4_date_selector:after:p4.date_buttons.3"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_time_scrubber",
+      "origin_contract_id": "p5_time_scrubber",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "A slider scrubs the time of day between the morning opening and the evening close, with at least the outbound-open point and the final-close point labelled; as it moves, the water level on the causeway, the remaining safe-road duration, and the highlighted block on the timeline update together so travelers feel how little slack exists.",
+      "target": "time-of-day slider",
+      "carrier_scope": "content",
+      "semantic_variable": "time of day",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p5.outbound_open",
+          "unit_kind": "checkpoint",
+          "label": "outbound-open point",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p5.final_close",
+          "unit_kind": "checkpoint",
+          "label": "final-close point",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        }
+      ],
+      "required_states": [
+        "outbound-open point",
+        "final-close point"
+      ],
+      "required_response_channels": [
+        "water level on the causeway",
+        "remaining safe-road duration",
+        "highlighted block on the timeline"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "water level on the causeway",
+          "remaining safe-road duration",
+          "highlighted block on the timeline"
+        ],
+        "per_unit": {
+          "p5.outbound_open": [
+            "semantic_text"
+          ],
+          "p5.final_close": [
+            "semantic_text"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The slider reaches both labelled points and updates water level, remaining safe-road duration, and highlighted block together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.outbound_open",
+            "label": "outbound-open point"
+          },
+          {
+            "id": "p5.final_close",
+            "label": "final-close point"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "outbound-open point"
+          },
+          {
+            "id": "state-2",
+            "label": "final-close point"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "water level on the causeway"
+          },
+          {
+            "id": "channel-2",
+            "label": "remaining safe-road duration"
+          },
+          {
+            "id": "channel-3",
+            "label": "highlighted block on the timeline"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The slider reaches both labelled points and updates water level, remaining safe-road duration, and highlighted block together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "The slider reaches both labelled points and updates water level, remaining safe-road duration, and highlighted block together.",
+      "semantic_purpose": "Let travelers feel how little slack exists across the tidal day.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_time_scrubber",
+        "page": 5,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_time_scrubber:after:p5.outbound_open",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.outbound_open",
+            "label": "outbound-open point"
+          },
+          {
+            "state_id": "p5_time_scrubber:after:p5.final_close",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.final_close",
+            "label": "final-close point"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_time_scrubber:after:p5.outbound_open",
+          "p5_time_scrubber:after:p5.final_close"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_arrival_decision",
+      "origin_contract_id": "p6_arrival_decision",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "A slider sets our real arrival time from early to late, and the outcome resolves into one of three states — proceed as planned, shorten the island visit, or cancel today's crossing — while the decision badge, the surviving itinerary blocks, and a plain-language instruction to the driver all change together at each state.",
+      "target": "arrival-time slider",
+      "carrier_scope": "content",
+      "semantic_variable": "real arrival time",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p6.early",
+          "unit_kind": "checkpoint",
+          "label": "early",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        },
+        {
+          "unit_id": "p6.late",
+          "unit_kind": "checkpoint",
+          "label": "late",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        }
+      ],
+      "required_states": [
+        "proceed as planned",
+        "shorten the island visit",
+        "cancel today's crossing"
+      ],
+      "required_response_channels": [
+        "decision badge",
+        "surviving itinerary blocks",
+        "plain-language instruction to the driver"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "decision badge",
+          "surviving itinerary blocks",
+          "plain-language instruction to the driver"
+        ],
+        "per_unit": {
+          "p6.early": [
+            "semantic_text"
+          ],
+          "p6.late": [
+            "semantic_text"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Moving the slider from early to late resolves the three outcome states and updates badge, surviving blocks, and driver instruction together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.early",
+            "label": "early"
+          },
+          {
+            "id": "p6.late",
+            "label": "late"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "proceed as planned"
+          },
+          {
+            "id": "state-2",
+            "label": "shorten the island visit"
+          },
+          {
+            "id": "state-3",
+            "label": "cancel today's crossing"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "decision badge"
+          },
+          {
+            "id": "channel-2",
+            "label": "surviving itinerary blocks"
+          },
+          {
+            "id": "channel-3",
+            "label": "plain-language instruction to the driver"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Moving the slider from early to late resolves the three outcome states and updates badge, surviving blocks, and driver instruction together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Moving the slider from early to late resolves the three outcome states and updates badge, surviving blocks, and driver instruction together.",
+      "semantic_purpose": "Show how arrival time determines whether to proceed, shorten, or cancel.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_arrival_decision",
+        "page": 6,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_arrival_decision:after:p6.early",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.early",
+            "label": "early"
+          },
+          {
+            "state_id": "p6_arrival_decision:after:p6.late",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.late",
+            "label": "late"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_arrival_decision:after:p6.early",
+          "p6_arrival_decision:after:p6.late"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_closing_pressure",
+      "origin_contract_id": "p6_closing_pressure",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "with a live return countdown to the final crossing that keeps ticking down throughout while the amber closing gate steadily narrows and the water keeps creeping up as the safe window shrinks, so the pressure of the approaching tide is always advancing on screen.",
+      "target": "return countdown, closing gate, and rising water",
+      "carrier_scope": "content",
+      "semantic_variable": "time remaining to the final crossing",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p6.countdown",
+          "unit_kind": "target",
+          "label": "live return countdown to the final crossing",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "local_motion_or_transition"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "return countdown",
+        "amber closing gate",
+        "water level"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "return countdown",
+          "amber closing gate",
+          "water level"
+        ],
+        "per_unit": {
+          "p6.countdown": [
+            "local_motion_or_transition"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The countdown keeps ticking down while the amber gate narrows and the water keeps creeping up throughout the page."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.countdown",
+            "label": "live return countdown to the final crossing"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "return countdown"
+          },
+          {
+            "id": "channel-2",
+            "label": "amber closing gate"
+          },
+          {
+            "id": "channel-3",
+            "label": "water level"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The countdown keeps ticking down while the amber gate narrows and the water keeps creeping up throughout the page."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "The countdown keeps ticking down while the amber gate narrows and the water keeps creeping up throughout the page.",
+      "semantic_purpose": "Keep the pressure of the approaching tide visibly advancing.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_closing_pressure",
+        "page": 6,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_closing_pressure:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p6.countdown",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_closing_pressure:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_priority_drag",
+      "origin_contract_id": "p7_priority_drag",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Travelers drag activities into priority order, and as lower-priority items fall past the return-buffer boundary they are marked as dropped, while the projected finish time and a \"safe to make the crossing\" indicator update together to show which plans survive.",
+      "target": "optional island activities",
+      "carrier_scope": "content",
+      "semantic_variable": "activity priority order",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p7.activities",
+          "unit_kind": "target",
+          "label": "optional island activities",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "object_or_surface_transform"
+          ],
+          "source_target": "optional island activities",
+          "destination_target": "optional island activities"
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "dropped marking",
+        "projected finish time",
+        "safe to make the crossing indicator"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "dropped marking",
+          "projected finish time",
+          "safe to make the crossing indicator"
+        ],
+        "per_unit": {
+          "p7.activities": [
+            "object_or_surface_transform"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Dragging activities into priority order marks over-boundary items as dropped and updates finish time and the safe-crossing indicator together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.activities",
+            "label": "optional island activities"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "dropped marking"
+          },
+          {
+            "id": "channel-2",
+            "label": "projected finish time"
+          },
+          {
+            "id": "channel-3",
+            "label": "safe to make the crossing indicator"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Dragging activities into priority order marks over-boundary items as dropped and updates finish time and the safe-crossing indicator together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Dragging activities into priority order marks over-boundary items as dropped and updates finish time and the safe-crossing indicator together.",
+      "semantic_purpose": "Show which plans survive against the return countdown.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_priority_drag",
+        "page": 7,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_priority_drag:mid:p7.activities",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p7.activities",
+            "label": "optional island activities操作中"
+          },
+          {
+            "state_id": "p7_priority_drag:after:p7.activities",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.activities",
+            "label": "optional island activities"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_priority_drag:mid:p7.activities",
+          "p7_priority_drag:after:p7.activities"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_misleading_cues",
+      "page": 2,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_misleading_cues:after:p2.water_low",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.water_low",
+          "label": "the water looks low"
+        },
+        {
+          "state_id": "p2_misleading_cues:after:p2.road_dry",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.road_dry",
+          "label": "the road looks dry"
+        },
+        {
+          "state_id": "p2_misleading_cues:after:p2.car_crossed",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.car_crossed",
+          "label": "another car just crossed"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_misleading_cues:after:p2.water_low",
+        "p2_misleading_cues:after:p2.road_dry",
+        "p2_misleading_cues:after:p2.car_crossed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_block_stepper",
+      "page": 3,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_block_stepper:after:p3.mainland_buffer",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.mainland_buffer",
+          "label": "mainland arrival buffer"
+        },
+        {
+          "state_id": "p3_block_stepper:after:p3.outbound_crossing",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.outbound_crossing",
+          "label": "outbound crossing"
+        },
+        {
+          "state_id": "p3_block_stepper:after:p3.island_visit",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.island_visit",
+          "label": "island visit block"
+        },
+        {
+          "state_id": "p3_block_stepper:after:p3.return_buffer",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.return_buffer",
+          "label": "return buffer"
+        },
+        {
+          "state_id": "p3_block_stepper:after:p3.final_crossing",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.final_crossing",
+          "label": "final crossing"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_block_stepper:after:p3.mainland_buffer",
+        "p3_block_stepper:after:p3.outbound_crossing",
+        "p3_block_stepper:after:p3.island_visit",
+        "p3_block_stepper:after:p3.return_buffer",
+        "p3_block_stepper:after:p3.final_crossing"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_date_selector",
+      "page": 4,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_date_selector:after:p4.date_buttons.1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.date_buttons.1",
+          "label": "three candidate travel-date buttons 1"
+        },
+        {
+          "state_id": "p4_date_selector:after:p4.date_buttons.2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.date_buttons.2",
+          "label": "three candidate travel-date buttons 2"
+        },
+        {
+          "state_id": "p4_date_selector:after:p4.date_buttons.3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.date_buttons.3",
+          "label": "three candidate travel-date buttons 3"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_date_selector:after:p4.date_buttons.1",
+        "p4_date_selector:after:p4.date_buttons.2",
+        "p4_date_selector:after:p4.date_buttons.3"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_time_scrubber",
+      "page": 5,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_time_scrubber:after:p5.outbound_open",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.outbound_open",
+          "label": "outbound-open point"
+        },
+        {
+          "state_id": "p5_time_scrubber:after:p5.final_close",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.final_close",
+          "label": "final-close point"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_time_scrubber:after:p5.outbound_open",
+        "p5_time_scrubber:after:p5.final_close"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_arrival_decision",
+      "page": 6,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_arrival_decision:after:p6.early",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.early",
+          "label": "early"
+        },
+        {
+          "state_id": "p6_arrival_decision:after:p6.late",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.late",
+          "label": "late"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_arrival_decision:after:p6.early",
+        "p6_arrival_decision:after:p6.late"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_closing_pressure",
+      "page": 6,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_closing_pressure:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p6.countdown",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_closing_pressure:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_priority_drag",
+      "page": 7,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_priority_drag:mid:p7.activities",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p7.activities",
+          "label": "optional island activities操作中"
+        },
+        {
+          "state_id": "p7_priority_drag:after:p7.activities",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.activities",
+          "label": "optional island activities"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_priority_drag:mid:p7.activities",
+        "p7_priority_drag:after:p7.activities"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_briefing_topic",
+      "page": 1,
+      "source_span": "Use \"The Causeway Clock: One Tidal Day on Holy Island\" as the title with a subtitle marking this as our final pre-departure briefing",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_tidal_causeway",
+      "page": 2,
+      "source_span": "Holy Island is reached by a tidal road causeway",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_council_windows",
+      "page": 2,
+      "source_span": "Northumberland County Council publishes safe-crossing windows for specific dates",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_official_only",
+      "page": 2,
+      "source_span": "a low-looking tide or a road that appears dry is not a safe substitute for the official window",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_five_blocks",
+      "page": 3,
+      "source_span": "Present the schedule skeleton as an ordered chain of mainland arrival buffer, outbound crossing, island visit block, return buffer, and final crossing.",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_time_committed",
+      "page": 3,
+      "source_span": "updates a running \"time committed so far\" summary so the group sees how the day is assembled",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_date_rewrites_schedule",
+      "page": 4,
+      "source_span": "Explain that the entire schedule is rewritten by whichever date we actually travel.",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_official_windows",
+      "page": 4,
+      "source_span": "loads that date's official outbound and return safe-crossing windows",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_window_narrows",
+      "page": 5,
+      "source_span": "Show the day as a timeline where water advances across the causeway and the open road window narrows toward the return crossing.",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_bounding_points",
+      "page": 5,
+      "source_span": "between the morning opening and the evening close, with at least the outbound-open point and the final-close point labelled",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_decision_gate",
+      "page": 6,
+      "source_span": "Frame the decision gate around when our minibus actually reaches the mainland side",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_three_outcomes",
+      "page": 6,
+      "source_span": "one of three states — proceed as planned, shorten the island visit, or cancel today's crossing",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_removable_activities",
+      "page": 7,
+      "source_span": "List the optional island activities as removable items against the return countdown to the final crossing.",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_drop_boundary",
+      "page": 7,
+      "source_span": "as lower-priority items fall past the return-buffer boundary they are marked as dropped",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_approval_line",
+      "page": 8,
+      "source_span": "the confirmed date, the two locked crossing windows, and the go/shorten/cancel rule converge into a single approval line",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_clock_theme",
+      "page": 8,
+      "source_span": "Use \"We follow the clock, not the coastline\" to connect the mechanics to the group's decision",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_one_rule",
+      "page": 9,
+      "source_span": "Close with the one rule to remember — we cross only inside the published window",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_recheck",
+      "page": 9,
+      "source_span": "point travelers to check the official crossing times and general tide-safety guidance again the night before we leave.",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_misleading_cues",
+      "page": 2,
+      "source_span": "Let travelers hover three misleading cues in turn — \"the water looks low,\" \"the road looks dry,\" and \"another car just crossed\" — and for each cue the caption, a risk marker, and a short explanation switch together to show why that judgement can strand a vehicle.",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_misleading_cues"
+    },
+    {
+      "requirement_id": "p3_block_stepper",
+      "page": 3,
+      "source_span": "A visible Next control steps through the five blocks one at a time; each step reveals that block's purpose, keeps the earlier blocks visible in sequence, and updates a running \"time committed so far\" summary so the group sees how the day is assembled.",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_block_stepper"
+    },
+    {
+      "requirement_id": "p4_date_selector",
+      "page": 4,
+      "source_span": "Clicking any of three candidate travel-date buttons loads that date's official outbound and return safe-crossing windows, and together the two crossing windows, the fitted itinerary block times, and a feasibility badge (comfortable, tight, or not viable) all change to match the selected date.",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_date_selector"
+    },
+    {
+      "requirement_id": "p5_time_scrubber",
+      "page": 5,
+      "source_span": "A slider scrubs the time of day between the morning opening and the evening close, with at least the outbound-open point and the final-close point labelled; as it moves, the water level on the causeway, the remaining safe-road duration, and the highlighted block on the timeline update together so travelers feel how little slack exists.",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_time_scrubber"
+    },
+    {
+      "requirement_id": "p6_arrival_decision",
+      "page": 6,
+      "source_span": "A slider sets our real arrival time from early to late, and the outcome resolves into one of three states — proceed as planned, shorten the island visit, or cancel today's crossing — while the decision badge, the surviving itinerary blocks, and a plain-language instruction to the driver all change together at each state.",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_arrival_decision"
+    },
+    {
+      "requirement_id": "p6_closing_pressure",
+      "page": 6,
+      "source_span": "with a live return countdown to the final crossing that keeps ticking down throughout while the amber closing gate steadily narrows and the water keeps creeping up as the safe window shrinks, so the pressure of the approaching tide is always advancing on screen.",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_closing_pressure"
+    },
+    {
+      "requirement_id": "p7_priority_drag",
+      "page": 7,
+      "source_span": "Travelers drag activities into priority order, and as lower-priority items fall past the return-buffer boundary they are marked as dropped, while the projected finish time and a \"safe to make the crossing\" indicator update together to show which plans survive.",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_priority_drag"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_misleading_cues",
+        "page": 2,
+        "source_span": "Let travelers hover three misleading cues in turn — \"the water looks low,\" \"the road looks dry,\" and \"another car just crossed\" — and for each cue the caption, a risk marker, and a short explanation switch together to show why that judgement can strand a vehicle.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_misleading_cues"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_block_stepper",
+        "page": 3,
+        "source_span": "A visible Next control steps through the five blocks one at a time; each step reveals that block's purpose, keeps the earlier blocks visible in sequence, and updates a running \"time committed so far\" summary so the group sees how the day is assembled.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_block_stepper"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_date_selector",
+        "page": 4,
+        "source_span": "Clicking any of three candidate travel-date buttons loads that date's official outbound and return safe-crossing windows, and together the two crossing windows, the fitted itinerary block times, and a feasibility badge (comfortable, tight, or not viable) all change to match the selected date.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_date_selector"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_time_scrubber",
+        "page": 5,
+        "source_span": "A slider scrubs the time of day between the morning opening and the evening close, with at least the outbound-open point and the final-close point labelled; as it moves, the water level on the causeway, the remaining safe-road duration, and the highlighted block on the timeline update together so travelers feel how little slack exists.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_time_scrubber"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_arrival_decision",
+        "page": 6,
+        "source_span": "A slider sets our real arrival time from early to late, and the outcome resolves into one of three states — proceed as planned, shorten the island visit, or cancel today's crossing — while the decision badge, the surviving itinerary blocks, and a plain-language instruction to the driver all change together at each state.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_arrival_decision"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_closing_pressure",
+        "page": 6,
+        "source_span": "with a live return countdown to the final crossing that keeps ticking down throughout while the amber closing gate steadily narrows and the water keeps creeping up as the safe window shrinks, so the pressure of the approaching tide is always advancing on screen.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_closing_pressure"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_priority_drag",
+        "page": 7,
+        "source_span": "Travelers drag activities into priority order, and as lower-priority items fall past the return-buffer boundary they are marked as dropped, while the projected finish time and a \"safe to make the crossing\" indicator update together to show which plans survive.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_priority_drag"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "selection_closure_adapter_version": "hard_selection_adapter_v3_exact_selection_closure",
+  "plan_sha256": "d8d290578b3c5eae947bdffa537631335766a46ca5ed1d8964cc59a97560a7f3"
+}

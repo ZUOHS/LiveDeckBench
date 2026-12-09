@@ -1,0 +1,1207 @@
+{
+  "case_id": "qbv3_g1_zh_02",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：大标题“清晨半日：阿尔斯梅尔花卉交易参访”，副标题点明这是从阿姆斯特丹出发、面向想看花卉物流现场的出行者的行前规划；再用一句话立起核心问题——“清晨公共交通和访客开放时段，真的能在时间轴上对上吗？”。页面只承载这两三行关键信息，配一段克制的标题入场。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "大标题“清晨半日",
+              "阿尔斯梅尔花卉交易参访”",
+              "副标题点明这是从阿姆斯特丹出发",
+              "面向想看花卉物流现场的出行者的行前规划"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜两条时间轴的总览",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜两条时间轴的总览」要求的内容。",
+          "source_span": "2. 第 2 页｜两条时间轴的总览：并排画出上方“公共交通轴”（前夜准备、起床退房、首段公交、换乘缓冲）和下方“设施开放轴”（入场时段、参访、复盘）。说明清楚：任何具体车次、票价和开放时间都只能标为所选日期的官方/查询结果，会随工作日和当天运营变更；这里先用占位标注示意，真正判断可行的关键是两轴上“入场窗口”那段能否重叠。进入本页后两条时间轴的进度指针从各自起点自动同步向右推进，走到入场时段处停下并让重叠区域亮起淡绿高亮带，帮观众直观看到“能不能对上”就是看这段有没有交集。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜两条时间轴的总览",
+              "并排画出上方“公共交通轴”（前夜准备",
+              "起床退房",
+              "首段公交",
+              "换乘缓冲）和下方“设施开放轴”（入场时段",
+              "参访",
+              "复盘）",
+              "说明清楚",
+              "任何具体车次",
+              "票价和开放时间都只能标为所选日期的官方"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "两条时间轴的进度指针：两轴指针同步推进到入场时段停下，并让重叠区域亮起淡绿高亮带。",
+          "source_span": "进入本页后两条时间轴的进度指针从各自起点自动同步向右推进，走到入场时段处停下并让重叠区域亮起淡绿高亮带，帮观众直观看到“能不能对上”就是看这段有没有交集。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 2 页与「两条时间轴的进度指针」相关的主体区域",
+            "target_objects": [
+              "进度指针位置",
+              "重叠区域淡绿高亮带",
+              "两条时间轴的进度指针"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "进度指针位置",
+              "重叠区域淡绿高亮带"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "两轴指针同步推进到入场时段停下，并让重叠区域亮起淡绿高亮带。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "进度指针位置",
+                "重叠区域淡绿高亮带"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "从起点向右推进",
+              "走到入场时段处停下",
+              "重叠区域亮起淡绿高亮带"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p2.transport_axis",
+                "unit_kind": "target",
+                "label": "公共交通轴",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.opening_axis",
+                "unit_kind": "target",
+                "label": "设施开放轴",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜前夜准备与起床退房",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜前夜准备与起床退房」要求的内容。",
+          "source_span": "3. 第 3 页｜前夜准备与起床退房：列出出发前一晚要落定的三件事——确认所选日期的官方开放信息、就近选住宿以缩短清晨接驳、整理行李与退房时点；补充说明摄影、行李、安全与无障碍要求都应以当期访客规则为准，并在出发前再检查一次。用一句结论收束本页：住宿离首段公交越近，清晨可用的缓冲就越多。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜前夜准备与起床退房",
+              "列出出发前一晚要落定的三件事——确认所选日期的官方开放信息",
+              "就近选住宿以缩短清晨接驳",
+              "整理行李与退房时点"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜首段公共交通",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜首段公共交通」要求的内容。",
+          "source_span": "4. 第 4 页｜首段公共交通：说明清晨从阿姆斯特丹方向前往阿尔斯梅尔通常需要一到两段公共交通与换乘，不存在永远不变的直达线，实际车次和换乘要按所选日期在行程规划里查；强调即便查到了车次，仍要关注当天运营变更。给出本段最关键的判断点：首段发车时刻决定了后面所有缓冲，是整条行程的起点变量。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜首段公共交通",
+              "说明清晨从阿姆斯特丹方向前往阿尔斯梅尔通常需要一到两段公共交通与换乘",
+              "不存在永远不变的直达线",
+              "实际车次和换乘要按所选日期在行程规划里查"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜出发时点滑杆（可调）",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜出发时点滑杆（可调）」要求的内容。",
+          "source_span": "5. 第 5 页｜出发时点滑杆（可调）：放一个“住宿地出发时点”滑杆，至少设三个有名字的检查点——“偏早”“刚好”“偏晚”。拖动滑杆在这三点间切换时，同步更新至少两类反馈：一是下方换乘缓冲条的长度与颜色（绿=充裕、黄=紧张、红=不足），二是右侧“能否按开放时段入场”的状态文字与那条淡绿入场窗口是否仍相交。让观众看清：出发早一点换乘缓冲就变宽、入场稳妥；晚到某个点后缓冲被吃光、两轴不再相交，入场变得不可行。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜出发时点滑杆（可调）",
+              "让观众看清",
+              "出发早一点换乘缓冲就变宽",
+              "入场稳妥"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "住宿地出发时点滑杆：三个命名检查点都能到达，并各自更新缓冲条与入场状态两类反馈。",
+          "source_span": "放一个“住宿地出发时点”滑杆，至少设三个有名字的检查点——“偏早”“刚好”“偏晚”。拖动滑杆在这三点间切换时，同步更新至少两类反馈：一是下方换乘缓冲条的长度与颜色（绿=充裕、黄=紧张、红=不足），二是右侧“能否按开放时段入场”的状态文字与那条淡绿入场窗口是否仍相交。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 5 页与「住宿地出发时点滑杆」相关的主体区域",
+            "target_objects": [
+              "住宿地出发时点滑杆",
+              "换乘缓冲条的长度与颜色",
+              "入场状态文字与入场窗口是否相交"
+            ],
+            "trigger_targets": [
+              "住宿地出发时点滑杆"
+            ],
+            "response_targets": [
+              "换乘缓冲条的长度与颜色",
+              "入场状态文字与入场窗口是否相交"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "三个命名检查点都能到达，并各自更新缓冲条与入场状态两类反馈。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "住宿地出发时点",
+            "declared_checkpoints": [
+              "偏早",
+              "刚好",
+              "偏晚"
+            ],
+            "linked_state_targets": [
+              "换乘缓冲条的长度与颜色",
+              "入场状态文字与入场窗口是否相交"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "偏早",
+                "刚好",
+                "偏晚"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5.early",
+                  "unit_label": "偏早",
+                  "source_target": "住宿地出发时点",
+                  "checkpoint": "偏早"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p5.ontime",
+                  "unit_label": "刚好",
+                  "source_target": "住宿地出发时点",
+                  "checkpoint": "刚好"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p5.late",
+                  "unit_label": "偏晚",
+                  "source_target": "住宿地出发时点",
+                  "checkpoint": "偏晚"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "偏早",
+              "刚好",
+              "偏晚"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p5.early",
+                "unit_kind": "checkpoint",
+                "label": "偏早",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.ontime",
+                "unit_kind": "checkpoint",
+                "label": "刚好",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.late",
+                "unit_kind": "checkpoint",
+                "label": "偏晚",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜入场窗口是否相交",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜入场窗口是否相交」要求的内容。",
+          "source_span": "6. 第 6 页｜入场窗口是否相交：把公共交通轴的“计划到达”与设施开放轴的“入场时段”叠在同一时间刻度上，明确指出可行的前提是到达时刻落在开放入场窗口之内。点击“计划到达”标记时，展开这一到达对应的判定说明：落在窗口内显示“可入场”，落在窗口前需说明是否需等待，落在窗口后则明确提示已错过、不能假定门票顺延。用这页把“时间对上”落成一个可核对的结论。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜入场窗口是否相交",
+              "把公共交通轴的“计划到达”与设施开放轴的“入场时段”叠在同一时间刻度上",
+              "明确指出可行的前提是到达时刻落在开放入场窗口之内",
+              "用这页把“时间对上”落成一个可核对的结论"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "计划到达标记：点击计划到达标记后展开与到达位置对应的判定说明（窗口内/前/后）。",
+          "source_span": "点击“计划到达”标记时，展开这一到达对应的判定说明：落在窗口内显示“可入场”，落在窗口前需说明是否需等待，落在窗口后则明确提示已错过、不能假定门票顺延。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 6 页与「计划到达标记」相关的主体区域",
+            "target_objects": [
+              "落在窗口内",
+              "落在窗口前",
+              "落在窗口后",
+              "判定说明文字",
+              "计划到达标记"
+            ],
+            "trigger_targets": [
+              "落在窗口内",
+              "落在窗口前",
+              "落在窗口后"
+            ],
+            "response_targets": [
+              "判定说明文字"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击计划到达标记后展开与到达位置对应的判定说明（窗口内/前/后）。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "落在窗口内",
+                "落在窗口前",
+                "落在窗口后"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.inside",
+                  "unit_label": "落在窗口内",
+                  "source_target": "落在窗口内"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.before",
+                  "unit_label": "落在窗口前",
+                  "source_target": "落在窗口前"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p6.after",
+                  "unit_label": "落在窗口后",
+                  "source_target": "落在窗口后"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "可入场",
+              "需说明是否需等待",
+              "已错过"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6.inside",
+                "unit_kind": "checkpoint",
+                "label": "落在窗口内",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.before",
+                "unit_kind": "checkpoint",
+                "label": "落在窗口前",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.after",
+                "unit_kind": "checkpoint",
+                "label": "落在窗口后",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜现场观察窗口（定性忙闲）",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜现场观察窗口（定性忙闲）」要求的内容。",
+          "source_span": "7. 第 7 页｜现场观察窗口（定性忙闲）：在参访时段轴上画出“较活跃”与“较平缓”的定性忙闲带，说明这是依据官方建议表现的观察窗口，不是每小时交易数据。依次悬停“早段、中段、后段”三处观察点时，右侧的观察建议文字、忙闲带高亮和一句提示同步切换（例如早段更可能看到活跃的搬运与物流场景）；同时提醒：现场可观察花卉物流、搬运与交易设施，但对交易机制的解释应遵从官方展陈，不应仅凭车辆数量推断成交量，也不要把数字化交易理解为所有花卉都通过可见钟盘即时成交。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜现场观察窗口（定性忙闲）",
+              "在参访时段轴上画出“较活跃”与“较平缓”的定性忙闲带",
+              "说明这是依据官方建议表现的观察窗口",
+              "不是每小时交易数据",
+              "同时提醒",
+              "现场可观察花卉物流",
+              "搬运与交易设施",
+              "但对交易机制的解释应遵从官方展陈",
+              "不应仅凭车辆数量推断成交量",
+              "也不要把数字化交易理解为所有花卉都通过可见钟盘即时成交"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "参访时段轴上的观察点：依次悬停早段、中段、后段时观察建议文字、忙闲带高亮和提示同步切换。",
+          "source_span": "依次悬停“早段、中段、后段”三处观察点时，右侧的观察建议文字、忙闲带高亮和一句提示同步切换（例如早段更可能看到活跃的搬运与物流场景）；",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 7 页与「参访时段轴上的观察点」相关的主体区域",
+            "target_objects": [
+              "早段",
+              "中段",
+              "后段",
+              "观察建议文字",
+              "忙闲带高亮",
+              "提示",
+              "参访时段轴上的观察点"
+            ],
+            "trigger_targets": [
+              "早段",
+              "中段",
+              "后段"
+            ],
+            "response_targets": [
+              "观察建议文字",
+              "忙闲带高亮",
+              "提示"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "依次悬停早段、中段、后段时观察建议文字、忙闲带高亮和提示同步切换。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "早段",
+              "中段",
+              "后段"
+            ],
+            "explanation_targets": [
+              "观察建议文字",
+              "提示"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "忙闲带高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "早段",
+                "中段",
+                "后段"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p7.early",
+                  "unit_label": "早段",
+                  "source_target": "早段"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p7.mid",
+                  "unit_label": "中段",
+                  "source_target": "中段"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p7.late",
+                  "unit_label": "后段",
+                  "source_target": "后段"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "早段",
+              "中段",
+              "后段"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p7.early",
+                "unit_kind": "target",
+                "label": "早段",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.mid",
+                "unit_kind": "target",
+                "label": "中段",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.late",
+                "unit_kind": "target",
+                "label": "后段",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜延误与取消的判断分支",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜延误与取消的判断分支」要求的内容。",
+          "source_span": "8. 第 8 页｜延误与取消的判断分支：模拟“首段公交取消或换乘延误”的情形。点击“发生延误”按钮，让判断节点在三种状态间给出结果——“继续（仍能赶上入场）”“改乘（换后续车次并重算缓冲）”“放弃/改期（无法满足入场）”；每次切换状态时同步改变两类反馈：一是时间轴上到达指针相对入场窗口的位置移动，二是节点旁的行动建议文字更新。强调核心原则：错过某段公交后要重新核对是否仍赶得上入场，赶不上就该放弃或改期，而不是假定门票能随意顺延。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜延误与取消的判断分支",
+              "模拟“首段公交取消或换乘延误”的情形",
+              "强调核心原则",
+              "错过某段公交后要重新核对是否仍赶得上入场",
+              "赶不上就该放弃或改期",
+              "而不是假定门票能随意顺延"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "发生延误按钮与判断节点：点击发生延误后判断节点在三种状态间切换，并同步移动到达指针与更新行动建议文字。",
+          "source_span": "点击“发生延误”按钮，让判断节点在三种状态间给出结果——“继续（仍能赶上入场）”“改乘（换后续车次并重算缓冲）”“放弃/改期（无法满足入场）”；每次切换状态时同步改变两类反馈：一是时间轴上到达指针相对入场窗口的位置移动，二是节点旁的行动建议文字更新。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 8 页与「发生延误按钮与判断节点」相关的主体区域",
+            "target_objects": [
+              "继续",
+              "改乘",
+              "放弃/改期",
+              "到达指针相对入场窗口的位置",
+              "行动建议文字",
+              "发生延误按钮与判断节点"
+            ],
+            "trigger_targets": [
+              "继续",
+              "改乘",
+              "放弃/改期"
+            ],
+            "response_targets": [
+              "到达指针相对入场窗口的位置",
+              "行动建议文字"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击发生延误后判断节点在三种状态间切换，并同步移动到达指针与更新行动建议文字。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "继续",
+                "改乘",
+                "放弃/改期"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8.continue",
+                  "unit_label": "继续",
+                  "source_target": "继续"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8.reroute",
+                  "unit_label": "改乘",
+                  "source_target": "改乘"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p8.abandon",
+                  "unit_label": "放弃/改期",
+                  "source_target": "放弃/改期"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "继续",
+              "改乘",
+              "放弃/改期"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p8.continue",
+                "unit_kind": "checkpoint",
+                "label": "继续",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.reroute",
+                "unit_kind": "checkpoint",
+                "label": "改乘",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.abandon",
+                "unit_kind": "checkpoint",
+                "label": "放弃/改期",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜逐项解锁的检查清单与收束",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜逐项解锁的检查清单与收束」要求的内容。",
+          "source_span": "9. 第 9 页｜逐项解锁的检查清单与收束：给出一份按时间推进的行前检查清单——所选日期官方开放信息、门票、公共交通车次、行李与安全规则、摄影要求、返程车次确认。由讲者点击“下一步”逐项解锁，每点一次勾选一项并累计显示“已确认几项 / 共几项”，全部确认后给出收束结论：只有当交通轴与开放轴相交、且返程也已核对，这条清晨半日行程才算真正可行。页尾附上官方与查询来源提示。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜逐项解锁的检查清单与收束",
+              "给出一份按时间推进的行前检查清单——所选日期官方开放信息",
+              "门票",
+              "公共交通车次",
+              "行李与安全规则",
+              "摄影要求",
+              "返程车次确认",
+              "页尾附上官方与查询来源提示"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "行前检查清单：讲者点击“下一步”逐项解锁勾选六项并累计计数，全部确认后给出收束结论。",
+          "source_span": "由讲者点击“下一步”逐项解锁，每点一次勾选一项并累计显示“已确认几项 / 共几项”，全部确认后给出收束结论：只有当交通轴与开放轴相交、且返程也已核对，这条清晨半日行程才算真正可行。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 9 页与「行前检查清单」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "勾选状态",
+              "已确认几项 / 共几项计数",
+              "行前检查清单"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "勾选状态",
+              "已确认几项 / 共几项计数"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "讲者点击“下一步”逐项解锁勾选六项并累计计数，全部确认后给出收束结论。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p9.ticket",
+                  "unit_label": "门票",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p9.transit",
+                  "unit_label": "公共交通车次",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p9.luggage_safety",
+                  "unit_label": "行李与安全规则",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p9.photography",
+                  "unit_label": "摄影要求",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p9.return_trip",
+                  "unit_label": "返程车次确认",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p9.official_info"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "所选日期官方开放信息",
+              "门票",
+              "公共交通车次",
+              "行李与安全规则",
+              "摄影要求",
+              "返程车次确认"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 6,
+            "declared_units": [
+              {
+                "unit_id": "p9.official_info",
+                "unit_kind": "step",
+                "label": "所选日期官方开放信息",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.ticket",
+                "unit_kind": "step",
+                "label": "门票",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.transit",
+                "unit_kind": "step",
+                "label": "公共交通车次",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.luggage_safety",
+                "unit_kind": "step",
+                "label": "行李与安全规则",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.photography",
+                "unit_kind": "step",
+                "label": "摄影要求",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.return_trip",
+                "unit_kind": "step",
+                "label": "返程车次确认",
+                "ordinal": 6,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-AN1",
+      "page": 2,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "进入本页后两条时间轴的进度指针从各自起点自动同步向右推进，走到入场时段处停下并让重叠区域亮起淡绿高亮带，帮观众直观看到“能不能对上”就是看这段有没有交集。",
+      "object": "两条时间轴的进度指针",
+      "expected_motion": "两轴指针同步推进到入场时段停下，并让重叠区域亮起淡绿高亮带。",
+      "semantic_purpose": "让观众看到两轴入场窗口有无交集即为“能不能对上”。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P9-AN1",
+      "page": 9,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "由讲者点击“下一步”逐项解锁，每点一次勾选一项并累计显示“已确认几项 / 共几项”，全部确认后给出收束结论：只有当交通轴与开放轴相交、且返程也已核对，这条清晨半日行程才算真正可行。",
+      "object": "行前检查清单",
+      "expected_motion": "讲者点击“下一步”逐项解锁勾选六项并累计计数，全部确认后给出收束结论。",
+      "semantic_purpose": "以逐项解锁核对行前要点，落成行程可行的最终结论。",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P9-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "放一个“住宿地出发时点”滑杆，至少设三个有名字的检查点——“偏早”“刚好”“偏晚”。拖动滑杆在这三点间切换时，同步更新至少两类反馈：一是下方换乘缓冲条的长度与颜色（绿=充裕、黄=紧张、红=不足），二是右侧“能否按开放时段入场”的状态文字与那条淡绿入场窗口是否仍相交。",
+      "object": "住宿地出发时点滑杆",
+      "expected_feedback": "三个命名检查点都能到达，并各自更新缓冲条与入场状态两类反馈。",
+      "semantic_purpose": "让观众看清出发早晚如何改变换乘缓冲与入场可行性。",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "点击“计划到达”标记时，展开这一到达对应的判定说明：落在窗口内显示“可入场”，落在窗口前需说明是否需等待，落在窗口后则明确提示已错过、不能假定门票顺延。",
+      "object": "计划到达标记",
+      "expected_feedback": "点击计划到达标记后展开与到达位置对应的判定说明（窗口内/前/后）。",
+      "semantic_purpose": "把“时间对上”落成可核对的入场判定结论。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "依次悬停“早段、中段、后段”三处观察点时，右侧的观察建议文字、忙闲带高亮和一句提示同步切换（例如早段更可能看到活跃的搬运与物流场景）；",
+      "object": "参访时段轴上的观察点",
+      "expected_feedback": "依次悬停早段、中段、后段时观察建议文字、忙闲带高亮和提示同步切换。",
+      "semantic_purpose": "让观众按定性忙闲窗口理解各观察点适合看到的场景。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "点击“发生延误”按钮，让判断节点在三种状态间给出结果——“继续（仍能赶上入场）”“改乘（换后续车次并重算缓冲）”“放弃/改期（无法满足入场）”；每次切换状态时同步改变两类反馈：一是时间轴上到达指针相对入场窗口的位置移动，二是节点旁的行动建议文字更新。",
+      "object": "发生延误按钮与判断节点",
+      "expected_feedback": "点击发生延误后判断节点在三种状态间切换，并同步移动到达指针与更新行动建议文字。",
+      "semantic_purpose": "演示错过公交后应如何重新判断继续、改乘或放弃改期。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P8-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

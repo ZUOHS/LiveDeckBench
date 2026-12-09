@@ -1,0 +1,1199 @@
+{
+  "case_id": "qbv3_g1_zh_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面」要求的内容。",
+          "source_span": "1. 第 1 页｜封面：主标题“萨克岛暗夜：三只时钟能否重合？”，副标题“轮渡、暮光与月亮共同决定的一夜行程”。封面只保留岛屿轮廓、三只时钟和一句判断目标“可达、可宿、可观察”，不要提前塞入完整日程。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面",
+              "主标题“萨克岛暗夜",
+              "三只时钟能否重合",
+              "副标题“轮渡",
+              "暮光与月亮共同决定的一夜行程”",
+              "封面只保留岛屿轮廓",
+              "三只时钟和一句判断目标“可达",
+              "可宿",
+              "可观察”",
+              "不要提前塞入完整日程"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜先冻结输入",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜先冻结输入」要求的内容。",
+          "source_span": "2. 第 2 页｜先冻结输入：列出必须从可追溯来源核对的四类信息——Sark Shipping Company 当期轮渡班次与运营公告、官方访客信息中的住宿和岛内移动条件、所选地点与日期的太阳暮光时刻、月亮升落与月相。页面用“轮渡班次”“暮光阶段”“月亮升落”三只同步时钟持续缓慢推进，并在下方只显示三者真正重叠的“可用夜间窗口”；天气另列为不确定条件，不混进时钟计算。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜先冻结输入",
+              "列出必须从可追溯来源核对的四类信息——Sark Shipping Company 当期轮渡班次与运营公告",
+              "官方访客信息中的住宿和岛内移动条件",
+              "所选地点与日期的太阳暮光时刻",
+              "月亮升落与月相"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "三只同步时钟：三只时钟持续同步推进，可用夜间窗口随交集保持可见。",
+          "source_span": "页面用“轮渡班次”“暮光阶段”“月亮升落”三只同步时钟持续缓慢推进，并在下方只显示三者真正重叠的“可用夜间窗口”",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 2 页与「三只同步时钟」相关的主体区域",
+            "target_objects": [
+              "时钟位置",
+              "可用夜间窗口",
+              "三只同步时钟"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "时钟位置",
+              "可用夜间窗口"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "三只时钟持续同步推进，可用夜间窗口随交集保持可见。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "时钟位置",
+                "可用夜间窗口"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "三只时钟持续同步推进，可用夜间窗口随交集保持可见。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "轮渡、暮光与月亮三个时间条件",
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p2.ferry",
+                "unit_kind": "target",
+                "label": "轮渡班次",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p2.twilight",
+                "unit_kind": "target",
+                "label": "暮光阶段",
+                "ordinal": 2,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p2.moon",
+                "unit_kind": "target",
+                "label": "月亮升落",
+                "ordinal": 3,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜两天之间怎么选",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜两天之间怎么选」要求的内容。",
+          "source_span": "3. 第 3 页｜两天之间怎么选：设置“候选日期 A”和“候选日期 B”两张可点击日期卡。点击任一张后，末班抵岛时间、民用暮光结束、月亮升起或落下、可用夜间窗口和次晨返程余量五项一起更新；页面必须标明这些都是有日期和时区的示例数据。结论不是哪天“保证看见更多”，而是哪天的三个硬时间窗重叠更从容。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜两天之间怎么选",
+              "设置“候选日期 A”和“候选日期 B”两张可点击日期卡"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "两张候选日期卡：两张日期卡均能切换，五项时间结果同步更新并标注日期与时区。",
+          "source_span": "点击任一张后，末班抵岛时间、民用暮光结束、月亮升起或落下、可用夜间窗口和次晨返程余量五项一起更新",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 3 页与「两张候选日期卡」相关的主体区域",
+            "target_objects": [
+              "候选日期 A",
+              "候选日期 B",
+              "末班抵岛时间",
+              "民用暮光结束",
+              "月亮升落",
+              "可用夜间窗口",
+              "次晨返程余量",
+              "两张候选日期卡"
+            ],
+            "trigger_targets": [
+              "候选日期 A",
+              "候选日期 B"
+            ],
+            "response_targets": [
+              "末班抵岛时间",
+              "民用暮光结束",
+              "月亮升落",
+              "可用夜间窗口",
+              "次晨返程余量"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "两张日期卡均能切换，五项时间结果同步更新并标注日期与时区。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "候选日期 A",
+                "候选日期 B"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.date_a",
+                  "unit_label": "候选日期 A",
+                  "source_target": "候选日期 A"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.date_b",
+                  "unit_label": "候选日期 B",
+                  "source_target": "候选日期 B"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "候选日期 A",
+              "候选日期 B"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p3.date_a",
+                "unit_kind": "target",
+                "label": "候选日期 A",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3.date_b",
+                "unit_kind": "target",
+                "label": "候选日期 B",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜把一晚塞进窗口，但不要挤满",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜把一晚塞进窗口，但不要挤满」要求的内容。",
+          "source_span": "4. 第 4 页｜把一晚塞进窗口，但不要挤满：将“抵岛与入住”“天黑前确认路线”“晚餐与装备检查”“第一观察段”“休息”五个行程块拖入当晚时间带。每次放下后，时间带同步检查是否晚于抵岛、是否在天黑前完成路径确认、观察段是否落在可用窗口、休息是否给次晨返程留下余量；冲突块保留原位并给出具体冲突原因，不自动替旅行者作决定。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜把一晚塞进窗口，但不要挤满",
+              "每次放下后",
+              "时间带同步检查是否晚于抵岛",
+              "是否在天黑前完成路径确认",
+              "观察段是否落在可用窗口",
+              "休息是否给次晨返程留下余量"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "五个行程块与当晚时间带：五个行程块均可拖放，系统检查四类时间约束并保留冲突原因。",
+          "source_span": "将“抵岛与入住”“天黑前确认路线”“晚餐与装备检查”“第一观察段”“休息”五个行程块拖入当晚时间带",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 4 页与「五个行程块与当晚时间带」相关的主体区域",
+            "target_objects": [
+              "抵岛与入住",
+              "天黑前确认路线",
+              "晚餐与装备检查",
+              "第一观察段",
+              "休息",
+              "时间位置",
+              "约束检查",
+              "冲突原因",
+              "五个行程块与当晚时间带"
+            ],
+            "trigger_targets": [
+              "抵岛与入住",
+              "天黑前确认路线",
+              "晚餐与装备检查",
+              "第一观察段",
+              "休息"
+            ],
+            "response_targets": [
+              "时间位置",
+              "约束检查",
+              "冲突原因"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "五个行程块均可拖放，系统检查四类时间约束并保留冲突原因。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "抵岛与入住",
+                "天黑前确认路线",
+                "晚餐与装备检查",
+                "第一观察段",
+                "休息"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.arrive",
+                  "unit_label": "抵岛与入住",
+                  "source_target": "五个行程块与当晚时间带",
+                  "destination_target": "抵岛与入住"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4.route",
+                  "unit_label": "天黑前确认路线",
+                  "source_target": "五个行程块与当晚时间带",
+                  "destination_target": "天黑前确认路线"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p4.dinner",
+                  "unit_label": "晚餐与装备检查",
+                  "source_target": "五个行程块与当晚时间带",
+                  "destination_target": "晚餐与装备检查"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "drag",
+                  "unit_id": "p4.observe",
+                  "unit_label": "第一观察段",
+                  "source_target": "五个行程块与当晚时间带",
+                  "destination_target": "第一观察段"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "drag",
+                  "unit_id": "p4.rest",
+                  "unit_label": "休息",
+                  "source_target": "五个行程块与当晚时间带",
+                  "destination_target": "休息"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "五个行程块均可拖放，系统检查四类时间约束并保留冲突原因。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 5,
+            "declared_units": [
+              {
+                "unit_id": "p4.arrive",
+                "unit_kind": "target",
+                "label": "抵岛与入住",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "五个行程块与当晚时间带",
+                "destination_target": "抵岛与入住"
+              },
+              {
+                "unit_id": "p4.route",
+                "unit_kind": "target",
+                "label": "天黑前确认路线",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "五个行程块与当晚时间带",
+                "destination_target": "天黑前确认路线"
+              },
+              {
+                "unit_id": "p4.dinner",
+                "unit_kind": "target",
+                "label": "晚餐与装备检查",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "五个行程块与当晚时间带",
+                "destination_target": "晚餐与装备检查"
+              },
+              {
+                "unit_id": "p4.observe",
+                "unit_kind": "target",
+                "label": "第一观察段",
+                "ordinal": 4,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "五个行程块与当晚时间带",
+                "destination_target": "第一观察段"
+              },
+              {
+                "unit_id": "p4.rest",
+                "unit_kind": "target",
+                "label": "休息",
+                "ordinal": 5,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "五个行程块与当晚时间带",
+                "destination_target": "休息"
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜暮光不是一个瞬间",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜暮光不是一个瞬间」要求的内容。",
+          "source_span": "5. 第 5 页｜暮光不是一个瞬间：让鼠标沿“日落”“民用暮光结束”“更深黑暗阶段”三段暮光带移动，背景亮度、当前阶段名称和适合做的事情同步变化：天黑前核路、逐步降低屏幕亮度、给眼睛留出暗适应时间。变化只解释光线阶段与准备节奏，不把画面变暗当成天体可见性的保证。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜暮光不是一个瞬间",
+              "天黑前核路",
+              "逐步降低屏幕亮度",
+              "给眼睛留出暗适应时间",
+              "变化只解释光线阶段与准备节奏",
+              "不把画面变暗当成天体可见性的保证"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.mousemove_scene",
+          "check": "三段暮光带：三个暮光阶段均可到达，亮度、名称与准备建议同步变化。",
+          "source_span": "让鼠标沿“日落”“民用暮光结束”“更深黑暗阶段”三段暮光带移动，背景亮度、当前阶段名称和适合做的事情同步变化",
+          "structured": {
+            "strategy_id": "interaction.pointer_position_field",
+            "location": "第 5 页与「三段暮光带」相关的主体区域",
+            "target_objects": [
+              "日落",
+              "民用暮光结束",
+              "更深黑暗阶段",
+              "背景亮度",
+              "阶段名称",
+              "适合做的事情",
+              "三段暮光带"
+            ],
+            "trigger_targets": [
+              "日落",
+              "民用暮光结束",
+              "更深黑暗阶段"
+            ],
+            "response_targets": [
+              "背景亮度",
+              "阶段名称",
+              "适合做的事情"
+            ],
+            "trigger": "move_pointer_over_declared_surface",
+            "expected_observation": "三个暮光阶段均可到达，亮度、名称与准备建议同步变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "move_pointer_over_surface",
+              "targets": [
+                "日落",
+                "民用暮光结束",
+                "更深黑暗阶段"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "mousemove",
+                  "unit_id": "p5.sunset",
+                  "unit_label": "日落",
+                  "source_target": "日落"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "mousemove",
+                  "unit_id": "p5.civil",
+                  "unit_label": "民用暮光结束",
+                  "source_target": "民用暮光结束"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "mousemove",
+                  "unit_id": "p5.dark",
+                  "unit_label": "更深黑暗阶段",
+                  "source_target": "更深黑暗阶段"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "日落",
+              "民用暮光结束",
+              "更深黑暗阶段"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p5.sunset",
+                "unit_kind": "target",
+                "label": "日落",
+                "ordinal": 1,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              },
+              {
+                "unit_id": "p5.civil",
+                "unit_kind": "target",
+                "label": "民用暮光结束",
+                "ordinal": 2,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              },
+              {
+                "unit_id": "p5.dark",
+                "unit_kind": "target",
+                "label": "更深黑暗阶段",
+                "ordinal": 3,
+                "trigger": "mousemove",
+                "expected_response_channels": [
+                  "position_dependent_scene"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜天气改变活动，不改写事实",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜天气改变活动，不改写事实」要求的内容。",
+          "source_span": "6. 第 6 页｜天气改变活动，不改写事实：设置“晴朗”“薄云”“全阴”三个可点击情景。点击后，观察目标、装备建议、室外停留强度和备选安排同步更新；全阴时可保留暗夜环境辨识、星图学习或提前休息，但不得虚构固定讲座、室内场馆或确定会发生的天气。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜天气改变活动，不改写事实"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "三种天气情景：三个情景均可切换，四类安排同步变化且不承诺天气。",
+          "source_span": "设置“晴朗”“薄云”“全阴”三个可点击情景。点击后，观察目标、装备建议、室外停留强度和备选安排同步更新",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 6 页与「三种天气情景」相关的主体区域",
+            "target_objects": [
+              "晴朗",
+              "薄云",
+              "全阴",
+              "观察目标",
+              "装备建议",
+              "室外停留强度",
+              "备选安排",
+              "三种天气情景"
+            ],
+            "trigger_targets": [
+              "晴朗",
+              "薄云",
+              "全阴"
+            ],
+            "response_targets": [
+              "观察目标",
+              "装备建议",
+              "室外停留强度",
+              "备选安排"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "三个情景均可切换，四类安排同步变化且不承诺天气。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "晴朗",
+                "薄云",
+                "全阴"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.clear",
+                  "unit_label": "晴朗",
+                  "source_target": "晴朗"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.thin_cloud",
+                  "unit_label": "薄云",
+                  "source_target": "薄云"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p6.overcast",
+                  "unit_label": "全阴",
+                  "source_target": "全阴"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "晴朗",
+              "薄云",
+              "全阴"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6.clear",
+                "unit_kind": "target",
+                "label": "晴朗",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.thin_cloud",
+                "unit_kind": "target",
+                "label": "薄云",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.overcast",
+                "unit_kind": "target",
+                "label": "全阴",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜返程变化怎样反向改夜晚",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜返程变化怎样反向改夜晚」要求的内容。",
+          "source_span": "7. 第 7 页｜返程变化怎样反向改夜晚：设置“原班次”“返程提前”“停航公告”三个可点击运营状态。切换后，次晨起床、早餐、退房、前往码头和前一晚最晚休息时点一起重排；“停航公告”必须明确转入联系承运方与住宿方的人工处置，不得自动编造替代船班或夜间岛内交通。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜返程变化怎样反向改夜晚"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "三种返程运营状态：三个状态均可切换；停航时转入人工联系，不生成虚构替代班次。",
+          "source_span": "设置“原班次”“返程提前”“停航公告”三个可点击运营状态。切换后，次晨起床、早餐、退房、前往码头和前一晚最晚休息时点一起重排",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 7 页与「三种返程运营状态」相关的主体区域",
+            "target_objects": [
+              "原班次",
+              "返程提前",
+              "停航公告",
+              "次晨行程",
+              "前一晚最晚休息时点",
+              "处置说明",
+              "三种返程运营状态"
+            ],
+            "trigger_targets": [
+              "原班次",
+              "返程提前",
+              "停航公告"
+            ],
+            "response_targets": [
+              "次晨行程",
+              "前一晚最晚休息时点",
+              "处置说明"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "三个状态均可切换；停航时转入人工联系，不生成虚构替代班次。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "原班次",
+                "返程提前",
+                "停航公告"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.original",
+                  "unit_label": "原班次",
+                  "source_target": "原班次"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.earlier",
+                  "unit_label": "返程提前",
+                  "source_target": "返程提前"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7.cancelled",
+                  "unit_label": "停航公告",
+                  "source_target": "停航公告"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "原班次",
+              "返程提前",
+              "停航公告"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p7.original",
+                "unit_kind": "target",
+                "label": "原班次",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.earlier",
+                "unit_kind": "target",
+                "label": "返程提前",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.cancelled",
+                "unit_kind": "target",
+                "label": "停航公告",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜天黑前必须完成的事",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜天黑前必须完成的事」要求的内容。",
+          "source_span": "8. 第 8 页｜天黑前必须完成的事：用一张简洁清单收住安全边界——确认住宿到观察位置的已核实路径、查看当日运营公告、准备红光和低亮度屏幕、带齐保暖与通信用品、尊重私人土地和局地照明。说明萨克岛的交通条件特殊，不能照搬普通租车海岛游；这一页不增加复杂交互，让讨论停在可执行的行前检查上。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜天黑前必须完成的事",
+              "用一张简洁清单收住安全边界——确认住宿到观察位置的已核实路径",
+              "查看当日运营公告",
+              "准备红光和低亮度屏幕",
+              "带齐保暖与通信用品",
+              "尊重私人土地和局地照明",
+              "说明萨克岛的交通条件特殊",
+              "不能照搬普通租车海岛游"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜给出带条件的建议",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜给出带条件的建议」要求的内容。",
+          "source_span": "9. 第 9 页｜给出带条件的建议：并排写出“推荐日期”“备选日期”“仍需出发前复核”三栏，用“可达、可宿、可观察”重新核对结论，并明确最后仍要复查轮渡公告、住宿确认、天文时刻和天气。收束语是“我们安排的是一段可靠的黑暗时间，不是一张保证看见什么的清单”，画面安静结束。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜给出带条件的建议",
+              "并排写出“推荐日期”“备选日期”“仍需出发前复核”三栏",
+              "用“可达",
+              "可宿",
+              "可观察”重新核对结论",
+              "并明确最后仍要复查轮渡公告",
+              "住宿确认",
+              "天文时刻和天气",
+              "收束语是“我们安排的是一段可靠的黑暗时间",
+              "不是一张保证看见什么的清单”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-CA1",
+      "page": 2,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "页面用“轮渡班次”“暮光阶段”“月亮升落”三只同步时钟持续缓慢推进，并在下方只显示三者真正重叠的“可用夜间窗口”",
+      "object": "三只同步时钟",
+      "expected_motion": "三只时钟持续同步推进，可用夜间窗口随交集保持可见。",
+      "semantic_purpose": "表达可用窗口由三条独立时间条件共同决定。",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P2-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "点击任一张后，末班抵岛时间、民用暮光结束、月亮升起或落下、可用夜间窗口和次晨返程余量五项一起更新",
+      "object": "两张候选日期卡",
+      "expected_feedback": "两张日期卡均能切换，五项时间结果同步更新并标注日期与时区。",
+      "semantic_purpose": "比较两天的硬时间窗交集，而非承诺天体可见。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "将“抵岛与入住”“天黑前确认路线”“晚餐与装备检查”“第一观察段”“休息”五个行程块拖入当晚时间带",
+      "object": "五个行程块与当晚时间带",
+      "expected_feedback": "五个行程块均可拖放，系统检查四类时间约束并保留冲突原因。",
+      "semantic_purpose": "让旅行者在硬窗口内安排可执行的一夜行程。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "让鼠标沿“日落”“民用暮光结束”“更深黑暗阶段”三段暮光带移动，背景亮度、当前阶段名称和适合做的事情同步变化",
+      "object": "三段暮光带",
+      "expected_feedback": "三个暮光阶段均可到达，亮度、名称与准备建议同步变化。",
+      "semantic_purpose": "说明暮光是连续过渡，并把准备活动放入合适阶段。",
+      "strategy_id": "interaction.pointer_position_field",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "设置“晴朗”“薄云”“全阴”三个可点击情景。点击后，观察目标、装备建议、室外停留强度和备选安排同步更新",
+      "object": "三种天气情景",
+      "expected_feedback": "三个情景均可切换，四类安排同步变化且不承诺天气。",
+      "semantic_purpose": "让行程能在天气变化时降级，而不改写已知事实。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "设置“原班次”“返程提前”“停航公告”三个可点击运营状态。切换后，次晨起床、早餐、退房、前往码头和前一晚最晚休息时点一起重排",
+      "object": "三种返程运营状态",
+      "expected_feedback": "三个状态均可切换；停航时转入人工联系，不生成虚构替代班次。",
+      "semantic_purpose": "展示返程硬约束如何反向影响前夜安排。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

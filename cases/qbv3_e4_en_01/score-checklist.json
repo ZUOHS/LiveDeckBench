@@ -1,0 +1,1244 @@
+{
+  "case_id": "qbv3_e4_en_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track.",
+    "Atoms from one source span aggregate inside their contract group; do not encode a fixed template/free ratio."
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_en": "Page 1 | Cover / Opening",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_en": "Page 2 | Why edge-sorting works",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_en": "highlight sweep across the back pattern",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "a slow highlight sweep runs continuously across the back pattern, pausing on the off-center diamond row so the built-in asymmetry stays visible",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_en": "Page 3 | The half-turn that leaks orientation",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_en": "printed card back rotate control",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "click the rotate control to turn the printed back 180 degrees; the edge strip switches between clipped half-diamonds along one border and full diamonds along the other, and a readout flips from \"orientation unknown\" to \"orientation now readable,\"",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_en": "Page 4 | The cards a sorter wants turned",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_en": "the four lucky ranks",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "hover each of the four ranks in turn, and for every one the rank callout, the note that the player requests exactly these values be rotated, and a magnified edge preview update together",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_en": "Page 5 | Reading the shoe before the flip",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_en": "looping deal of the sorted shoe",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "with a slow looping deal that keeps replaying how the edge is exposed",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G3",
+      "page": 5,
+      "label_en": "shoe-position slider",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "drag the shoe-position slider across the first through the fifth card, and at each labelled stop the top-down edge reading, the predicted high-or-low value, and a confidence marker update together",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK-2"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_en": "Page 6 | The 'turn' countermeasure",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_en": "the 'turn' shuffle staged walkthrough",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "use the Next control to walk through it stage by stage as the deck splits, one half rotates 180 degrees, and the halves interleave, with each completed stage staying visible and a scramble meter climbing until the terminal state shows orientations fully mixed",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_en": "Page 7 | Chapter transition",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_en": "sorted shoe dissolving into a scrambled deck",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "the sorted shoe from earlier dissolves into a scrambled deck to hand off into the closing commitment",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_en": "Page 8 | Closing",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D4",
+      "text": "Deck can be paged through",
+      "source_span": "flip",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D4"
+    },
+    {
+      "id": "D5",
+      "text": "8 pages",
+      "source_span": "8 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"Reading the Edge\" as the title with the subtitle \"Detecting Edge-Sorting at the Baccarat Table,\" and identify it as a surveillance training session for dealers and pit bosses; a single card-back diamond motif fades in behind the title, then the title holds still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"Reading the Edge\" as the title with the subtitle \"Detecting Edge-Sorting at the Baccarat Table",
+              "identify it as a surveillance training session for dealers",
+              "pit bosses"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Why edge-sorting works",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Why edge-sorting works.",
+          "source_span": "2. Page 2 | Why edge-sorting works: Explain that edge-sorting relies on a manufacturing defect — the printed pattern on the back of the card is not perfectly symmetrical — and stress that this depends purely on factory printing, with nothing added to the card at the table; a slow highlight sweep runs continuously across the back pattern, pausing on the off-center diamond row so the built-in asymmetry stays visible.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Why edge-sorting works",
+              "Explain that edge-sorting relies on a manufacturing defect — the printed pattern on the back of the card is not perfectly symmetrical —",
+              "stress that this depends purely on factory printing",
+              "nothing added to the card at the table"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "highlight sweep across the back pattern: The sweep runs continuously and keeps pausing on the off-center diamond row so the asymmetry stays visible.",
+          "source_span": "a slow highlight sweep runs continuously across the back pattern, pausing on the off-center diamond row so the built-in asymmetry stays visible",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 2 area related to highlight sweep across the back pattern",
+            "target_objects": [
+              "off-center diamond row highlight",
+              "highlight sweep across the back pattern"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "off-center diamond row highlight"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "The sweep runs continuously and keeps pausing on the off-center diamond row so the asymmetry stays visible.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "off-center diamond row highlight"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "sweeping across pattern",
+              "paused on off-center diamond row"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "visible asymmetry of the back pattern",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.sweep",
+                "unit_kind": "target",
+                "label": "highlight sweep",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The half-turn that leaks orientation",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The half-turn that leaks orientation.",
+          "source_span": "3. Page 3 | The half-turn that leaks orientation: Show one card back and let dealers test the defect directly — click the rotate control to turn the printed back 180 degrees; the edge strip switches between clipped half-diamonds along one border and full diamonds along the other, and a readout flips from \"orientation unknown\" to \"orientation now readable,\" making plain that a simple half-turn is exactly what a flawed back gives away.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The half-turn that leaks orientation",
+              "Show one card back",
+              "dealers test the defect directly —",
+              "making plain that a simple half-turn is exactly what a flawed back gives away"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "printed card back rotate control: Clicking the rotate control turns the back 180 degrees and flips both the edge strip and the readout state.",
+          "source_span": "click the rotate control to turn the printed back 180 degrees; the edge strip switches between clipped half-diamonds along one border and full diamonds along the other, and a readout flips from \"orientation unknown\" to \"orientation now readable,\"",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 3 area related to printed card back rotate control",
+            "target_objects": [
+              "rotate control",
+              "edge strip",
+              "readout",
+              "printed card back rotate control"
+            ],
+            "trigger_targets": [
+              "rotate control"
+            ],
+            "response_targets": [
+              "edge strip",
+              "readout"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Clicking the rotate control turns the back 180 degrees and flips both the edge strip and the readout state.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "rotate control"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.rotate",
+                  "unit_label": "rotate control",
+                  "source_target": "rotate control"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "orientation unknown",
+              "orientation now readable"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.rotate",
+                "unit_kind": "target",
+                "label": "rotate control",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | The cards a sorter wants turned",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | The cards a sorter wants turned.",
+          "source_span": "4. Page 4 | The cards a sorter wants turned: Present that players ask the dealer to rotate the 'lucky' cards — the 6, 7, 8, and 9 — 180 degrees so they can be told apart later; hover each of the four ranks in turn, and for every one the rank callout, the note that the player requests exactly these values be rotated, and a magnified edge preview update together, so dealers learn precisely which cards a sorting attempt targets.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | The cards a sorter wants turned",
+              "Present that players ask the dealer to rotate the 'lucky' cards — the 6",
+              "9 — 180 degrees so they can be told apart later"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "the four lucky ranks: Hovering each of the four ranks updates the rank callout, request note, and magnified edge preview together.",
+          "source_span": "hover each of the four ranks in turn, and for every one the rank callout, the note that the player requests exactly these values be rotated, and a magnified edge preview update together",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 4 area related to the four lucky ranks",
+            "target_objects": [
+              "6",
+              "7",
+              "8",
+              "9",
+              "rank callout",
+              "request note",
+              "magnified edge preview",
+              "the four lucky ranks"
+            ],
+            "trigger_targets": [
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "response_targets": [
+              "rank callout",
+              "request note",
+              "magnified edge preview"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Hovering each of the four ranks updates the rank callout, request note, and magnified edge preview together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "explanation_targets": [
+              "rank callout",
+              "request note",
+              "magnified edge preview"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "6",
+                "7",
+                "8",
+                "9"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p4.rank6",
+                  "unit_label": "6",
+                  "source_target": "6"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p4.rank7",
+                  "unit_label": "7",
+                  "source_target": "7"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p4.rank8",
+                  "unit_label": "8",
+                  "source_target": "8"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p4.rank9",
+                  "unit_label": "9",
+                  "source_target": "9"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "6 highlighted",
+              "7 highlighted",
+              "8 highlighted",
+              "9 highlighted"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.rank6",
+                "unit_kind": "target",
+                "label": "6",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.rank7",
+                "unit_kind": "target",
+                "label": "7",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.rank8",
+                "unit_kind": "target",
+                "label": "8",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.rank9",
+                "unit_kind": "target",
+                "label": "9",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Reading the shoe before the flip",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Reading the shoe before the flip.",
+          "source_span": "5. Page 5 | Reading the shoe before the flip: Give a top-down view of a shoe whose lucky cards have already been sorted, with a slow looping deal that keeps replaying how the edge is exposed; drag the shoe-position slider across the first through the fifth card, and at each labelled stop the top-down edge reading, the predicted high-or-low value, and a confidence marker update together, showing how a sorted deck betrays the next card's value before it is ever turned over.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Reading the shoe before the flip",
+              "Give a top-down view of a shoe whose lucky cards have already been sorted"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "looping deal of the sorted shoe: A slow deal loops continuously, replaying how the edge is exposed.",
+          "source_span": "with a slow looping deal that keeps replaying how the edge is exposed",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 5 area related to looping deal of the sorted shoe",
+            "target_objects": [
+              "edge exposure",
+              "looping deal of the sorted shoe"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "edge exposure"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "A slow deal loops continuously, replaying how the edge is exposed.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "edge exposure"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "deal replaying"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "exposed edge during the deal",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.deal",
+                "unit_kind": "target",
+                "label": "looping deal",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P5-HOOK"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "shoe-position slider: Dragging the slider across each labelled stop updates the edge reading, predicted value, and confidence marker together.",
+          "source_span": "drag the shoe-position slider across the first through the fifth card, and at each labelled stop the top-down edge reading, the predicted high-or-low value, and a confidence marker update together",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 5 area related to shoe-position slider",
+            "target_objects": [
+              "shoe-position slider",
+              "top-down edge reading",
+              "predicted high-or-low value",
+              "confidence marker"
+            ],
+            "trigger_targets": [
+              "shoe-position slider"
+            ],
+            "response_targets": [
+              "top-down edge reading",
+              "predicted high-or-low value",
+              "confidence marker"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Dragging the slider across each labelled stop updates the edge reading, predicted value, and confidence marker together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "shoe position across the first through the fifth card",
+            "declared_checkpoints": [
+              "first",
+              "fifth"
+            ],
+            "linked_state_targets": [
+              "top-down edge reading",
+              "predicted high-or-low value",
+              "confidence marker"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "first",
+                "fifth"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p5.first",
+                  "unit_label": "first",
+                  "source_target": "shoe position across the first through the fifth card",
+                  "checkpoint": "first"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p5.fifth",
+                  "unit_label": "fifth",
+                  "source_target": "shoe position across the first through the fifth card",
+                  "checkpoint": "fifth"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "first",
+              "fifth"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.first",
+                "unit_kind": "checkpoint",
+                "label": "first",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value",
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.fifth",
+                "unit_kind": "checkpoint",
+                "label": "fifth",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value",
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | The 'turn' countermeasure",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | The 'turn' countermeasure.",
+          "source_span": "6. Page 6 | The 'turn' countermeasure: Explain that the fix is a 'turn' during the shuffle — rotating half the deck 180 degrees to scramble the orientation; use the Next control to walk through it stage by stage as the deck splits, one half rotates 180 degrees, and the halves interleave, with each completed stage staying visible and a scramble meter climbing until the terminal state shows orientations fully mixed, so staff see why the turn wipes out any prior sorting.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | The 'turn' countermeasure",
+              "Explain that the fix is a 'turn' during the shuffle — rotating half the deck 180 degrees to scramble the orientation"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "the 'turn' shuffle staged walkthrough: The Next control advances through all stages with each completed stage staying visible until the terminal state shows orientations fully mixed.",
+          "source_span": "use the Next control to walk through it stage by stage as the deck splits, one half rotates 180 degrees, and the halves interleave, with each completed stage staying visible and a scramble meter climbing until the terminal state shows orientations fully mixed",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 6 area related to the 'turn' shuffle staged walkthrough",
+            "target_objects": [
+              "Next",
+              "completed stage",
+              "scramble meter",
+              "the 'turn' shuffle staged walkthrough"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "completed stage",
+              "scramble meter"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The Next control advances through all stages with each completed stage staying visible until the terminal state shows orientations fully mixed.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.rotate",
+                  "unit_label": "one half rotates 180 degrees",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.interleave",
+                  "unit_label": "the halves interleave",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p6.split"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "the deck splits",
+              "one half rotates 180 degrees",
+              "the halves interleave"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.split",
+                "unit_kind": "step",
+                "label": "the deck splits",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.rotate",
+                "unit_kind": "step",
+                "label": "one half rotates 180 degrees",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.interleave",
+                "unit_kind": "step",
+                "label": "the halves interleave",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | Chapter transition",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | Chapter transition.",
+          "source_span": "7. Page 7 | Chapter transition: Frame the policy reality — edge-sorting is treated as advantage play rather than something illegal everywhere, so our answer is a reliable table procedure, not a call to the authorities; the sorted shoe from earlier dissolves into a scrambled deck to hand off into the closing commitment.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | Chapter transition",
+              "Frame the policy reality — edge-sorting is treated as advantage play rather than something illegal everywhere",
+              "so our answer is a reliable table procedure",
+              "not a call to the authorities"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "sorted shoe dissolving into a scrambled deck: The sorted shoe dissolves into a scrambled deck to hand off into the closing.",
+          "source_span": "the sorted shoe from earlier dissolves into a scrambled deck to hand off into the closing commitment",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 7 area related to sorted shoe dissolving into a scrambled deck",
+            "target_objects": [
+              "deck visual",
+              "sorted shoe dissolving into a scrambled deck"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "deck visual"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "The sorted shoe dissolves into a scrambled deck to hand off into the closing.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "deck visual"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "sorted shoe",
+              "scrambled deck"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.sorted",
+                "unit_kind": "step",
+                "label": "sorted shoe",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.scrambled",
+                "unit_kind": "step",
+                "label": "scrambled deck",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | Closing",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | Closing.",
+          "source_span": "8. Page 8 | Closing: Leave dealers with the one-line standing rule — never rotate a player's cards on request, and always run the turn during every shuffle — displayed as a clear takeaway that holds on screen.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | Closing",
+              "Leave dealers with the one-line standing rule — never rotate a player's cards on request",
+              "always run the turn during every shuffle — displayed as a clear takeaway that holds on screen"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

@@ -1,0 +1,3281 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_n3_en_01",
+  "lang": "en",
+  "page_count": 9,
+  "difficulty_track": "hard_2d",
+  "query_sha256": "a2b9bf090e28f2323ba3ed02c18db3dfd391bfa086088fdc63cc38196e784bb3",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Use \"The Year the Lines Became Visible\" as the title",
+        "identify this as our 2025 year-end captioning showcase for our theatre community"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "The cover title is \"The Year the Lines Became Visible\".",
+          "anchor_type": "entity",
+          "expected_observation": "The settled cover shows the exact title \"The Year the Lines Became Visible\".",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"The Year the Lines Became Visible\" as the title",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_identity",
+          "page": 1,
+          "claim": "The deck is identified as the 2025 year-end captioning showcase for the theatre community.",
+          "anchor_type": "fact",
+          "expected_observation": "Cover text identifies this as a 2025 year-end captioning showcase for the theatre community.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "identify this as our 2025 year-end captioning showcase for our theatre community",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_identity": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "theatre captions present the spoken text and relevant sound information in view of the audience during a live performance",
+        "captioning is its own service, distinct from audio description and not the same thing as translated surtitles",
+        "so the audience can see exactly why captioning stands on its own"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_definition",
+          "page": 2,
+          "claim": "Theatre captions present the spoken text and relevant sound information in view of the audience during a live performance.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states that captions present spoken text and relevant sound information during a live performance.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "theatre captions present the spoken text and relevant sound information in view of the audience during a live performance",
+          "required_state_ids": [
+            "baseline",
+            "p2_service_cards_hover:after:p2.captioning",
+            "p2_service_cards_hover:after:p2.audio-description",
+            "p2_service_cards_hover:after:p2.translated-surtitle"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_distinct",
+          "page": 2,
+          "claim": "Captioning is its own service, distinct from audio description and not the same as translated surtitles.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page distinguishes captioning from audio description and from translated surtitles.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "captioning is its own service, distinct from audio description and not the same thing as translated surtitles",
+          "required_state_ids": [
+            "baseline",
+            "p2_service_cards_hover:after:p2.captioning"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_standalone_takeaway",
+          "page": 2,
+          "claim": "The comparison lets the audience see why captioning stands on its own.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The three-service framing makes the standalone role of captioning clear.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "so the audience can see exactly why captioning stands on its own",
+          "required_state_ids": [
+            "baseline",
+            "p2_service_cards_hover:after:p2.captioning"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_service_cards_hover:after:p2.captioning",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.captioning",
+            "label": "captioning"
+          },
+          {
+            "state_id": "p2_service_cards_hover:after:p2.audio-description",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.audio-description",
+            "label": "audio-description"
+          },
+          {
+            "state_id": "p2_service_cards_hover:after:p2.translated-surtitle",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.translated-surtitle",
+            "label": "translated-surtitle"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_service_cards_hover",
+            "page": 2,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_service_cards_hover:after:p2.captioning",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.captioning",
+                "label": "captioning"
+              },
+              {
+                "state_id": "p2_service_cards_hover:after:p2.audio-description",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.audio-description",
+                "label": "audio-description"
+              },
+              {
+                "state_id": "p2_service_cards_hover:after:p2.translated-surtitle",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.translated-surtitle",
+                "label": "translated-surtitle"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_service_cards_hover:after:p2.captioning",
+              "p2_service_cards_hover:after:p2.audio-description",
+              "p2_service_cards_hover:after:p2.translated-surtitle"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_service_cards_hover:after:p2.captioning",
+          "p2_service_cards_hover:after:p2.audio-description",
+          "p2_service_cards_hover:after:p2.translated-surtitle"
+        ],
+        "anchor_bindings": {
+          "p2_definition": [
+            "baseline",
+            "p2_service_cards_hover:after:p2.captioning",
+            "p2_service_cards_hover:after:p2.audio-description",
+            "p2_service_cards_hover:after:p2.translated-surtitle"
+          ],
+          "p2_distinct": [
+            "baseline",
+            "p2_service_cards_hover:after:p2.captioning"
+          ],
+          "p2_standalone_takeaway": [
+            "baseline",
+            "p2_service_cards_hover:after:p2.captioning"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the four headline figures of 2025 — 62 captioned performances, across 28 productions, in 14 venues, with 5,840 total audience visits at caption-designated performances",
+        "this 5,840 is a count of audience visits, not a count of deaf or hard-of-hearing caption users"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_four_figures",
+          "page": 3,
+          "claim": "The 2025 headline totals are 62 captioned performances, 28 productions, 14 venues, and 5,840 total audience visits at caption-designated performances.",
+          "anchor_type": "value",
+          "expected_observation": "All four headline numbers are shown with their labels in the settled tally.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the four headline figures of 2025 — 62 captioned performances, across 28 productions, in 14 venues, with 5,840 total audience visits at caption-designated performances",
+          "required_state_ids": [
+            "baseline",
+            "p3_totals_countup:stage:p3.performances",
+            "p3_totals_countup:stage:p3.productions",
+            "p3_totals_countup:stage:p3.venues",
+            "p3_totals_countup:stage:p3.visits"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_visits_note",
+          "page": 3,
+          "claim": "The 5,840 figure counts audience visits, not the number of deaf or hard-of-hearing caption users.",
+          "anchor_type": "fact",
+          "expected_observation": "An honest note clarifies that 5,840 is audience visits, not caption users.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this 5,840 is a count of audience visits, not a count of deaf or hard-of-hearing caption users",
+          "required_state_ids": [
+            "baseline",
+            "p3_totals_countup:stage:p3.performances",
+            "p3_totals_countup:stage:p3.productions",
+            "p3_totals_countup:stage:p3.venues",
+            "p3_totals_countup:stage:p3.visits",
+            "p3_totals_countup:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_totals_countup:stage:p3.performances",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.performances",
+            "label": "62 captioned performances"
+          },
+          {
+            "state_id": "p3_totals_countup:stage:p3.productions",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.productions",
+            "label": "28 productions"
+          },
+          {
+            "state_id": "p3_totals_countup:stage:p3.venues",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.venues",
+            "label": "14 venues"
+          },
+          {
+            "state_id": "p3_totals_countup:stage:p3.visits",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.visits",
+            "label": "5,840 total audience visits"
+          },
+          {
+            "state_id": "p3_totals_countup:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_totals_countup",
+            "page": 3,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_totals_countup:stage:p3.performances",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p3.performances",
+                "label": "62 captioned performances"
+              },
+              {
+                "state_id": "p3_totals_countup:stage:p3.productions",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p3.productions",
+                "label": "28 productions"
+              },
+              {
+                "state_id": "p3_totals_countup:stage:p3.venues",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p3.venues",
+                "label": "14 venues"
+              },
+              {
+                "state_id": "p3_totals_countup:stage:p3.visits",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p3.visits",
+                "label": "5,840 total audience visits"
+              },
+              {
+                "state_id": "p3_totals_countup:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_totals_countup:stage:p3.performances",
+              "p3_totals_countup:stage:p3.productions",
+              "p3_totals_countup:stage:p3.venues",
+              "p3_totals_countup:stage:p3.visits",
+              "p3_totals_countup:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_totals_countup:stage:p3.performances",
+          "p3_totals_countup:stage:p3.productions",
+          "p3_totals_countup:stage:p3.venues",
+          "p3_totals_countup:stage:p3.visits",
+          "p3_totals_countup:settled"
+        ],
+        "anchor_bindings": {
+          "p3_four_figures": [
+            "baseline",
+            "p3_totals_countup:stage:p3.performances",
+            "p3_totals_countup:stage:p3.productions",
+            "p3_totals_countup:stage:p3.venues",
+            "p3_totals_countup:stage:p3.visits"
+          ],
+          "p3_visits_note": [
+            "baseline",
+            "p3_totals_countup:stage:p3.performances",
+            "p3_totals_countup:stage:p3.productions",
+            "p3_totals_countup:stage:p3.venues",
+            "p3_totals_countup:stage:p3.visits",
+            "p3_totals_countup:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "beginning with 91,300 prepared caption cues",
+        "first the 91,300 prepared cues, then their grouping across 28 productions, then their delivery across the 62 captioned performances"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_prepared_cues",
+          "page": 4,
+          "claim": "The season's work began with 91,300 prepared caption cues.",
+          "anchor_type": "value",
+          "expected_observation": "The starting figure of 91,300 prepared caption cues is visible.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "beginning with 91,300 prepared caption cues",
+          "required_state_ids": [
+            "baseline",
+            "p4_pipeline_continue:after:p4.cues",
+            "p4_pipeline_continue:after:p4.grouping",
+            "p4_pipeline_continue:after:p4.delivery"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_pipeline",
+          "page": 4,
+          "claim": "The prepared cues are grouped across 28 productions and then delivered across the 62 captioned performances.",
+          "anchor_type": "sequence",
+          "expected_observation": "The settled page shows the ordered pipeline from prepared cues to productions to performances.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "first the 91,300 prepared cues, then their grouping across 28 productions, then their delivery across the 62 captioned performances",
+          "required_state_ids": [
+            "baseline",
+            "p4_pipeline_continue:after:p4.cues",
+            "p4_pipeline_continue:after:p4.grouping",
+            "p4_pipeline_continue:after:p4.delivery"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_pipeline_continue:after:p4.cues",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.cues",
+            "label": "91,300 prepared cues"
+          },
+          {
+            "state_id": "p4_pipeline_continue:after:p4.grouping",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.grouping",
+            "label": "grouping across 28 productions"
+          },
+          {
+            "state_id": "p4_pipeline_continue:after:p4.delivery",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.delivery",
+            "label": "delivery across the 62 captioned performances"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_pipeline_continue",
+            "page": 4,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_pipeline_continue:after:p4.cues",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.cues",
+                "label": "91,300 prepared cues"
+              },
+              {
+                "state_id": "p4_pipeline_continue:after:p4.grouping",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.grouping",
+                "label": "grouping across 28 productions"
+              },
+              {
+                "state_id": "p4_pipeline_continue:after:p4.delivery",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.delivery",
+                "label": "delivery across the 62 captioned performances"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_pipeline_continue:after:p4.cues",
+              "p4_pipeline_continue:after:p4.grouping",
+              "p4_pipeline_continue:after:p4.delivery"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_pipeline_continue:after:p4.cues",
+          "p4_pipeline_continue:after:p4.grouping",
+          "p4_pipeline_continue:after:p4.delivery"
+        ],
+        "anchor_bindings": {
+          "p4_prepared_cues": [
+            "baseline",
+            "p4_pipeline_continue:after:p4.cues",
+            "p4_pipeline_continue:after:p4.grouping",
+            "p4_pipeline_continue:after:p4.delivery"
+          ],
+          "p4_pipeline": [
+            "baseline",
+            "p4_pipeline_continue:after:p4.cues",
+            "p4_pipeline_continue:after:p4.grouping",
+            "p4_pipeline_continue:after:p4.delivery"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "it carries dialogue, it identifies who is speaking, and it conveys relevant sound information — while staying legible throughout",
+        "a single caption line does more than one job"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_line_jobs",
+          "page": 5,
+          "claim": "A single caption line carries dialogue, identifies who is speaking, and conveys relevant sound information while staying legible throughout.",
+          "anchor_type": "fact",
+          "expected_observation": "The page explains the three jobs of a caption line and its legibility.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "it carries dialogue, it identifies who is speaking, and it conveys relevant sound information — while staying legible throughout",
+          "required_state_ids": [
+            "baseline",
+            "p5_caption_modes_click:after:p5.dialogue",
+            "p5_caption_modes_click:after:p5.speaker",
+            "p5_caption_modes_click:after:p5.sound"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_more_than_one_job",
+          "page": 5,
+          "claim": "A single caption line does more than one job.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page frames the caption line as doing more than one job.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a single caption line does more than one job",
+          "required_state_ids": [
+            "baseline",
+            "p5_caption_modes_click:after:p5.dialogue",
+            "p5_caption_modes_click:after:p5.speaker",
+            "p5_caption_modes_click:after:p5.sound"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_caption_modes_click:after:p5.dialogue",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.dialogue",
+            "label": "Dialogue"
+          },
+          {
+            "state_id": "p5_caption_modes_click:after:p5.speaker",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.speaker",
+            "label": "Speaker-identification"
+          },
+          {
+            "state_id": "p5_caption_modes_click:after:p5.sound",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.sound",
+            "label": "Sound-information"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_caption_modes_click",
+            "page": 5,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_caption_modes_click:after:p5.dialogue",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.dialogue",
+                "label": "Dialogue"
+              },
+              {
+                "state_id": "p5_caption_modes_click:after:p5.speaker",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.speaker",
+                "label": "Speaker-identification"
+              },
+              {
+                "state_id": "p5_caption_modes_click:after:p5.sound",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.sound",
+                "label": "Sound-information"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_caption_modes_click:after:p5.dialogue",
+              "p5_caption_modes_click:after:p5.speaker",
+              "p5_caption_modes_click:after:p5.sound"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_caption_modes_click:after:p5.dialogue",
+          "p5_caption_modes_click:after:p5.speaker",
+          "p5_caption_modes_click:after:p5.sound"
+        ],
+        "anchor_bindings": {
+          "p5_line_jobs": [
+            "baseline",
+            "p5_caption_modes_click:after:p5.dialogue",
+            "p5_caption_modes_click:after:p5.speaker",
+            "p5_caption_modes_click:after:p5.sound"
+          ],
+          "p5_more_than_one_job": [
+            "baseline",
+            "p5_caption_modes_click:after:p5.dialogue",
+            "p5_caption_modes_click:after:p5.speaker",
+            "p5_caption_modes_click:after:p5.sound"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Lay out the 62 performance nights as a single strip",
+        "58 nights carried no logged caption interruption, and four had a logged interruption that was recovered during the performance",
+        "presenting the recoveries steadily rather than sensationally"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_62_nights_strip",
+          "page": 6,
+          "claim": "The 62 performance nights are laid out as a single strip.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "A single strip representing 62 performance nights is visible.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Lay out the 62 performance nights as a single strip",
+          "required_state_ids": [
+            "baseline",
+            "p6_nights_pointer:after:p6.uninterrupted",
+            "p6_nights_pointer:after:p6.recovered"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_status_split",
+          "page": 6,
+          "claim": "58 nights carried no logged caption interruption and four had a logged interruption that was recovered during the performance.",
+          "anchor_type": "value",
+          "expected_observation": "The counts of 58 uninterrupted nights and 4 recovered nights are shown.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "58 nights carried no logged caption interruption, and four had a logged interruption that was recovered during the performance",
+          "required_state_ids": [
+            "baseline",
+            "p6_nights_pointer:after:p6.uninterrupted",
+            "p6_nights_pointer:after:p6.recovered"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_calm_framing",
+          "page": 6,
+          "claim": "The recoveries are presented steadily rather than sensationally.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The night data is framed as a calm truth of the season.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "presenting the recoveries steadily rather than sensationally",
+          "required_state_ids": [
+            "baseline",
+            "p6_nights_pointer:after:p6.uninterrupted",
+            "p6_nights_pointer:after:p6.recovered"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_nights_pointer:after:p6.uninterrupted",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.uninterrupted",
+            "label": "uninterrupted"
+          },
+          {
+            "state_id": "p6_nights_pointer:after:p6.recovered",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.recovered",
+            "label": "interruption recovered on the night"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_nights_pointer",
+            "page": 6,
+            "strategy_id": "interaction.pointer_position_field",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_nights_pointer:after:p6.uninterrupted",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.uninterrupted",
+                "label": "uninterrupted"
+              },
+              {
+                "state_id": "p6_nights_pointer:after:p6.recovered",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.recovered",
+                "label": "interruption recovered on the night"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_nights_pointer:after:p6.uninterrupted",
+              "p6_nights_pointer:after:p6.recovered"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_nights_pointer:after:p6.uninterrupted",
+          "p6_nights_pointer:after:p6.recovered"
+        ],
+        "anchor_bindings": {
+          "p6_62_nights_strip": [
+            "baseline",
+            "p6_nights_pointer:after:p6.uninterrupted",
+            "p6_nights_pointer:after:p6.recovered"
+          ],
+          "p6_status_split": [
+            "baseline",
+            "p6_nights_pointer:after:p6.uninterrupted",
+            "p6_nights_pointer:after:p6.recovered"
+          ],
+          "p6_calm_framing": [
+            "baseline",
+            "p6_nights_pointer:after:p6.uninterrupted",
+            "p6_nights_pointer:after:p6.recovered"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the 14 venues that hosted captioned performances, the seven family matinees, and the 410 volunteer and trainee hours behind the work",
+        "so the community can see reach, family programming, and volunteer effort as three sides of the same year"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_community_values",
+          "page": 7,
+          "claim": "The wider footprint includes 14 venues that hosted captioned performances, seven family matinees, and 410 volunteer and trainee hours.",
+          "anchor_type": "value",
+          "expected_observation": "The three community figures (14 venues, seven family matinees, 410 hours) are shown.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the 14 venues that hosted captioned performances, the seven family matinees, and the 410 volunteer and trainee hours behind the work",
+          "required_state_ids": [
+            "baseline",
+            "p7_footprint_panels_hover:after:p7.venues",
+            "p7_footprint_panels_hover:after:p7.matinees",
+            "p7_footprint_panels_hover:after:p7.training"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_three_sides",
+          "page": 7,
+          "claim": "Reach, family programming, and volunteer effort are three sides of the same year.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page presents the three footprint areas as sides of one year.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "so the community can see reach, family programming, and volunteer effort as three sides of the same year",
+          "required_state_ids": [
+            "baseline",
+            "p7_footprint_panels_hover:after:p7.venues",
+            "p7_footprint_panels_hover:after:p7.matinees",
+            "p7_footprint_panels_hover:after:p7.training"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_footprint_panels_hover:after:p7.venues",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.venues",
+            "label": "venues panel"
+          },
+          {
+            "state_id": "p7_footprint_panels_hover:after:p7.matinees",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.matinees",
+            "label": "family-matinees panel"
+          },
+          {
+            "state_id": "p7_footprint_panels_hover:after:p7.training",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.training",
+            "label": "training-hours panel"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_footprint_panels_hover",
+            "page": 7,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_footprint_panels_hover:after:p7.venues",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.venues",
+                "label": "venues panel"
+              },
+              {
+                "state_id": "p7_footprint_panels_hover:after:p7.matinees",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.matinees",
+                "label": "family-matinees panel"
+              },
+              {
+                "state_id": "p7_footprint_panels_hover:after:p7.training",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.training",
+                "label": "training-hours panel"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_footprint_panels_hover:after:p7.venues",
+              "p7_footprint_panels_hover:after:p7.matinees",
+              "p7_footprint_panels_hover:after:p7.training"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_footprint_panels_hover:after:p7.venues",
+          "p7_footprint_panels_hover:after:p7.matinees",
+          "p7_footprint_panels_hover:after:p7.training"
+        ],
+        "anchor_bindings": {
+          "p7_community_values": [
+            "baseline",
+            "p7_footprint_panels_hover:after:p7.venues",
+            "p7_footprint_panels_hover:after:p7.matinees",
+            "p7_footprint_panels_hover:after:p7.training"
+          ],
+          "p7_three_sides": [
+            "baseline",
+            "p7_footprint_panels_hover:after:p7.venues",
+            "p7_footprint_panels_hover:after:p7.matinees",
+            "p7_footprint_panels_hover:after:p7.training"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Use \"From preparing every line to belonging to the company\" to turn from the counting toward the closing feeling"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_transition_phrase",
+          "page": 8,
+          "claim": "The chapter transition turns from counting toward the closing feeling with the phrase \"From preparing every line to belonging to the company\".",
+          "anchor_type": "fact",
+          "expected_observation": "The transition page shows the phrase \"From preparing every line to belonging to the company\".",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"From preparing every line to belonging to the company\" to turn from the counting toward the closing feeling",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p8_transition_phrase": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Reassemble the same fixed totals — 62 performances, 28 productions, 14 venues, 5,840 audience visits, 91,300 prepared cues, 410 volunteer and trainee hours, and seven family matinees",
+        "holding the year together as a single picture of access woven into the performance"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_recap_totals",
+          "page": 9,
+          "claim": "The closing mosaic reassembles the same fixed totals: 62 performances, 28 productions, 14 venues, 5,840 audience visits, 91,300 prepared cues, 410 volunteer and trainee hours, and seven family matinees.",
+          "anchor_type": "value",
+          "expected_observation": "All seven recap totals appear together in the closing mosaic.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Reassemble the same fixed totals — 62 performances, 28 productions, 14 venues, 5,840 audience visits, 91,300 prepared cues, 410 volunteer and trainee hours, and seven family matinees",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_single_picture",
+          "page": 9,
+          "claim": "The mosaic holds the year together as a single picture of access woven into the performance.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The closing mosaic frames the year as one unified picture of access.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "holding the year together as a single picture of access woven into the performance",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p9_closing_mosaic",
+            "page": 9,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p9_closing_mosaic:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_recap_totals": [
+            "baseline"
+          ],
+          "p9_single_picture": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_service_cards_hover",
+      "origin_contract_id": "p2_service_cards_hover",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Hover the captioning, audio-description, and translated-surtitle cards in turn; each card's short definition, its one-line example, and the highlighted point of difference switch together, so the audience can see exactly why captioning stands on its own.",
+      "target": "captioning, audio-description, and translated-surtitle cards",
+      "carrier_scope": "content",
+      "semantic_variable": "active service card",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.captioning",
+          "unit_kind": "target",
+          "label": "captioning",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "short definition",
+            "one-line example",
+            "highlighted point of difference"
+          ]
+        },
+        {
+          "unit_id": "p2.audio-description",
+          "unit_kind": "target",
+          "label": "audio-description",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "short definition",
+            "one-line example",
+            "highlighted point of difference"
+          ]
+        },
+        {
+          "unit_id": "p2.translated-surtitle",
+          "unit_kind": "target",
+          "label": "translated-surtitle",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "short definition",
+            "one-line example",
+            "highlighted point of difference"
+          ]
+        }
+      ],
+      "required_states": [
+        "captioning",
+        "audio-description",
+        "translated-surtitle"
+      ],
+      "required_response_channels": [
+        "short definition",
+        "one-line example",
+        "highlighted point of difference"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "short definition",
+          "one-line example",
+          "highlighted point of difference"
+        ],
+        "per_unit": {
+          "p2.captioning": [
+            "short definition",
+            "one-line example",
+            "highlighted point of difference"
+          ],
+          "p2.audio-description": [
+            "short definition",
+            "one-line example",
+            "highlighted point of difference"
+          ],
+          "p2.translated-surtitle": [
+            "short definition",
+            "one-line example",
+            "highlighted point of difference"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the three cards can be hovered and shows its linked definition, example, and point of difference."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.captioning",
+            "label": "captioning"
+          },
+          {
+            "id": "p2.audio-description",
+            "label": "audio-description"
+          },
+          {
+            "id": "p2.translated-surtitle",
+            "label": "translated-surtitle"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "captioning"
+          },
+          {
+            "id": "state-2",
+            "label": "audio-description"
+          },
+          {
+            "id": "state-3",
+            "label": "translated-surtitle"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "short definition"
+          },
+          {
+            "id": "channel-2",
+            "label": "one-line example"
+          },
+          {
+            "id": "channel-3",
+            "label": "highlighted point of difference"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the three cards can be hovered and shows its linked definition, example, and point of difference."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the three cards can be hovered and shows its linked definition, example, and point of difference.",
+      "semantic_purpose": "Show why captioning is a distinct service from audio description and translated surtitles.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_service_cards_hover",
+        "page": 2,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_service_cards_hover:after:p2.captioning",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.captioning",
+            "label": "captioning"
+          },
+          {
+            "state_id": "p2_service_cards_hover:after:p2.audio-description",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.audio-description",
+            "label": "audio-description"
+          },
+          {
+            "state_id": "p2_service_cards_hover:after:p2.translated-surtitle",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.translated-surtitle",
+            "label": "translated-surtitle"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_service_cards_hover:after:p2.captioning",
+          "p2_service_cards_hover:after:p2.audio-description",
+          "p2_service_cards_hover:after:p2.translated-surtitle"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_totals_countup",
+      "origin_contract_id": "p3_totals_countup",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "the four numbers count up once on entry and then rest as a clean tally",
+      "target": "the four headline numbers",
+      "carrier_scope": "content",
+      "semantic_variable": "displayed tally",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p3.performances",
+          "unit_kind": "target",
+          "label": "62 captioned performances",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "counting numeric value"
+          ]
+        },
+        {
+          "unit_id": "p3.productions",
+          "unit_kind": "target",
+          "label": "28 productions",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "counting numeric value"
+          ]
+        },
+        {
+          "unit_id": "p3.venues",
+          "unit_kind": "target",
+          "label": "14 venues",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "counting numeric value"
+          ]
+        },
+        {
+          "unit_id": "p3.visits",
+          "unit_kind": "target",
+          "label": "5,840 total audience visits",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "counting numeric value"
+          ]
+        }
+      ],
+      "required_states": [
+        "counting up",
+        "final resting tally"
+      ],
+      "required_response_channels": [
+        "counting numeric value"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "counting numeric value"
+        ],
+        "per_unit": {
+          "p3.performances": [
+            "counting numeric value"
+          ],
+          "p3.productions": [
+            "counting numeric value"
+          ],
+          "p3.venues": [
+            "counting numeric value"
+          ],
+          "p3.visits": [
+            "counting numeric value"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The four numbers count up once on entry and settle at their final values."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.performances",
+            "label": "62 captioned performances"
+          },
+          {
+            "id": "p3.productions",
+            "label": "28 productions"
+          },
+          {
+            "id": "p3.venues",
+            "label": "14 venues"
+          },
+          {
+            "id": "p3.visits",
+            "label": "5,840 total audience visits"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "counting up"
+          },
+          {
+            "id": "state-2",
+            "label": "final resting tally"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "counting numeric value"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The four numbers count up once on entry and settle at their final values."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "The four numbers count up once on entry and settle at their final values.",
+      "semantic_purpose": "Present the four 2025 headline totals as a clean settled tally.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_totals_countup",
+        "page": 3,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_totals_countup:stage:p3.performances",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.performances",
+            "label": "62 captioned performances"
+          },
+          {
+            "state_id": "p3_totals_countup:stage:p3.productions",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.productions",
+            "label": "28 productions"
+          },
+          {
+            "state_id": "p3_totals_countup:stage:p3.venues",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.venues",
+            "label": "14 venues"
+          },
+          {
+            "state_id": "p3_totals_countup:stage:p3.visits",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p3.visits",
+            "label": "5,840 total audience visits"
+          },
+          {
+            "state_id": "p3_totals_countup:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_totals_countup:stage:p3.performances",
+          "p3_totals_countup:stage:p3.productions",
+          "p3_totals_countup:stage:p3.venues",
+          "p3_totals_countup:stage:p3.visits",
+          "p3_totals_countup:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_pipeline_continue",
+      "origin_contract_id": "p4_pipeline_continue",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Press Continue to advance through the stages — first the 91,300 prepared cues, then their grouping across 28 productions, then their delivery across the 62 captioned performances; each step keeps the earlier totals on screen while the running tally and the stage label update together, so the pipeline from preparation to performance stays visible as one accumulating story.",
+      "target": "caption pipeline stages",
+      "carrier_scope": "content",
+      "semantic_variable": "pipeline stage and accumulating total",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p4.cues",
+          "unit_kind": "step",
+          "label": "91,300 prepared cues",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "running tally",
+            "stage label"
+          ]
+        },
+        {
+          "unit_id": "p4.grouping",
+          "unit_kind": "step",
+          "label": "grouping across 28 productions",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "running tally",
+            "stage label"
+          ]
+        },
+        {
+          "unit_id": "p4.delivery",
+          "unit_kind": "step",
+          "label": "delivery across the 62 captioned performances",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "running tally",
+            "stage label"
+          ]
+        }
+      ],
+      "required_states": [
+        "prepared cues",
+        "grouping across productions",
+        "delivery across performances"
+      ],
+      "required_response_channels": [
+        "running tally",
+        "stage label"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "running tally",
+          "stage label"
+        ],
+        "per_unit": {
+          "p4.cues": [
+            "running tally",
+            "stage label"
+          ],
+          "p4.grouping": [
+            "running tally",
+            "stage label"
+          ],
+          "p4.delivery": [
+            "running tally",
+            "stage label"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Pressing Continue advances through all three stages while earlier totals stay on screen."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.cues",
+            "label": "91,300 prepared cues"
+          },
+          {
+            "id": "p4.grouping",
+            "label": "grouping across 28 productions"
+          },
+          {
+            "id": "p4.delivery",
+            "label": "delivery across the 62 captioned performances"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "prepared cues"
+          },
+          {
+            "id": "state-2",
+            "label": "grouping across productions"
+          },
+          {
+            "id": "state-3",
+            "label": "delivery across performances"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "running tally"
+          },
+          {
+            "id": "channel-2",
+            "label": "stage label"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Pressing Continue advances through all three stages while earlier totals stay on screen."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Pressing Continue advances through all three stages while earlier totals stay on screen.",
+      "semantic_purpose": "Show the accumulating pipeline from preparation to performance as one story.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_pipeline_continue",
+        "page": 4,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_pipeline_continue:after:p4.cues",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.cues",
+            "label": "91,300 prepared cues"
+          },
+          {
+            "state_id": "p4_pipeline_continue:after:p4.grouping",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.grouping",
+            "label": "grouping across 28 productions"
+          },
+          {
+            "state_id": "p4_pipeline_continue:after:p4.delivery",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.delivery",
+            "label": "delivery across the 62 captioned performances"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_pipeline_continue:after:p4.cues",
+          "p4_pipeline_continue:after:p4.grouping",
+          "p4_pipeline_continue:after:p4.delivery"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_caption_modes_click",
+      "origin_contract_id": "p5_caption_modes_click",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Click the Dialogue, Speaker-identification, and Sound-information modes; the sample caption line's text styling, the mode label, and the example wording change together across all three modes, so the audience feels how one legible line shifts register during a live scene.",
+      "target": "sample caption line",
+      "carrier_scope": "content",
+      "semantic_variable": "active caption mode",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.dialogue",
+          "unit_kind": "target",
+          "label": "Dialogue",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "text styling",
+            "mode label",
+            "example wording"
+          ]
+        },
+        {
+          "unit_id": "p5.speaker",
+          "unit_kind": "target",
+          "label": "Speaker-identification",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "text styling",
+            "mode label",
+            "example wording"
+          ]
+        },
+        {
+          "unit_id": "p5.sound",
+          "unit_kind": "target",
+          "label": "Sound-information",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "text styling",
+            "mode label",
+            "example wording"
+          ]
+        }
+      ],
+      "required_states": [
+        "Dialogue",
+        "Speaker-identification",
+        "Sound-information"
+      ],
+      "required_response_channels": [
+        "text styling",
+        "mode label",
+        "example wording"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "text styling",
+          "mode label",
+          "example wording"
+        ],
+        "per_unit": {
+          "p5.dialogue": [
+            "text styling",
+            "mode label",
+            "example wording"
+          ],
+          "p5.speaker": [
+            "text styling",
+            "mode label",
+            "example wording"
+          ],
+          "p5.sound": [
+            "text styling",
+            "mode label",
+            "example wording"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All three modes can be clicked and change the sample line's styling, label, and example together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.dialogue",
+            "label": "Dialogue"
+          },
+          {
+            "id": "p5.speaker",
+            "label": "Speaker-identification"
+          },
+          {
+            "id": "p5.sound",
+            "label": "Sound-information"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "Dialogue"
+          },
+          {
+            "id": "state-2",
+            "label": "Speaker-identification"
+          },
+          {
+            "id": "state-3",
+            "label": "Sound-information"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "text styling"
+          },
+          {
+            "id": "channel-2",
+            "label": "mode label"
+          },
+          {
+            "id": "channel-3",
+            "label": "example wording"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All three modes can be clicked and change the sample line's styling, label, and example together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "All three modes can be clicked and change the sample line's styling, label, and example together.",
+      "semantic_purpose": "Show how one legible caption line shifts register across its different jobs.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_caption_modes_click",
+        "page": 5,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_caption_modes_click:after:p5.dialogue",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.dialogue",
+            "label": "Dialogue"
+          },
+          {
+            "state_id": "p5_caption_modes_click:after:p5.speaker",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.speaker",
+            "label": "Speaker-identification"
+          },
+          {
+            "state_id": "p5_caption_modes_click:after:p5.sound",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.sound",
+            "label": "Sound-information"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_caption_modes_click:after:p5.dialogue",
+          "p5_caption_modes_click:after:p5.speaker",
+          "p5_caption_modes_click:after:p5.sound"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_nights_pointer",
+      "origin_contract_id": "p6_nights_pointer",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.mousemove_scene",
+      "strategy_id": "interaction.pointer_position_field",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Move the pointer along the strip of nights; the highlighted night, its status label (uninterrupted, or interruption recovered on the night), and the two running counts of 58 clean nights and 4 recovered nights update as the pointer travels, presenting the recoveries steadily rather than sensationally.",
+      "target": "strip of performance nights",
+      "carrier_scope": "content",
+      "semantic_variable": "highlighted night status",
+      "trigger": "mousemove",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p6.uninterrupted",
+          "unit_kind": "target",
+          "label": "uninterrupted",
+          "ordinal": 1,
+          "trigger": "mousemove",
+          "expected_response_channels": [
+            "highlighted night",
+            "status label",
+            "running counts of 58 clean nights and 4 recovered nights"
+          ]
+        },
+        {
+          "unit_id": "p6.recovered",
+          "unit_kind": "target",
+          "label": "interruption recovered on the night",
+          "ordinal": 2,
+          "trigger": "mousemove",
+          "expected_response_channels": [
+            "highlighted night",
+            "status label",
+            "running counts of 58 clean nights and 4 recovered nights"
+          ]
+        }
+      ],
+      "required_states": [
+        "uninterrupted",
+        "interruption recovered on the night"
+      ],
+      "required_response_channels": [
+        "highlighted night",
+        "status label",
+        "running counts of 58 clean nights and 4 recovered nights"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "highlighted night",
+          "status label",
+          "running counts of 58 clean nights and 4 recovered nights"
+        ],
+        "per_unit": {
+          "p6.uninterrupted": [
+            "highlighted night",
+            "status label",
+            "running counts of 58 clean nights and 4 recovered nights"
+          ],
+          "p6.recovered": [
+            "highlighted night",
+            "status label",
+            "running counts of 58 clean nights and 4 recovered nights"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Moving the pointer along the strip highlights nights and updates the status label and the two running counts."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.uninterrupted",
+            "label": "uninterrupted"
+          },
+          {
+            "id": "p6.recovered",
+            "label": "interruption recovered on the night"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "uninterrupted"
+          },
+          {
+            "id": "state-2",
+            "label": "interruption recovered on the night"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "highlighted night"
+          },
+          {
+            "id": "channel-2",
+            "label": "status label"
+          },
+          {
+            "id": "channel-3",
+            "label": "running counts of 58 clean nights and 4 recovered nights"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Moving the pointer along the strip highlights nights and updates the status label and the two running counts."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Moving the pointer along the strip highlights nights and updates the status label and the two running counts.",
+      "semantic_purpose": "Present the season's uninterrupted and recovered nights steadily.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_nights_pointer",
+        "page": 6,
+        "strategy_id": "interaction.pointer_position_field",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_nights_pointer:after:p6.uninterrupted",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.uninterrupted",
+            "label": "uninterrupted"
+          },
+          {
+            "state_id": "p6_nights_pointer:after:p6.recovered",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.recovered",
+            "label": "interruption recovered on the night"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_nights_pointer:after:p6.uninterrupted",
+          "p6_nights_pointer:after:p6.recovered"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_footprint_panels_hover",
+      "origin_contract_id": "p7_footprint_panels_hover",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Hover the venues panel, the family-matinees panel, and the training-hours panel in turn; each panel reveals a short plain-language description of what it represents and highlights while the others dim, so the community can see reach, family programming, and volunteer effort as three sides of the same year.",
+      "target": "venues, family-matinees, and training-hours panels",
+      "carrier_scope": "content",
+      "semantic_variable": "active community panel",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p7.venues",
+          "unit_kind": "target",
+          "label": "venues panel",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "plain-language description",
+            "highlight while others dim"
+          ]
+        },
+        {
+          "unit_id": "p7.matinees",
+          "unit_kind": "target",
+          "label": "family-matinees panel",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "plain-language description",
+            "highlight while others dim"
+          ]
+        },
+        {
+          "unit_id": "p7.training",
+          "unit_kind": "target",
+          "label": "training-hours panel",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "plain-language description",
+            "highlight while others dim"
+          ]
+        }
+      ],
+      "required_states": [
+        "venues panel",
+        "family-matinees panel",
+        "training-hours panel"
+      ],
+      "required_response_channels": [
+        "plain-language description",
+        "highlight while others dim"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "plain-language description",
+          "highlight while others dim"
+        ],
+        "per_unit": {
+          "p7.venues": [
+            "plain-language description",
+            "highlight while others dim"
+          ],
+          "p7.matinees": [
+            "plain-language description",
+            "highlight while others dim"
+          ],
+          "p7.training": [
+            "plain-language description",
+            "highlight while others dim"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each panel can be hovered to reveal its description and highlight while the others dim."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.venues",
+            "label": "venues panel"
+          },
+          {
+            "id": "p7.matinees",
+            "label": "family-matinees panel"
+          },
+          {
+            "id": "p7.training",
+            "label": "training-hours panel"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "venues panel"
+          },
+          {
+            "id": "state-2",
+            "label": "family-matinees panel"
+          },
+          {
+            "id": "state-3",
+            "label": "training-hours panel"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "plain-language description"
+          },
+          {
+            "id": "channel-2",
+            "label": "highlight while others dim"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each panel can be hovered to reveal its description and highlight while the others dim."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each panel can be hovered to reveal its description and highlight while the others dim.",
+      "semantic_purpose": "Show reach, family programming, and volunteer effort as three sides of the year.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_footprint_panels_hover",
+        "page": 7,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_footprint_panels_hover:after:p7.venues",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.venues",
+            "label": "venues panel"
+          },
+          {
+            "state_id": "p7_footprint_panels_hover:after:p7.matinees",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.matinees",
+            "label": "family-matinees panel"
+          },
+          {
+            "state_id": "p7_footprint_panels_hover:after:p7.training",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.training",
+            "label": "training-hours panel"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_footprint_panels_hover:after:p7.venues",
+          "p7_footprint_panels_hover:after:p7.matinees",
+          "p7_footprint_panels_hover:after:p7.training"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p9_closing_mosaic",
+      "origin_contract_id": "p9_closing_mosaic",
+      "contract_role": "equal",
+      "page": 9,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "into one celebratory closing mosaic that gently keeps rearranging the same numbers by venue and by production, holding the year together as a single picture of access woven into the performance",
+      "target": "closing mosaic of the fixed totals",
+      "carrier_scope": "content",
+      "semantic_variable": "mosaic arrangement",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p9.byvenue",
+          "unit_kind": "target",
+          "label": "by venue",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "rearranging numbers"
+          ]
+        },
+        {
+          "unit_id": "p9.byproduction",
+          "unit_kind": "target",
+          "label": "by production",
+          "ordinal": 2,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "rearranging numbers"
+          ]
+        }
+      ],
+      "required_states": [
+        "arranged by venue",
+        "arranged by production"
+      ],
+      "required_response_channels": [
+        "rearranging numbers"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "rearranging numbers"
+        ],
+        "per_unit": {
+          "p9.byvenue": [
+            "rearranging numbers"
+          ],
+          "p9.byproduction": [
+            "rearranging numbers"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The mosaic gently keeps rearranging the same fixed totals by venue and by production while the page is active."
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p9.byvenue",
+            "label": "by venue"
+          },
+          {
+            "id": "p9.byproduction",
+            "label": "by production"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "arranged by venue"
+          },
+          {
+            "id": "state-2",
+            "label": "arranged by production"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "rearranging numbers"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The mosaic gently keeps rearranging the same fixed totals by venue and by production while the page is active."
+          }
+        ]
+      },
+      "completion_condition": "The mosaic gently keeps rearranging the same fixed totals by venue and by production while the page is active.",
+      "semantic_purpose": "Hold the year's totals together as a single picture of woven access.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p9_closing_mosaic",
+        "page": 9,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_closing_mosaic:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p9.byvenue",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p9_closing_mosaic:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_service_cards_hover",
+      "page": 2,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_service_cards_hover:after:p2.captioning",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.captioning",
+          "label": "captioning"
+        },
+        {
+          "state_id": "p2_service_cards_hover:after:p2.audio-description",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.audio-description",
+          "label": "audio-description"
+        },
+        {
+          "state_id": "p2_service_cards_hover:after:p2.translated-surtitle",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.translated-surtitle",
+          "label": "translated-surtitle"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_service_cards_hover:after:p2.captioning",
+        "p2_service_cards_hover:after:p2.audio-description",
+        "p2_service_cards_hover:after:p2.translated-surtitle"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_totals_countup",
+      "page": 3,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_totals_countup:stage:p3.performances",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p3.performances",
+          "label": "62 captioned performances"
+        },
+        {
+          "state_id": "p3_totals_countup:stage:p3.productions",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p3.productions",
+          "label": "28 productions"
+        },
+        {
+          "state_id": "p3_totals_countup:stage:p3.venues",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p3.venues",
+          "label": "14 venues"
+        },
+        {
+          "state_id": "p3_totals_countup:stage:p3.visits",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p3.visits",
+          "label": "5,840 total audience visits"
+        },
+        {
+          "state_id": "p3_totals_countup:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_totals_countup:stage:p3.performances",
+        "p3_totals_countup:stage:p3.productions",
+        "p3_totals_countup:stage:p3.venues",
+        "p3_totals_countup:stage:p3.visits",
+        "p3_totals_countup:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_pipeline_continue",
+      "page": 4,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_pipeline_continue:after:p4.cues",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.cues",
+          "label": "91,300 prepared cues"
+        },
+        {
+          "state_id": "p4_pipeline_continue:after:p4.grouping",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.grouping",
+          "label": "grouping across 28 productions"
+        },
+        {
+          "state_id": "p4_pipeline_continue:after:p4.delivery",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.delivery",
+          "label": "delivery across the 62 captioned performances"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_pipeline_continue:after:p4.cues",
+        "p4_pipeline_continue:after:p4.grouping",
+        "p4_pipeline_continue:after:p4.delivery"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_caption_modes_click",
+      "page": 5,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_caption_modes_click:after:p5.dialogue",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.dialogue",
+          "label": "Dialogue"
+        },
+        {
+          "state_id": "p5_caption_modes_click:after:p5.speaker",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.speaker",
+          "label": "Speaker-identification"
+        },
+        {
+          "state_id": "p5_caption_modes_click:after:p5.sound",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.sound",
+          "label": "Sound-information"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_caption_modes_click:after:p5.dialogue",
+        "p5_caption_modes_click:after:p5.speaker",
+        "p5_caption_modes_click:after:p5.sound"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_nights_pointer",
+      "page": 6,
+      "strategy_id": "interaction.pointer_position_field",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_nights_pointer:after:p6.uninterrupted",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.uninterrupted",
+          "label": "uninterrupted"
+        },
+        {
+          "state_id": "p6_nights_pointer:after:p6.recovered",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.recovered",
+          "label": "interruption recovered on the night"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_nights_pointer:after:p6.uninterrupted",
+        "p6_nights_pointer:after:p6.recovered"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_footprint_panels_hover",
+      "page": 7,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_footprint_panels_hover:after:p7.venues",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.venues",
+          "label": "venues panel"
+        },
+        {
+          "state_id": "p7_footprint_panels_hover:after:p7.matinees",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.matinees",
+          "label": "family-matinees panel"
+        },
+        {
+          "state_id": "p7_footprint_panels_hover:after:p7.training",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.training",
+          "label": "training-hours panel"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_footprint_panels_hover:after:p7.venues",
+        "p7_footprint_panels_hover:after:p7.matinees",
+        "p7_footprint_panels_hover:after:p7.training"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p9_closing_mosaic",
+      "page": 9,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p9_closing_mosaic:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p9.byvenue",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p9_closing_mosaic:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "Use \"The Year the Lines Became Visible\" as the title",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_identity",
+      "page": 1,
+      "source_span": "identify this as our 2025 year-end captioning showcase for our theatre community",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_definition",
+      "page": 2,
+      "source_span": "theatre captions present the spoken text and relevant sound information in view of the audience during a live performance",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_distinct",
+      "page": 2,
+      "source_span": "captioning is its own service, distinct from audio description and not the same thing as translated surtitles",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_standalone_takeaway",
+      "page": 2,
+      "source_span": "so the audience can see exactly why captioning stands on its own",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_four_figures",
+      "page": 3,
+      "source_span": "the four headline figures of 2025 — 62 captioned performances, across 28 productions, in 14 venues, with 5,840 total audience visits at caption-designated performances",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_visits_note",
+      "page": 3,
+      "source_span": "this 5,840 is a count of audience visits, not a count of deaf or hard-of-hearing caption users",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_prepared_cues",
+      "page": 4,
+      "source_span": "beginning with 91,300 prepared caption cues",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_pipeline",
+      "page": 4,
+      "source_span": "first the 91,300 prepared cues, then their grouping across 28 productions, then their delivery across the 62 captioned performances",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_line_jobs",
+      "page": 5,
+      "source_span": "it carries dialogue, it identifies who is speaking, and it conveys relevant sound information — while staying legible throughout",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_more_than_one_job",
+      "page": 5,
+      "source_span": "a single caption line does more than one job",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_62_nights_strip",
+      "page": 6,
+      "source_span": "Lay out the 62 performance nights as a single strip",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_status_split",
+      "page": 6,
+      "source_span": "58 nights carried no logged caption interruption, and four had a logged interruption that was recovered during the performance",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_calm_framing",
+      "page": 6,
+      "source_span": "presenting the recoveries steadily rather than sensationally",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_community_values",
+      "page": 7,
+      "source_span": "the 14 venues that hosted captioned performances, the seven family matinees, and the 410 volunteer and trainee hours behind the work",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_three_sides",
+      "page": 7,
+      "source_span": "so the community can see reach, family programming, and volunteer effort as three sides of the same year",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_transition_phrase",
+      "page": 8,
+      "source_span": "Use \"From preparing every line to belonging to the company\" to turn from the counting toward the closing feeling",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_recap_totals",
+      "page": 9,
+      "source_span": "Reassemble the same fixed totals — 62 performances, 28 productions, 14 venues, 5,840 audience visits, 91,300 prepared cues, 410 volunteer and trainee hours, and seven family matinees",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_single_picture",
+      "page": 9,
+      "source_span": "holding the year together as a single picture of access woven into the performance",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_service_cards_hover",
+      "page": 2,
+      "source_span": "Hover the captioning, audio-description, and translated-surtitle cards in turn; each card's short definition, its one-line example, and the highlighted point of difference switch together, so the audience can see exactly why captioning stands on its own.",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_service_cards_hover"
+    },
+    {
+      "requirement_id": "p3_totals_countup",
+      "page": 3,
+      "source_span": "the four numbers count up once on entry and then rest as a clean tally",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_totals_countup"
+    },
+    {
+      "requirement_id": "p4_pipeline_continue",
+      "page": 4,
+      "source_span": "Press Continue to advance through the stages — first the 91,300 prepared cues, then their grouping across 28 productions, then their delivery across the 62 captioned performances; each step keeps the earlier totals on screen while the running tally and the stage label update together, so the pipeline from preparation to performance stays visible as one accumulating story.",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_pipeline_continue"
+    },
+    {
+      "requirement_id": "p5_caption_modes_click",
+      "page": 5,
+      "source_span": "Click the Dialogue, Speaker-identification, and Sound-information modes; the sample caption line's text styling, the mode label, and the example wording change together across all three modes, so the audience feels how one legible line shifts register during a live scene.",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_caption_modes_click"
+    },
+    {
+      "requirement_id": "p6_nights_pointer",
+      "page": 6,
+      "source_span": "Move the pointer along the strip of nights; the highlighted night, its status label (uninterrupted, or interruption recovered on the night), and the two running counts of 58 clean nights and 4 recovered nights update as the pointer travels, presenting the recoveries steadily rather than sensationally.",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_nights_pointer"
+    },
+    {
+      "requirement_id": "p7_footprint_panels_hover",
+      "page": 7,
+      "source_span": "Hover the venues panel, the family-matinees panel, and the training-hours panel in turn; each panel reveals a short plain-language description of what it represents and highlights while the others dim, so the community can see reach, family programming, and volunteer effort as three sides of the same year.",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_footprint_panels_hover"
+    },
+    {
+      "requirement_id": "p9_closing_mosaic",
+      "page": 9,
+      "source_span": "into one celebratory closing mosaic that gently keeps rearranging the same numbers by venue and by production, holding the year together as a single picture of access woven into the performance",
+      "owner": "declared_dynamic",
+      "owner_id": "p9_closing_mosaic"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_service_cards_hover",
+        "page": 2,
+        "source_span": "Hover the captioning, audio-description, and translated-surtitle cards in turn; each card's short definition, its one-line example, and the highlighted point of difference switch together, so the audience can see exactly why captioning stands on its own.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_service_cards_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_totals_countup",
+        "page": 3,
+        "source_span": "the four numbers count up once on entry and then rest as a clean tally",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_totals_countup"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_pipeline_continue",
+        "page": 4,
+        "source_span": "Press Continue to advance through the stages — first the 91,300 prepared cues, then their grouping across 28 productions, then their delivery across the 62 captioned performances; each step keeps the earlier totals on screen while the running tally and the stage label update together, so the pipeline from preparation to performance stays visible as one accumulating story.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_pipeline_continue"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_caption_modes_click",
+        "page": 5,
+        "source_span": "Click the Dialogue, Speaker-identification, and Sound-information modes; the sample caption line's text styling, the mode label, and the example wording change together across all three modes, so the audience feels how one legible line shifts register during a live scene.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_caption_modes_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_nights_pointer",
+        "page": 6,
+        "source_span": "Move the pointer along the strip of nights; the highlighted night, its status label (uninterrupted, or interruption recovered on the night), and the two running counts of 58 clean nights and 4 recovered nights update as the pointer travels, presenting the recoveries steadily rather than sensationally.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_nights_pointer"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_footprint_panels_hover",
+        "page": 7,
+        "source_span": "Hover the venues panel, the family-matinees panel, and the training-hours panel in turn; each panel reveals a short plain-language description of what it represents and highlights while the others dim, so the community can see reach, family programming, and volunteer effort as three sides of the same year.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_footprint_panels_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p9_closing_mosaic",
+        "page": 9,
+        "source_span": "into one celebratory closing mosaic that gently keeps rearranging the same numbers by venue and by production, holding the year together as a single picture of access woven into the performance",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p9_closing_mosaic"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "463fa4d53fba3cc7eccf65701c027247fc93c6c361c280dca192e83d1ecac47f"
+}

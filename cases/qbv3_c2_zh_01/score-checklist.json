@@ -1,0 +1,1433 @@
+{
+  "case_id": "qbv3_c2_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜我们保存的到底是什么",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜磁带重新转动",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "开盘带双盘与声音波形",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "进入本页后，静止的开盘带双盘先开始转动，随后一条声音波形沿时间轴逐渐显现，接着讲述者姓名、地点、日期三组语境标签依次贴回到波形旁边，最后一行“由档案馆承担长期照护”的字样落定；每个阶段完成后保留，最终停在波形与全部标签同时可读的完成态",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜保存母版与访问副本",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "保存母版与访问副本两侧",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "悬停任一侧时，右侧说明文字切换到该副本对应的用途、处理原则与使用场景，方便观众逐一比较两者差异",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜一段声音的四个层级",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "一段声音的四个层级",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "依次悬停这四个层级时，中心的说明卡、对应的处理要点和层级间的连接高亮同步切换到当前层级",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜保存不等于无条件传播",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "开放程度滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "滑到每个检查点时，页面上的三处反馈同步变化——权限状态标签的文字与配色、该状态下允许的使用方式说明、以及一行判定依据（应依据原协议、讲述者意愿、社区协商和适用法律决定）一起更新",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜数字文件仍需被照护",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "照护清单的四个维护环节",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "本页由讲者点击“下一步”手动逐步推进，依次呈现四个维护环节——完整性检查、冗余存储、格式与载体迁移、持续的元数据维护；每点一步就点亮一个环节并累计到一条照护清单上，当前步骤与已完成清单同步更新",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜也别忘了原始磁带",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "原盘与它的手写盒标、顺序标签",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "画面上让原盘与它的手写盒标、顺序标签轻轻聚拢在一起，作为向讲述者与社区致谢的过渡",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜收束致谢",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    },
+    {
+      "id": "P9-G2",
+      "page": 9,
+      "label_zh": "贯穿全册的声波线",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "让贯穿全册的声波线缓缓淡出，但讲述者姓名、地点语境与“长期照护承诺”几行字继续留在画面上不消失",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P9-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P9-HOOK"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“声音回家”，副标题写明这是“方言开盘带首批数字化归档完成纪念仪式致辞”，并注明“首批”只表示本次项目的阶段节点、不代表全部。开场时一条安静的声波线从页面中部缓缓亮起后落定，营造仪式感即可，不堆内容。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“声音回家”",
+              "副标题写明这是“方言开盘带首批数字化归档完成纪念仪式致辞”",
+              "并注明“首批”只表示本次项目的阶段节点",
+              "不代表全部",
+              "开场时一条安静的声波线从页面中部缓缓亮起后落定",
+              "营造仪式感即可",
+              "不堆内容"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜我们保存的到底是什么",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜我们保存的到底是什么」要求的内容。",
+          "source_span": "2. 第 2 页｜我们保存的到底是什么：讲清一个核心事实——音频保存不只保存声音信号，还包括原载体、录制顺序、设备信息、讲述者身份、语言、地点、日期、内容摘要和权利信息。用一句话点出：数字化可以减少日常播放原载体的需要，但补不回从未记录或已经丢失的语境。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜我们保存的到底是什么",
+              "讲清一个核心事实——音频保存不只保存声音信号",
+              "还包括原载体",
+              "录制顺序",
+              "设备信息",
+              "讲述者身份",
+              "语言",
+              "地点",
+              "日期",
+              "内容摘要和权利信息"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜磁带重新转动",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜磁带重新转动」要求的内容。",
+          "source_span": "3. 第 3 页｜磁带重新转动：本页承担一个自动分阶段过程。进入本页后，静止的开盘带双盘先开始转动，随后一条声音波形沿时间轴逐渐显现，接着讲述者姓名、地点、日期三组语境标签依次贴回到波形旁边，最后一行“由档案馆承担长期照护”的字样落定；每个阶段完成后保留，最终停在波形与全部标签同时可读的完成态，让观众看到“声音回来时，人和语境要一起回来”。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜磁带重新转动",
+              "本页承担一个自动分阶段过程",
+              "让观众看到“声音回来时",
+              "人和语境要一起回来”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "开盘带双盘与声音波形：四个阶段依次完成并保留，最终停在波形与全部标签同时可读的完成态。",
+          "source_span": "进入本页后，静止的开盘带双盘先开始转动，随后一条声音波形沿时间轴逐渐显现，接着讲述者姓名、地点、日期三组语境标签依次贴回到波形旁边，最后一行“由档案馆承担长期照护”的字样落定；每个阶段完成后保留，最终停在波形与全部标签同时可读的完成态",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 3 页与「开盘带双盘与声音波形」相关的主体区域",
+            "target_objects": [
+              "开盘带双盘转动",
+              "声音波形",
+              "语境标签",
+              "长期照护字样",
+              "开盘带双盘与声音波形"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "开盘带双盘转动",
+              "声音波形",
+              "语境标签",
+              "长期照护字样"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "四个阶段依次完成并保留，最终停在波形与全部标签同时可读的完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "开盘带双盘转动",
+                "声音波形",
+                "语境标签",
+                "长期照护字样"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "双盘转动",
+              "波形显现",
+              "语境标签贴回",
+              "长期照护字样落定"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.reels",
+                "unit_kind": "step",
+                "label": "静止的开盘带双盘先开始转动",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.waveform",
+                "unit_kind": "step",
+                "label": "一条声音波形沿时间轴逐渐显现",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.labels",
+                "unit_kind": "step",
+                "label": "讲述者姓名、地点、日期三组语境标签依次贴回到波形旁边",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.stewardship",
+                "unit_kind": "step",
+                "label": "由档案馆承担长期照护",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜保存母版与访问副本",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜保存母版与访问副本」要求的内容。",
+          "source_span": "4. 第 4 页｜保存母版与访问副本：并排给出两个对象——面向长期保存的“保存母版”和面向日常使用的“访问副本”，写清二者目的不同、不可混为一谈。悬停任一侧时，右侧说明文字切换到该副本对应的用途、处理原则与使用场景，方便观众逐一比较两者差异。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜保存母版与访问副本",
+              "并排给出两个对象——面向长期保存的“保存母版”和面向日常使用的“访问副本”",
+              "写清二者目的不同",
+              "不可混为一谈"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "保存母版与访问副本两侧：悬停两侧都能使右侧说明切换到对应的用途、处理原则与使用场景。",
+          "source_span": "悬停任一侧时，右侧说明文字切换到该副本对应的用途、处理原则与使用场景，方便观众逐一比较两者差异",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 4 页与「保存母版与访问副本两侧」相关的主体区域",
+            "target_objects": [
+              "保存母版",
+              "访问副本",
+              "用途",
+              "处理原则",
+              "使用场景",
+              "保存母版与访问副本两侧"
+            ],
+            "trigger_targets": [
+              "保存母版",
+              "访问副本"
+            ],
+            "response_targets": [
+              "用途",
+              "处理原则",
+              "使用场景"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停两侧都能使右侧说明切换到对应的用途、处理原则与使用场景。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "保存母版",
+              "访问副本"
+            ],
+            "explanation_targets": [
+              "用途",
+              "处理原则",
+              "使用场景"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "保存母版",
+                "访问副本"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p4.master",
+                  "unit_label": "保存母版",
+                  "source_target": "保存母版"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p4.access",
+                  "unit_label": "访问副本",
+                  "source_target": "访问副本"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "保存母版说明",
+              "访问副本说明"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.master",
+                "unit_kind": "target",
+                "label": "保存母版",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.access",
+                "unit_kind": "target",
+                "label": "访问副本",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜一段声音的四个层级",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜一段声音的四个层级」要求的内容。",
+          "source_span": "5. 第 5 页｜一段声音的四个层级：把同一段录音拆成“原始开盘带载体—保存母版—访问副本—受控访问”四个相互关联的层级，横向排开并用声波线串联。依次悬停这四个层级时，中心的说明卡、对应的处理要点和层级间的连接高亮同步切换到当前层级，让大家看清一段声音在档案里如何分层存在，而不是只剩一个音频文件。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜一段声音的四个层级",
+              "把同一段录音拆成“原始开盘带载体—保存母版—访问副本—受控访问”四个相互关联的层级",
+              "横向排开并用声波线串联",
+              "让大家看清一段声音在档案里如何分层存在",
+              "而不是只剩一个音频文件"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "一段声音的四个层级：依次悬停四个层级时，中心说明卡、处理要点和层级间连接高亮都同步切换到当前层级。",
+          "source_span": "依次悬停这四个层级时，中心的说明卡、对应的处理要点和层级间的连接高亮同步切换到当前层级",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 5 页与「一段声音的四个层级」相关的主体区域",
+            "target_objects": [
+              "原始开盘带载体",
+              "保存母版",
+              "访问副本",
+              "受控访问",
+              "中心说明卡",
+              "处理要点",
+              "连接高亮",
+              "一段声音的四个层级"
+            ],
+            "trigger_targets": [
+              "原始开盘带载体",
+              "保存母版",
+              "访问副本",
+              "受控访问"
+            ],
+            "response_targets": [
+              "中心说明卡",
+              "处理要点",
+              "连接高亮"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "依次悬停四个层级时，中心说明卡、处理要点和层级间连接高亮都同步切换到当前层级。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "原始开盘带载体",
+              "保存母版",
+              "访问副本",
+              "受控访问"
+            ],
+            "explanation_targets": [
+              "中心说明卡",
+              "处理要点"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "连接高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "原始开盘带载体",
+                "保存母版",
+                "访问副本",
+                "受控访问"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p5.carrier",
+                  "unit_label": "原始开盘带载体",
+                  "source_target": "原始开盘带载体"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p5.master",
+                  "unit_label": "保存母版",
+                  "source_target": "保存母版"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p5.access",
+                  "unit_label": "访问副本",
+                  "source_target": "访问副本"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p5.controlled",
+                  "unit_label": "受控访问",
+                  "source_target": "受控访问"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "原始开盘带载体",
+              "保存母版",
+              "访问副本",
+              "受控访问"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.carrier",
+                "unit_kind": "target",
+                "label": "原始开盘带载体",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.master",
+                "unit_kind": "target",
+                "label": "保存母版",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.access",
+                "unit_kind": "target",
+                "label": "访问副本",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.controlled",
+                "unit_kind": "target",
+                "label": "受控访问",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜保存不等于无条件传播",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜保存不等于无条件传播」要求的内容。",
+          "source_span": "6. 第 6 页｜保存不等于无条件传播：放一个“开放程度”滑杆，在“可公开”“需申请”“暂不开放”三个有名称的检查点之间切换。滑到每个检查点时，页面上的三处反馈同步变化——权限状态标签的文字与配色、该状态下允许的使用方式说明、以及一行判定依据（应依据原协议、讲述者意愿、社区协商和适用法律决定）一起更新，让受邀者理解是否公开是逐份判断的，不能默认所有录音都能公开在线播放。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜保存不等于无条件传播",
+              "放一个“开放程度”滑杆",
+              "在“可公开”“需申请”“暂不开放”三个有名称的检查点之间切换",
+              "让受邀者理解是否公开是逐份判断的",
+              "不能默认所有录音都能公开在线播放"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "开放程度滑杆：滑到三个检查点时，权限状态标签、允许使用方式说明与判定依据三处反馈同步更新。",
+          "source_span": "滑到每个检查点时，页面上的三处反馈同步变化——权限状态标签的文字与配色、该状态下允许的使用方式说明、以及一行判定依据（应依据原协议、讲述者意愿、社区协商和适用法律决定）一起更新",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 6 页与「开放程度滑杆」相关的主体区域",
+            "target_objects": [
+              "开放程度滑杆",
+              "权限状态标签的文字与配色",
+              "允许的使用方式说明",
+              "判定依据"
+            ],
+            "trigger_targets": [
+              "开放程度滑杆"
+            ],
+            "response_targets": [
+              "权限状态标签的文字与配色",
+              "允许的使用方式说明",
+              "判定依据"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "滑到三个检查点时，权限状态标签、允许使用方式说明与判定依据三处反馈同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "开放程度",
+            "declared_checkpoints": [
+              "可公开",
+              "需申请",
+              "暂不开放"
+            ],
+            "linked_state_targets": [
+              "权限状态标签的文字与配色",
+              "允许的使用方式说明",
+              "判定依据"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "可公开",
+                "需申请",
+                "暂不开放"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.public",
+                  "unit_label": "可公开",
+                  "source_target": "开放程度",
+                  "checkpoint": "可公开"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.apply",
+                  "unit_label": "需申请",
+                  "source_target": "开放程度",
+                  "checkpoint": "需申请"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.closed",
+                  "unit_label": "暂不开放",
+                  "source_target": "开放程度",
+                  "checkpoint": "暂不开放"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "可公开",
+              "需申请",
+              "暂不开放"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.public",
+                "unit_kind": "checkpoint",
+                "label": "可公开",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.apply",
+                "unit_kind": "checkpoint",
+                "label": "需申请",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.closed",
+                "unit_kind": "checkpoint",
+                "label": "暂不开放",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜数字文件仍需被照护",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜数字文件仍需被照护」要求的内容。",
+          "source_span": "7. 第 7 页｜数字文件仍需被照护：本页由讲者点击“下一步”手动逐步推进，依次呈现四个维护环节——完整性检查、冗余存储、格式与载体迁移、持续的元数据维护；每点一步就点亮一个环节并累计到一条照护清单上，当前步骤与已完成清单同步更新，说明数字文件同样会老化、需要持续投入，不能声称一次数字化即可永不损坏。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜数字文件仍需被照护",
+              "说明数字文件同样会老化",
+              "需要持续投入",
+              "不能声称一次数字化即可永不损坏"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "照护清单的四个维护环节：讲者逐步推进，四个环节依次点亮并累计到照护清单，停在完整清单。",
+          "source_span": "本页由讲者点击“下一步”手动逐步推进，依次呈现四个维护环节——完整性检查、冗余存储、格式与载体迁移、持续的元数据维护；每点一步就点亮一个环节并累计到一条照护清单上，当前步骤与已完成清单同步更新",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 7 页与「照护清单的四个维护环节」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "当前步骤",
+              "照护清单",
+              "照护清单的四个维护环节"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "当前步骤",
+              "照护清单"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "讲者逐步推进，四个环节依次点亮并累计到照护清单，停在完整清单。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.redundancy",
+                  "unit_label": "冗余存储",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.migration",
+                  "unit_label": "格式与载体迁移",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p7.metadata",
+                  "unit_label": "持续的元数据维护",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p7.integrity"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "完整性检查",
+              "冗余存储",
+              "格式与载体迁移",
+              "持续的元数据维护"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.integrity",
+                "unit_kind": "step",
+                "label": "完整性检查",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.redundancy",
+                "unit_kind": "step",
+                "label": "冗余存储",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.migration",
+                "unit_kind": "step",
+                "label": "格式与载体迁移",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.metadata",
+                "unit_kind": "step",
+                "label": "持续的元数据维护",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜也别忘了原始磁带",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜也别忘了原始磁带」要求的内容。",
+          "source_span": "8. 第 8 页｜也别忘了原始磁带：一句阶段结论承上启下——在条件允许时，数字化之后仍应评估保存原始开盘带及其盒标、录制顺序和相关文档的价值；画面上让原盘与它的手写盒标、顺序标签轻轻聚拢在一起，作为向讲述者与社区致谢的过渡。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜也别忘了原始磁带",
+              "一句阶段结论承上启下——在条件允许时",
+              "数字化之后仍应评估保存原始开盘带及其盒标",
+              "录制顺序和相关文档的价值"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "原盘与它的手写盒标、顺序标签：原盘与它的手写盒标、顺序标签轻轻聚拢在一起，停在聚拢完成态。",
+          "source_span": "画面上让原盘与它的手写盒标、顺序标签轻轻聚拢在一起，作为向讲述者与社区致谢的过渡",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 8 页与「原盘与它的手写盒标、顺序标签」相关的主体区域",
+            "target_objects": [
+              "原盘与盒标、顺序标签聚拢",
+              "原盘与它的手写盒标、顺序标签"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "原盘与盒标、顺序标签聚拢"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "原盘与它的手写盒标、顺序标签轻轻聚拢在一起，停在聚拢完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "原盘与盒标、顺序标签聚拢"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "原盘、盒标与顺序标签分散",
+              "原盘、盒标与顺序标签聚拢在一起"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.gather",
+                "unit_kind": "step",
+                "label": "原盘与它的手写盒标、顺序标签轻轻聚拢在一起",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束致谢",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束致谢」要求的内容。",
+          "source_span": "9. 第 9 页｜收束致谢：向原讲述者及家属、社区协作者与音频保存人员致谢，明确纪念对象是人与声音共同构成的档案。让贯穿全册的声波线缓缓淡出，但讲述者姓名、地点语境与“长期照护承诺”几行字继续留在画面上不消失，收束在一句“声音回来了，照护才刚开始”。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束致谢",
+              "向原讲述者及家属",
+              "社区协作者与音频保存人员致谢",
+              "明确纪念对象是人与声音共同构成的档案",
+              "收束在一句“声音回来了",
+              "照护才刚开始”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "贯穿全册的声波线：声波线缓缓淡出后，讲述者姓名、地点语境与“长期照护承诺”文字仍留在画面上不消失。",
+          "source_span": "让贯穿全册的声波线缓缓淡出，但讲述者姓名、地点语境与“长期照护承诺”几行字继续留在画面上不消失",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 9 页与「贯穿全册的声波线」相关的主体区域",
+            "target_objects": [
+              "声波线淡出",
+              "留存的姓名、地点语境与长期照护承诺文字",
+              "贯穿全册的声波线"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "声波线淡出",
+              "留存的姓名、地点语境与长期照护承诺文字"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "声波线缓缓淡出后，讲述者姓名、地点语境与“长期照护承诺”文字仍留在画面上不消失。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "声波线淡出",
+                "留存的姓名、地点语境与长期照护承诺文字"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "声波线淡出中",
+              "声波线淡出、承诺文字留存的终态"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p9.fade",
+                "unit_kind": "step",
+                "label": "让贯穿全册的声波线缓缓淡出",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.persist",
+                "unit_kind": "step",
+                "label": "讲述者姓名、地点语境与“长期照护承诺”几行字继续留在画面上不消失",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P9-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

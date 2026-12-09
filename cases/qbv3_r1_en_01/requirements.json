@@ -1,0 +1,2970 @@
+{
+  "case_id": "qbv3_r1_en_01",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v6_exact_declared_operations",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "10 pages"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "10 pages"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Offline single-file delivery",
+      "bindings": {
+        "target": [
+          "10 pages"
+        ],
+        "trigger": "package_audit",
+        "response": "10 pages",
+        "checkpoints": [],
+        "source_span": "10 pages",
+        "requirement": "10 pages",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "10 pages",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 1 | Cover / Opening",
+            "Use \"Alpha Rig Decommissioning — Phase 2",
+            "NORM Removal Status\" as the title",
+            "identify this as the Monthly Project Review for the Steering Committee",
+            "HSE Directors"
+          ],
+          "location_candidates": [
+            "Main content area on page 1"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 1 | Cover / Opening",
+          "Use \"Alpha Rig Decommissioning — Phase 2",
+          "NORM Removal Status\" as the title",
+          "identify this as the Monthly Project Review for the Steering Committee",
+          "HSE Directors"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "1. Page 1 | Cover / Opening: Use \"Alpha Rig Decommissioning — Phase 2: NORM Removal Status\" as the title and identify this as the Monthly Project Review for the Steering Committee and HSE Directors; a calm sea line rises gently across the base, then the title and line hold still.",
+        "page": 1,
+        "target_objects": [
+          "Page 1 | Cover / Opening",
+          "Use \"Alpha Rig Decommissioning — Phase 2",
+          "NORM Removal Status\" as the title",
+          "identify this as the Monthly Project Review for the Steering Committee",
+          "HSE Directors"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 1"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 2 | Phase 2 scope",
+            "State that Phase 2 covers the flushing",
+            "sealing of 4",
+            "000 meters of production tubing contaminated with Naturally Occurring Radioactive Material (NORM) scale",
+            "note as supporting context that NORM is a routine",
+            "manageable oilfield hazard handled under standard OGP procedures",
+            "this page a clean scope statement with a light entrance only"
+          ],
+          "location_candidates": [
+            "Main content area on page 2"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 2 | Phase 2 scope",
+          "State that Phase 2 covers the flushing",
+          "sealing of 4",
+          "000 meters of production tubing contaminated with Naturally Occurring Radioactive Material (NORM) scale",
+          "note as supporting context that NORM is a routine",
+          "manageable oilfield hazard handled under standard OGP procedures",
+          "this page a clean scope statement with a light entrance only"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "2. Page 2 | Phase 2 scope: State that Phase 2 covers the flushing and sealing of 4,000 meters of production tubing contaminated with Naturally Occurring Radioactive Material (NORM) scale, and note as supporting context that NORM is a routine, manageable oilfield hazard handled under standard OGP procedures. Keep this page a clean scope statement with a light entrance only.",
+        "page": 2,
+        "target_objects": [
+          "Page 2 | Phase 2 scope",
+          "State that Phase 2 covers the flushing",
+          "sealing of 4",
+          "000 meters of production tubing contaminated with Naturally Occurring Radioactive Material (NORM) scale",
+          "note as supporting context that NORM is a routine",
+          "manageable oilfield hazard handled under standard OGP procedures",
+          "this page a clean scope statement with a light entrance only"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 2"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 3 | Where the work happens",
+            "Present the three key elements of the removal operation — the wellhead extraction point",
+            "000-meter contaminated tubing string being flushed",
+            "sealed",
+            "specialized disposal barge that receives the sealed waste"
+          ],
+          "location_candidates": [
+            "Main content area on page 3"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 3 | Where the work happens",
+          "Present the three key elements of the removal operation — the wellhead extraction point",
+          "000-meter contaminated tubing string being flushed",
+          "sealed",
+          "specialized disposal barge that receives the sealed waste"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "3. Page 3 | Where the work happens: Present the three key elements of the removal operation — the wellhead extraction point, the 4,000-meter contaminated tubing string being flushed and sealed, and the specialized disposal barge that receives the sealed waste. Hovering each of the three elements in turn highlights that element on a schematic, shows its label, and switches a short status note (extraction point active, tubing under flush-and-seal, barge arrival delayed), so the committee can see each element's current role at a glance.",
+        "page": 3,
+        "target_objects": [
+          "Page 3 | Where the work happens",
+          "Present the three key elements of the removal operation — the wellhead extraction point",
+          "000-meter contaminated tubing string being flushed",
+          "sealed",
+          "specialized disposal barge that receives the sealed waste"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 3"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-HOOK",
+      "template_id": "interaction.hover_semantic",
+      "page": 3,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "hover_enter_leave",
+          "declared": "hover"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "wellhead extraction point",
+            "4,000-meter contaminated tubing string",
+            "specialized disposal barge",
+            "element highlight",
+            "element label",
+            "status note",
+            "the three removal-operation elements on the schematic"
+          ],
+          "location_candidates": [
+            "wellhead extraction point",
+            "4,000-meter contaminated tubing string",
+            "specialized disposal barge",
+            "element highlight",
+            "element label",
+            "status note",
+            "the three removal-operation elements on the schematic",
+            "Page 3 area related to the three removal-operation elements on the schematic"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition",
+          "reversible"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "numeric_value",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "element highlight",
+            "element label",
+            "status note"
+          ],
+          "expected_observation": "Each of the three elements can be hovered to highlight it, show its label, and switch to its status note."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.hover_tooltip_or_highlight",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p3.wellhead",
+            "unit_kind": "target",
+            "label": "wellhead extraction point",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "element highlight",
+              "element label",
+              "status note"
+            ]
+          },
+          {
+            "unit_id": "p3.tubing",
+            "unit_kind": "target",
+            "label": "4,000-meter contaminated tubing string",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "element highlight",
+              "element label",
+              "status note"
+            ]
+          },
+          {
+            "unit_id": "p3.barge",
+            "unit_kind": "target",
+            "label": "specialized disposal barge",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "element highlight",
+              "element label",
+              "status note"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic hover response",
+      "bindings": {
+        "target": [
+          "wellhead extraction point",
+          "4,000-meter contaminated tubing string",
+          "specialized disposal barge",
+          "element highlight",
+          "element label",
+          "status note",
+          "the three removal-operation elements on the schematic"
+        ],
+        "trigger": "hover",
+        "response": "Each of the three elements can be hovered to highlight it, show its label, and switch to its status note.",
+        "checkpoints": [],
+        "source_span": "Hovering each of the three elements in turn highlights that element on a schematic, shows its label, and switches a short status note (extraction point active, tubing under flush-and-seal, barge arrival delayed), so the committee can see each element's current role at a glance.",
+        "page": 3,
+        "target_objects": [
+          "wellhead extraction point",
+          "4,000-meter contaminated tubing string",
+          "specialized disposal barge",
+          "element highlight",
+          "element label",
+          "status note",
+          "the three removal-operation elements on the schematic"
+        ],
+        "trigger_targets": [
+          "wellhead extraction point",
+          "4,000-meter contaminated tubing string",
+          "specialized disposal barge"
+        ],
+        "response_targets": [
+          "element highlight",
+          "element label",
+          "status note"
+        ],
+        "expected_observation": "Each of the three elements can be hovered to highlight it, show its label, and switch to its status note.",
+        "location_candidates": [
+          "wellhead extraction point",
+          "4,000-meter contaminated tubing string",
+          "specialized disposal barge",
+          "element highlight",
+          "element label",
+          "status note",
+          "the three removal-operation elements on the schematic",
+          "Page 3 area related to the three removal-operation elements on the schematic"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "hover_target",
+          "targets": [
+            "wellhead extraction point",
+            "4,000-meter contaminated tubing string",
+            "specialized disposal barge"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "hover",
+              "unit_id": "p3.wellhead",
+              "unit_label": "wellhead extraction point",
+              "source_target": "wellhead extraction point"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "hover",
+              "unit_id": "p3.tubing",
+              "unit_label": "4,000-meter contaminated tubing string",
+              "source_target": "4,000-meter contaminated tubing string"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "hover",
+              "unit_id": "p3.barge",
+              "unit_label": "specialized disposal barge",
+              "source_target": "specialized disposal barge"
+            }
+          ],
+          "phases": [
+            "before",
+            "hover"
+          ],
+          "ambient_baseline": true
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each of the three elements can be hovered to highlight it, show its label, and switch to its status note.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p3_element_hover",
+        "declared_states": [
+          "extraction point active",
+          "tubing under flush-and-seal",
+          "barge arrival delayed"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p3.wellhead",
+            "unit_kind": "target",
+            "label": "wellhead extraction point",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "element highlight",
+              "element label",
+              "status note"
+            ]
+          },
+          {
+            "unit_id": "p3.tubing",
+            "unit_kind": "target",
+            "label": "4,000-meter contaminated tubing string",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "element highlight",
+              "element label",
+              "status note"
+            ]
+          },
+          {
+            "unit_id": "p3.barge",
+            "unit_kind": "target",
+            "label": "specialized disposal barge",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "element highlight",
+              "element label",
+              "status note"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "hover_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_hovered_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit",
+        "mouseleave_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 4 | The rig in three dimensions"
+          ],
+          "location_candidates": [
+            "Main content area on page 4"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 4 | The rig in three dimensions"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "4. Page 4 | The rig in three dimensions: Build a real-time, operable 3D scene of the Alpha platform with Three.js in which the audience can orbit and tilt the viewpoint to inspect the structure from any angle; the production tubing network where NORM scale accumulates stays highlighted in safety orange, and a cutaway toggle switches between the outer structure and the internal tubing run so the spatial path of the contaminated piping remains legible as the view rotates.",
+        "page": 4,
+        "target_objects": [
+          "Page 4 | The rig in three dimensions"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 4"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "outer structure",
+            "internal tubing run",
+            "cutaway view",
+            "cutaway toggle"
+          ],
+          "location_candidates": [
+            "outer structure",
+            "internal tubing run",
+            "cutaway view",
+            "cutaway toggle",
+            "Page 4 area related to cutaway toggle"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "cutaway view"
+          ],
+          "expected_observation": "The toggle switches the scene between the outer structure and the internal tubing run."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p4.outer",
+            "unit_kind": "target",
+            "label": "outer structure",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "cutaway view"
+            ]
+          },
+          {
+            "unit_id": "p4.internal",
+            "unit_kind": "target",
+            "label": "internal tubing run",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "cutaway view"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "outer structure",
+          "internal tubing run",
+          "cutaway view",
+          "cutaway toggle"
+        ],
+        "trigger": "click",
+        "response": "The toggle switches the scene between the outer structure and the internal tubing run.",
+        "checkpoints": [],
+        "source_span": "a cutaway toggle switches between the outer structure and the internal tubing run so the spatial path of the contaminated piping remains legible as the view rotates.",
+        "page": 4,
+        "target_objects": [
+          "outer structure",
+          "internal tubing run",
+          "cutaway view",
+          "cutaway toggle"
+        ],
+        "trigger_targets": [
+          "outer structure",
+          "internal tubing run"
+        ],
+        "response_targets": [
+          "cutaway view"
+        ],
+        "expected_observation": "The toggle switches the scene between the outer structure and the internal tubing run.",
+        "location_candidates": [
+          "outer structure",
+          "internal tubing run",
+          "cutaway view",
+          "cutaway toggle",
+          "Page 4 area related to cutaway toggle"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "outer structure",
+            "internal tubing run"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 2,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p4.outer",
+              "unit_label": "outer structure",
+              "source_target": "outer structure"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p4.internal",
+              "unit_label": "internal tubing run",
+              "source_target": "internal tubing run"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The toggle switches the scene between the outer structure and the internal tubing run.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "spatial_scene",
+        "origin_contract_id": "p4_cutaway_toggle",
+        "declared_states": [
+          "outer structure",
+          "internal tubing run"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p4.outer",
+            "unit_kind": "target",
+            "label": "outer structure",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "cutaway view"
+            ]
+          },
+          {
+            "unit_id": "p4.internal",
+            "unit_kind": "target",
+            "label": "internal tubing run",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "cutaway view"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK-2",
+      "template_id": "interaction.drag_object_or_surface",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "direct_drag",
+          "declared": "drag"
+        },
+        "carrier": {
+          "type": "interactive_object_or_surface",
+          "declared_targets": [
+            "Alpha platform",
+            "viewpoint orientation",
+            "3D scene of the Alpha platform"
+          ],
+          "location_candidates": [
+            "Alpha platform",
+            "viewpoint orientation",
+            "3D scene of the Alpha platform",
+            "Page 4 area related to 3D scene of the Alpha platform"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "object_or_surface_transform"
+          ],
+          "declared_targets": [
+            "viewpoint orientation"
+          ],
+          "expected_observation": "The audience can orbit and tilt the viewpoint to inspect the structure from any angle."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.drag_surface_or_object",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p4.viewpoint",
+            "unit_kind": "target",
+            "label": "Alpha platform",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "viewpoint orientation"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Object or surface drag",
+      "bindings": {
+        "target": [
+          "Alpha platform",
+          "viewpoint orientation",
+          "3D scene of the Alpha platform"
+        ],
+        "trigger": "drag",
+        "response": "The audience can orbit and tilt the viewpoint to inspect the structure from any angle.",
+        "checkpoints": [],
+        "source_span": "Build a real-time, operable 3D scene of the Alpha platform with Three.js in which the audience can orbit and tilt the viewpoint to inspect the structure from any angle",
+        "page": 4,
+        "target_objects": [
+          "Alpha platform",
+          "viewpoint orientation",
+          "3D scene of the Alpha platform"
+        ],
+        "trigger_targets": [
+          "Alpha platform"
+        ],
+        "response_targets": [
+          "viewpoint orientation"
+        ],
+        "expected_observation": "The audience can orbit and tilt the viewpoint to inspect the structure from any angle.",
+        "location_candidates": [
+          "Alpha platform",
+          "viewpoint orientation",
+          "3D scene of the Alpha platform",
+          "Page 4 area related to 3D scene of the Alpha platform"
+        ],
+        "action_params": {
+          "mode": "exact_declared_operations",
+          "action": "execute_operation_plan",
+          "targets": [
+            "Alpha platform"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 1,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p4.viewpoint",
+              "unit_label": "Alpha platform",
+              "source_target": "3D scene of the Alpha platform",
+              "destination_target": "Alpha platform"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "mid",
+            "after"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The audience can orbit and tilt the viewpoint to inspect the structure from any angle.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "spatial_scene",
+        "origin_contract_id": "p4_orbit_view",
+        "declared_states": [
+          "The audience can orbit and tilt the viewpoint to inspect the structure from any angle."
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p4.viewpoint",
+            "unit_kind": "target",
+            "label": "Alpha platform",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "viewpoint orientation"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "drag_target_located",
+          "pointer_sequence_accepted",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_or_view_changes",
+        "released_state_matches_request"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 5 | October weather delay cascade",
+            "Explain that high sea states in October caused a 12-day delay in the arrival of the specialized disposal barge"
+          ],
+          "location_candidates": [
+            "Main content area on page 5"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 5 | October weather delay cascade",
+          "Explain that high sea states in October caused a 12-day delay in the arrival of the specialized disposal barge"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "5. Page 5 | October weather delay cascade: Explain that high sea states in October caused a 12-day delay in the arrival of the specialized disposal barge. A visible Next control steps through the cascade — planned barge arrival, the 12-day weather delay, the shifted start of downstream extraction, and the resulting pressure on the Q4 deadline; each step stays visible after it appears, the current stage is highlighted, and a running \"days lost\" total updates alongside so the accumulating impact is clear.",
+        "page": 5,
+        "target_objects": [
+          "Page 5 | October weather delay cascade",
+          "Explain that high sea states in October caused a 12-day delay in the arrival of the specialized disposal barge"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 5"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "process.manual_step",
+      "page": 5,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.manual_step_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "manual_process_step",
+          "declared": "manual-step"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "Next",
+            "stage highlight",
+            "days lost total",
+            "weather delay cascade"
+          ],
+          "location_candidates": [
+            "Next",
+            "stage highlight",
+            "days lost total",
+            "weather delay cascade",
+            "Page 5 area related to weather delay cascade"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence",
+          "repeated"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "stage highlight",
+            "days lost total"
+          ],
+          "expected_observation": "The Next control advances through all four stages, each stays visible, the current stage is highlighted, and the days-lost total updates."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.manual_step_sequence",
+          "requirements": [
+            "target_resolution_trace",
+            "step_click_log",
+            "process_frames",
+            "dom_states"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p5.arrival",
+            "unit_kind": "step",
+            "label": "planned barge arrival",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage highlight",
+              "days lost total"
+            ]
+          },
+          {
+            "unit_id": "p5.delay",
+            "unit_kind": "step",
+            "label": "the 12-day weather delay",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage highlight",
+              "days lost total"
+            ]
+          },
+          {
+            "unit_id": "p5.shift",
+            "unit_kind": "step",
+            "label": "the shifted start of downstream extraction",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage highlight",
+              "days lost total"
+            ]
+          },
+          {
+            "unit_id": "p5.pressure",
+            "unit_kind": "step",
+            "label": "the resulting pressure on the Q4 deadline",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage highlight",
+              "days lost total"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Manual step process",
+      "bindings": {
+        "target": [
+          "Next",
+          "stage highlight",
+          "days lost total",
+          "weather delay cascade"
+        ],
+        "trigger": "manual-step",
+        "response": "The Next control advances through all four stages, each stays visible, the current stage is highlighted, and the days-lost total updates.",
+        "checkpoints": [],
+        "source_span": "A visible Next control steps through the cascade — planned barge arrival, the 12-day weather delay, the shifted start of downstream extraction, and the resulting pressure on the Q4 deadline; each step stays visible after it appears, the current stage is highlighted, and a running \"days lost\" total updates alongside so the accumulating impact is clear.",
+        "page": 5,
+        "target_objects": [
+          "Next",
+          "stage highlight",
+          "days lost total",
+          "weather delay cascade"
+        ],
+        "trigger_targets": [
+          "Next"
+        ],
+        "response_targets": [
+          "stage highlight",
+          "days lost total"
+        ],
+        "expected_observation": "The Next control advances through all four stages, each stays visible, the current stage is highlighted, and the days-lost total updates.",
+        "location_candidates": [
+          "Next",
+          "stage highlight",
+          "days lost total",
+          "weather delay cascade",
+          "Page 5 area related to weather delay cascade"
+        ],
+        "action_params": {
+          "mode": "adaptive_until_terminal_or_no_change",
+          "action": "click_ranked_manual_step_target",
+          "targets": [
+            "Next"
+          ],
+          "target_mode": "query_declared_or_presenter_control_family",
+          "minimum_distinct_states": 3,
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p5.delay",
+              "unit_label": "the 12-day weather delay",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p5.shift",
+              "unit_label": "the shifted start of downstream extraction",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p5.pressure",
+              "unit_label": "the resulting pressure on the Q4 deadline",
+              "source_target": "Next"
+            }
+          ],
+          "initial_observation_unit_ids": [
+            "p5.arrival"
+          ],
+          "capture_per_state": [
+            "clicked_target",
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The Next control advances through all four stages, each stays visible, the current stage is highlighted, and the days-lost total updates.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "step_click_log",
+          "process_frames",
+          "dom_states"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p5_cascade_steps",
+        "declared_states": [
+          "planned barge arrival",
+          "the 12-day weather delay",
+          "the shifted start of downstream extraction",
+          "the resulting pressure on the Q4 deadline"
+        ],
+        "declared_checkpoints": [],
+        "control_family": "presenter_manual_step",
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p5.arrival",
+            "unit_kind": "step",
+            "label": "planned barge arrival",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage highlight",
+              "days lost total"
+            ]
+          },
+          {
+            "unit_id": "p5.delay",
+            "unit_kind": "step",
+            "label": "the 12-day weather delay",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage highlight",
+              "days lost total"
+            ]
+          },
+          {
+            "unit_id": "p5.shift",
+            "unit_kind": "step",
+            "label": "the shifted start of downstream extraction",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage highlight",
+              "days lost total"
+            ]
+          },
+          {
+            "unit_id": "p5.pressure",
+            "unit_kind": "step",
+            "label": "the resulting pressure on the Q4 deadline",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage highlight",
+              "days lost total"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "runtime_and_navigation_valid",
+          "accepted_steps_detected"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_progresses",
+        "declared_states_are_distinct",
+        "state_semantics_match_request",
+        "reset_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 6 | Extraction capacity today",
+            "State that NORM extraction is currently operating at 65% of planned capacity because of the weather delays"
+          ],
+          "location_candidates": [
+            "Main content area on page 6"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 6 | Extraction capacity today",
+          "State that NORM extraction is currently operating at 65% of planned capacity because of the weather delays"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "6. Page 6 | Extraction capacity today: State that NORM extraction is currently operating at 65% of planned capacity because of the weather delays. Provide a capacity slider the audience can move between the 65% current level and the 100% planned level, with a labelled midpoint recovery checkpoint; as the slider moves, the throughput bar, the projected completion date against the Q4 deadline, and the meters of tubing still to be treated all update together, so they can see exactly what recovery rate is needed to close the gap.",
+        "page": 6,
+        "target_objects": [
+          "Page 6 | Extraction capacity today",
+          "State that NORM extraction is currently operating at 65% of planned capacity because of the weather delays"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 6"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "interaction.slider_or_scrubber",
+      "page": 6,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.slider_range_control",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "value_slider_scrubber",
+          "declared": "slider"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "capacity slider",
+            "throughput bar",
+            "projected completion date against the Q4 deadline",
+            "meters of tubing still to be treated"
+          ],
+          "location_candidates": [
+            "capacity slider",
+            "throughput bar",
+            "projected completion date against the Q4 deadline",
+            "meters of tubing still to be treated",
+            "Page 6 area related to capacity slider"
+          ]
+        },
+        "temporal_pattern": [
+          "checkpointed"
+        ],
+        "response": {
+          "channels": [
+            "numeric_value",
+            "semantic_text",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "throughput bar",
+            "projected completion date against the Q4 deadline",
+            "meters of tubing still to be treated"
+          ],
+          "expected_observation": "The slider is movable across the 65%, midpoint, and 100% checkpoints and all three linked outputs update together."
+        },
+        "relation": {
+          "types": [
+            "checkpoint_correspondence"
+          ],
+          "checkpoints": [
+            "65% current level",
+            "midpoint recovery checkpoint",
+            "100% planned level"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.slider_range_control",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.current65",
+            "unit_kind": "checkpoint",
+            "label": "65% current level",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "throughput bar",
+              "projected completion date against the Q4 deadline",
+              "meters of tubing still to be treated"
+            ]
+          },
+          {
+            "unit_id": "p6.midpoint",
+            "unit_kind": "checkpoint",
+            "label": "midpoint recovery checkpoint",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "throughput bar",
+              "projected completion date against the Q4 deadline",
+              "meters of tubing still to be treated"
+            ]
+          },
+          {
+            "unit_id": "p6.planned100",
+            "unit_kind": "checkpoint",
+            "label": "100% planned level",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "throughput bar",
+              "projected completion date against the Q4 deadline",
+              "meters of tubing still to be treated"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Slider or scrubber linkage",
+      "bindings": {
+        "target": [
+          "capacity slider",
+          "throughput bar",
+          "projected completion date against the Q4 deadline",
+          "meters of tubing still to be treated"
+        ],
+        "trigger": "slider",
+        "response": "The slider is movable across the 65%, midpoint, and 100% checkpoints and all three linked outputs update together.",
+        "checkpoints": [
+          "65% current level",
+          "midpoint recovery checkpoint",
+          "100% planned level"
+        ],
+        "source_span": "Provide a capacity slider the audience can move between the 65% current level and the 100% planned level, with a labelled midpoint recovery checkpoint; as the slider moves, the throughput bar, the projected completion date against the Q4 deadline, and the meters of tubing still to be treated all update together, so they can see exactly what recovery rate is needed to close the gap.",
+        "page": 6,
+        "target_objects": [
+          "capacity slider",
+          "throughput bar",
+          "projected completion date against the Q4 deadline",
+          "meters of tubing still to be treated"
+        ],
+        "trigger_targets": [
+          "capacity slider"
+        ],
+        "response_targets": [
+          "throughput bar",
+          "projected completion date against the Q4 deadline",
+          "meters of tubing still to be treated"
+        ],
+        "expected_observation": "The slider is movable across the 65%, midpoint, and 100% checkpoints and all three linked outputs update together.",
+        "location_candidates": [
+          "capacity slider",
+          "throughput bar",
+          "projected completion date against the Q4 deadline",
+          "meters of tubing still to be treated",
+          "Page 6 area related to capacity slider"
+        ],
+        "action_params": {
+          "mode": "declared_checkpoints",
+          "action": "set_range_value_or_drag_handle",
+          "checkpoints": [
+            "65% current level",
+            "midpoint recovery checkpoint",
+            "100% planned level"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p6.current65",
+              "unit_label": "65% current level",
+              "source_target": "extraction capacity level",
+              "checkpoint": "65% current level"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p6.midpoint",
+              "unit_label": "midpoint recovery checkpoint",
+              "source_target": "extraction capacity level",
+              "checkpoint": "midpoint recovery checkpoint"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p6.planned100",
+              "unit_label": "100% planned level",
+              "source_target": "extraction capacity level",
+              "checkpoint": "100% planned level"
+            }
+          ],
+          "require_all_declared": true,
+          "capture_per_checkpoint": [
+            "control_value",
+            "linked_dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The slider is movable across the 65%, midpoint, and 100% checkpoints and all three linked outputs update together.",
+          "checkpoints": [
+            {
+              "value": "65% current level",
+              "expected_response": "The slider is movable across the 65%, midpoint, and 100% checkpoints and all three linked outputs update together."
+            },
+            {
+              "value": "midpoint recovery checkpoint",
+              "expected_response": "The slider is movable across the 65%, midpoint, and 100% checkpoints and all three linked outputs update together."
+            },
+            {
+              "value": "100% planned level",
+              "expected_response": "The slider is movable across the 65%, midpoint, and 100% checkpoints and all three linked outputs update together."
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_capacity_slider",
+        "declared_states": [
+          "65% current level",
+          "midpoint recovery checkpoint",
+          "100% planned level"
+        ],
+        "declared_checkpoints": [
+          "65% current level",
+          "midpoint recovery checkpoint",
+          "100% planned level"
+        ],
+        "controlled_variable": "extraction capacity level",
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.current65",
+            "unit_kind": "checkpoint",
+            "label": "65% current level",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "throughput bar",
+              "projected completion date against the Q4 deadline",
+              "meters of tubing still to be treated"
+            ]
+          },
+          {
+            "unit_id": "p6.midpoint",
+            "unit_kind": "checkpoint",
+            "label": "midpoint recovery checkpoint",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "throughput bar",
+              "projected completion date against the Q4 deadline",
+              "meters of tubing still to be treated"
+            ]
+          },
+          {
+            "unit_id": "p6.planned100",
+            "unit_kind": "checkpoint",
+            "label": "100% planned level",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "throughput bar",
+              "projected completion date against the Q4 deadline",
+              "meters of tubing still to be treated"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "control_moved",
+          "declared_checkpoints_reached",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "linked_state_updates_at_checkpoints",
+        "control_and_state_semantically_consistent"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 7 | The Q4 regulatory milestone",
+            "clear that the sealed NORM waste must be fully removed by the Q4 regulatory deadline",
+            "show where the current delayed schedule lands relative to that fixed date",
+            "this to the deadline",
+            "current projected finish",
+            "size of the shortfall"
+          ],
+          "location_candidates": [
+            "Main content area on page 7"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 7 | The Q4 regulatory milestone",
+          "clear that the sealed NORM waste must be fully removed by the Q4 regulatory deadline",
+          "show where the current delayed schedule lands relative to that fixed date",
+          "this to the deadline",
+          "current projected finish",
+          "size of the shortfall"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "7. Page 7 | The Q4 regulatory milestone: Make clear that the sealed NORM waste must be fully removed by the Q4 regulatory deadline, and show where the current delayed schedule lands relative to that fixed date. Keep this to the deadline, the current projected finish, and the size of the shortfall.",
+        "page": 7,
+        "target_objects": [
+          "Page 7 | The Q4 regulatory milestone",
+          "clear that the sealed NORM waste must be fully removed by the Q4 regulatory deadline",
+          "show where the current delayed schedule lands relative to that fixed date",
+          "this to the deadline",
+          "current projected finish",
+          "size of the shortfall"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 7"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 8 | The contingency decision",
+            "State that an additional $450",
+            "000 contingency budget is required to charter a secondary containment vessel to recover the lost time",
+            "meet the Q4 deadline"
+          ],
+          "location_candidates": [
+            "Main content area on page 8"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 8 | The contingency decision",
+          "State that an additional $450",
+          "000 contingency budget is required to charter a secondary containment vessel to recover the lost time",
+          "meet the Q4 deadline"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "8. Page 8 | The contingency decision: State that an additional $450,000 contingency budget is required to charter a secondary containment vessel to recover the lost time and meet the Q4 deadline. Let the committee click three options — take no action, charter the secondary vessel, or defer — and each click reveals that option's effect on the projected completion date and its standing against the regulatory deadline, so the trade-off behind the request is explicit.",
+        "page": 8,
+        "target_objects": [
+          "Page 8 | The contingency decision",
+          "State that an additional $450",
+          "000 contingency budget is required to charter a secondary containment vessel to recover the lost time",
+          "meet the Q4 deadline"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 8"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 8,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "take no action",
+            "charter the secondary vessel",
+            "defer",
+            "projected completion date",
+            "standing against the regulatory deadline",
+            "three decision options"
+          ],
+          "location_candidates": [
+            "take no action",
+            "charter the secondary vessel",
+            "defer",
+            "projected completion date",
+            "standing against the regulatory deadline",
+            "three decision options",
+            "Page 8 area related to three decision options"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "projected completion date",
+            "standing against the regulatory deadline"
+          ],
+          "expected_observation": "Each of the three options can be clicked to reveal its effect on the projected completion date and its standing against the regulatory deadline."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p8.noaction",
+            "unit_kind": "target",
+            "label": "take no action",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "projected completion date",
+              "standing against the regulatory deadline"
+            ]
+          },
+          {
+            "unit_id": "p8.charter",
+            "unit_kind": "target",
+            "label": "charter the secondary vessel",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "projected completion date",
+              "standing against the regulatory deadline"
+            ]
+          },
+          {
+            "unit_id": "p8.defer",
+            "unit_kind": "target",
+            "label": "defer",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "projected completion date",
+              "standing against the regulatory deadline"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "take no action",
+          "charter the secondary vessel",
+          "defer",
+          "projected completion date",
+          "standing against the regulatory deadline",
+          "three decision options"
+        ],
+        "trigger": "click",
+        "response": "Each of the three options can be clicked to reveal its effect on the projected completion date and its standing against the regulatory deadline.",
+        "checkpoints": [],
+        "source_span": "Let the committee click three options — take no action, charter the secondary vessel, or defer — and each click reveals that option's effect on the projected completion date and its standing against the regulatory deadline, so the trade-off behind the request is explicit.",
+        "page": 8,
+        "target_objects": [
+          "take no action",
+          "charter the secondary vessel",
+          "defer",
+          "projected completion date",
+          "standing against the regulatory deadline",
+          "three decision options"
+        ],
+        "trigger_targets": [
+          "take no action",
+          "charter the secondary vessel",
+          "defer"
+        ],
+        "response_targets": [
+          "projected completion date",
+          "standing against the regulatory deadline"
+        ],
+        "expected_observation": "Each of the three options can be clicked to reveal its effect on the projected completion date and its standing against the regulatory deadline.",
+        "location_candidates": [
+          "take no action",
+          "charter the secondary vessel",
+          "defer",
+          "projected completion date",
+          "standing against the regulatory deadline",
+          "three decision options",
+          "Page 8 area related to three decision options"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "take no action",
+            "charter the secondary vessel",
+            "defer"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p8.noaction",
+              "unit_label": "take no action",
+              "source_target": "take no action"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p8.charter",
+              "unit_label": "charter the secondary vessel",
+              "source_target": "charter the secondary vessel"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p8.defer",
+              "unit_label": "defer",
+              "source_target": "defer"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each of the three options can be clicked to reveal its effect on the projected completion date and its standing against the regulatory deadline.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p8_option_click",
+        "declared_states": [
+          "take no action",
+          "charter the secondary vessel",
+          "defer"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p8.noaction",
+            "unit_kind": "target",
+            "label": "take no action",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "projected completion date",
+              "standing against the regulatory deadline"
+            ]
+          },
+          {
+            "unit_id": "p8.charter",
+            "unit_kind": "target",
+            "label": "charter the secondary vessel",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "projected completion date",
+              "standing against the regulatory deadline"
+            ]
+          },
+          {
+            "unit_id": "p8.defer",
+            "unit_kind": "target",
+            "label": "defer",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "projected completion date",
+              "standing against the regulatory deadline"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P9-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 9,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 9 | From delay to decision",
+            "Use \"Acknowledge the risk",
+            "approve the vessel\" to connect the evidence to the ask"
+          ],
+          "location_candidates": [
+            "Main content area on page 9"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 9 | From delay to decision",
+          "Use \"Acknowledge the risk",
+          "approve the vessel\" to connect the evidence to the ask"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "9. Page 9 | From delay to decision: Use \"Acknowledge the risk, approve the vessel\" to connect the evidence to the ask; the delay, the capacity gap, and the deadline converge into the single approval question. Keep this transition light.",
+        "page": 9,
+        "target_objects": [
+          "Page 9 | From delay to decision",
+          "Use \"Acknowledge the risk",
+          "approve the vessel\" to connect the evidence to the ask"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 9"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 9
+        },
+        "expectations": {
+          "before": "page 9 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P10-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 10,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 10 | Closing / the ask",
+            "Restate the recommendation — approve the $450",
+            "000 contingency to charter the secondary NORM containment vessel",
+            "protect the Q4 deadline —",
+            "close with"
+          ],
+          "location_candidates": [
+            "Main content area on page 10"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 10 | Closing / the ask",
+          "Restate the recommendation — approve the $450",
+          "000 contingency to charter the secondary NORM containment vessel",
+          "protect the Q4 deadline —",
+          "close with"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "10. Page 10 | Closing / the ask: Restate the recommendation — approve the $450,000 contingency to charter the secondary NORM containment vessel and protect the Q4 deadline — and close with the sea line settling to a steady level.",
+        "page": 10,
+        "target_objects": [
+          "Page 10 | Closing / the ask",
+          "Restate the recommendation — approve the $450",
+          "000 contingency to charter the secondary NORM containment vessel",
+          "protect the Q4 deadline —",
+          "close with"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 10"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 10
+        },
+        "expectations": {
+          "before": "page 10 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P10-HOOK",
+      "template_id": "animation.sustained_semantic",
+      "page": 10,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "settled_interval",
+        "trigger": {
+          "family": "elapsed_time",
+          "declared": "auto-loop"
+        },
+        "carrier": {
+          "type": "background_region",
+          "declared_targets": [
+            "sea line level",
+            "sea line"
+          ],
+          "location_candidates": [
+            "sea line level",
+            "sea line",
+            "Page 10 area related to sea line"
+          ]
+        },
+        "temporal_pattern": [
+          "continuous"
+        ],
+        "response": {
+          "channels": [
+            "local_motion_or_transition"
+          ],
+          "declared_targets": [
+            "sea line level"
+          ],
+          "expected_observation": "The sea line settles to a steady level as the closing water-state motion."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "animation.sustained_semantic_roi",
+          "requirements": [
+            "target_roi_timeline",
+            "full_page_locator_frame",
+            "strongest_adjacent_frame_pair",
+            "semantic_motion_summary"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p10.sealine",
+            "unit_kind": "target",
+            "label": "sea line",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "sea line level"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Sustained semantic foreground motion",
+      "bindings": {
+        "target": [
+          "sea line level",
+          "sea line"
+        ],
+        "trigger": "auto-loop",
+        "response": "The sea line settles to a steady level as the closing water-state motion.",
+        "checkpoints": [],
+        "source_span": "the sea line settling to a steady level",
+        "page": 10,
+        "target_objects": [
+          "sea line level",
+          "sea line"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "sea line level"
+        ],
+        "expected_observation": "The sea line settles to a steady level as the closing water-state motion.",
+        "location_candidates": [
+          "sea line level",
+          "sea line",
+          "Page 10 area related to sea line"
+        ],
+        "action_params": {
+          "mode": "post_settle_timeline",
+          "action": "wait_and_sample_declared_targets",
+          "targets": [
+            "sea line level"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot",
+            "pixel_change"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "The sea line settles to a steady level as the closing water-state motion.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_roi_timeline",
+          "full_page_locator_frame",
+          "strongest_adjacent_frame_pair",
+          "semantic_motion_summary"
+        ],
+        "carrier_scope": "background",
+        "origin_contract_id": "p10_sea_line",
+        "declared_states": [
+          "The sea line settles to a steady level as the closing water-state motion."
+        ],
+        "declared_checkpoints": [],
+        "semantic_variable": "water state",
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p10.sealine",
+            "unit_kind": "target",
+            "label": "sea line",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "sea line level"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "motion_binding_valid",
+          "target_roi_timeline_valid",
+          "target_changes_across_multiple_intervals"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_keeps_changing",
+        "motion_phase_or_direction_matches",
+        "stable_reference_does_not_drift"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P10-CONTENT": [
+          "P10-C1"
+        ],
+        "SEL-P10-HOOK": [
+          "P10-CA1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P4-HOOK-2": [
+          "P4-H2-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-AN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-IN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P10-CONTENT": [
+          "P10-C1"
+        ],
+        "SEL-P10-HOOK": [
+          "P10-CA1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P4-HOOK-2": [
+          "P4-H2-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-AN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-IN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ]
+      }
+    }
+  }
+}

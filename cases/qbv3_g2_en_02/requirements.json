@@ -1,0 +1,2783 @@
+{
+  "case_id": "qbv3_g2_en_02",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v8_manual_step_full_state_coverage",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "8 pages"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "8 pages"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Offline single-file delivery",
+      "bindings": {
+        "target": [
+          "8 pages"
+        ],
+        "trigger": "package_audit",
+        "response": "8 pages",
+        "checkpoints": [],
+        "source_span": "8 pages",
+        "requirement": "8 pages",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "8 pages",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 1 | Cover / Opening",
+            "Use \"The Sorting Path\" as the title",
+            "identify this as an operations walkthrough for the Waste Management Board",
+            "viewed from the plant observation deck"
+          ],
+          "location_candidates": [
+            "Main content area on page 1"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 1 | Cover / Opening",
+          "Use \"The Sorting Path\" as the title",
+          "identify this as an operations walkthrough for the Waste Management Board",
+          "viewed from the plant observation deck"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "1. Page 1 | Cover / Opening: Use \"The Sorting Path\" as the title and identify this as an operations walkthrough for the Waste Management Board, viewed from the plant observation deck; a single yellow conveyor line draws in from the left and the title settles onto it.",
+        "page": 1,
+        "target_objects": [
+          "Page 1 | Cover / Opening",
+          "Use \"The Sorting Path\" as the title",
+          "identify this as an operations walkthrough for the Waste Management Board",
+          "viewed from the plant observation deck"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 1"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 2 | The Tipping Floor",
+            "Establish that collection trucks dump the mixed single-stream load here",
+            "that this unsorted pile is the starting point before any separation happens"
+          ],
+          "location_candidates": [
+            "Main content area on page 2"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 2 | The Tipping Floor",
+          "Establish that collection trucks dump the mixed single-stream load here",
+          "that this unsorted pile is the starting point before any separation happens"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "2. Page 2 | The Tipping Floor: Establish that collection trucks dump the mixed single-stream load here and that this unsorted pile is the starting point before any separation happens; a loaded belt of mixed material begins moving steadily to the right and keeps running to show that everything downstream flows in one continuous direction.",
+        "page": 2,
+        "target_objects": [
+          "Page 2 | The Tipping Floor",
+          "Establish that collection trucks dump the mixed single-stream load here",
+          "that this unsorted pile is the starting point before any separation happens"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 2"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-HOOK",
+      "template_id": "animation.sustained_semantic",
+      "page": 2,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "settled_interval",
+        "trigger": {
+          "family": "elapsed_time",
+          "declared": "auto-loop"
+        },
+        "carrier": {
+          "type": "target_roi",
+          "declared_targets": [
+            "belt travel to the right",
+            "loaded belt of mixed material"
+          ],
+          "location_candidates": [
+            "belt travel to the right",
+            "loaded belt of mixed material",
+            "Page 2 area related to loaded belt of mixed material"
+          ]
+        },
+        "temporal_pattern": [
+          "continuous"
+        ],
+        "response": {
+          "channels": [
+            "local_motion_or_transition"
+          ],
+          "declared_targets": [
+            "belt travel to the right"
+          ],
+          "expected_observation": "The belt keeps running steadily to the right while the page is active."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "animation.sustained_semantic_roi",
+          "requirements": [
+            "target_roi_timeline",
+            "full_page_locator_frame",
+            "strongest_adjacent_frame_pair",
+            "semantic_motion_summary"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p2.belt",
+            "unit_kind": "target",
+            "label": "loaded belt of mixed material",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "belt travel to the right"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Sustained semantic foreground motion",
+      "bindings": {
+        "target": [
+          "belt travel to the right",
+          "loaded belt of mixed material"
+        ],
+        "trigger": "auto-loop",
+        "response": "The belt keeps running steadily to the right while the page is active.",
+        "checkpoints": [],
+        "source_span": "a loaded belt of mixed material begins moving steadily to the right and keeps running to show that everything downstream flows in one continuous direction",
+        "page": 2,
+        "target_objects": [
+          "belt travel to the right",
+          "loaded belt of mixed material"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "belt travel to the right"
+        ],
+        "expected_observation": "The belt keeps running steadily to the right while the page is active.",
+        "location_candidates": [
+          "belt travel to the right",
+          "loaded belt of mixed material",
+          "Page 2 area related to loaded belt of mixed material"
+        ],
+        "action_params": {
+          "mode": "post_settle_timeline",
+          "action": "wait_and_sample_declared_targets",
+          "targets": [
+            "belt travel to the right"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot",
+            "pixel_change"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "The belt keeps running steadily to the right while the page is active.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_roi_timeline",
+          "full_page_locator_frame",
+          "strongest_adjacent_frame_pair",
+          "semantic_motion_summary"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p2_belt_running",
+        "declared_states": [
+          "The belt keeps running steadily to the right while the page is active."
+        ],
+        "declared_checkpoints": [],
+        "semantic_variable": "material position along the belt",
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p2.belt",
+            "unit_kind": "target",
+            "label": "loaded belt of mixed material",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "belt travel to the right"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "motion_binding_valid",
+          "target_roi_timeline_valid",
+          "target_changes_across_multiple_intervals"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_keeps_changing",
+        "motion_phase_or_direction_matches",
+        "stable_reference_does_not_drift"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 3 | The Disc Screen",
+            "Explain that rotating discs carry large",
+            "flat fiber such as cardboard over the top toward the fiber line",
+            "while smaller containers fall between the discs onto the container line"
+          ],
+          "location_candidates": [
+            "Main content area on page 3"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 3 | The Disc Screen",
+          "Explain that rotating discs carry large",
+          "flat fiber such as cardboard over the top toward the fiber line",
+          "while smaller containers fall between the discs onto the container line"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "3. Page 3 | The Disc Screen: Explain that rotating discs carry large, flat fiber such as cardboard over the top toward the fiber line, while smaller containers fall between the discs onto the container line. Drag the mixed pile onto the rotating disc screen; cardboard travels over the top toward the fiber output while bottles and cans drop between the discs toward the container output, and both output labels update together so the board sees how one stream separates according to how material moves across and between the discs.",
+        "page": 3,
+        "target_objects": [
+          "Page 3 | The Disc Screen",
+          "Explain that rotating discs carry large",
+          "flat fiber such as cardboard over the top toward the fiber line",
+          "while smaller containers fall between the discs onto the container line"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 3"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-HOOK",
+      "template_id": "interaction.drag_object_or_surface",
+      "page": 3,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "direct_drag",
+          "declared": "drag"
+        },
+        "carrier": {
+          "type": "interactive_object_or_surface",
+          "declared_targets": [
+            "mixed pile",
+            "fiber output label",
+            "container output label",
+            "mixed pile fed onto the rotating disc screen"
+          ],
+          "location_candidates": [
+            "mixed pile",
+            "fiber output label",
+            "container output label",
+            "mixed pile fed onto the rotating disc screen",
+            "Page 3 area related to mixed pile fed onto the rotating disc screen"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "object_or_surface_transform"
+          ],
+          "declared_targets": [
+            "fiber output label",
+            "container output label"
+          ],
+          "expected_observation": "The pile is dragged onto the disc screen and both output labels update to show the fiber and container paths."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.drag_surface_or_object",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p3.pile",
+            "unit_kind": "target",
+            "label": "mixed pile",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "fiber output label",
+              "container output label"
+            ],
+            "source_target": "mixed pile",
+            "destination_target": "rotating disc screen"
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Object or surface drag",
+      "bindings": {
+        "target": [
+          "mixed pile",
+          "fiber output label",
+          "container output label",
+          "mixed pile fed onto the rotating disc screen"
+        ],
+        "trigger": "drag",
+        "response": "The pile is dragged onto the disc screen and both output labels update to show the fiber and container paths.",
+        "checkpoints": [],
+        "source_span": "Drag the mixed pile onto the rotating disc screen; cardboard travels over the top toward the fiber output while bottles and cans drop between the discs toward the container output, and both output labels update together so the board sees how one stream separates according to how material moves across and between the discs.",
+        "page": 3,
+        "target_objects": [
+          "mixed pile",
+          "fiber output label",
+          "container output label",
+          "mixed pile fed onto the rotating disc screen"
+        ],
+        "trigger_targets": [
+          "mixed pile"
+        ],
+        "response_targets": [
+          "fiber output label",
+          "container output label"
+        ],
+        "expected_observation": "The pile is dragged onto the disc screen and both output labels update to show the fiber and container paths.",
+        "location_candidates": [
+          "mixed pile",
+          "fiber output label",
+          "container output label",
+          "mixed pile fed onto the rotating disc screen",
+          "Page 3 area related to mixed pile fed onto the rotating disc screen"
+        ],
+        "action_params": {
+          "mode": "exact_declared_operations",
+          "action": "execute_operation_plan",
+          "targets": [
+            "mixed pile"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 1,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p3.pile",
+              "unit_label": "mixed pile",
+              "source_target": "mixed pile",
+              "destination_target": "rotating disc screen"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "mid",
+            "after"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The pile is dragged onto the disc screen and both output labels update to show the fiber and container paths.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p3_drag_pile_to_trommel",
+        "declared_states": [
+          "cardboard travels over the top toward the fiber output",
+          "bottles and cans drop between the discs toward the container output"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p3.pile",
+            "unit_kind": "target",
+            "label": "mixed pile",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "fiber output label",
+              "container output label"
+            ],
+            "source_target": "mixed pile",
+            "destination_target": "rotating disc screen"
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "drag_target_located",
+          "pointer_sequence_accepted",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_or_view_changes",
+        "released_state_matches_request"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 4 | The Cross-Belt Magnet",
+            "State that a cross-belt magnet suspended over the container line lifts ferrous metal — steel cans — up",
+            "away",
+            "while non-magnetic items stay on the belt"
+          ],
+          "location_candidates": [
+            "Main content area on page 4"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 4 | The Cross-Belt Magnet",
+          "State that a cross-belt magnet suspended over the container line lifts ferrous metal — steel cans — up",
+          "away",
+          "while non-magnetic items stay on the belt"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "4. Page 4 | The Cross-Belt Magnet: State that a cross-belt magnet suspended over the container line lifts ferrous metal — steel cans — up and away, while non-magnetic items stay on the belt. Hover the steel cans, the aluminium cans, and the plastic containers in turn; the explanation, the highlight, and the capture note switch for each so the audience can confirm that only the steel is pulled up here and everything else continues on.",
+        "page": 4,
+        "target_objects": [
+          "Page 4 | The Cross-Belt Magnet",
+          "State that a cross-belt magnet suspended over the container line lifts ferrous metal — steel cans — up",
+          "away",
+          "while non-magnetic items stay on the belt"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 4"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK",
+      "template_id": "interaction.hover_semantic",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "hover_enter_leave",
+          "declared": "hover"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "steel cans",
+            "aluminium cans",
+            "plastic containers",
+            "explanation",
+            "highlight",
+            "capture note",
+            "items on the container line"
+          ],
+          "location_candidates": [
+            "steel cans",
+            "aluminium cans",
+            "plastic containers",
+            "explanation",
+            "highlight",
+            "capture note",
+            "items on the container line",
+            "Page 4 area related to items on the container line"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition",
+          "reversible"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "numeric_value",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "explanation",
+            "highlight",
+            "capture note"
+          ],
+          "expected_observation": "Each of the three items, when hovered, switches the explanation, highlight, and capture note."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.hover_tooltip_or_highlight",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.steel",
+            "unit_kind": "target",
+            "label": "steel cans",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "explanation",
+              "highlight",
+              "capture note"
+            ]
+          },
+          {
+            "unit_id": "p4.aluminium",
+            "unit_kind": "target",
+            "label": "aluminium cans",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "explanation",
+              "highlight",
+              "capture note"
+            ]
+          },
+          {
+            "unit_id": "p4.plastic",
+            "unit_kind": "target",
+            "label": "plastic containers",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "explanation",
+              "highlight",
+              "capture note"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic hover response",
+      "bindings": {
+        "target": [
+          "steel cans",
+          "aluminium cans",
+          "plastic containers",
+          "explanation",
+          "highlight",
+          "capture note",
+          "items on the container line"
+        ],
+        "trigger": "hover",
+        "response": "Each of the three items, when hovered, switches the explanation, highlight, and capture note.",
+        "checkpoints": [],
+        "source_span": "Hover the steel cans, the aluminium cans, and the plastic containers in turn; the explanation, the highlight, and the capture note switch for each so the audience can confirm that only the steel is pulled up here and everything else continues on.",
+        "page": 4,
+        "target_objects": [
+          "steel cans",
+          "aluminium cans",
+          "plastic containers",
+          "explanation",
+          "highlight",
+          "capture note",
+          "items on the container line"
+        ],
+        "trigger_targets": [
+          "steel cans",
+          "aluminium cans",
+          "plastic containers"
+        ],
+        "response_targets": [
+          "explanation",
+          "highlight",
+          "capture note"
+        ],
+        "expected_observation": "Each of the three items, when hovered, switches the explanation, highlight, and capture note.",
+        "location_candidates": [
+          "steel cans",
+          "aluminium cans",
+          "plastic containers",
+          "explanation",
+          "highlight",
+          "capture note",
+          "items on the container line",
+          "Page 4 area related to items on the container line"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "hover_target",
+          "targets": [
+            "steel cans",
+            "aluminium cans",
+            "plastic containers"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "hover",
+              "unit_id": "p4.steel",
+              "unit_label": "steel cans",
+              "source_target": "steel cans"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "hover",
+              "unit_id": "p4.aluminium",
+              "unit_label": "aluminium cans",
+              "source_target": "aluminium cans"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "hover",
+              "unit_id": "p4.plastic",
+              "unit_label": "plastic containers",
+              "source_target": "plastic containers"
+            }
+          ],
+          "phases": [
+            "before",
+            "hover"
+          ],
+          "ambient_baseline": true
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each of the three items, when hovered, switches the explanation, highlight, and capture note.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p4_hover_items",
+        "declared_states": [
+          "steel cans hovered",
+          "aluminium cans hovered",
+          "plastic containers hovered"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.steel",
+            "unit_kind": "target",
+            "label": "steel cans",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "explanation",
+              "highlight",
+              "capture note"
+            ]
+          },
+          {
+            "unit_id": "p4.aluminium",
+            "unit_kind": "target",
+            "label": "aluminium cans",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "explanation",
+              "highlight",
+              "capture note"
+            ]
+          },
+          {
+            "unit_id": "p4.plastic",
+            "unit_kind": "target",
+            "label": "plastic containers",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "explanation",
+              "highlight",
+              "capture note"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "hover_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_hovered_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit",
+        "mouseleave_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 5 | The Eddy Current Separator",
+            "clear that this station is different from the magnet — its spinning rotor induces a field that repels",
+            "launches aluminium off the end of the belt",
+            "recovering the non-magnetic metal the magnet left behind"
+          ],
+          "location_candidates": [
+            "Main content area on page 5"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 5 | The Eddy Current Separator",
+          "clear that this station is different from the magnet — its spinning rotor induces a field that repels",
+          "launches aluminium off the end of the belt",
+          "recovering the non-magnetic metal the magnet left behind"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "5. Page 5 | The Eddy Current Separator: Make clear that this station is different from the magnet — its spinning rotor induces a field that repels and launches aluminium off the end of the belt, recovering the non-magnetic metal the magnet left behind. Drag the rotor-speed slider between a low setting and its full operating speed; at low speed the aluminium cans simply ride off the belt with the rest, and at full speed they are visibly kicked outward into the aluminium bin, with the recovery reading changing at both checkpoints so the board sees why this is a separate machine from the magnet.",
+        "page": 5,
+        "target_objects": [
+          "Page 5 | The Eddy Current Separator",
+          "clear that this station is different from the magnet — its spinning rotor induces a field that repels",
+          "launches aluminium off the end of the belt",
+          "recovering the non-magnetic metal the magnet left behind"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 5"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "interaction.slider_or_scrubber",
+      "page": 5,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.slider_range_control",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "value_slider_scrubber",
+          "declared": "slider"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "rotor-speed slider",
+            "aluminium cans behavior",
+            "recovery reading"
+          ],
+          "location_candidates": [
+            "rotor-speed slider",
+            "aluminium cans behavior",
+            "recovery reading",
+            "Page 5 area related to rotor-speed slider"
+          ]
+        },
+        "temporal_pattern": [
+          "checkpointed"
+        ],
+        "response": {
+          "channels": [
+            "numeric_value",
+            "semantic_text",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "aluminium cans behavior",
+            "recovery reading"
+          ],
+          "expected_observation": "Both slider checkpoints are reachable and the recovery reading and aluminium behavior change accordingly."
+        },
+        "relation": {
+          "types": [
+            "checkpoint_correspondence"
+          ],
+          "checkpoints": [
+            "low setting",
+            "full operating speed"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.slider_range_control",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p5.low",
+            "unit_kind": "checkpoint",
+            "label": "low setting",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "aluminium cans behavior",
+              "recovery reading"
+            ]
+          },
+          {
+            "unit_id": "p5.full",
+            "unit_kind": "checkpoint",
+            "label": "full operating speed",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "aluminium cans behavior",
+              "recovery reading"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Slider or scrubber linkage",
+      "bindings": {
+        "target": [
+          "rotor-speed slider",
+          "aluminium cans behavior",
+          "recovery reading"
+        ],
+        "trigger": "slider",
+        "response": "Both slider checkpoints are reachable and the recovery reading and aluminium behavior change accordingly.",
+        "checkpoints": [
+          "low setting",
+          "full operating speed"
+        ],
+        "source_span": "Drag the rotor-speed slider between a low setting and its full operating speed; at low speed the aluminium cans simply ride off the belt with the rest, and at full speed they are visibly kicked outward into the aluminium bin, with the recovery reading changing at both checkpoints so the board sees why this is a separate machine from the magnet.",
+        "page": 5,
+        "target_objects": [
+          "rotor-speed slider",
+          "aluminium cans behavior",
+          "recovery reading"
+        ],
+        "trigger_targets": [
+          "rotor-speed slider"
+        ],
+        "response_targets": [
+          "aluminium cans behavior",
+          "recovery reading"
+        ],
+        "expected_observation": "Both slider checkpoints are reachable and the recovery reading and aluminium behavior change accordingly.",
+        "location_candidates": [
+          "rotor-speed slider",
+          "aluminium cans behavior",
+          "recovery reading",
+          "Page 5 area related to rotor-speed slider"
+        ],
+        "action_params": {
+          "mode": "declared_checkpoints",
+          "action": "set_range_value_or_drag_handle",
+          "checkpoints": [
+            "low setting",
+            "full operating speed"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 2,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p5.low",
+              "unit_label": "low setting",
+              "source_target": "rotor speed",
+              "checkpoint": "low setting"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p5.full",
+              "unit_label": "full operating speed",
+              "source_target": "rotor speed",
+              "checkpoint": "full operating speed"
+            }
+          ],
+          "require_all_declared": true,
+          "capture_per_checkpoint": [
+            "control_value",
+            "linked_dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Both slider checkpoints are reachable and the recovery reading and aluminium behavior change accordingly.",
+          "checkpoints": [
+            {
+              "value": "low setting",
+              "expected_response": "Both slider checkpoints are reachable and the recovery reading and aluminium behavior change accordingly."
+            },
+            {
+              "value": "full operating speed",
+              "expected_response": "Both slider checkpoints are reachable and the recovery reading and aluminium behavior change accordingly."
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p5_rotor_speed_slider",
+        "declared_states": [
+          "aluminium rides off with the rest at low speed",
+          "aluminium kicked outward into the aluminium bin at full speed"
+        ],
+        "declared_checkpoints": [
+          "low setting",
+          "full operating speed"
+        ],
+        "controlled_variable": "rotor speed",
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p5.low",
+            "unit_kind": "checkpoint",
+            "label": "low setting",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "aluminium cans behavior",
+              "recovery reading"
+            ]
+          },
+          {
+            "unit_id": "p5.full",
+            "unit_kind": "checkpoint",
+            "label": "full operating speed",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "aluminium cans behavior",
+              "recovery reading"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "control_moved",
+          "declared_checkpoints_reached",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "linked_state_updates_at_checkpoints",
+        "control_and_state_semantically_consistent"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 6 | The Near-Infrared Optical Sorters",
+            "Explain that NIR sensors read the plastic type of each item",
+            "fire targeted air jets to eject the chosen resin into its own stream"
+          ],
+          "location_candidates": [
+            "Main content area on page 6"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 6 | The Near-Infrared Optical Sorters",
+          "Explain that NIR sensors read the plastic type of each item",
+          "fire targeted air jets to eject the chosen resin into its own stream"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "6. Page 6 | The Near-Infrared Optical Sorters: Explain that NIR sensors read the plastic type of each item and fire targeted air jets to eject the chosen resin into its own stream. Click the PET bottle, the HDPE jug, and the film target in turn; the sensor readout naming the resin, the air-jet ejection lane that fires, and the purity note for that stream all change together, showing how three different plastics are pulled into three clean streams from one moving belt.",
+        "page": 6,
+        "target_objects": [
+          "Page 6 | The Near-Infrared Optical Sorters",
+          "Explain that NIR sensors read the plastic type of each item",
+          "fire targeted air jets to eject the chosen resin into its own stream"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 6"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 6,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "PET bottle",
+            "HDPE jug",
+            "film target",
+            "sensor readout",
+            "air-jet ejection lane",
+            "purity note",
+            "plastic items on the belt"
+          ],
+          "location_candidates": [
+            "PET bottle",
+            "HDPE jug",
+            "film target",
+            "sensor readout",
+            "air-jet ejection lane",
+            "purity note",
+            "plastic items on the belt",
+            "Page 6 area related to plastic items on the belt"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "sensor readout",
+            "air-jet ejection lane",
+            "purity note"
+          ],
+          "expected_observation": "Each of the three plastics, when clicked, changes the sensor readout, ejection lane, and purity note together."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.pet",
+            "unit_kind": "target",
+            "label": "PET bottle",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "sensor readout",
+              "air-jet ejection lane",
+              "purity note"
+            ]
+          },
+          {
+            "unit_id": "p6.hdpe",
+            "unit_kind": "target",
+            "label": "HDPE jug",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "sensor readout",
+              "air-jet ejection lane",
+              "purity note"
+            ]
+          },
+          {
+            "unit_id": "p6.film",
+            "unit_kind": "target",
+            "label": "film target",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "sensor readout",
+              "air-jet ejection lane",
+              "purity note"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "PET bottle",
+          "HDPE jug",
+          "film target",
+          "sensor readout",
+          "air-jet ejection lane",
+          "purity note",
+          "plastic items on the belt"
+        ],
+        "trigger": "click",
+        "response": "Each of the three plastics, when clicked, changes the sensor readout, ejection lane, and purity note together.",
+        "checkpoints": [],
+        "source_span": "Click the PET bottle, the HDPE jug, and the film target in turn; the sensor readout naming the resin, the air-jet ejection lane that fires, and the purity note for that stream all change together, showing how three different plastics are pulled into three clean streams from one moving belt.",
+        "page": 6,
+        "target_objects": [
+          "PET bottle",
+          "HDPE jug",
+          "film target",
+          "sensor readout",
+          "air-jet ejection lane",
+          "purity note",
+          "plastic items on the belt"
+        ],
+        "trigger_targets": [
+          "PET bottle",
+          "HDPE jug",
+          "film target"
+        ],
+        "response_targets": [
+          "sensor readout",
+          "air-jet ejection lane",
+          "purity note"
+        ],
+        "expected_observation": "Each of the three plastics, when clicked, changes the sensor readout, ejection lane, and purity note together.",
+        "location_candidates": [
+          "PET bottle",
+          "HDPE jug",
+          "film target",
+          "sensor readout",
+          "air-jet ejection lane",
+          "purity note",
+          "plastic items on the belt",
+          "Page 6 area related to plastic items on the belt"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "PET bottle",
+            "HDPE jug",
+            "film target"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p6.pet",
+              "unit_label": "PET bottle",
+              "source_target": "PET bottle"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p6.hdpe",
+              "unit_label": "HDPE jug",
+              "source_target": "HDPE jug"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p6.film",
+              "unit_label": "film target",
+              "source_target": "film target"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each of the three plastics, when clicked, changes the sensor readout, ejection lane, and purity note together.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_click_plastics",
+        "declared_states": [
+          "PET bottle selected",
+          "HDPE jug selected",
+          "film target selected"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.pet",
+            "unit_kind": "target",
+            "label": "PET bottle",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "sensor readout",
+              "air-jet ejection lane",
+              "purity note"
+            ]
+          },
+          {
+            "unit_id": "p6.hdpe",
+            "unit_kind": "target",
+            "label": "HDPE jug",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "sensor readout",
+              "air-jet ejection lane",
+              "purity note"
+            ]
+          },
+          {
+            "unit_id": "p6.film",
+            "unit_kind": "target",
+            "label": "film target",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "sensor readout",
+              "air-jet ejection lane",
+              "purity note"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 7 | The Final Baling Station",
+            "Show that the sorted commodities — fiber",
+            "steel",
+            "aluminium",
+            "plastic grades — arrive at the very end of the line",
+            "where they are compressed into dense bales ready for market"
+          ],
+          "location_candidates": [
+            "Main content area on page 7"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 7 | The Final Baling Station",
+          "Show that the sorted commodities — fiber",
+          "steel",
+          "aluminium",
+          "plastic grades — arrive at the very end of the line",
+          "where they are compressed into dense bales ready for market"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "7. Page 7 | The Final Baling Station: Show that the sorted commodities — fiber, steel, aluminium, and the plastic grades — arrive at the very end of the line, where they are compressed into dense bales ready for market; a bale forms and is set aside on the completed-bales rack to mark the terminal state of the path.",
+        "page": 7,
+        "target_objects": [
+          "Page 7 | The Final Baling Station",
+          "Show that the sorted commodities — fiber",
+          "steel",
+          "aluminium",
+          "plastic grades — arrive at the very end of the line",
+          "where they are compressed into dense bales ready for market"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 7"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-HOOK",
+      "template_id": "process.auto_staged",
+      "page": 7,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.auto_staged_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "auto_process_step",
+          "declared": "auto-staged"
+        },
+        "carrier": {
+          "type": "process_region",
+          "declared_targets": [
+            "completed-bales rack",
+            "bale"
+          ],
+          "location_candidates": [
+            "completed-bales rack",
+            "bale",
+            "Page 7 area related to bale"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "completed-bales rack"
+          ],
+          "expected_observation": "A bale forms and is set aside on the completed-bales rack, marking the terminal state of the path."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.auto_staged_sequence",
+          "requirements": [
+            "process_frames",
+            "dom_states",
+            "terminal_state"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p7.bale",
+            "unit_kind": "step",
+            "label": "a bale forms",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "completed-bales rack"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Automatically staged process",
+      "bindings": {
+        "target": [
+          "completed-bales rack",
+          "bale"
+        ],
+        "trigger": "auto-staged",
+        "response": "A bale forms and is set aside on the completed-bales rack, marking the terminal state of the path.",
+        "checkpoints": [],
+        "source_span": "a bale forms and is set aside on the completed-bales rack to mark the terminal state of the path",
+        "page": 7,
+        "target_objects": [
+          "completed-bales rack",
+          "bale"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "completed-bales rack"
+        ],
+        "expected_observation": "A bale forms and is set aside on the completed-bales rack, marking the terminal state of the path.",
+        "location_candidates": [
+          "completed-bales rack",
+          "bale",
+          "Page 7 area related to bale"
+        ],
+        "action_params": {
+          "mode": "dense_timeline_until_terminal",
+          "action": "wait_after_page_entry",
+          "targets": [
+            "completed-bales rack"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "A bale forms and is set aside on the completed-bales rack, marking the terminal state of the path.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "process_frames",
+          "dom_states",
+          "terminal_state"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p7_bale_forms",
+        "declared_states": [
+          "bale forms",
+          "bale set aside on the completed-bales rack"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p7.bale",
+            "unit_kind": "step",
+            "label": "a bale forms",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "completed-bales rack"
+            ]
+          }
+        ],
+        "stages": [
+          {
+            "stage_id": "p7_bale_forms.stage.1",
+            "ordinal": 1,
+            "semantic_label": "bale forms",
+            "targets": [
+              {
+                "target_id": "p7_bale_forms.stage.1.target",
+                "kind": "node",
+                "semantic_label": "bale forms"
+              }
+            ]
+          },
+          {
+            "stage_id": "p7_bale_forms.stage.2",
+            "ordinal": 2,
+            "semantic_label": "bale set aside on the completed-bales rack",
+            "targets": [
+              {
+                "target_id": "p7_bale_forms.stage.2.target",
+                "kind": "node",
+                "semantic_label": "bale set aside on the completed-bales rack"
+              }
+            ]
+          }
+        ],
+        "stage_bindings": [
+          {
+            "stage_id": "p7_bale_forms.stage.1",
+            "ordinal": 1,
+            "semantic_label": "bale forms",
+            "targets": [
+              {
+                "target_id": "p7_bale_forms.stage.1.target",
+                "kind": "node",
+                "semantic_label": "bale forms"
+              }
+            ]
+          },
+          {
+            "stage_id": "p7_bale_forms.stage.2",
+            "ordinal": 2,
+            "semantic_label": "bale set aside on the completed-bales rack",
+            "targets": [
+              {
+                "target_id": "p7_bale_forms.stage.2.target",
+                "kind": "node",
+                "semantic_label": "bale set aside on the completed-bales rack"
+              }
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "process_binding_valid",
+          "process_timeline_valid",
+          "secondary_timeline_collected",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_order",
+        "declared_state_semantics",
+        "requested_end_state_reached"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 8 | The Whole Path, Reviewed",
+            "Recap the full sequence in order so the board can see where value is created",
+            "where an upgrade would help"
+          ],
+          "location_candidates": [
+            "Main content area on page 8"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 8 | The Whole Path, Reviewed",
+          "Recap the full sequence in order so the board can see where value is created",
+          "where an upgrade would help"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "8. Page 8 | The Whole Path, Reviewed: Recap the full sequence in order so the board can see where value is created and where an upgrade would help. Use a Next control to advance the conveyor one station at a time through the tipping floor, trommel, magnet, eddy current, optical sorters, and baler; each step highlights the current station and adds its recovered commodity to a running tally that stays visible, ending on the complete set of baled outputs.",
+        "page": 8,
+        "target_objects": [
+          "Page 8 | The Whole Path, Reviewed",
+          "Recap the full sequence in order so the board can see where value is created",
+          "where an upgrade would help"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 8"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-HOOK",
+      "template_id": "process.manual_step",
+      "page": 8,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.manual_step_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "manual_process_step",
+          "declared": "manual-step"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "Next",
+            "current station highlight",
+            "running tally",
+            "conveyor"
+          ],
+          "location_candidates": [
+            "Next",
+            "current station highlight",
+            "running tally",
+            "conveyor",
+            "Page 8 area related to conveyor"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence",
+          "repeated"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "current station highlight",
+            "running tally"
+          ],
+          "expected_observation": "The Next control advances through all six stations and ends on the complete set of baled outputs."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.manual_step_sequence",
+          "requirements": [
+            "target_resolution_trace",
+            "step_click_log",
+            "process_frames",
+            "dom_states"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 6,
+        "declared_units": [
+          {
+            "unit_id": "p8.tipping",
+            "unit_kind": "step",
+            "label": "tipping floor",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.trommel",
+            "unit_kind": "step",
+            "label": "trommel",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.magnet",
+            "unit_kind": "step",
+            "label": "magnet",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.eddy",
+            "unit_kind": "step",
+            "label": "eddy current",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.optical",
+            "unit_kind": "step",
+            "label": "optical sorters",
+            "ordinal": 5,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.baler",
+            "unit_kind": "step",
+            "label": "baler",
+            "ordinal": 6,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Manual step process",
+      "bindings": {
+        "target": [
+          "Next",
+          "current station highlight",
+          "running tally",
+          "conveyor"
+        ],
+        "trigger": "manual-step",
+        "response": "The Next control advances through all six stations and ends on the complete set of baled outputs.",
+        "checkpoints": [],
+        "source_span": "Use a Next control to advance the conveyor one station at a time through the tipping floor, trommel, magnet, eddy current, optical sorters, and baler; each step highlights the current station and adds its recovered commodity to a running tally that stays visible, ending on the complete set of baled outputs.",
+        "page": 8,
+        "target_objects": [
+          "Next",
+          "current station highlight",
+          "running tally",
+          "conveyor"
+        ],
+        "trigger_targets": [
+          "Next"
+        ],
+        "response_targets": [
+          "current station highlight",
+          "running tally"
+        ],
+        "expected_observation": "The Next control advances through all six stations and ends on the complete set of baled outputs.",
+        "location_candidates": [
+          "Next",
+          "current station highlight",
+          "running tally",
+          "conveyor",
+          "Page 8 area related to conveyor"
+        ],
+        "action_params": {
+          "mode": "adaptive_until_terminal_or_no_change",
+          "action": "click_ranked_manual_step_target",
+          "targets": [
+            "Next"
+          ],
+          "target_mode": "query_declared_or_presenter_control_family",
+          "minimum_distinct_states": 3,
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 6,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p8.tipping",
+              "unit_label": "tipping floor",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p8.trommel",
+              "unit_label": "trommel",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p8.magnet",
+              "unit_label": "magnet",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "click",
+              "unit_id": "p8.eddy",
+              "unit_label": "eddy current",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-5",
+              "ordinal": 5,
+              "action": "click",
+              "unit_id": "p8.optical",
+              "unit_label": "optical sorters",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-6",
+              "ordinal": 6,
+              "action": "click",
+              "unit_id": "p8.baler",
+              "unit_label": "baler",
+              "source_target": "Next"
+            }
+          ],
+          "initial_observation_unit_ids": [],
+          "capture_per_state": [
+            "clicked_target",
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The Next control advances through all six stations and ends on the complete set of baled outputs.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "step_click_log",
+          "process_frames",
+          "dom_states"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p8_next_step_review",
+        "declared_states": [
+          "tipping floor",
+          "trommel",
+          "magnet",
+          "eddy current",
+          "optical sorters",
+          "baler"
+        ],
+        "declared_checkpoints": [],
+        "control_family": "presenter_manual_step",
+        "unit_quantifier": "all",
+        "minimum_successes": 6,
+        "declared_units": [
+          {
+            "unit_id": "p8.tipping",
+            "unit_kind": "step",
+            "label": "tipping floor",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.trommel",
+            "unit_kind": "step",
+            "label": "trommel",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.magnet",
+            "unit_kind": "step",
+            "label": "magnet",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.eddy",
+            "unit_kind": "step",
+            "label": "eddy current",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.optical",
+            "unit_kind": "step",
+            "label": "optical sorters",
+            "ordinal": 5,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          },
+          {
+            "unit_id": "p8.baler",
+            "unit_kind": "step",
+            "label": "baler",
+            "ordinal": 6,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "current station highlight",
+              "running tally"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "runtime_and_navigation_valid",
+          "accepted_steps_detected"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_progresses",
+        "declared_states_are_distinct",
+        "state_semantics_match_request",
+        "reset_only_if_explicit"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-CA1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-AN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-AN1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-CA1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-AN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-AN1"
+        ]
+      }
+    }
+  }
+}

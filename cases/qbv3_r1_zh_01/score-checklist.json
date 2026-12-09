@@ -1,0 +1,1674 @@
+{
+  "case_id": "qbv3_r1_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜为什么要分两件事",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_zh": "两条线索栏标题",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "左右两栏分别代表这两条线索，页面载入后两栏标题依次亮起",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜气闸的空间关系（三维剖面）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "门",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "点击任一道门在“关闭/开启”之间切换时，受影响的空间边界与相邻区域的压差方向箭头同步高亮变化",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G3",
+      "page": 3,
+      "label_zh": "三维剖面场景",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "观众可用鼠标拖动旋转视角，从不同角度看清哪道门朝哪个房间、气流往哪走",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-H2-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK-2"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜走一遍最小证据链",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "最小证据链",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "由我点击“下一步”手动逐步推进，每点一步就点亮当前环节并在其下方显示该环节应留下的记录内容，已完成的环节保留；当推进到某个缺失环节时，该节点转为橙色缺口标记并提示“此处无对应记录”",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜十二起事件的时间轴",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "时间轴门事件",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "悬停到任一起事件时，四条轨道对应时刻的读数、曲线段与报警/确认状态一起高亮切换",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜按结果与通行类型筛选",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "通行类型筛选控件",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "提供一个“通行类型”筛选控件，可在“全部 / 人员 / 物料 / 维护”至少三种状态间切换；每次切换时，事件方块的显示集合、上方四类判定的计数、以及“不可判定原因”提示三处反馈同步更新",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜可查的排查方向（不下根因）",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "排查方向卡片",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "载入时卡片依次浮现，保持成一份“待查清单”的静态可读状态",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜三道管理决策闸门",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "管理决策闸门",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "观众点击某一闸门时，展开它的前置条件与对应动作，前置未满足的闸门保持锁定并给出灰显提示；三道闸门按顺序点亮，形成一条从补数据到改流程的决策路径",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜收束与待决事项",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1",
+        "P9-ACC1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT",
+        "SEL-P9-EXACT-1"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“气闸开门之后：压差恢复的证据链”，副标题写明这是给本季度质量管理评审的设施偏差专题复盘，说明只围绕一个无菌制剂区气闸展开；用一条压差方向箭头从页底缓缓推入并在标题下方落定，随后保持静止。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“气闸开门之后",
+              "压差恢复的证据链”",
+              "副标题写明这是给本季度质量管理评审的设施偏差专题复盘",
+              "说明只围绕一个无菌制剂区气闸展开"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜为什么要分两件事",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜为什么要分两件事」要求的内容。",
+          "source_span": "2. 第 2 页｜为什么要分两件事：清楚说明本次复盘把“恢复性能是否偏离”和“证据是否完整”当作两条独立线索，并写出关键原则——缺少门状态或压力曲线的事件不能直接判为恢复失败；同时点明单次事件的最小证据链顺序为门开启、压差变化、门关闭、恢复判定、报警确认、处置记录。左右两栏分别代表这两条线索，页面载入后两栏标题依次亮起，帮助观众记住后面所有判断都要落在这两个维度上。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜为什么要分两件事",
+              "清楚说明本次复盘把“恢复性能是否偏离”和“证据是否完整”当作两条独立线索",
+              "并写出关键原则——缺少门状态或压力曲线的事件不能直接判为恢复失败"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "两条线索栏标题：两栏标题依次亮起后画面保持安静可读。",
+          "source_span": "左右两栏分别代表这两条线索，页面载入后两栏标题依次亮起",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 2 页与「两条线索栏标题」相关的主体区域",
+            "target_objects": [
+              "栏标题高亮",
+              "两条线索栏标题"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "栏标题高亮"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "两栏标题依次亮起后画面保持安静可读。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "栏标题高亮"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "恢复性能是否偏离栏标题亮起",
+              "证据是否完整栏标题亮起"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p2.line1",
+                "unit_kind": "step",
+                "label": "恢复性能是否偏离",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.line2",
+                "unit_kind": "step",
+                "label": "证据是否完整",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜气闸的空间关系（三维剖面）",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜气闸的空间关系（三维剖面）」要求的内容。",
+          "source_span": "3. 第 3 页｜气闸的空间关系（三维剖面）：用 Three.js 实时构建一个可操作的三维剖面场景，呈现人员气闸、物料气闸、两侧相邻房间、两道门的互锁状态、送回风关系和压差方向箭头；观众可用鼠标拖动旋转视角，从不同角度看清哪道门朝哪个房间、气流往哪走。点击任一道门在“关闭/开启”之间切换时，受影响的空间边界与相邻区域的压差方向箭头同步高亮变化，让管理层直观理解一道门打开会波及哪些边界，而视角旋转时这些标注始终保持可辨认。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜气闸的空间关系（三维剖面）",
+              "用 Three",
+              "js 实时构建一个可操作的三维剖面场景",
+              "呈现人员气闸",
+              "物料气闸",
+              "两侧相邻房间",
+              "两道门的互锁状态",
+              "送回风关系和压差方向箭头"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "门：点击门在关闭与开启间切换时，受影响边界与压差方向箭头同步高亮变化。",
+          "source_span": "点击任一道门在“关闭/开启”之间切换时，受影响的空间边界与相邻区域的压差方向箭头同步高亮变化",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 3 页与「门」相关的主体区域",
+            "target_objects": [
+              "任一道门",
+              "受影响空间边界高亮",
+              "相邻区域压差方向箭头高亮变化",
+              "门"
+            ],
+            "trigger_targets": [
+              "任一道门"
+            ],
+            "response_targets": [
+              "受影响空间边界高亮",
+              "相邻区域压差方向箭头高亮变化"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击门在关闭与开启间切换时，受影响边界与压差方向箭头同步高亮变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "任一道门"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.door",
+                  "unit_label": "任一道门",
+                  "source_target": "任一道门"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "关闭",
+              "开启"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.door",
+                "unit_kind": "target",
+                "label": "任一道门",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        },
+        {
+          "id": "P3-H2-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "三维剖面场景：视角可自由旋转，多角度下空间对象与标注均保持可辨认。",
+          "source_span": "观众可用鼠标拖动旋转视角，从不同角度看清哪道门朝哪个房间、气流往哪走",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 3 页与「三维剖面场景」相关的主体区域",
+            "target_objects": [
+              "三维剖面场景",
+              "视角变化",
+              "标注保持可辨认"
+            ],
+            "trigger_targets": [
+              "三维剖面场景"
+            ],
+            "response_targets": [
+              "视角变化",
+              "标注保持可辨认"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "视角可自由旋转，多角度下空间对象与标注均保持可辨认。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "三维剖面场景"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p3.scene",
+                  "unit_label": "三维剖面场景",
+                  "source_target": "三维剖面场景",
+                  "destination_target": "三维剖面场景"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "初始视角",
+              "旋转后视角"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.scene",
+                "unit_kind": "target",
+                "label": "三维剖面场景",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三维剖面场景",
+                "destination_target": "三维剖面场景"
+              }
+            ]
+          },
+          "contract_group": "P3-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜走一遍最小证据链",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜走一遍最小证据链」要求的内容。",
+          "source_span": "4. 第 4 页｜走一遍最小证据链：把单次事件的六个环节——门开启、压差变化、门关闭、恢复判定、报警确认、处置记录——排成一条横向链。由我点击“下一步”手动逐步推进，每点一步就点亮当前环节并在其下方显示该环节应留下的记录内容，已完成的环节保留；当推进到某个缺失环节时，该节点转为橙色缺口标记并提示“此处无对应记录”，让观众看清证据链在哪一环断掉、以及断裂如何影响能否判定。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜走一遍最小证据链",
+              "把单次事件的六个环节——门开启",
+              "压差变化",
+              "门关闭",
+              "恢复判定",
+              "报警确认",
+              "处置记录——排成一条横向链",
+              "让观众看清证据链在哪一环断掉",
+              "以及断裂如何影响能否判定"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "最小证据链：六个环节逐步点亮，缺失环节显示橙色缺口提示。",
+          "source_span": "由我点击“下一步”手动逐步推进，每点一步就点亮当前环节并在其下方显示该环节应留下的记录内容，已完成的环节保留；当推进到某个缺失环节时，该节点转为橙色缺口标记并提示“此处无对应记录”",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 4 页与「最小证据链」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "点亮当前环节",
+              "显示应留下的记录内容",
+              "橙色缺口标记与提示",
+              "最小证据链"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "点亮当前环节",
+              "显示应留下的记录内容",
+              "橙色缺口标记与提示"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "六个环节逐步点亮，缺失环节显示橙色缺口提示。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.s2",
+                  "unit_label": "压差变化",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.s3",
+                  "unit_label": "门关闭",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4.s4",
+                  "unit_label": "恢复判定",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p4.s5",
+                  "unit_label": "报警确认",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p4.s6",
+                  "unit_label": "处置记录",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p4.s1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "门开启",
+              "压差变化",
+              "门关闭",
+              "恢复判定",
+              "报警确认",
+              "处置记录"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 6,
+            "declared_units": [
+              {
+                "unit_id": "p4.s1",
+                "unit_kind": "step",
+                "label": "门开启",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.s2",
+                "unit_kind": "step",
+                "label": "压差变化",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.s3",
+                "unit_kind": "step",
+                "label": "门关闭",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.s4",
+                "unit_kind": "step",
+                "label": "恢复判定",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.s5",
+                "unit_kind": "step",
+                "label": "报警确认",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.s6",
+                "unit_kind": "step",
+                "label": "处置记录",
+                "ordinal": 6,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜十二起事件的时间轴",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜十二起事件的时间轴」要求的内容。",
+          "source_span": "5. 第 5 页｜十二起事件的时间轴：沿一条事件时间轴排布本示例批次的 12 起门事件（明确标注为演示数据、不代表任何工厂表现），每起事件对应门状态、压力曲线、报警和人员确认记录四条轨道。悬停到任一起事件时，四条轨道对应时刻的读数、曲线段与报警/确认状态一起高亮切换，凡缺少门状态日志或压力曲线的时刻显示为橙色缺口，观众可逐个比较不同事件的证据是否齐全，而不是只看恢复结果。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜十二起事件的时间轴",
+              "沿一条事件时间轴排布本示例批次的 12 起门事件（明确标注为演示数据",
+              "不代表任何工厂表现）",
+              "每起事件对应门状态",
+              "压力曲线",
+              "报警和人员确认记录四条轨道",
+              "凡缺少门状态日志或压力曲线的时刻显示为橙色缺口",
+              "观众可逐个比较不同事件的证据是否齐全",
+              "而不是只看恢复结果"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "时间轴门事件：悬停任一事件时四条轨道对应时刻同步高亮切换，缺失处显示橙色缺口。",
+          "source_span": "悬停到任一起事件时，四条轨道对应时刻的读数、曲线段与报警/确认状态一起高亮切换",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 5 页与「时间轴门事件」相关的主体区域",
+            "target_objects": [
+              "门状态",
+              "压力曲线",
+              "报警",
+              "人员确认记录",
+              "读数高亮切换",
+              "曲线段高亮切换",
+              "报警/确认状态高亮切换",
+              "橙色缺口",
+              "时间轴门事件"
+            ],
+            "trigger_targets": [
+              "门状态",
+              "压力曲线",
+              "报警",
+              "人员确认记录"
+            ],
+            "response_targets": [
+              "读数高亮切换",
+              "曲线段高亮切换",
+              "报警/确认状态高亮切换",
+              "橙色缺口"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停任一事件时四条轨道对应时刻同步高亮切换，缺失处显示橙色缺口。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "门状态",
+              "压力曲线",
+              "报警",
+              "人员确认记录"
+            ],
+            "explanation_targets": [],
+            "numeric_feedback_targets": [
+              "橙色缺口"
+            ],
+            "chart_targets": [
+              "曲线段高亮切换"
+            ],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "曲线段高亮切换",
+              "读数高亮切换",
+              "报警/确认状态高亮切换"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "门状态",
+                "压力曲线",
+                "报警",
+                "人员确认记录"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p5.door_state",
+                  "unit_label": "门状态",
+                  "source_target": "门状态"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p5.pressure_curve",
+                  "unit_label": "压力曲线",
+                  "source_target": "压力曲线"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p5.alarm",
+                  "unit_label": "报警",
+                  "source_target": "报警"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p5.confirmation",
+                  "unit_label": "人员确认记录",
+                  "source_target": "人员确认记录"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "未悬停默认态",
+              "悬停高亮态"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p5.door_state",
+                "unit_kind": "target",
+                "label": "门状态",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.pressure_curve",
+                "unit_kind": "target",
+                "label": "压力曲线",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.alarm",
+                "unit_kind": "target",
+                "label": "报警",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.confirmation",
+                "unit_kind": "target",
+                "label": "人员确认记录",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜按结果与通行类型筛选",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜按结果与通行类型筛选」要求的内容。",
+          "source_span": "6. 第 6 页｜按结果与通行类型筛选：并排给出 12 起事件的判定分布——6 起在厂内参考窗口内恢复、3 起超过参考窗口、2 起因门状态日志不完整而不可判定、1 起因压力曲线缺失而不可判定；同时可按通行类型分组，5 起人员通行、4 起物料通行、3 起维护通行。提供一个“通行类型”筛选控件，可在“全部 / 人员 / 物料 / 维护”至少三种状态间切换；每次切换时，事件方块的显示集合、上方四类判定的计数、以及“不可判定原因”提示三处反馈同步更新，帮助观众看清缺口是否集中在某一类通行上。请强调这些数字仅用于演示筛选与联动，不能据此推断偏差率或行业基准。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜按结果与通行类型筛选",
+              "并排给出 12 起事件的判定分布——6 起在厂内参考窗口内恢复",
+              "3 起超过参考窗口",
+              "2 起因门状态日志不完整而不可判定",
+              "1 起因压力曲线缺失而不可判定"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "通行类型筛选控件：在至少三种通行状态间切换时三处反馈同步更新。",
+          "source_span": "提供一个“通行类型”筛选控件，可在“全部 / 人员 / 物料 / 维护”至少三种状态间切换；每次切换时，事件方块的显示集合、上方四类判定的计数、以及“不可判定原因”提示三处反馈同步更新",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 6 页与「通行类型筛选控件」相关的主体区域",
+            "target_objects": [
+              "通行类型筛选控件",
+              "事件方块显示集合更新",
+              "四类判定计数更新",
+              "不可判定原因提示更新"
+            ],
+            "trigger_targets": [
+              "通行类型筛选控件"
+            ],
+            "response_targets": [
+              "事件方块显示集合更新",
+              "四类判定计数更新",
+              "不可判定原因提示更新"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "在至少三种通行状态间切换时三处反馈同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "选中的通行类型",
+            "declared_checkpoints": [
+              "全部",
+              "人员",
+              "物料",
+              "维护"
+            ],
+            "linked_state_targets": [
+              "事件方块显示集合更新",
+              "四类判定计数更新",
+              "不可判定原因提示更新"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "全部",
+                "人员",
+                "物料",
+                "维护"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.all",
+                  "unit_label": "全部",
+                  "source_target": "选中的通行类型",
+                  "checkpoint": "全部"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.personnel",
+                  "unit_label": "人员",
+                  "source_target": "选中的通行类型",
+                  "checkpoint": "人员"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p6.material",
+                  "unit_label": "物料",
+                  "source_target": "选中的通行类型",
+                  "checkpoint": "物料"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "drag",
+                  "unit_id": "p6.maintenance",
+                  "unit_label": "维护",
+                  "source_target": "选中的通行类型",
+                  "checkpoint": "维护"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "全部",
+              "人员",
+              "物料",
+              "维护"
+            ],
+            "unit_quantifier": "at_least",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6.all",
+                "unit_kind": "checkpoint",
+                "label": "全部",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.personnel",
+                "unit_kind": "checkpoint",
+                "label": "人员",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.material",
+                "unit_kind": "checkpoint",
+                "label": "物料",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.maintenance",
+                "unit_kind": "checkpoint",
+                "label": "维护",
+                "ordinal": 4,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜可查的排查方向（不下根因）",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜可查的排查方向（不下根因）」要求的内容。",
+          "source_span": "7. 第 7 页｜可查的排查方向（不下根因）：列出可能的排查方向——门状态采集、报警时间同步、互锁逻辑核验、通行集中度和设施恢复测试，并明确写出在没有工程证据前不指定任何一项为根因。每个方向卡片显示它主要能澄清哪条线索（恢复性能或证据完整性），载入时卡片依次浮现，保持成一份“待查清单”的静态可读状态。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜可查的排查方向（不下根因）",
+              "列出可能的排查方向——门状态采集",
+              "报警时间同步",
+              "互锁逻辑核验",
+              "通行集中度和设施恢复测试",
+              "并明确写出在没有工程证据前不指定任何一项为根因",
+              "每个方向卡片显示它主要能澄清哪条线索（恢复性能或证据完整性）"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "排查方向卡片：五张方向卡片依次浮现后保持“待查清单”静态可读状态。",
+          "source_span": "载入时卡片依次浮现，保持成一份“待查清单”的静态可读状态",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 7 页与「排查方向卡片」相关的主体区域",
+            "target_objects": [
+              "卡片依次浮现",
+              "排查方向卡片"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "卡片依次浮现"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "五张方向卡片依次浮现后保持“待查清单”静态可读状态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "卡片依次浮现"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "卡片浮现前",
+              "卡片浮现后保持静态可读"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 5,
+            "declared_units": [
+              {
+                "unit_id": "p7.d1",
+                "unit_kind": "step",
+                "label": "门状态采集",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.d2",
+                "unit_kind": "step",
+                "label": "报警时间同步",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.d3",
+                "unit_kind": "step",
+                "label": "互锁逻辑核验",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.d4",
+                "unit_kind": "step",
+                "label": "通行集中度",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.d5",
+                "unit_kind": "step",
+                "label": "设施恢复测试",
+                "ordinal": 5,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜三道管理决策闸门",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜三道管理决策闸门」要求的内容。",
+          "source_span": "8. 第 8 页｜三道管理决策闸门：设置三个独立闸门——先补齐数据证据、再验证设施性能、最后评估是否需要改变通行规则，并写清后一闸门需前一闸门完成才解锁。观众点击某一闸门时，展开它的前置条件与对应动作，前置未满足的闸门保持锁定并给出灰显提示；三道闸门按顺序点亮，形成一条从补数据到改流程的决策路径，让管理层看清每一步要先满足什么。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜三道管理决策闸门",
+              "设置三个独立闸门——先补齐数据证据",
+              "再验证设施性能",
+              "最后评估是否需要改变通行规则",
+              "并写清后一闸门需前一闸门完成才解锁",
+              "让管理层看清每一步要先满足什么"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "管理决策闸门：点击闸门展开其前置条件与动作，前置未满足者保持锁定，三门按顺序点亮成决策路径。",
+          "source_span": "观众点击某一闸门时，展开它的前置条件与对应动作，前置未满足的闸门保持锁定并给出灰显提示；三道闸门按顺序点亮，形成一条从补数据到改流程的决策路径",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 8 页与「管理决策闸门」相关的主体区域",
+            "target_objects": [
+              "先补齐数据证据",
+              "再验证设施性能",
+              "最后评估是否需要改变通行规则",
+              "展开前置条件与对应动作",
+              "锁定灰显提示",
+              "按顺序点亮",
+              "管理决策闸门"
+            ],
+            "trigger_targets": [
+              "先补齐数据证据",
+              "再验证设施性能",
+              "最后评估是否需要改变通行规则"
+            ],
+            "response_targets": [
+              "展开前置条件与对应动作",
+              "锁定灰显提示",
+              "按顺序点亮"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击闸门展开其前置条件与动作，前置未满足者保持锁定，三门按顺序点亮成决策路径。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "先补齐数据证据",
+                "再验证设施性能",
+                "最后评估是否需要改变通行规则"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8.g1",
+                  "unit_label": "先补齐数据证据",
+                  "source_target": "先补齐数据证据"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8.g2",
+                  "unit_label": "再验证设施性能",
+                  "source_target": "再验证设施性能"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p8.g3",
+                  "unit_label": "最后评估是否需要改变通行规则",
+                  "source_target": "最后评估是否需要改变通行规则"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "锁定灰显",
+              "可点击解锁",
+              "按顺序点亮"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p8.g1",
+                "unit_kind": "target",
+                "label": "先补齐数据证据",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.g2",
+                "unit_kind": "target",
+                "label": "再验证设施性能",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.g3",
+                "unit_kind": "target",
+                "label": "最后评估是否需要改变通行规则",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束与待决事项",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束与待决事项」要求的内容。",
+          "source_span": "9. 第 9 页｜收束与待决事项：用一句“先看证据是否齐、再看性能是否偏、最后才谈要不要改通行”收束全篇，并列出交给管理层的三个待决问题，分别对应补记录链、开展设施恢复测试和调整通行安排；页面把前面确认的判定分布与缺口位置汇成一个简短的决策入口，安静停在完成态。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束与待决事项"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-ACC1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.exact_value",
+          "check": "query 明确要求保持的数值、日期、版本或阈值正确且无冲突。",
+          "source_span": "第 9 页｜收束与待决事项：用一句“先看证据是否齐、再看性能是否偏、最后才谈要不要改通行”收束全篇，并列出交给管理层的三个待决问题，分别对应补记录链、开展设施恢复测试和调整通行安排；页面把前面确认的判定分布与缺口位置汇成一个简短的决策入口，安静停在完成态。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "9",
+              "先看证据是否齐",
+              "再看性能是否偏",
+              "分别对应补记录链",
+              "安静停在完成态",
+              "并列出交给管理层的三个待决问题",
+              "开展设施恢复测试和调整通行安排",
+              "收束与待决事项",
+              "收束全篇",
+              "最后才谈要不要改通行",
+              "用一句",
+              "页面把前面确认的判定分布与缺口位置汇成一个简短的决策入口"
+            ],
+            "exact_value_tokens": [
+              "9",
+              "先看证据是否齐",
+              "再看性能是否偏",
+              "分别对应补记录链",
+              "安静停在完成态",
+              "并列出交给管理层的三个待决问题",
+              "开展设施恢复测试和调整通行安排",
+              "收束与待决事项",
+              "收束全篇",
+              "最后才谈要不要改通行",
+              "用一句",
+              "页面把前面确认的判定分布与缺口位置汇成一个简短的决策入口"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "本页受约束的数值、日期、版本或阈值与 query 一致，不出现冲突值；允许语义等价的自然表述。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_explicit_factual_integrity_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "explicit_factual_integrity",
+          "selection_id": "SEL-P9-EXACT-1"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

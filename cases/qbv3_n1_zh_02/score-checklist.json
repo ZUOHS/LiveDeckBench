@@ -1,0 +1,1239 @@
+{
+  "case_id": "qbv3_n1_zh_02",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜事情本身",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_zh": "秒针或时钟",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "页面一角放一个持续走动的秒针或时钟，在整页停留期间不停流动，用来提醒读者时间始终在正常流逝，被拿掉的只是一个日期名字。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜被折叠的那一天",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "标着连续日期的日历带",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "由讲者点击‘继续’逐步推进：第一步停在12月29日，第二步日历带在29日之后向内折叠、越过一块空白留白，第三步展开为12月31日。每一步都要显示当前所处日期和一句说明，最终停在‘29日之后直接是31日’的可读完成态，让读者看清被省略的是日期标签而不是真实的一天。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜午夜同时换边",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "可拖动的时间滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "给一个可拖动的滑杆表示时间从‘午夜之前’经过‘跳变点’到‘换边之后’三个带名称的检查点；拖到不同检查点时，本地日期标签、与UTC的偏移数值、以及分区图上萨摩亚所处的日期区块要同时更新，让读者看到日期、偏移和位置是在同一瞬间一起换边的。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜和贸易伙伴重新对齐的工作周",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "可点击的切换控件",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "设一个可点击的切换控件在‘变更前’‘变更后’‘重叠对照’三种状态之间切换：变更前显示两地共同工作日很少、周末错位；变更后显示共同工作日增多；重叠对照则高亮出两条条带真正重合的工作日格子，并同步更新一句关于共同工作日数量变化的结论。三种状态都要让条带配色和结论文字一起改变。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜政府给出的理由",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜日期变更线其实是一种约定",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "太平洋区域示意地图上的相邻区域",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "依次悬停地图上几处相邻区域时，右侧解释文字和该区域的日期归属高亮一起切换，说明萨摩亚是把自己的民用日期换到了日期线的另一侧，而不是有谁把这条线整体挪动了。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜1892与2011的镜像",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "镜像时间轴上可拖动的标记",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "给一个可拖动的标记在这条时间轴上滑动，拖到左端时展示‘多过了一天’的日历示意和说明，拖到右端时展示‘少了一天’的日历示意和说明，让两次事件形成首尾呼应的对照，而不是号召读者做什么。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜收束",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“没有到来的星期五”，副标题点明这是一篇关于萨摩亚在2011年12月跨过国际日期变更线的时间制度报道。让一条连续的日历带从页底缓缓推近、标题落定后停住，营造‘日历正在翻动’的氛围即可，不放密集内容。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“没有到来的星期五”",
+              "副标题点明这是一篇关于萨摩亚在2011年12月跨过国际日期变更线的时间制度报道",
+              "让一条连续的日历带从页底缓缓推近",
+              "标题落定后停住",
+              "营造‘日历正在翻动’的氛围即可",
+              "不放密集内容"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜事情本身",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜事情本身」要求的内容。",
+          "source_span": "2. 第 2 页｜事情本身：说明萨摩亚依据《International Date Line Act 2011》调整了法定日期位置，本地日历直接从12月29日跳到12月31日，省略了12月30日；关键要讲明白，改变的只是民用日期标签和与UTC的偏移关系，物理时间并没有停止、也没有少经历24小时。页面一角放一个持续走动的秒针或时钟，在整页停留期间不停流动，用来提醒读者时间始终在正常流逝，被拿掉的只是一个日期名字。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜事情本身",
+              "说明萨摩亚依据《International Date Line Act 2011》调整了法定日期位置",
+              "本地日历直接从12月29日跳到12月31日",
+              "省略了12月30日"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "秒针或时钟：整页停留期间秒针或时钟持续不停走动。",
+          "source_span": "页面一角放一个持续走动的秒针或时钟，在整页停留期间不停流动，用来提醒读者时间始终在正常流逝，被拿掉的只是一个日期名字。",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 2 页与「秒针或时钟」相关的主体区域",
+            "target_objects": [
+              "持续走动",
+              "秒针或时钟"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "持续走动"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "整页停留期间秒针或时钟持续不停走动。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "持续走动"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "整页停留期间秒针或时钟持续不停走动。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "持续流逝的物理时间",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.clock",
+                "unit_kind": "target",
+                "label": "秒针或时钟",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜被折叠的那一天",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜被折叠的那一天」要求的内容。",
+          "source_span": "3. 第 3 页｜被折叠的那一天：把一条标着连续日期的日历带铺在版面中央，由讲者点击‘继续’逐步推进：第一步停在12月29日，第二步日历带在29日之后向内折叠、越过一块空白留白，第三步展开为12月31日。每一步都要显示当前所处日期和一句说明，最终停在‘29日之后直接是31日’的可读完成态，让读者看清被省略的是日期标签而不是真实的一天。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜被折叠的那一天",
+              "把一条标着连续日期的日历带铺在版面中央"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "标着连续日期的日历带：三步逐步推进后停在“29日之后直接是31日”的可读完成态。",
+          "source_span": "由讲者点击‘继续’逐步推进：第一步停在12月29日，第二步日历带在29日之后向内折叠、越过一块空白留白，第三步展开为12月31日。每一步都要显示当前所处日期和一句说明，最终停在‘29日之后直接是31日’的可读完成态，让读者看清被省略的是日期标签而不是真实的一天。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 3 页与「标着连续日期的日历带」相关的主体区域",
+            "target_objects": [
+              "继续",
+              "当前所处日期",
+              "一句说明",
+              "标着连续日期的日历带"
+            ],
+            "trigger_targets": [
+              "继续"
+            ],
+            "response_targets": [
+              "当前所处日期",
+              "一句说明"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "三步逐步推进后停在“29日之后直接是31日”的可读完成态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "继续"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.step2",
+                  "unit_label": "向内折叠",
+                  "source_target": "继续"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.step3",
+                  "unit_label": "12月31日",
+                  "source_target": "继续"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p3.step1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "12月29日",
+              "向内折叠",
+              "12月31日"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.step1",
+                "unit_kind": "step",
+                "label": "12月29日",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.step2",
+                "unit_kind": "step",
+                "label": "向内折叠",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.step3",
+                "unit_kind": "step",
+                "label": "12月31日",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜午夜同时换边",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜午夜同时换边」要求的内容。",
+          "source_span": "4. 第 4 页｜午夜同时换边：左边放一块萨摩亚本地钟与日期标签，右边放一条标出Pacific/Apia的全球日期分区示意。给一个可拖动的滑杆表示时间从‘午夜之前’经过‘跳变点’到‘换边之后’三个带名称的检查点；拖到不同检查点时，本地日期标签、与UTC的偏移数值、以及分区图上萨摩亚所处的日期区块要同时更新，让读者看到日期、偏移和位置是在同一瞬间一起换边的。请注明这三处反馈依据IANA时区数据库 Pacific/Apia 记录呈现。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜午夜同时换边",
+              "左边放一块萨摩亚本地钟与日期标签",
+              "右边放一条标出Pacific",
+              "Apia的全球日期分区示意",
+              "请注明这三处反馈依据IANA时区数据库 Pacific",
+              "Apia 记录呈现"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "可拖动的时间滑杆：三个带名称的检查点都能到达，并同步更新对应的日期、偏移与分区位置。",
+          "source_span": "给一个可拖动的滑杆表示时间从‘午夜之前’经过‘跳变点’到‘换边之后’三个带名称的检查点；拖到不同检查点时，本地日期标签、与UTC的偏移数值、以及分区图上萨摩亚所处的日期区块要同时更新，让读者看到日期、偏移和位置是在同一瞬间一起换边的。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 4 页与「可拖动的时间滑杆」相关的主体区域",
+            "target_objects": [
+              "可拖动的时间滑杆",
+              "本地日期标签",
+              "与UTC的偏移数值",
+              "分区图上萨摩亚所处的日期区块"
+            ],
+            "trigger_targets": [
+              "可拖动的时间滑杆"
+            ],
+            "response_targets": [
+              "本地日期标签",
+              "与UTC的偏移数值",
+              "分区图上萨摩亚所处的日期区块"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "三个带名称的检查点都能到达，并同步更新对应的日期、偏移与分区位置。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "所处的时刻位置",
+            "declared_checkpoints": [
+              "午夜之前",
+              "跳变点",
+              "换边之后"
+            ],
+            "linked_state_targets": [
+              "本地日期标签",
+              "与UTC的偏移数值",
+              "分区图上萨摩亚所处的日期区块"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "午夜之前",
+                "跳变点",
+                "换边之后"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.midnight_before",
+                  "unit_label": "午夜之前",
+                  "source_target": "所处的时刻位置",
+                  "checkpoint": "午夜之前"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4.jump_point",
+                  "unit_label": "跳变点",
+                  "source_target": "所处的时刻位置",
+                  "checkpoint": "跳变点"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p4.after_switch",
+                  "unit_label": "换边之后",
+                  "source_target": "所处的时刻位置",
+                  "checkpoint": "换边之后"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "午夜之前",
+              "跳变点",
+              "换边之后"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.midnight_before",
+                "unit_kind": "checkpoint",
+                "label": "午夜之前",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p4.jump_point",
+                "unit_kind": "checkpoint",
+                "label": "跳变点",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p4.after_switch",
+                "unit_kind": "checkpoint",
+                "label": "换边之后",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜和贸易伙伴重新对齐的工作周",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜和贸易伙伴重新对齐的工作周」要求的内容。",
+          "source_span": "5. 第 5 页｜和贸易伙伴重新对齐的工作周：并排放两条工作周条带，一条是萨摩亚，一条是澳大利亚、新西兰。设一个可点击的切换控件在‘变更前’‘变更后’‘重叠对照’三种状态之间切换：变更前显示两地共同工作日很少、周末错位；变更后显示共同工作日增多；重叠对照则高亮出两条条带真正重合的工作日格子，并同步更新一句关于共同工作日数量变化的结论。三种状态都要让条带配色和结论文字一起改变。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜和贸易伙伴重新对齐的工作周",
+              "并排放两条工作周条带",
+              "一条是萨摩亚",
+              "一条是澳大利亚",
+              "新西兰"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "可点击的切换控件：三种状态都能切换，条带配色和结论文字随之一起改变。",
+          "source_span": "设一个可点击的切换控件在‘变更前’‘变更后’‘重叠对照’三种状态之间切换：变更前显示两地共同工作日很少、周末错位；变更后显示共同工作日增多；重叠对照则高亮出两条条带真正重合的工作日格子，并同步更新一句关于共同工作日数量变化的结论。三种状态都要让条带配色和结论文字一起改变。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 5 页与「可点击的切换控件」相关的主体区域",
+            "target_objects": [
+              "变更前",
+              "变更后",
+              "重叠对照",
+              "条带配色",
+              "结论文字",
+              "可点击的切换控件"
+            ],
+            "trigger_targets": [
+              "变更前",
+              "变更后",
+              "重叠对照"
+            ],
+            "response_targets": [
+              "条带配色",
+              "结论文字"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "三种状态都能切换，条带配色和结论文字随之一起改变。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "变更前",
+                "变更后",
+                "重叠对照"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.before",
+                  "unit_label": "变更前",
+                  "source_target": "变更前"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.after",
+                  "unit_label": "变更后",
+                  "source_target": "变更后"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.overlap",
+                  "unit_label": "重叠对照",
+                  "source_target": "重叠对照"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "变更前",
+              "变更后",
+              "重叠对照"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.before",
+                "unit_kind": "target",
+                "label": "变更前",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.after",
+                "unit_kind": "target",
+                "label": "变更后",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.overlap",
+                "unit_kind": "target",
+                "label": "重叠对照",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜政府给出的理由",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜政府给出的理由」要求的内容。",
+          "source_span": "6. 第 6 页｜政府给出的理由：用文字讲清萨摩亚政府公开说明的重要理由之一，是减少与澳大利亚、新西兰等主要贸易伙伴之间的工作日错位；同时补充当时公开报道记载托克劳也跳过了同一日，但本报道仍以萨摩亚的法定变更为主线。此页以阅读为主，保持轻量。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜政府给出的理由",
+              "用文字讲清萨摩亚政府公开说明的重要理由之一",
+              "是减少与澳大利亚",
+              "新西兰等主要贸易伙伴之间的工作日错位"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜日期变更线其实是一种约定",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜日期变更线其实是一种约定」要求的内容。",
+          "source_span": "7. 第 7 页｜日期变更线其实是一种约定：放一张太平洋区域的示意地图，把国际日期变更线画成为协调民用日期而形成的曲折约定线，而不是一条具有统一法律效力的实体边界。依次悬停地图上几处相邻区域时，右侧解释文字和该区域的日期归属高亮一起切换，说明萨摩亚是把自己的民用日期换到了日期线的另一侧，而不是有谁把这条线整体挪动了。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜日期变更线其实是一种约定",
+              "放一张太平洋区域的示意地图",
+              "把国际日期变更线画成为协调民用日期而形成的曲折约定线",
+              "而不是一条具有统一法律效力的实体边界"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "太平洋区域示意地图上的相邻区域：悬停相邻区域时右侧解释文字和该区域的日期归属高亮一起切换。",
+          "source_span": "依次悬停地图上几处相邻区域时，右侧解释文字和该区域的日期归属高亮一起切换，说明萨摩亚是把自己的民用日期换到了日期线的另一侧，而不是有谁把这条线整体挪动了。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 7 页与「太平洋区域示意地图上的相邻区域」相关的主体区域",
+            "target_objects": [
+              "相邻区域",
+              "右侧解释文字",
+              "日期归属高亮",
+              "太平洋区域示意地图上的相邻区域"
+            ],
+            "trigger_targets": [
+              "相邻区域"
+            ],
+            "response_targets": [
+              "右侧解释文字",
+              "日期归属高亮"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停相邻区域时右侧解释文字和该区域的日期归属高亮一起切换。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "相邻区域"
+            ],
+            "explanation_targets": [
+              "右侧解释文字"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "日期归属高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "相邻区域"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p7.adjacent_regions",
+                  "unit_label": "相邻区域",
+                  "source_target": "相邻区域"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "悬停相邻区域时右侧解释文字和该区域的日期归属高亮一起切换。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.adjacent_regions",
+                "unit_kind": "target",
+                "label": "相邻区域",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight",
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜1892与2011的镜像",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜1892与2011的镜像」要求的内容。",
+          "source_span": "8. 第 8 页｜1892与2011的镜像：做一条水平的镜像时间轴，左端是1892年萨摩亚通过重复一个日期换到日期线另一侧、右端是2011年通过省略一天再换回来。给一个可拖动的标记在这条时间轴上滑动，拖到左端时展示‘多过了一天’的日历示意和说明，拖到右端时展示‘少了一天’的日历示意和说明，让两次事件形成首尾呼应的对照，而不是号召读者做什么。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜1892与2011的镜像",
+              "做一条水平的镜像时间轴",
+              "左端是1892年萨摩亚通过重复一个日期换到日期线另一侧",
+              "右端是2011年通过省略一天再换回来"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "镜像时间轴上可拖动的标记：标记拖到左右两端时分别展示对应的日历示意和说明。",
+          "source_span": "给一个可拖动的标记在这条时间轴上滑动，拖到左端时展示‘多过了一天’的日历示意和说明，拖到右端时展示‘少了一天’的日历示意和说明，让两次事件形成首尾呼应的对照，而不是号召读者做什么。",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 8 页与「镜像时间轴上可拖动的标记」相关的主体区域",
+            "target_objects": [
+              "镜像时间轴上可拖动的标记",
+              "日历示意",
+              "说明"
+            ],
+            "trigger_targets": [
+              "镜像时间轴上可拖动的标记"
+            ],
+            "response_targets": [
+              "日历示意",
+              "说明"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "标记拖到左右两端时分别展示对应的日历示意和说明。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "镜像时间轴上可拖动的标记"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p8.left_end",
+                  "unit_label": "左端",
+                  "source_target": "镜像时间轴上可拖动的标记",
+                  "destination_target": "左端"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p8.right_end",
+                  "unit_label": "右端",
+                  "source_target": "镜像时间轴上可拖动的标记",
+                  "destination_target": "右端"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "多过了一天",
+              "少了一天"
+            ],
+            "declared_checkpoints": [
+              "左端",
+              "右端"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.left_end",
+                "unit_kind": "checkpoint",
+                "label": "左端",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "镜像时间轴上可拖动的标记",
+                "destination_target": "左端"
+              },
+              {
+                "unit_id": "p8.right_end",
+                "unit_kind": "checkpoint",
+                "label": "右端",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "镜像时间轴上可拖动的标记",
+                "destination_target": "右端"
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束」要求的内容。",
+          "source_span": "9. 第 9 页｜收束：用一句话收拢全篇——公历日期并不是纯粹的自然现象，而是由法律、时区和跨境关系共同维持的社会基础设施；再用前面那条连续日历带留下的缺口作为结尾画面，让‘失去一天’的陌生感停在读者眼前。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束",
+              "用一句话收拢全篇——公历日期并不是纯粹的自然现象",
+              "而是由法律",
+              "时区和跨境关系共同维持的社会基础设施"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

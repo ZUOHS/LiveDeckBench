@@ -1,0 +1,1107 @@
+{
+  "case_id": "qbv3_n1_en_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "Output a single HTML file",
+      "source_span": "single self-contained HTML file",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"The Second That Made Midnight Wait\" as the title, with a subtitle noting this is a festival talk about the leap second, and let a single thin second-hand line sweep once across the page and then rest beneath the title as the only motion.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"The Second That Made Midnight Wait\" as the title",
+              "a subtitle noting this is a festival talk about the leap second",
+              "a single thin second-hand line sweep once across the page",
+              "rest beneath the title as the only motion"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | Two kinds of time",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | Two kinds of time.",
+          "source_span": "2. Page 2 | Two kinds of time: Establish that UTC runs on steady atomic timekeeping while UT1 reflects the Earth's actual rotation, so the two describe time in different ways; run two parallel timelines side by side where the atomic strand advances in perfectly even steps while the rotational strand keeps drifting slightly ahead and behind, so viewers see the uniform clock and the uneven planet pulling apart as a sustained contrast.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | Two kinds of time",
+              "Establish that UTC runs on steady atomic timekeeping while UT1 reflects the Earth's actual rotation",
+              "so the two describe time in different ways"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "two parallel timelines (atomic and rotational strands): Both strands keep moving while the page is active, showing the uniform clock and the uneven planet pulling apart.",
+          "source_span": "run two parallel timelines side by side where the atomic strand advances in perfectly even steps while the rotational strand keeps drifting slightly ahead and behind, so viewers see the uniform clock and the uneven planet pulling apart as a sustained contrast",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "Page 2 area related to two parallel timelines (atomic and rotational strands)",
+            "target_objects": [
+              "atomic strand advance in even steps",
+              "rotational strand drift ahead and behind",
+              "two parallel timelines (atomic and rotational strands)"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "atomic strand advance in even steps",
+              "rotational strand drift ahead and behind"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "Both strands keep moving while the page is active, showing the uniform clock and the uneven planet pulling apart.",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "atomic strand advance in even steps",
+                "rotational strand drift ahead and behind"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "Both strands keep moving while the page is active, showing the uniform clock and the uneven planet pulling apart."
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "divergence between the uniform atomic clock and the uneven Earth rotation",
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p2.atomic",
+                "unit_kind": "target",
+                "label": "atomic strand",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p2.rotational",
+                "unit_kind": "target",
+                "label": "rotational strand",
+                "ordinal": 2,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The gap that has to be watched",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The gap that has to be watched.",
+          "source_span": "3. Page 3 | The gap that has to be watched: Explain that the International Earth Rotation and Reference Systems Service tracks the growing difference between UT1 and UTC and decides when a correction is needed; let the reader drag a year slider across the record, and at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year — and the displayed UT1–UTC difference, the marker's position along the timeline, and the note about whether the gap is approaching the allowed limit all update together, so they feel the difference accumulate rather than jump.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The gap that has to be watched",
+              "Explain that the International Earth Rotation",
+              "Reference Systems Service tracks the growing difference between UT1",
+              "UTC",
+              "decides when a correction is needed"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "year slider: Dragging the slider across the record updates the difference, marker position, and limit note together at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year.",
+          "source_span": "let the reader drag a year slider across the record, and at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year — and the displayed UT1–UTC difference, the marker's position along the timeline, and the note about whether the gap is approaching the allowed limit all update together, so they feel the difference accumulate rather than jump",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 3 area related to year slider",
+            "target_objects": [
+              "year slider",
+              "the displayed UT1–UTC difference",
+              "the marker's position along the timeline",
+              "the note about whether the gap is approaching the allowed limit"
+            ],
+            "trigger_targets": [
+              "year slider"
+            ],
+            "response_targets": [
+              "the displayed UT1–UTC difference",
+              "the marker's position along the timeline",
+              "the note about whether the gap is approaching the allowed limit"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "Dragging the slider across the record updates the difference, marker position, and limit note together at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "UT1–UTC difference across the record of years",
+            "declared_checkpoints": [
+              "the first shown year",
+              "a middle year",
+              "the latest shown year"
+            ],
+            "linked_state_targets": [
+              "the displayed UT1–UTC difference",
+              "the marker's position along the timeline",
+              "the note about whether the gap is approaching the allowed limit"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "the first shown year",
+                "a middle year",
+                "the latest shown year"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p3_year_slider.u1",
+                  "unit_label": "the first shown year",
+                  "source_target": "UT1–UTC difference across the record of years",
+                  "checkpoint": "the first shown year"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p3_year_slider.u2",
+                  "unit_label": "a middle year",
+                  "source_target": "UT1–UTC difference across the record of years",
+                  "checkpoint": "a middle year"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p3_year_slider.u3",
+                  "unit_label": "the latest shown year",
+                  "source_target": "UT1–UTC difference across the record of years",
+                  "checkpoint": "the latest shown year"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "Dragging the slider across the record updates the difference, marker position, and limit note together at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year."
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p3_year_slider.u1",
+                "unit_kind": "checkpoint",
+                "label": "the first shown year",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3_year_slider.u2",
+                "unit_kind": "checkpoint",
+                "label": "a middle year",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p3_year_slider.u3",
+                "unit_kind": "checkpoint",
+                "label": "the latest shown year",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Bulletin C goes out",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Bulletin C goes out.",
+          "source_span": "4. Page 4 | Bulletin C goes out: State that IERS announces each leap-second decision through its Bulletin C; provide a visible Next control that walks the announcement through a chain of stages — from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays — where each advance reveals the current stage, keeps every earlier stage visible on the page, and updates a short label describing what that stage does with the notice.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Bulletin C goes out",
+              "State that IERS announces each leap-second decision through its Bulletin C"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "the leap-second announcement chain of stages: The Next control advances through all four stages, keeping earlier stages visible, ending at civil clock displays.",
+          "source_span": "provide a visible Next control that walks the announcement through a chain of stages — from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays — where each advance reveals the current stage, keeps every earlier stage visible on the page, and updates a short label describing what that stage does with the notice",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 4 area related to the leap-second announcement chain of stages",
+            "target_objects": [
+              "Next",
+              "current stage reveal",
+              "short label describing what the stage does",
+              "earlier stages remain visible",
+              "the leap-second announcement chain of stages"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "current stage reveal",
+              "short label describing what the stage does",
+              "earlier stages remain visible"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The Next control advances through all four stages, keeping earlier stages visible, ending at civil clock displays.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.iers",
+                  "unit_label": "the IERS decision and Bulletin C",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.standards",
+                  "unit_label": "standards and laboratories",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4.civil",
+                  "unit_label": "civil clock displays",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p4.measurement"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "earth-rotation measurement",
+              "the IERS decision and Bulletin C",
+              "standards and laboratories",
+              "civil clock displays"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p4.measurement",
+                "unit_kind": "step",
+                "label": "earth-rotation measurement",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.iers",
+                "unit_kind": "step",
+                "label": "the IERS decision and Bulletin C",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.standards",
+                "unit_kind": "step",
+                "label": "standards and laboratories",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p4.civil",
+                "unit_kind": "step",
+                "label": "civil clock displays",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | The rule that permits it",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | The rule that permits it.",
+          "source_span": "5. Page 5 | The rule that permits it: Explain that under ITU-R Recommendation TF.460-6 a positive leap second may be inserted only at the end of June or the end of December, and that it is written as the unusual reading 23:59:60; let the viewer click each of the two permitted insertion windows in turn, and for whichever is selected the deck shows that window highlighted on the year, the exact 23:59:60 notation, and a one-line explanation of why an extra second is added there.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | The rule that permits it",
+              "Explain that under ITU-R Recommendation TF.460-6 a positive leap second may be inserted only at the end of June",
+              "end of December",
+              "that it is written as the unusual reading 23",
+              "59",
+              "60"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "the two permitted insertion windows: Each of the two windows can be selected, showing its year highlight, the 23:59:60 notation, and its explanation.",
+          "source_span": "let the viewer click each of the two permitted insertion windows in turn, and for whichever is selected the deck shows that window highlighted on the year, the exact 23:59:60 notation, and a one-line explanation of why an extra second is added there",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 5 area related to the two permitted insertion windows",
+            "target_objects": [
+              "end of June",
+              "end of December",
+              "window highlighted on the year",
+              "the exact 23:59:60 notation",
+              "one-line explanation of why an extra second is added",
+              "the two permitted insertion windows"
+            ],
+            "trigger_targets": [
+              "end of June",
+              "end of December"
+            ],
+            "response_targets": [
+              "window highlighted on the year",
+              "the exact 23:59:60 notation",
+              "one-line explanation of why an extra second is added"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Each of the two windows can be selected, showing its year highlight, the 23:59:60 notation, and its explanation.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "end of June",
+                "end of December"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.june",
+                  "unit_label": "end of June",
+                  "source_target": "end of June"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.december",
+                  "unit_label": "end of December",
+                  "source_target": "end of December"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "end of June",
+              "end of December"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p5.june",
+                "unit_kind": "target",
+                "label": "end of June",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p5.december",
+                "unit_kind": "target",
+                "label": "end of December",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | The second that waited",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | The second that waited.",
+          "source_span": "6. Page 6 | The second that waited: Make this the narrative climax on the actual midnight; automatically step the clock through 23:59:59, then the inserted 23:59:60, then 00:00:00, holding each reading long enough to read, keeping the completed readings stacked in view, and coming to rest on 00:00:00 so the audience sees the ordinary minute that was, for once, one second longer.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | The second that waited",
+              "this the narrative climax on the actual midnight"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "the midnight clock reading: The clock steps through all three readings, keeps them stacked, and comes to rest on 00:00:00.",
+          "source_span": "automatically step the clock through 23:59:59, then the inserted 23:59:60, then 00:00:00, holding each reading long enough to read, keeping the completed readings stacked in view, and coming to rest on 00:00:00",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 6 area related to the midnight clock reading",
+            "target_objects": [
+              "clock reading",
+              "stacked completed readings",
+              "the midnight clock reading"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "clock reading",
+              "stacked completed readings"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "The clock steps through all three readings, keeps them stacked, and comes to rest on 00:00:00.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "clock reading",
+                "stacked completed readings"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "23:59:59",
+              "23:59:60",
+              "00:00:00"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p6.s59",
+                "unit_kind": "step",
+                "label": "23:59:59",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.s60",
+                "unit_kind": "step",
+                "label": "23:59:60",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.s00",
+                "unit_kind": "step",
+                "label": "00:00:00",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | One instant, many clocks",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | One instant, many clocks.",
+          "source_span": "7. Page 7 | One instant, many clocks: Show that this inserted UTC second is a single global instant even though local clocks read different times and sometimes different dates; let the viewer hover three local clock faces, each visibly labelled with a different region, in turn, and for each one the local time shown, the local date, and a highlight tying it back to the same shared UTC moment change together, so the reader sees one instant expressed as many local readings.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | One instant, many clocks",
+              "Show that this inserted UTC second is a single global instant even though local clocks read different times",
+              "sometimes different dates"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "local clock faces: Hovering each of the several local clock faces updates its local time, local date, and shared-UTC highlight together.",
+          "source_span": "let the viewer hover three local clock faces, each visibly labelled with a different region, in turn, and for each one the local time shown, the local date, and a highlight tying it back to the same shared UTC moment change together, so the reader sees one instant expressed as many local readings",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 7 area related to local clock faces",
+            "target_objects": [
+              "three local clock faces 1",
+              "three local clock faces 2",
+              "three local clock faces 3",
+              "the local time shown",
+              "the local date",
+              "a highlight tying it back to the same shared UTC moment",
+              "local clock faces"
+            ],
+            "trigger_targets": [
+              "three local clock faces 1",
+              "three local clock faces 2",
+              "three local clock faces 3"
+            ],
+            "response_targets": [
+              "the local time shown",
+              "the local date",
+              "a highlight tying it back to the same shared UTC moment"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Hovering each of the several local clock faces updates its local time, local date, and shared-UTC highlight together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "three local clock faces 1",
+              "three local clock faces 2",
+              "three local clock faces 3"
+            ],
+            "explanation_targets": [
+              "the local time shown",
+              "the local date"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "a highlight tying it back to the same shared UTC moment"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "three local clock faces 1",
+                "three local clock faces 2",
+                "three local clock faces 3"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p7.clock1.1",
+                  "unit_label": "three local clock faces 1",
+                  "source_target": "three local clock faces 1"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p7.clock1.2",
+                  "unit_label": "three local clock faces 2",
+                  "source_target": "three local clock faces 2"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p7.clock1.3",
+                  "unit_label": "three local clock faces 3",
+                  "source_target": "three local clock faces 3"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "a local clock face from one region",
+              "a local clock face from another region",
+              "a local clock face from a third region"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p7.clock1.1",
+                "unit_kind": "target",
+                "label": "three local clock faces 1",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.clock1.2",
+                "unit_kind": "target",
+                "label": "three local clock faces 2",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p7.clock1.3",
+                "unit_kind": "target",
+                "label": "three local clock faces 3",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | The most recent one",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | The most recent one.",
+          "source_span": "8. Page 8 | The most recent one: Record that the most recent positive leap second listed by IERS occurred on 31 December 2016, and place it as the latest mark on the running history of insertions so the audience sees how rare and irregular these corrections actually are, not a yearly event.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | The most recent one",
+              "Record that the most recent positive leap second listed by IERS occurred on 31 December 2016",
+              "place it as the latest mark on the running history of insertions so the audience sees how rare",
+              "irregular these corrections actually are",
+              "not a yearly event"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Closing",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Closing.",
+          "source_span": "9. Page 9 | Closing: Close by noting that a 2022 CGPM resolution calls for changing the permitted UT1–UTC difference by or before 2035, while being careful that no date for any final leap second is settled, leaving the reader with an open question about the future of this quiet arrangement.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Closing",
+              "Close by noting that a 2022 CGPM resolution calls for changing the permitted UT1–UTC difference by",
+              "before 2035",
+              "while being careful that no date for any final leap second is settled",
+              "leaving the reader with an open question about the future of this quiet arrangement"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P2-CA1",
+      "page": 2,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "run two parallel timelines side by side where the atomic strand advances in perfectly even steps while the rotational strand keeps drifting slightly ahead and behind, so viewers see the uniform clock and the uneven planet pulling apart as a sustained contrast",
+      "object": "two parallel timelines (atomic and rotational strands)",
+      "expected_motion": "Both strands keep moving while the page is active, showing the uniform clock and the uneven planet pulling apart.",
+      "semantic_purpose": "Show the atomic timescale and the rotational timescale drifting apart as a sustained contrast.",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P4-AN1",
+      "page": 4,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "provide a visible Next control that walks the announcement through a chain of stages — from the earth-rotation measurement, to the IERS decision and Bulletin C, to standards and laboratories, and finally to civil clock displays — where each advance reveals the current stage, keeps every earlier stage visible on the page, and updates a short label describing what that stage does with the notice",
+      "object": "the leap-second announcement chain of stages",
+      "expected_motion": "The Next control advances through all four stages, keeping earlier stages visible, ending at civil clock displays.",
+      "semantic_purpose": "Show how a leap-second announcement travels from earth-rotation measurement to civil clocks.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P6-AN1",
+      "page": 6,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "automatically step the clock through 23:59:59, then the inserted 23:59:60, then 00:00:00, holding each reading long enough to read, keeping the completed readings stacked in view, and coming to rest on 00:00:00",
+      "object": "the midnight clock reading",
+      "expected_motion": "The clock steps through all three readings, keeps them stacked, and comes to rest on 00:00:00.",
+      "semantic_purpose": "Show the ordinary minute that was one second longer at midnight.",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "let the reader drag a year slider across the record, and at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year — and the displayed UT1–UTC difference, the marker's position along the timeline, and the note about whether the gap is approaching the allowed limit all update together, so they feel the difference accumulate rather than jump",
+      "object": "year slider",
+      "expected_feedback": "Dragging the slider across the record updates the difference, marker position, and limit note together at three clearly labelled checkpoints — the first shown year, a middle year, and the latest shown year.",
+      "semantic_purpose": "Let viewers feel the UT1–UTC difference accumulate rather than jump.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "let the viewer click each of the two permitted insertion windows in turn, and for whichever is selected the deck shows that window highlighted on the year, the exact 23:59:60 notation, and a one-line explanation of why an extra second is added there",
+      "object": "the two permitted insertion windows",
+      "expected_feedback": "Each of the two windows can be selected, showing its year highlight, the 23:59:60 notation, and its explanation.",
+      "semantic_purpose": "Explain the two permitted insertion windows and why an extra second is added there.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "let the viewer hover three local clock faces, each visibly labelled with a different region, in turn, and for each one the local time shown, the local date, and a highlight tying it back to the same shared UTC moment change together, so the reader sees one instant expressed as many local readings",
+      "object": "local clock faces",
+      "expected_feedback": "Hovering each of the several local clock faces updates its local time, local date, and shared-UTC highlight together.",
+      "semantic_purpose": "Show one instant expressed as many local readings across regions.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

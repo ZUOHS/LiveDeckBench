@@ -1,0 +1,202 @@
+{
+  "schema_version": "dynamic_ppt_page_general_rubric_v1",
+  "rubric_version": "page_general_v1_11_query_blind_visual_coherence_0_5",
+  "ownership": "benchmark_wide_page_local",
+  "language": "zh",
+  "updated_at": "2026-07-15",
+  "principles": [
+    "The item set is identical for every page, query, model, and domain.",
+    "The General Rubric is strictly query-blind. It receives no query text, query-derived style constraints, audience, domain, or scenario metadata.",
+    "Query-specific content, animation hooks, sustained-motion requirements, and interactions belong to checklist items, not this rubric.",
+    "Every item is scored on an integer 0-5 scale in its own judge call. Evidence failure is invalid/unscored and blocks formal publication rather than disappearing from the denominator.",
+    "A normal usable page should usually score 3 or 4. Score 5 requires unusually strong evidence and no meaningful defect.",
+    "Static and animation axes are averaged separately. The diagnostic Rubric composite mirrors their page-reference contribution at 62.5% static and 37.5% animation, so item counts do not silently determine weight.",
+    "There is no fixed interaction rubric because page-level interaction is not universal; declared interactions are checklist-owned.",
+    "Declared sustained motion is checklist-owned. R-A5 only evaluates the universal quality of the post-settle state; a quiet stable page can score 5.",
+    "Static rubric calls receive only settled/layout evidence; animation rubric calls receive only entry/post-settle evidence. Query-specific process and interaction traces are excluded.",
+    "DOM geometry may hard-cap text, content-surface, and media viewport clipping plus related composition failures. Hit-test overlap is only a hard fact when a non-text canvas/media surface definitely covers text; generic or ancestor overlap remains a hint.",
+    "R-S3 receives a 1280x720 font-size distribution. Dense sub-12px labels or long body text below 12px prevent a projection-readability score of 5, while isolated metadata remains a visual-judge decision.",
+    "R-S3 owns perceptual text integrity and readability only: whether an audience can completely transcribe the visible glyphs. A legible but misspelled, nonsensical, factually wrong, query-inconsistent, or DOM-different string remains readable and belongs to query-specific Content or Exact-Value Checklist items, not R-S3. Screenshot-to-DOM spelling comparison is forbidden for R-S3.",
+    "Visible text integrity is universal page quality: abrupt sentence fragments, malformed headings, unclosed phrases, or text-bearing surfaces cut by the canvas must affect the responsible static items even when the visual style is attractive.",
+    "Large content surfaces close to a canvas edge are passed to the visual judge as safe-margin and composition evidence even when they do not technically overflow; intentional full-bleed backgrounds and edge bands are excluded by visual review.",
+    "Generic fade/translate, ordinary stagger classes, blur transitions, and count-up effects remain four-point standard implementations even when combined across multiple targets; a five requires non-template motion that encodes information relationships or an exceptionally executed multi-stage construction.",
+    "A critical checklist contract uses a role-aware anchor: a missing core trigger, control, target set, or state progression caps the parent at 2/5; a missing named response channel caps it at 3/5. Neither can be averaged away by successful siblings.",
+    "A primary chart or canvas clipped by roughly ten percent or more is a clear static defect, not minor polish. Bottom-pressed content that intrudes into HUD/page-number space must affect viewport, composition, and spacing responsibilities.",
+    "Static rubric never tests undeclared interaction behavior; interaction execution remains checklist-owned.",
+    "Only R-S9 receives query scenario/style context because its fixed responsibility is scenario fit; it must explicitly audit negative style constraints such as 'do not look like'. All other fixed items remain isolated from query-specific duties."
+  ],
+  "score_scale": {
+    "5": "优秀：专业、成熟、几乎无需修改；必须有清楚证据，不能把普通合格默认打满。",
+    "4": "良好：清楚、稳定、可直接使用，仅有轻微可优化处。",
+    "3": "合格：能正常讲解或阅读，但表现普通，或有若干不致命问题。",
+    "2": "较弱：基本可辨，但问题明显影响理解、观感或动态表达。",
+    "1": "严重不足：仅保留少量可用信息，课堂或演示使用明显困难。",
+    "0": "失败：核心页面质量或该项能力完全失效。"
+  },
+  "invalid_evidence_policy": "If the target page or required evidence cannot be verified because the probe failed, return evaluation_state=invalid and no numeric score. Rerun or use an approved fallback before publication.",
+  "axis_weights": {
+    "static": 0.625,
+    "animation": 0.375
+  },
+  "judge_mode": "one_item_per_call",
+  "judge_batches": {
+    "static": ["R-S1", "R-S2", "R-S3", "R-S4", "R-S5", "R-S6", "R-S7", "R-S8", "R-S9"],
+    "animation": ["R-A1", "R-A2", "R-A3", "R-A4", "R-A5"]
+  },
+  "items": [
+    {
+      "id": "R-S1",
+      "axis": "static",
+      "label_zh": "视口完整与安全边距",
+      "label_en": "Viewport Completeness and Safe Margins",
+      "purpose": "检查关键内容是否完整落在 16:9 画布内，边缘是否有合理安全区。",
+      "purpose_en": "Check whether key content is fully inside the 16:9 canvas and whether edges preserve reasonable safe margins.",
+      "evidence_inputs": ["settled_screenshot", "viewport_probe", "dom_bbox_hints"],
+      "anchors": {"5": "全部关键内容完整，边距成熟且有意。", "3": "基本完整，边距或局部贴边略生硬。", "0": "核心内容被裁切、跑出画布或不可见。"},
+      "anchors_en": {"5": "All key content is complete, with mature and intentional margins.", "3": "Mostly complete, but margins or local edge proximity feel somewhat rough.", "0": "Core content is clipped, outside the canvas, or invisible."}
+    },
+    {
+      "id": "R-S2",
+      "axis": "static",
+      "label_zh": "遮挡与重叠",
+      "label_en": "Occlusion and Overlap",
+      "purpose": "检查文字、图示、控件和装饰之间是否互相压盖。",
+      "purpose_en": "Check whether text, diagrams, controls, and decoration cover or collide with one another.",
+      "evidence_inputs": ["settled_screenshot", "dom_hit_test", "cross_frame_occlusion_hints"],
+      "anchors": {"5": "无遮挡，复杂区域仍清楚。", "3": "有轻微拥挤或接触，但不影响理解。", "0": "关键文字或图示被严重遮挡。"},
+      "anchors_en": {"5": "No occlusion; complex areas remain clear.", "3": "Minor crowding or contact, but understanding is not affected.", "0": "Key text or diagrams are seriously occluded."}
+    },
+    {
+      "id": "R-S3",
+      "axis": "static",
+      "label_zh": "文字完整与可读",
+      "label_en": "Text Completeness and Readability",
+      "purpose": "只检查标题、正文和标签的感知完整与可读性：观众能否完整辨认并抄写屏幕上的字形，包括裁切、残句、缺字、豆腐块/替换字符、明确乱码、字号、行距、对比度和投影可读性；不判断拼写、术语、事实或 query 一致性。",
+      "purpose_en": "Check only the perceptual integrity and readability of titles, body text, and labels: whether an audience can completely recognize and transcribe the visible glyphs, including clipping, incomplete phrases, missing/tofu/replacement glyphs, unmistakable mojibake, font size, spacing, contrast, and projection readability; do not judge spelling, terminology, facts, or query fidelity.",
+      "evidence_inputs": ["settled_screenshot", "visible_dom_text", "font_and_encoding_hints"],
+      "anchors": {"5": "标题、正文、标注在视觉上完整清晰，编码渲染正常且投影可读。", "3": "大部分完整可读，但有少量小字、低对比、渲染异常或轻微断句。", "0": "豆腐块、替换字符、编码乱码、明显截断或关键文字无法阅读。"},
+      "anchors_en": {"5": "Titles, body text, and labels are visually complete and clear, render correctly, and remain readable when projected.", "3": "Mostly complete and readable, with some small text, low contrast, rendering defects, or minor broken phrasing.", "0": "Tofu or replacement glyphs, mojibake, obvious truncation, or unreadable key text."}
+    },
+    {
+      "id": "R-S4",
+      "axis": "static",
+      "label_zh": "构图平衡与留白",
+      "label_en": "Composition Balance and Whitespace",
+      "purpose": "检查视觉重心、区块比例和留白是否有意且平衡，所有主要区块是否在画布内完整闭合。",
+      "purpose_en": "Check whether visual weight, block proportions, and whitespace are intentional and balanced, and whether all major blocks close fully inside the canvas.",
+      "evidence_inputs": ["settled_screenshot"],
+      "anchors": {"5": "构图成熟，重心和留白高度协调。", "3": "布局成立，但存在局部空、挤或失衡。", "0": "构图失效，内容散乱或大面积无意义空洞。"},
+      "anchors_en": {"5": "Mature composition with highly coordinated visual weight and whitespace.", "3": "The layout works, but some areas feel empty, crowded, or imbalanced.", "0": "Composition fails, with scattered content or large meaningless empty areas."}
+    },
+    {
+      "id": "R-S5",
+      "axis": "static",
+      "label_zh": "对齐与间距系统",
+      "label_en": "Alignment and Spacing System",
+      "purpose": "检查网格、基线、重复组件等高和间距节奏是否一致。",
+      "purpose_en": "Check whether grids, baselines, repeated component heights, and spacing rhythm are consistent.",
+      "evidence_inputs": ["settled_screenshot", "dom_bbox_hints"],
+      "anchors": {"5": "对齐精确，间距节奏统一，重复项完整成组。", "3": "整体有序，但局部基线或间距不一致。", "0": "明显错位、碰撞或间距系统失效。"},
+      "anchors_en": {"5": "Precise alignment, unified spacing rhythm, and complete repeated groups.", "3": "Generally orderly, with local baseline or spacing inconsistencies.", "0": "Obvious misalignment, collisions, or failed spacing system."}
+    },
+    {
+      "id": "R-S6",
+      "axis": "static",
+      "label_zh": "视觉层级与阅读路径",
+      "label_en": "Visual Hierarchy and Reading Path",
+      "purpose": "检查标题、重点、正文和图示的主次、文字层级是否完整，以及观众先看哪里。",
+      "purpose_en": "Check whether titles, emphasis, body text, and diagrams have complete hierarchy and a clear first-to-next reading path.",
+      "evidence_inputs": ["settled_screenshot"],
+      "anchors": {"5": "标题和各层文字完整，主次鲜明，阅读路径自然且服务讲解。", "3": "基本能读，但有轻微断句、重点竞争或路径略平。", "0": "标题/关键层级残缺或主次混乱，无法形成阅读顺序。"},
+      "anchors_en": {"5": "Titles and text levels are complete, hierarchy is distinct, and the reading path naturally supports the explanation.", "3": "Readable overall, but with minor broken phrasing, competing emphasis, or a flat path.", "0": "Title/key hierarchy is incomplete or confused, preventing a reading order."}
+    },
+    {
+      "id": "R-S7",
+      "axis": "static",
+      "label_zh": "视觉表达与对象可辨性",
+      "label_en": "Visual Expression and Object Recognizability",
+      "purpose": "检查当前页实际采用的文字结构、图示、图表、报文或版式对象是否清楚并帮助理解；不要求每页必须有图示。",
+      "purpose_en": "Check whether the page's chosen text structure, diagrams, charts, packet views, or layout objects are clear and help understanding; diagrams are not required on every page.",
+      "evidence_inputs": ["settled_screenshot", "visible_dom_text"],
+      "anchors": {"5": "所采用的视觉或版式表达清楚准确，明显降低理解成本。", "3": "页面可理解，但视觉解释较普通、较依赖文字或局部对象辨识度一般。", "0": "已有视觉对象破损、空壳、误导，或整体表达无法理解。"},
+      "anchors_en": {"5": "The chosen visual or layout expression is clear and accurate, substantially lowering comprehension cost.", "3": "The page is understandable, but explanation is ordinary, text-dependent, or some objects are only moderately recognizable.", "0": "Visual objects are broken, hollow, misleading, or the overall expression is incomprehensible."}
+    },
+    {
+      "id": "R-S8",
+      "axis": "static",
+      "label_zh": "信息密度与抽象层级",
+      "label_en": "Information Density and Abstraction Level",
+      "purpose": "检查信息量是否适合一页消化，是否既不空泛也不过载，取舍后是否留下未完成语句或残缺信息。",
+      "purpose_en": "Check whether the amount of information fits one slide, is neither vague nor overloaded, and does not leave unfinished sentences or incomplete information after selection.",
+      "evidence_inputs": ["settled_screenshot", "visible_dom_text"],
+      "anchors": {"5": "信息取舍精准，抽象层级非常适合当页用途。", "3": "信息基本合适，但略空、略密或解释层级一般。", "0": "几乎无有效内容，或堆砌到无法阅读。"},
+      "anchors_en": {"5": "Information selection is precise, with an abstraction level very well suited to the page purpose.", "3": "Information is mostly appropriate, but slightly sparse, dense, or ordinary in explanatory level.", "0": "Almost no useful content, or content is piled up until unreadable."}
+    },
+    {
+      "id": "R-S9",
+      "axis": "static",
+      "label_zh": "页面视觉语言一致性",
+      "label_en": "Page Visual-Language Coherence",
+      "purpose": "只检查当前页配色、字体、组件、图标和装饰是否形成自洽的视觉语言；不判断 query 指定的受众、领域、氛围或品牌适配，跨页一致性属于整册评测。",
+      "purpose_en": "Check only whether color, typography, components, iconography, and decoration form a coherent visual language on this page; do not judge query-specified audience, domain, mood, or brand fit, and leave cross-page consistency to deck-level evaluation.",
+      "evidence_inputs": ["settled_screenshot"],
+      "anchors": {"5": "视觉语言成熟统一，各元素形成有意且有辨识度的系统。", "3": "整体基本统一，但较模板化或局部语言不一致。", "0": "配色、字体、组件或装饰语言彼此严重冲突、破碎。"},
+      "anchors_en": {"5": "The visual language is mature and unified, with elements forming an intentional and distinctive system.", "3": "Mostly coherent, but templated or locally inconsistent.", "0": "Color, typography, components, or decorative language conflict severely or appear broken."}
+    },
+    {
+      "id": "R-A1",
+      "axis": "animation",
+      "label_zh": "信息承载型入场",
+      "label_en": "Information-Bearing Entry",
+      "purpose": "检查进入页面时，标题、卡片、图示等前景信息是否真实构建，而非只有背景或进度条在动。",
+      "purpose_en": "Check whether foreground information such as titles, cards, and diagrams is truly constructed on page entry, rather than only the background or progress bar moving.",
+      "evidence_inputs": ["entry_timeline", "active_animation_inventory", "pixel_dom_timeline"],
+      "anchors": {"5": "多个独立前景对象被异常扎实地有意构建，丰富但克制。", "4": "主要对象有干净、清楚但较标准的入场。", "3": "存在有效入场，但较普通、较弱或只覆盖部分信息。", "0": "无有效前景入场，或入场完全失效。"},
+      "anchors_en": {"5": "Multiple independent foreground objects are built with unusually strong intent, richness, and restraint.", "4": "Major objects have a clean and clear but fairly standard entry.", "3": "Effective entry exists, but is ordinary, weak, or covers only part of the information.", "0": "No effective foreground entry, or entry completely fails."}
+    },
+    {
+      "id": "R-A2",
+      "axis": "animation",
+      "label_zh": "入场节奏与落定速度",
+      "label_en": "Entry Rhythm and Settle Speed",
+      "purpose": "检查基础入场的时长、缓急和落定速度是否利于跟读；不要求 query 未声明的逐个或错峰。",
+      "purpose_en": "Check whether the basic entry duration, easing, and settle speed support following along; do not require per-item or staggered timing unless the query declares it.",
+      "evidence_inputs": ["entry_timeline", "frame_timestamps", "pixel_dom_timeline"],
+      "anchors": {"5": "节奏由信息层级驱动，具有非均匀且有意义的停顿、加速或分段，时间线明确证明异常成熟。", "4": "节奏自然清楚、可跟读；普通等差 stagger、统一 easing 或约一秒落定即使流畅也属于本档。", "3": "节奏可用但偏快、偏平或局部拖沓。", "0": "闪跳、过快不可读、长时间未完成或节奏失效。"},
+      "anchors_en": {"5": "Rhythm is driven by information hierarchy, with meaningful non-uniform pauses, acceleration, or stages clearly proven by the timeline.", "4": "Rhythm is natural, clear, and readable; ordinary equal-delay stagger, uniform easing, or a roughly one-second settle remains in this band even when smooth.", "3": "Usable rhythm, but somewhat fast, flat, or locally dragging.", "0": "Jumping, too fast to read, unfinished for too long, or rhythm fails."}
+    },
+    {
+      "id": "R-A3",
+      "axis": "animation",
+      "label_zh": "内容对象运动归属",
+      "label_en": "Motion Ownership by Content Objects",
+      "purpose": "检查运动是否真实作用于标题、卡片、流程、图示等前景信息对象，而不是只有背景、装饰或根容器假动；不评 query 声明的具体顺序。",
+      "purpose_en": "Check whether motion truly acts on foreground information objects such as titles, cards, flows, or diagrams, rather than only backgrounds, decoration, or a root-container illusion; do not score query-declared ordering here.",
+      "evidence_inputs": ["entry_timeline", "active_animation_inventory", "settled_screenshot"],
+      "anchors": {"5": "多个独立主要内容对象都有清楚、克制且高度贴合语义的运动归属。", "4": "主要内容对象的运动归属明确，但形式较统一或常规。", "3": "有对象级运动，但覆盖较弱、较通用或局部装饰化。", "0": "只有背景、装饰或根容器运动，前景内容没有有效运动。"},
+      "anchors_en": {"5": "Multiple independent major content objects have clear, restrained motion ownership that closely supports their semantics.", "4": "Major content objects have clear motion ownership, but the treatment is uniform or conventional.", "3": "Object-level motion exists, but coverage is weak, generic, or partly decorative.", "0": "Only background, decoration, or root-container motion exists; foreground content has no effective motion."}
+    },
+    {
+      "id": "R-A4",
+      "axis": "animation",
+      "label_zh": "动时可读与转场完整",
+      "label_en": "Readability During Motion and Transition Completeness",
+      "purpose": "检查入场过程中是否闪烁、盖字、漂移或布局跳动，以及转场是否完整抵达预期终态；落定后的长期稳定只由 R-A5 负责。",
+      "purpose_en": "Check whether entry flickers, covers text, drifts, or causes layout jumps, and whether the transition fully reaches the expected final state; long-term post-settle stability is handled only by R-A5.",
+      "evidence_inputs": ["entry_timeline", "settled_screenshot", "console_runtime_hints"],
+      "anchors": {"5": "复杂或多段入场全过程仍异常清楚平稳，转场完整且终态正确。", "4": "标准入场清楚平稳，转场完整，仅缺少卓越复杂度。", "3": "总体可读，但有轻微闪动、急促或转场瑕疵。", "0": "严重闪烁、遮挡、卡住、跳页或转场未完成。"},
+      "anchors_en": {"5": "A complex or multi-stage entry remains exceptionally clear and smooth throughout, with a complete transition and correct final state.", "4": "A standard entry is clear and smooth with a complete transition, but lacks exceptional complexity.", "3": "Generally readable, with minor flicker, rush, or transition defects.", "0": "Severe flicker, occlusion, stuck state, page jump, or unfinished transition."}
+    },
+    {
+      "id": "R-A5",
+      "axis": "animation",
+      "label_zh": "落定后稳定与低干扰",
+      "label_en": "Post-Settle Stability and Low Interference",
+      "purpose": "检查入场结束后文字、布局和视觉状态是否稳定清楚；若存在持续微动，只判断它是否干扰，不把持续动效本身当成每页义务。",
+      "purpose_en": "Check whether text, layout, and visual state remain stable and clear after entry; if subtle sustained motion exists, judge only whether it interferes, not whether sustained motion is mandatory.",
+      "evidence_inputs": ["post_settle_timeline", "ambient_baseline", "settled_screenshot"],
+      "anchors": {"5": "落定后稳定清楚；安静页无漂移，有微动时也克制且不干扰。", "3": "整体可读，但有轻微漂移、闪烁或背景运动略抢眼。", "0": "落定后持续抖动、遮挡、漂移或循环运动造成明显不稳定。"},
+      "anchors_en": {"5": "Stable and clear after settling; quiet pages do not drift, and any subtle motion is restrained and non-interfering.", "3": "Overall readable, but with slight drift, flicker, or somewhat distracting background motion.", "0": "Post-settle shaking, occlusion, drift, or looping motion creates obvious instability."}
+    }
+  ]
+}

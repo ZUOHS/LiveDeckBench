@@ -1,0 +1,3114 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_p4_en_02",
+  "lang": "en",
+  "page_count": 9,
+  "difficulty_track": "hard_2d",
+  "query_sha256": "35d7c35c25886e26b577c59fe00e7f97442d4210e8f86734fc29e570bbc291f4",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Use \"Dead Vape, Live Battery\" as the title with the line \"It looks spent. The battery is not.\"",
+        "mark it as a community hazardous-waste collection briefing"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "The cover presents the title \"Dead Vape, Live Battery\" with the line \"It looks spent. The battery is not.\"",
+          "anchor_type": "entity",
+          "expected_observation": "The title and tagline are visible and legible on the settled cover.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"Dead Vape, Live Battery\" as the title with the line \"It looks spent. The battery is not.\"",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_briefing",
+          "page": 1,
+          "claim": "The cover marks the deck as a community hazardous-waste collection briefing.",
+          "anchor_type": "fact",
+          "expected_observation": "The page identifies itself as a community hazardous-waste collection briefing.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "mark it as a community hazardous-waste collection briefing",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_briefing": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "a device that looks used-up still contains a lithium battery and residual nicotine or e-liquid, so it is not ordinary trash",
+        "Show a labelled cutaway of the device",
+        "hover the battery, the e-liquid reservoir, and the electronics"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_contents",
+          "page": 2,
+          "claim": "A used-looking disposable vape still contains a lithium battery and residual nicotine or e-liquid, so it is not ordinary trash.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states the device still holds a lithium battery and residual nicotine or e-liquid and is not ordinary trash.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a device that looks used-up still contains a lithium battery and residual nicotine or e-liquid, so it is not ordinary trash",
+          "required_state_ids": [
+            "baseline",
+            "p2_component_hover:after:p2.battery"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_cutaway",
+          "page": 2,
+          "claim": "The page shows a labelled cutaway of the disposable vape.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "A labelled cutaway diagram of the device is visible in the settled state.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Show a labelled cutaway of the device",
+          "required_state_ids": [
+            "baseline",
+            "p2_component_hover:after:p2.battery",
+            "p2_component_hover:after:p2.reservoir",
+            "p2_component_hover:after:p2.electronics"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_components",
+          "page": 2,
+          "claim": "The cutaway identifies three hidden components: the battery, the e-liquid reservoir, and the electronics.",
+          "anchor_type": "entity",
+          "expected_observation": "The battery, e-liquid reservoir, and electronics are each named on the cutaway.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "hover the battery, the e-liquid reservoir, and the electronics",
+          "required_state_ids": [
+            "baseline",
+            "p2_component_hover:after:p2.battery",
+            "p2_component_hover:after:p2.reservoir",
+            "p2_component_hover:after:p2.electronics"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_component_hover:after:p2.battery",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.battery",
+            "label": "battery"
+          },
+          {
+            "state_id": "p2_component_hover:after:p2.reservoir",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.reservoir",
+            "label": "e-liquid reservoir"
+          },
+          {
+            "state_id": "p2_component_hover:after:p2.electronics",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.electronics",
+            "label": "electronics"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_component_hover",
+            "page": 2,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_component_hover:after:p2.battery",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.battery",
+                "label": "battery"
+              },
+              {
+                "state_id": "p2_component_hover:after:p2.reservoir",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.reservoir",
+                "label": "e-liquid reservoir"
+              },
+              {
+                "state_id": "p2_component_hover:after:p2.electronics",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.electronics",
+                "label": "electronics"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_component_hover:after:p2.battery",
+              "p2_component_hover:after:p2.reservoir",
+              "p2_component_hover:after:p2.electronics"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_component_hover:after:p2.battery",
+          "p2_component_hover:after:p2.reservoir",
+          "p2_component_hover:after:p2.electronics"
+        ],
+        "anchor_bindings": {
+          "p2_contents": [
+            "baseline",
+            "p2_component_hover:after:p2.battery"
+          ],
+          "p2_cutaway": [
+            "baseline",
+            "p2_component_hover:after:p2.battery",
+            "p2_component_hover:after:p2.reservoir",
+            "p2_component_hover:after:p2.electronics"
+          ],
+          "p2_components": [
+            "baseline",
+            "p2_component_hover:after:p2.battery",
+            "p2_component_hover:after:p2.reservoir",
+            "p2_component_hover:after:p2.electronics"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "used lithium-ion batteries can create fire risk when they are thrown away or mechanically damaged",
+        "the leftover nicotine makes the device a contaminant, not recycling",
+        "this is why vapes need a separate pathway from regular waste"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_fire_risk",
+          "page": 3,
+          "claim": "Used lithium-ion batteries can create fire risk when they are thrown away or mechanically damaged.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page states that discarded or damaged lithium-ion batteries create a fire risk.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "used lithium-ion batteries can create fire risk when they are thrown away or mechanically damaged",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_contaminant",
+          "page": 3,
+          "claim": "The leftover nicotine makes the device a contaminant, not recycling.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states that residual nicotine makes the device a contaminant rather than recycling.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the leftover nicotine makes the device a contaminant, not recycling",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_separate_pathway",
+          "page": 3,
+          "claim": "Vapes need a separate pathway from regular waste.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page carries the caution that vapes require a separate pathway from regular waste.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this is why vapes need a separate pathway from regular waste",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_risk_pulse",
+            "page": 3,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_risk_pulse:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p3_fire_risk": [
+            "baseline"
+          ],
+          "p3_contaminant": [
+            "baseline"
+          ],
+          "p3_separate_pathway": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "individuals should not put e-cigarettes in household trash or in curbside recycling, and should instead use an appropriate local collection option",
+        "used lithium-ion batteries require separate collection pathways",
+        "so the audience sees the rule and its reason side by side"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_rule",
+          "page": 4,
+          "claim": "Individuals should not put e-cigarettes in household trash or curbside recycling and should instead use an appropriate local collection option.",
+          "anchor_type": "fact",
+          "expected_observation": "The EPA rule against household trash/curbside recycling and for a local collection option is stated.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "individuals should not put e-cigarettes in household trash or in curbside recycling, and should instead use an appropriate local collection option",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_reason",
+          "page": 4,
+          "claim": "Used lithium-ion batteries require separate collection pathways.",
+          "anchor_type": "fact",
+          "expected_observation": "The page gives the reason that used lithium-ion batteries require separate collection pathways.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "used lithium-ion batteries require separate collection pathways",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_structure",
+          "page": 4,
+          "claim": "The rule and its reason are shown side by side.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "The rule and its supporting reason appear together side by side.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "so the audience sees the rule and its reason side by side",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p4_rule": [
+            "baseline"
+          ],
+          "p4_reason": [
+            "baseline"
+          ],
+          "p4_structure": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Compare four common choices a person might make — the household trash bin, the curbside recycling bin, an assumed \"any store will take it\" drop-off, and a verified local hazardous-waste or electronics program",
+        "only the verified local program is a correct endpoint while the other three lead to the wrong stream"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_comparison",
+          "page": 5,
+          "claim": "The page compares four disposal choices: household trash bin, curbside recycling bin, an assumed 'any store will take it' drop-off, and a verified local hazardous-waste or electronics program.",
+          "anchor_type": "comparison",
+          "expected_observation": "All four disposal choices are named and compared on the settled page.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Compare four common choices a person might make — the household trash bin, the curbside recycling bin, an assumed \"any store will take it\" drop-off, and a verified local hazardous-waste or electronics program",
+          "required_state_ids": [
+            "baseline",
+            "p5_route_choices:after:p5.trash",
+            "p5_route_choices:after:p5.recycling",
+            "p5_route_choices:after:p5.anystore",
+            "p5_route_choices:after:p5.verified"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p5_conclusion",
+          "page": 5,
+          "claim": "Only the verified local program is a correct endpoint while the other three lead to the wrong stream.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page makes clear that only the verified local program is correct and the other three are wrong.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "only the verified local program is a correct endpoint while the other three lead to the wrong stream",
+          "required_state_ids": [
+            "baseline",
+            "p5_route_choices:after:p5.trash",
+            "p5_route_choices:after:p5.recycling",
+            "p5_route_choices:after:p5.anystore",
+            "p5_route_choices:after:p5.verified"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_route_choices:after:p5.trash",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.trash",
+            "label": "household trash bin"
+          },
+          {
+            "state_id": "p5_route_choices:after:p5.recycling",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.recycling",
+            "label": "curbside recycling bin"
+          },
+          {
+            "state_id": "p5_route_choices:after:p5.anystore",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.anystore",
+            "label": "any store will take it"
+          },
+          {
+            "state_id": "p5_route_choices:after:p5.verified",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.verified",
+            "label": "verified local hazardous-waste or electronics program"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_route_choices",
+            "page": 5,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_route_choices:after:p5.trash",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.trash",
+                "label": "household trash bin"
+              },
+              {
+                "state_id": "p5_route_choices:after:p5.recycling",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.recycling",
+                "label": "curbside recycling bin"
+              },
+              {
+                "state_id": "p5_route_choices:after:p5.anystore",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.anystore",
+                "label": "any store will take it"
+              },
+              {
+                "state_id": "p5_route_choices:after:p5.verified",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.verified",
+                "label": "verified local hazardous-waste or electronics program"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_route_choices:after:p5.trash",
+              "p5_route_choices:after:p5.recycling",
+              "p5_route_choices:after:p5.anystore",
+              "p5_route_choices:after:p5.verified"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_route_choices:after:p5.trash",
+          "p5_route_choices:after:p5.recycling",
+          "p5_route_choices:after:p5.anystore",
+          "p5_route_choices:after:p5.verified"
+        ],
+        "anchor_bindings": {
+          "p5_comparison": [
+            "baseline",
+            "p5_route_choices:after:p5.trash",
+            "p5_route_choices:after:p5.recycling",
+            "p5_route_choices:after:p5.anystore",
+            "p5_route_choices:after:p5.verified"
+          ],
+          "p5_conclusion": [
+            "baseline",
+            "p5_route_choices:after:p5.trash",
+            "p5_route_choices:after:p5.recycling",
+            "p5_route_choices:after:p5.anystore",
+            "p5_route_choices:after:p5.verified"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "why a battery in the wrong bin becomes dangerous once it reaches sorting and crushing equipment that is not built for it",
+        "arriving in mixed waste, entering the sorter, being compressed, and reaching the ignition-risk state"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_hazard",
+          "page": 6,
+          "claim": "A battery in the wrong bin becomes dangerous once it reaches sorting and crushing equipment that is not built for it.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page explains that a misplaced battery becomes dangerous at sorting and crushing equipment not built for it.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "why a battery in the wrong bin becomes dangerous once it reaches sorting and crushing equipment that is not built for it",
+          "required_state_ids": [
+            "baseline",
+            "p6_facility_journey:after:p6.mixed_waste",
+            "p6_facility_journey:after:p6.sorter",
+            "p6_facility_journey:after:p6.compressed",
+            "p6_facility_journey:after:p6.ignition"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_stages",
+          "page": 6,
+          "claim": "The facility journey has four stages: arriving in mixed waste, entering the sorter, being compressed, and reaching the ignition-risk state.",
+          "anchor_type": "sequence",
+          "expected_observation": "The four ordered facility stages are identifiable on the page.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "arriving in mixed waste, entering the sorter, being compressed, and reaching the ignition-risk state",
+          "required_state_ids": [
+            "baseline",
+            "p6_facility_journey:after:p6.mixed_waste",
+            "p6_facility_journey:after:p6.sorter",
+            "p6_facility_journey:after:p6.compressed",
+            "p6_facility_journey:after:p6.ignition"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_facility_journey:after:p6.mixed_waste",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.mixed_waste",
+            "label": "arriving in mixed waste"
+          },
+          {
+            "state_id": "p6_facility_journey:after:p6.sorter",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.sorter",
+            "label": "entering the sorter"
+          },
+          {
+            "state_id": "p6_facility_journey:after:p6.compressed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.compressed",
+            "label": "being compressed"
+          },
+          {
+            "state_id": "p6_facility_journey:after:p6.ignition",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.ignition",
+            "label": "reaching the ignition-risk state"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_facility_journey",
+            "page": 6,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_facility_journey:after:p6.mixed_waste",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.mixed_waste",
+                "label": "arriving in mixed waste"
+              },
+              {
+                "state_id": "p6_facility_journey:after:p6.sorter",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.sorter",
+                "label": "entering the sorter"
+              },
+              {
+                "state_id": "p6_facility_journey:after:p6.compressed",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.compressed",
+                "label": "being compressed"
+              },
+              {
+                "state_id": "p6_facility_journey:after:p6.ignition",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.ignition",
+                "label": "reaching the ignition-risk state"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_facility_journey:after:p6.mixed_waste",
+              "p6_facility_journey:after:p6.sorter",
+              "p6_facility_journey:after:p6.compressed",
+              "p6_facility_journey:after:p6.ignition"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_facility_journey:after:p6.mixed_waste",
+          "p6_facility_journey:after:p6.sorter",
+          "p6_facility_journey:after:p6.compressed",
+          "p6_facility_journey:after:p6.ignition"
+        ],
+        "anchor_bindings": {
+          "p6_hazard": [
+            "baseline",
+            "p6_facility_journey:after:p6.mixed_waste",
+            "p6_facility_journey:after:p6.sorter",
+            "p6_facility_journey:after:p6.compressed",
+            "p6_facility_journey:after:p6.ignition"
+          ],
+          "p6_stages": [
+            "baseline",
+            "p6_facility_journey:after:p6.mixed_waste",
+            "p6_facility_journey:after:p6.sorter",
+            "p6_facility_journey:after:p6.compressed",
+            "p6_facility_journey:after:p6.ignition"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "do not crush, open, or casually store a device",
+        "treat a swollen or damaged device as something to isolate and ask the relevant local authority about before moving it"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_dont",
+          "page": 7,
+          "claim": "Do not crush, open, or casually store a device.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page states not to crush, open, or casually store a device.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "do not crush, open, or casually store a device",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_isolate",
+          "page": 7,
+          "claim": "Treat a swollen or damaged device as something to isolate and ask the relevant local authority about before moving it.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The page advises isolating a swollen or damaged device and asking the local authority before moving it.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "treat a swollen or damaged device as something to isolate and ask the relevant local authority about before moving it",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p7_dont": [
+            "baseline"
+          ],
+          "p7_isolate": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "a short verification path that moves from \"identify the device type\" to \"look up your local household-hazardous-waste or electronics program\" to \"confirm that program actually accepts vapes.\"",
+        "local acceptance rules vary and must be verified rather than assumed"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_path",
+          "page": 8,
+          "claim": "The verification path moves from identifying the device type, to looking up the local household-hazardous-waste or electronics program, to confirming that program accepts vapes.",
+          "anchor_type": "sequence",
+          "expected_observation": "The three ordered verification checkpoints are shown on the page.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "a short verification path that moves from \"identify the device type\" to \"look up your local household-hazardous-waste or electronics program\" to \"confirm that program actually accepts vapes.\"",
+          "required_state_ids": [
+            "baseline",
+            "p8_route_slider:after:p8.identify",
+            "p8_route_slider:after:p8.lookup",
+            "p8_route_slider:after:p8.confirm"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_vary",
+          "page": 8,
+          "claim": "Local acceptance rules vary and must be verified rather than assumed.",
+          "anchor_type": "fact",
+          "expected_observation": "The page emphasizes that local acceptance rules vary and must be verified.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "local acceptance rules vary and must be verified rather than assumed",
+          "required_state_ids": [
+            "baseline",
+            "p8_route_slider:after:p8.identify",
+            "p8_route_slider:after:p8.lookup",
+            "p8_route_slider:after:p8.confirm"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_route_slider:after:p8.identify",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.identify",
+            "label": "identify the device type"
+          },
+          {
+            "state_id": "p8_route_slider:after:p8.lookup",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.lookup",
+            "label": "look up your local household-hazardous-waste or electronics program"
+          },
+          {
+            "state_id": "p8_route_slider:after:p8.confirm",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.confirm",
+            "label": "confirm that program actually accepts vapes"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_route_slider",
+            "page": 8,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_route_slider:after:p8.identify",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.identify",
+                "label": "identify the device type"
+              },
+              {
+                "state_id": "p8_route_slider:after:p8.lookup",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.lookup",
+                "label": "look up your local household-hazardous-waste or electronics program"
+              },
+              {
+                "state_id": "p8_route_slider:after:p8.confirm",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.confirm",
+                "label": "confirm that program actually accepts vapes"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_route_slider:after:p8.identify",
+              "p8_route_slider:after:p8.lookup",
+              "p8_route_slider:after:p8.confirm"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_route_slider:after:p8.identify",
+          "p8_route_slider:after:p8.lookup",
+          "p8_route_slider:after:p8.confirm"
+        ],
+        "anchor_bindings": {
+          "p8_path": [
+            "baseline",
+            "p8_route_slider:after:p8.identify",
+            "p8_route_slider:after:p8.lookup",
+            "p8_route_slider:after:p8.confirm"
+          ],
+          "p8_vary": [
+            "baseline",
+            "p8_route_slider:after:p8.identify",
+            "p8_route_slider:after:p8.lookup",
+            "p8_route_slider:after:p8.confirm"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the three commitments — don't bin it, check the approved local route, don't damage it",
+        "the event's collection point"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_commitments",
+          "page": 9,
+          "claim": "The closing states three commitments: don't bin it, check the approved local route, and don't damage it.",
+          "anchor_type": "conclusion",
+          "expected_observation": "All three commitment lines are visible in the settled closing state.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the three commitments — don't bin it, check the approved local route, don't damage it",
+          "required_state_ids": [
+            "baseline",
+            "p9_commitment_reveal:stage:p9.line1",
+            "p9_commitment_reveal:stage:p9.line2",
+            "p9_commitment_reveal:stage:p9.line3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p9_point",
+          "page": 9,
+          "claim": "The closing shows the event's collection point.",
+          "anchor_type": "entity",
+          "expected_observation": "The event's collection point is displayed on the closing page.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the event's collection point",
+          "required_state_ids": [
+            "baseline",
+            "p9_commitment_reveal:stage:p9.line1",
+            "p9_commitment_reveal:stage:p9.line2",
+            "p9_commitment_reveal:stage:p9.line3",
+            "p9_commitment_reveal:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_commitment_reveal:stage:p9.line1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.line1",
+            "label": "don't bin it"
+          },
+          {
+            "state_id": "p9_commitment_reveal:stage:p9.line2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.line2",
+            "label": "check the approved local route"
+          },
+          {
+            "state_id": "p9_commitment_reveal:stage:p9.line3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.line3",
+            "label": "don't damage it"
+          },
+          {
+            "state_id": "p9_commitment_reveal:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p9_commitment_reveal",
+            "page": 9,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p9_commitment_reveal:stage:p9.line1",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p9.line1",
+                "label": "don't bin it"
+              },
+              {
+                "state_id": "p9_commitment_reveal:stage:p9.line2",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p9.line2",
+                "label": "check the approved local route"
+              },
+              {
+                "state_id": "p9_commitment_reveal:stage:p9.line3",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p9.line3",
+                "label": "don't damage it"
+              },
+              {
+                "state_id": "p9_commitment_reveal:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p9_commitment_reveal:stage:p9.line1",
+              "p9_commitment_reveal:stage:p9.line2",
+              "p9_commitment_reveal:stage:p9.line3",
+              "p9_commitment_reveal:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p9_commitment_reveal:stage:p9.line1",
+          "p9_commitment_reveal:stage:p9.line2",
+          "p9_commitment_reveal:stage:p9.line3",
+          "p9_commitment_reveal:settled"
+        ],
+        "anchor_bindings": {
+          "p9_commitments": [
+            "baseline",
+            "p9_commitment_reveal:stage:p9.line1",
+            "p9_commitment_reveal:stage:p9.line2",
+            "p9_commitment_reveal:stage:p9.line3"
+          ],
+          "p9_point": [
+            "baseline",
+            "p9_commitment_reveal:stage:p9.line1",
+            "p9_commitment_reveal:stage:p9.line2",
+            "p9_commitment_reveal:stage:p9.line3",
+            "p9_commitment_reveal:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_component_hover",
+      "origin_contract_id": "p2_component_hover",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "let the viewer hover the battery, the e-liquid reservoir, and the electronics in turn, so that hovering each part switches its callout text, its highlight, and a short \"why it matters\" note together, letting people compare all three hidden components.",
+      "target": "labelled cutaway components",
+      "carrier_scope": "content",
+      "semantic_variable": "currently examined hidden component",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.battery",
+          "unit_kind": "target",
+          "label": "battery",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "callout text",
+            "highlight",
+            "why it matters note"
+          ]
+        },
+        {
+          "unit_id": "p2.reservoir",
+          "unit_kind": "target",
+          "label": "e-liquid reservoir",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "callout text",
+            "highlight",
+            "why it matters note"
+          ]
+        },
+        {
+          "unit_id": "p2.electronics",
+          "unit_kind": "target",
+          "label": "electronics",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "callout text",
+            "highlight",
+            "why it matters note"
+          ]
+        }
+      ],
+      "required_states": [
+        "battery active",
+        "e-liquid reservoir active",
+        "electronics active"
+      ],
+      "required_response_channels": [
+        "callout text",
+        "highlight",
+        "why it matters note"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "callout text",
+          "highlight",
+          "why it matters note"
+        ],
+        "per_unit": {
+          "p2.battery": [
+            "callout text",
+            "highlight",
+            "why it matters note"
+          ],
+          "p2.reservoir": [
+            "callout text",
+            "highlight",
+            "why it matters note"
+          ],
+          "p2.electronics": [
+            "callout text",
+            "highlight",
+            "why it matters note"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All three components can be hovered and each shows its linked callout text, highlight, and why-it-matters note."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.battery",
+            "label": "battery"
+          },
+          {
+            "id": "p2.reservoir",
+            "label": "e-liquid reservoir"
+          },
+          {
+            "id": "p2.electronics",
+            "label": "electronics"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "battery active"
+          },
+          {
+            "id": "state-2",
+            "label": "e-liquid reservoir active"
+          },
+          {
+            "id": "state-3",
+            "label": "electronics active"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "callout text"
+          },
+          {
+            "id": "channel-2",
+            "label": "highlight"
+          },
+          {
+            "id": "channel-3",
+            "label": "why it matters note"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All three components can be hovered and each shows its linked callout text, highlight, and why-it-matters note."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "All three components can be hovered and each shows its linked callout text, highlight, and why-it-matters note.",
+      "semantic_purpose": "Let people compare the three hidden components inside a disposable vape.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_component_hover",
+        "page": 2,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_component_hover:after:p2.battery",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.battery",
+            "label": "battery"
+          },
+          {
+            "state_id": "p2_component_hover:after:p2.reservoir",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.reservoir",
+            "label": "e-liquid reservoir"
+          },
+          {
+            "state_id": "p2_component_hover:after:p2.electronics",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.electronics",
+            "label": "electronics"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_component_hover:after:p2.battery",
+          "p2_component_hover:after:p2.reservoir",
+          "p2_component_hover:after:p2.electronics"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_risk_pulse",
+      "origin_contract_id": "p3_risk_pulse",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "let a slow risk pulse run on the battery mark so the ongoing hazard reads as a live state rather than a still icon.",
+      "target": "battery mark",
+      "carrier_scope": "content",
+      "semantic_variable": "ongoing battery hazard state",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p3.battery_mark",
+          "unit_kind": "target",
+          "label": "battery mark",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "risk pulse"
+          ]
+        }
+      ],
+      "required_states": [
+        "pulsing hazard state"
+      ],
+      "required_response_channels": [
+        "risk pulse"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "risk pulse"
+        ],
+        "per_unit": {
+          "p3.battery_mark": [
+            "risk pulse"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The slow risk pulse runs continuously on the battery mark while the page is active."
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.battery_mark",
+            "label": "battery mark"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "pulsing hazard state"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "risk pulse"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The slow risk pulse runs continuously on the battery mark while the page is active."
+          }
+        ]
+      },
+      "completion_condition": "The slow risk pulse runs continuously on the battery mark while the page is active.",
+      "semantic_purpose": "Convey the ongoing hazard as a live state rather than a still icon.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_risk_pulse",
+        "page": 3,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_risk_pulse:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p3.battery_mark",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_risk_pulse:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_route_choices",
+      "origin_contract_id": "p5_route_choices",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Clicking each of the four options updates the route diagram, an outcome line, and a red/green status badge together, so the audience sees that only the verified local program is a correct endpoint while the other three lead to the wrong stream.",
+      "target": "four disposal option choices",
+      "carrier_scope": "content",
+      "semantic_variable": "selected disposal choice",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p5.trash",
+          "unit_kind": "target",
+          "label": "household trash bin",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "route diagram",
+            "outcome line",
+            "red/green status badge"
+          ]
+        },
+        {
+          "unit_id": "p5.recycling",
+          "unit_kind": "target",
+          "label": "curbside recycling bin",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "route diagram",
+            "outcome line",
+            "red/green status badge"
+          ]
+        },
+        {
+          "unit_id": "p5.anystore",
+          "unit_kind": "target",
+          "label": "any store will take it",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "route diagram",
+            "outcome line",
+            "red/green status badge"
+          ]
+        },
+        {
+          "unit_id": "p5.verified",
+          "unit_kind": "target",
+          "label": "verified local hazardous-waste or electronics program",
+          "ordinal": 4,
+          "trigger": "click",
+          "expected_response_channels": [
+            "route diagram",
+            "outcome line",
+            "red/green status badge"
+          ]
+        }
+      ],
+      "required_states": [
+        "household trash bin selected",
+        "curbside recycling bin selected",
+        "any store drop-off selected",
+        "verified local program selected"
+      ],
+      "required_response_channels": [
+        "route diagram",
+        "outcome line",
+        "red/green status badge"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "route diagram",
+          "outcome line",
+          "red/green status badge"
+        ],
+        "per_unit": {
+          "p5.trash": [
+            "route diagram",
+            "outcome line",
+            "red/green status badge"
+          ],
+          "p5.recycling": [
+            "route diagram",
+            "outcome line",
+            "red/green status badge"
+          ],
+          "p5.anystore": [
+            "route diagram",
+            "outcome line",
+            "red/green status badge"
+          ],
+          "p5.verified": [
+            "route diagram",
+            "outcome line",
+            "red/green status badge"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All four options are clickable and each displays its linked route diagram, outcome line, and status badge."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.trash",
+            "label": "household trash bin"
+          },
+          {
+            "id": "p5.recycling",
+            "label": "curbside recycling bin"
+          },
+          {
+            "id": "p5.anystore",
+            "label": "any store will take it"
+          },
+          {
+            "id": "p5.verified",
+            "label": "verified local hazardous-waste or electronics program"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "household trash bin selected"
+          },
+          {
+            "id": "state-2",
+            "label": "curbside recycling bin selected"
+          },
+          {
+            "id": "state-3",
+            "label": "any store drop-off selected"
+          },
+          {
+            "id": "state-4",
+            "label": "verified local program selected"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "route diagram"
+          },
+          {
+            "id": "channel-2",
+            "label": "outcome line"
+          },
+          {
+            "id": "channel-3",
+            "label": "red/green status badge"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All four options are clickable and each displays its linked route diagram, outcome line, and status badge."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "All four options are clickable and each displays its linked route diagram, outcome line, and status badge.",
+      "semantic_purpose": "Show that only the verified local program is a correct endpoint while the other three lead to the wrong stream.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_route_choices",
+        "page": 5,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_route_choices:after:p5.trash",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.trash",
+            "label": "household trash bin"
+          },
+          {
+            "state_id": "p5_route_choices:after:p5.recycling",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.recycling",
+            "label": "curbside recycling bin"
+          },
+          {
+            "state_id": "p5_route_choices:after:p5.anystore",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.anystore",
+            "label": "any store will take it"
+          },
+          {
+            "state_id": "p5_route_choices:after:p5.verified",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.verified",
+            "label": "verified local hazardous-waste or electronics program"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_route_choices:after:p5.trash",
+          "p5_route_choices:after:p5.recycling",
+          "p5_route_choices:after:p5.anystore",
+          "p5_route_choices:after:p5.verified"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_facility_journey",
+      "origin_contract_id": "p6_facility_journey",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Use a visible Next control to advance through the stages — arriving in mixed waste, entering the sorter, being compressed, and reaching the ignition-risk state — where each step keeps the previous stages visible and updates both the location marker and a rising risk reading, ending on a clear terminal warning state.",
+      "target": "facility risk journey",
+      "carrier_scope": "content",
+      "semantic_variable": "facility journey stage",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p6.mixed_waste",
+          "unit_kind": "step",
+          "label": "arriving in mixed waste",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "location marker",
+            "risk reading"
+          ]
+        },
+        {
+          "unit_id": "p6.sorter",
+          "unit_kind": "step",
+          "label": "entering the sorter",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "location marker",
+            "risk reading"
+          ]
+        },
+        {
+          "unit_id": "p6.compressed",
+          "unit_kind": "step",
+          "label": "being compressed",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "location marker",
+            "risk reading"
+          ]
+        },
+        {
+          "unit_id": "p6.ignition",
+          "unit_kind": "step",
+          "label": "reaching the ignition-risk state",
+          "ordinal": 4,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "location marker",
+            "risk reading"
+          ]
+        }
+      ],
+      "required_states": [
+        "arriving in mixed waste",
+        "entering the sorter",
+        "being compressed",
+        "reaching the ignition-risk state"
+      ],
+      "required_response_channels": [
+        "location marker",
+        "risk reading"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "location marker",
+          "risk reading"
+        ],
+        "per_unit": {
+          "p6.mixed_waste": [
+            "location marker",
+            "risk reading"
+          ],
+          "p6.sorter": [
+            "location marker",
+            "risk reading"
+          ],
+          "p6.compressed": [
+            "location marker",
+            "risk reading"
+          ],
+          "p6.ignition": [
+            "location marker",
+            "risk reading"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All four stages advance in order with prior stages retained, ending on the clear terminal warning state."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.mixed_waste",
+            "label": "arriving in mixed waste"
+          },
+          {
+            "id": "p6.sorter",
+            "label": "entering the sorter"
+          },
+          {
+            "id": "p6.compressed",
+            "label": "being compressed"
+          },
+          {
+            "id": "p6.ignition",
+            "label": "reaching the ignition-risk state"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "arriving in mixed waste"
+          },
+          {
+            "id": "state-2",
+            "label": "entering the sorter"
+          },
+          {
+            "id": "state-3",
+            "label": "being compressed"
+          },
+          {
+            "id": "state-4",
+            "label": "reaching the ignition-risk state"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "location marker"
+          },
+          {
+            "id": "channel-2",
+            "label": "risk reading"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All four stages advance in order with prior stages retained, ending on the clear terminal warning state."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "All four stages advance in order with prior stages retained, ending on the clear terminal warning state.",
+      "semantic_purpose": "Explain why a misplaced battery becomes dangerous through the facility sorting and crushing process.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_facility_journey",
+        "page": 6,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_facility_journey:after:p6.mixed_waste",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.mixed_waste",
+            "label": "arriving in mixed waste"
+          },
+          {
+            "state_id": "p6_facility_journey:after:p6.sorter",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.sorter",
+            "label": "entering the sorter"
+          },
+          {
+            "state_id": "p6_facility_journey:after:p6.compressed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.compressed",
+            "label": "being compressed"
+          },
+          {
+            "state_id": "p6_facility_journey:after:p6.ignition",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.ignition",
+            "label": "reaching the ignition-risk state"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_facility_journey:after:p6.mixed_waste",
+          "p6_facility_journey:after:p6.sorter",
+          "p6_facility_journey:after:p6.compressed",
+          "p6_facility_journey:after:p6.ignition"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_route_slider",
+      "origin_contract_id": "p8_route_slider",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Provide a slider that steps across these three checkpoints, and at each checkpoint the guiding question, the current action, and the remaining next step update together, reinforcing that local acceptance rules vary and must be verified rather than assumed.",
+      "target": "verification checkpoint slider",
+      "carrier_scope": "content",
+      "semantic_variable": "current verification checkpoint",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.identify",
+          "unit_kind": "checkpoint",
+          "label": "identify the device type",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "guiding question",
+            "current action",
+            "remaining next step"
+          ]
+        },
+        {
+          "unit_id": "p8.lookup",
+          "unit_kind": "checkpoint",
+          "label": "look up your local household-hazardous-waste or electronics program",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "guiding question",
+            "current action",
+            "remaining next step"
+          ]
+        },
+        {
+          "unit_id": "p8.confirm",
+          "unit_kind": "checkpoint",
+          "label": "confirm that program actually accepts vapes",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "guiding question",
+            "current action",
+            "remaining next step"
+          ]
+        }
+      ],
+      "required_states": [
+        "identify the device type",
+        "look up local program",
+        "confirm program accepts vapes"
+      ],
+      "required_response_channels": [
+        "guiding question",
+        "current action",
+        "remaining next step"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "guiding question",
+          "current action",
+          "remaining next step"
+        ],
+        "per_unit": {
+          "p8.identify": [
+            "guiding question",
+            "current action",
+            "remaining next step"
+          ],
+          "p8.lookup": [
+            "guiding question",
+            "current action",
+            "remaining next step"
+          ],
+          "p8.confirm": [
+            "guiding question",
+            "current action",
+            "remaining next step"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All three checkpoints are reachable and each shows its linked guiding question, current action, and remaining next step."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.identify",
+            "label": "identify the device type"
+          },
+          {
+            "id": "p8.lookup",
+            "label": "look up your local household-hazardous-waste or electronics program"
+          },
+          {
+            "id": "p8.confirm",
+            "label": "confirm that program actually accepts vapes"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "identify the device type"
+          },
+          {
+            "id": "state-2",
+            "label": "look up local program"
+          },
+          {
+            "id": "state-3",
+            "label": "confirm program accepts vapes"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "guiding question"
+          },
+          {
+            "id": "channel-2",
+            "label": "current action"
+          },
+          {
+            "id": "channel-3",
+            "label": "remaining next step"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All three checkpoints are reachable and each shows its linked guiding question, current action, and remaining next step."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "All three checkpoints are reachable and each shows its linked guiding question, current action, and remaining next step.",
+      "semantic_purpose": "Reinforce that local acceptance rules vary and must be verified rather than assumed.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_route_slider",
+        "page": 8,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_route_slider:after:p8.identify",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.identify",
+            "label": "identify the device type"
+          },
+          {
+            "state_id": "p8_route_slider:after:p8.lookup",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.lookup",
+            "label": "look up your local household-hazardous-waste or electronics program"
+          },
+          {
+            "state_id": "p8_route_slider:after:p8.confirm",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.confirm",
+            "label": "confirm that program actually accepts vapes"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_route_slider:after:p8.identify",
+          "p8_route_slider:after:p8.lookup",
+          "p8_route_slider:after:p8.confirm"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p9_commitment_reveal",
+      "origin_contract_id": "p9_commitment_reveal",
+      "contract_role": "equal",
+      "page": 9,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "the three commitment lines settle into place one after another and then hold as the final ask.",
+      "target": "three commitment lines",
+      "carrier_scope": "content",
+      "semantic_variable": "revealed commitment count",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p9.line1",
+          "unit_kind": "step",
+          "label": "don't bin it",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "commitment line visibility"
+          ]
+        },
+        {
+          "unit_id": "p9.line2",
+          "unit_kind": "step",
+          "label": "check the approved local route",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "commitment line visibility"
+          ]
+        },
+        {
+          "unit_id": "p9.line3",
+          "unit_kind": "step",
+          "label": "don't damage it",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "commitment line visibility"
+          ]
+        }
+      ],
+      "required_states": [
+        "first commitment line settled",
+        "second commitment line settled",
+        "third commitment line settled and held"
+      ],
+      "required_response_channels": [
+        "commitment line visibility"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "commitment line visibility"
+        ],
+        "per_unit": {
+          "p9.line1": [
+            "commitment line visibility"
+          ],
+          "p9.line2": [
+            "commitment line visibility"
+          ],
+          "p9.line3": [
+            "commitment line visibility"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "All three commitment lines settle into place one after another and then hold as the final ask."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p9.line1",
+            "label": "don't bin it"
+          },
+          {
+            "id": "p9.line2",
+            "label": "check the approved local route"
+          },
+          {
+            "id": "p9.line3",
+            "label": "don't damage it"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "first commitment line settled"
+          },
+          {
+            "id": "state-2",
+            "label": "second commitment line settled"
+          },
+          {
+            "id": "state-3",
+            "label": "third commitment line settled and held"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "commitment line visibility"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "All three commitment lines settle into place one after another and then hold as the final ask."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "All three commitment lines settle into place one after another and then hold as the final ask.",
+      "semantic_purpose": "Deliver the three closing commitments as the final ask.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p9_commitment_reveal",
+        "page": 9,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_commitment_reveal:stage:p9.line1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.line1",
+            "label": "don't bin it"
+          },
+          {
+            "state_id": "p9_commitment_reveal:stage:p9.line2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.line2",
+            "label": "check the approved local route"
+          },
+          {
+            "state_id": "p9_commitment_reveal:stage:p9.line3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.line3",
+            "label": "don't damage it"
+          },
+          {
+            "state_id": "p9_commitment_reveal:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p9_commitment_reveal:stage:p9.line1",
+          "p9_commitment_reveal:stage:p9.line2",
+          "p9_commitment_reveal:stage:p9.line3",
+          "p9_commitment_reveal:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_component_hover",
+      "page": 2,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_component_hover:after:p2.battery",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.battery",
+          "label": "battery"
+        },
+        {
+          "state_id": "p2_component_hover:after:p2.reservoir",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.reservoir",
+          "label": "e-liquid reservoir"
+        },
+        {
+          "state_id": "p2_component_hover:after:p2.electronics",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.electronics",
+          "label": "electronics"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_component_hover:after:p2.battery",
+        "p2_component_hover:after:p2.reservoir",
+        "p2_component_hover:after:p2.electronics"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_risk_pulse",
+      "page": 3,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_risk_pulse:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p3.battery_mark",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_risk_pulse:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_route_choices",
+      "page": 5,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_route_choices:after:p5.trash",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.trash",
+          "label": "household trash bin"
+        },
+        {
+          "state_id": "p5_route_choices:after:p5.recycling",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.recycling",
+          "label": "curbside recycling bin"
+        },
+        {
+          "state_id": "p5_route_choices:after:p5.anystore",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.anystore",
+          "label": "any store will take it"
+        },
+        {
+          "state_id": "p5_route_choices:after:p5.verified",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.verified",
+          "label": "verified local hazardous-waste or electronics program"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_route_choices:after:p5.trash",
+        "p5_route_choices:after:p5.recycling",
+        "p5_route_choices:after:p5.anystore",
+        "p5_route_choices:after:p5.verified"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_facility_journey",
+      "page": 6,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_facility_journey:after:p6.mixed_waste",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.mixed_waste",
+          "label": "arriving in mixed waste"
+        },
+        {
+          "state_id": "p6_facility_journey:after:p6.sorter",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.sorter",
+          "label": "entering the sorter"
+        },
+        {
+          "state_id": "p6_facility_journey:after:p6.compressed",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.compressed",
+          "label": "being compressed"
+        },
+        {
+          "state_id": "p6_facility_journey:after:p6.ignition",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.ignition",
+          "label": "reaching the ignition-risk state"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_facility_journey:after:p6.mixed_waste",
+        "p6_facility_journey:after:p6.sorter",
+        "p6_facility_journey:after:p6.compressed",
+        "p6_facility_journey:after:p6.ignition"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_route_slider",
+      "page": 8,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_route_slider:after:p8.identify",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.identify",
+          "label": "identify the device type"
+        },
+        {
+          "state_id": "p8_route_slider:after:p8.lookup",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.lookup",
+          "label": "look up your local household-hazardous-waste or electronics program"
+        },
+        {
+          "state_id": "p8_route_slider:after:p8.confirm",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.confirm",
+          "label": "confirm that program actually accepts vapes"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_route_slider:after:p8.identify",
+        "p8_route_slider:after:p8.lookup",
+        "p8_route_slider:after:p8.confirm"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p9_commitment_reveal",
+      "page": 9,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p9_commitment_reveal:stage:p9.line1",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p9.line1",
+          "label": "don't bin it"
+        },
+        {
+          "state_id": "p9_commitment_reveal:stage:p9.line2",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p9.line2",
+          "label": "check the approved local route"
+        },
+        {
+          "state_id": "p9_commitment_reveal:stage:p9.line3",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p9.line3",
+          "label": "don't damage it"
+        },
+        {
+          "state_id": "p9_commitment_reveal:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p9_commitment_reveal:stage:p9.line1",
+        "p9_commitment_reveal:stage:p9.line2",
+        "p9_commitment_reveal:stage:p9.line3",
+        "p9_commitment_reveal:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "Use \"Dead Vape, Live Battery\" as the title with the line \"It looks spent. The battery is not.\"",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_briefing",
+      "page": 1,
+      "source_span": "mark it as a community hazardous-waste collection briefing",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_contents",
+      "page": 2,
+      "source_span": "a device that looks used-up still contains a lithium battery and residual nicotine or e-liquid, so it is not ordinary trash",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_cutaway",
+      "page": 2,
+      "source_span": "Show a labelled cutaway of the device",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_components",
+      "page": 2,
+      "source_span": "hover the battery, the e-liquid reservoir, and the electronics",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_fire_risk",
+      "page": 3,
+      "source_span": "used lithium-ion batteries can create fire risk when they are thrown away or mechanically damaged",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_contaminant",
+      "page": 3,
+      "source_span": "the leftover nicotine makes the device a contaminant, not recycling",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_separate_pathway",
+      "page": 3,
+      "source_span": "this is why vapes need a separate pathway from regular waste",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_rule",
+      "page": 4,
+      "source_span": "individuals should not put e-cigarettes in household trash or in curbside recycling, and should instead use an appropriate local collection option",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_reason",
+      "page": 4,
+      "source_span": "used lithium-ion batteries require separate collection pathways",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_structure",
+      "page": 4,
+      "source_span": "so the audience sees the rule and its reason side by side",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_comparison",
+      "page": 5,
+      "source_span": "Compare four common choices a person might make — the household trash bin, the curbside recycling bin, an assumed \"any store will take it\" drop-off, and a verified local hazardous-waste or electronics program",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_conclusion",
+      "page": 5,
+      "source_span": "only the verified local program is a correct endpoint while the other three lead to the wrong stream",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_hazard",
+      "page": 6,
+      "source_span": "why a battery in the wrong bin becomes dangerous once it reaches sorting and crushing equipment that is not built for it",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_stages",
+      "page": 6,
+      "source_span": "arriving in mixed waste, entering the sorter, being compressed, and reaching the ignition-risk state",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_dont",
+      "page": 7,
+      "source_span": "do not crush, open, or casually store a device",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_isolate",
+      "page": 7,
+      "source_span": "treat a swollen or damaged device as something to isolate and ask the relevant local authority about before moving it",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_path",
+      "page": 8,
+      "source_span": "a short verification path that moves from \"identify the device type\" to \"look up your local household-hazardous-waste or electronics program\" to \"confirm that program actually accepts vapes.\"",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_vary",
+      "page": 8,
+      "source_span": "local acceptance rules vary and must be verified rather than assumed",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_commitments",
+      "page": 9,
+      "source_span": "the three commitments — don't bin it, check the approved local route, don't damage it",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_point",
+      "page": 9,
+      "source_span": "the event's collection point",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_component_hover",
+      "page": 2,
+      "source_span": "let the viewer hover the battery, the e-liquid reservoir, and the electronics in turn, so that hovering each part switches its callout text, its highlight, and a short \"why it matters\" note together, letting people compare all three hidden components.",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_component_hover"
+    },
+    {
+      "requirement_id": "p3_risk_pulse",
+      "page": 3,
+      "source_span": "let a slow risk pulse run on the battery mark so the ongoing hazard reads as a live state rather than a still icon.",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_risk_pulse"
+    },
+    {
+      "requirement_id": "p5_route_choices",
+      "page": 5,
+      "source_span": "Clicking each of the four options updates the route diagram, an outcome line, and a red/green status badge together, so the audience sees that only the verified local program is a correct endpoint while the other three lead to the wrong stream.",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_route_choices"
+    },
+    {
+      "requirement_id": "p6_facility_journey",
+      "page": 6,
+      "source_span": "Use a visible Next control to advance through the stages — arriving in mixed waste, entering the sorter, being compressed, and reaching the ignition-risk state — where each step keeps the previous stages visible and updates both the location marker and a rising risk reading, ending on a clear terminal warning state.",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_facility_journey"
+    },
+    {
+      "requirement_id": "p8_route_slider",
+      "page": 8,
+      "source_span": "Provide a slider that steps across these three checkpoints, and at each checkpoint the guiding question, the current action, and the remaining next step update together, reinforcing that local acceptance rules vary and must be verified rather than assumed.",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_route_slider"
+    },
+    {
+      "requirement_id": "p9_commitment_reveal",
+      "page": 9,
+      "source_span": "the three commitment lines settle into place one after another and then hold as the final ask.",
+      "owner": "declared_dynamic",
+      "owner_id": "p9_commitment_reveal"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_component_hover",
+        "page": 2,
+        "source_span": "let the viewer hover the battery, the e-liquid reservoir, and the electronics in turn, so that hovering each part switches its callout text, its highlight, and a short \"why it matters\" note together, letting people compare all three hidden components.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_component_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_risk_pulse",
+        "page": 3,
+        "source_span": "let a slow risk pulse run on the battery mark so the ongoing hazard reads as a live state rather than a still icon.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_risk_pulse"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_route_choices",
+        "page": 5,
+        "source_span": "Clicking each of the four options updates the route diagram, an outcome line, and a red/green status badge together, so the audience sees that only the verified local program is a correct endpoint while the other three lead to the wrong stream.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_route_choices"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_facility_journey",
+        "page": 6,
+        "source_span": "Use a visible Next control to advance through the stages — arriving in mixed waste, entering the sorter, being compressed, and reaching the ignition-risk state — where each step keeps the previous stages visible and updates both the location marker and a rising risk reading, ending on a clear terminal warning state.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_facility_journey"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_route_slider",
+        "page": 8,
+        "source_span": "Provide a slider that steps across these three checkpoints, and at each checkpoint the guiding question, the current action, and the remaining next step update together, reinforcing that local acceptance rules vary and must be verified rather than assumed.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_route_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p9_commitment_reveal",
+        "page": 9,
+        "source_span": "the three commitment lines settle into place one after another and then hold as the final ask.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p9_commitment_reveal"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "9fc2c1c43ee8163521d6164cba5b2b42126d11db026059188b47fb1fd70fc5d9"
+}

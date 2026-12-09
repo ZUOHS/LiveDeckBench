@@ -1,0 +1,87 @@
+{
+  "schema_version": "novapptbench_hard_score_definition_v5_sr_domain",
+  "score_version": "hard_query_score_v13_sr_domain_10pct_static_rubric",
+  "scale": [
+    0,
+    0.5,
+    1
+  ],
+  "groups": [
+    {
+      "id": "content_anchors",
+      "label_zh": "内容锚点组",
+      "grain": "applicable_parent_mean",
+      "applicability": "all_pages",
+      "ownership": "Query 指定的本页 critical 与 supporting 内容锚点"
+    },
+    {
+      "id": "declared_dynamic",
+      "label_zh": "指定动态组",
+      "grain": "applicable_parent_mean",
+      "applicability": "declared_contracts_only",
+      "ownership": "Query 明确声明的动作、状态、语义反馈与完整同步；同页多个正交合同先页内等权，避免拆分增加权重"
+    },
+    {
+      "id": "fixed_static",
+      "label_zh": "固定静态组",
+      "grain": "applicable_parent_mean",
+      "applicability": "all_pages",
+      "ownership": "完整边界、无遮挡、文字可读、构图留白、对齐间距、层级与视觉语言",
+      "child_scale": [
+        0,
+        1
+      ],
+      "parent_scale": [
+        0,
+        0.5,
+        1
+      ],
+      "parent_rule": "0/1/2+ failed children -> 1/0.5/0"
+    },
+    {
+      "id": "SR-DOMAIN",
+      "label_zh": "整册意图与场景适配",
+      "grain": "one_parent_per_deck",
+      "applicability": "all_decks",
+      "ownership": "整册对冻结 L1 受众结果、L2 场景与语域、跨页意图连贯性的适配",
+      "child_scale": [
+        0,
+        1
+      ],
+      "parent_scale": [
+        0,
+        0.5,
+        1
+      ],
+      "parent_rule": "0/1/2+ failed children -> 1/0.5/0"
+    },
+    {
+      "id": "fixed_entry",
+      "label_zh": "固定入场组",
+      "grain": "applicable_parent_mean",
+      "applicability": "all_pages",
+      "ownership": "入场与终态完整、绑定内容结构、节奏强调清楚、稳定落定"
+    }
+  ],
+  "parent_scoring": {
+    "owner": "Gemini 3.5 Flash",
+    "allowed_values": [
+      0,
+      0.5,
+      1
+    ],
+    "python_policy": "Validate binary children and the public 0/1/2+ failed-child parent rule; never silently rewrite a judge response."
+  },
+  "aggregation": {
+    "axis_rule": "SC/DC/DR use frozen applicable-parent means; SR_page is the page-level fixed-static parent mean; SR_case=0.90*SR_page+0.10*SR_DOMAIN",
+    "static_rule": "(SC_case + SR_case) / 2",
+    "dynamic_rule": "(DC_case + DR_case) / 2",
+    "case_rule": "100 * Static_case * Dynamic_case",
+    "model_rule": "case-macro mean of Overall_case",
+    "static_rubric_rule": "SR_case = 0.90 * SR_page + 0.10 * SR_DOMAIN"
+  },
+  "na_policy": {
+    "declared_dynamic": "Only frozen query contracts enter the denominator. A hard case with no dynamic contracts is invalid.",
+    "all_page_groups": "Every declared page must have exactly one result. Missing results are evaluator-incomplete, never zero."
+  }
+}

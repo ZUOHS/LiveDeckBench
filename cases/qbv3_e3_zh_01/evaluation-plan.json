@@ -1,0 +1,3072 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_e3_zh_01",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "high_interaction",
+  "query_sha256": "57a86a634f156cd2d93f88f4fbf5c481fda2180cdacb528bfe3be5fce39b58d7",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "副标题点明这是给视听档案同行讲的‘开卷磁带上机前体检与风险分流’",
+        "下方一行小字说明全程以教学示例演示，不代表对任何真实馆藏的诊断"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_topic",
+          "page": 1,
+          "claim": "本册面向视听档案同行，主题是开卷磁带上机前体检与风险分流",
+          "anchor_type": "fact",
+          "expected_observation": "封面主副标题显示主题为开卷磁带上机前的体检与风险分流，并点明面向视听档案同行。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "副标题点明这是给视听档案同行讲的‘开卷磁带上机前体检与风险分流’",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_disclaimer",
+          "page": 1,
+          "claim": "全程为教学示例演示，不代表对任何真实馆藏的诊断",
+          "anchor_type": "fact",
+          "expected_observation": "封面出现一行说明全程为教学示例、不代表对真实馆藏诊断的小字。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "下方一行小字说明全程以教学示例演示，不代表对任何真实馆藏的诊断",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_topic": [
+            "baseline"
+          ],
+          "p1_disclaimer": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 1,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "下方一行小字说明全程以教学示例演示，不代表对任何真实馆藏的诊断。",
+          "source_span": "下方一行小字说明全程以教学示例演示，不代表对任何真实馆藏的诊断。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "讲清保存性转录的目标不仅是生成一个音频文件，还包括‘以尽可能合适的设备重放原载体，并记录下重放条件与整条信号链的情况’",
+        "‘能够播放’并不等于‘适合继续播放’，更不等于‘已经完成保存’"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_preservation_goal",
+          "page": 2,
+          "claim": "保存性转录的目标不仅是生成音频文件，还包括以尽可能合适的设备重放原载体并记录重放条件与整条信号链情况",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明保存性转录目标同时含生成文件与以合适设备重放并记录重放条件和信号链。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "讲清保存性转录的目标不仅是生成一个音频文件，还包括‘以尽可能合适的设备重放原载体，并记录下重放条件与整条信号链的情况’",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_playable_not_ready",
+          "page": 2,
+          "claim": "‘能够播放’不等于‘适合继续播放’，更不等于‘已经完成保存’",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面明确提示能够播放并不等于适合继续播放，也不等于已完成保存。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "‘能够播放’并不等于‘适合继续播放’，更不等于‘已经完成保存’",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p2_preservation_goal": [
+            "baseline"
+          ],
+          "p2_playable_not_ready": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "本页并排两层信息——一层是‘盒面/容器标签写的内容’，一层是‘上机前应实际记录的载体观察’",
+        "后者包括容器标签、卷盘类型、磁带宽度、卷绕方向、可见接头位置和已有馆藏标识",
+        "配一句说明‘不能仅凭盒面文字确定实际格式，标签与实物不一致时以实测记录为准’"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_two_layers",
+          "page": 3,
+          "claim": "页面并排呈现‘盒面/容器标签写的内容’与‘上机前应实际记录的载体观察’两层信息",
+          "anchor_type": "visual_structure",
+          "expected_observation": "画面并排出现盒面标签内容层与上机前实物观察层两组对照信息。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "本页并排两层信息——一层是‘盒面/容器标签写的内容’，一层是‘上机前应实际记录的载体观察’",
+          "required_state_ids": [
+            "baseline",
+            "p3_flip_layers:after:p3.label_side",
+            "p3_flip_layers:after:p3.physical_side"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_observation_fields",
+          "page": 3,
+          "claim": "实物观察应记录容器标签、卷盘类型、磁带宽度、卷绕方向、可见接头位置和已有馆藏标识",
+          "anchor_type": "fact",
+          "expected_observation": "实物观察层列出容器标签、卷盘类型、磁带宽度、卷绕方向、可见接头位置和已有馆藏标识等字段。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "后者包括容器标签、卷盘类型、磁带宽度、卷绕方向、可见接头位置和已有馆藏标识",
+          "required_state_ids": [
+            "baseline",
+            "p3_flip_layers:after:p3.physical_side"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_label_vs_physical",
+          "page": 3,
+          "claim": "不能仅凭盒面文字确定实际格式，标签与实物不一致时以实测记录为准",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面给出说明：不能仅凭盒面文字确定格式，冲突时以实测记录为准。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "配一句说明‘不能仅凭盒面文字确定实际格式，标签与实物不一致时以实测记录为准’",
+          "required_state_ids": [
+            "baseline",
+            "p3_flip_layers:after:p3.label_side",
+            "p3_flip_layers:after:p3.physical_side"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_flip_layers:after:p3.label_side",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.label_side",
+            "label": "盒面信息"
+          },
+          {
+            "state_id": "p3_flip_layers:after:p3.physical_side",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.physical_side",
+            "label": "实物观察"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_flip_layers",
+            "page": 3,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_flip_layers:after:p3.label_side",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.label_side",
+                "label": "盒面信息"
+              },
+              {
+                "state_id": "p3_flip_layers:after:p3.physical_side",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.physical_side",
+                "label": "实物观察"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_flip_layers:after:p3.label_side",
+              "p3_flip_layers:after:p3.physical_side"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_flip_layers:after:p3.label_side",
+          "p3_flip_layers:after:p3.physical_side"
+        ],
+        "anchor_bindings": {
+          "p3_two_layers": [
+            "baseline",
+            "p3_flip_layers:after:p3.label_side",
+            "p3_flip_layers:after:p3.physical_side"
+          ],
+          "p3_observation_fields": [
+            "baseline",
+            "p3_flip_layers:after:p3.physical_side"
+          ],
+          "p3_label_vs_physical": [
+            "baseline",
+            "p3_flip_layers:after:p3.label_side",
+            "p3_flip_layers:after:p3.physical_side"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "画一张带盘与磁带边缘、导带路径的示意图，把可检查项标成可悬停的目标——卷绕松紧与边缘状态、翘曲、霉迹、粉化或脱落、黏连、异常气味、既往修补痕迹",
+        "整页保留一句结论：这些都是风险信号，但不应仅凭单一外观或气味就对磁带材料下化学降解诊断"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_signal_diagram",
+          "page": 4,
+          "claim": "示意图呈现带盘、磁带边缘与导带路径，并把卷绕松紧与边缘状态、翘曲、霉迹、粉化或脱落、黏连、异常气味、既往修补痕迹标为可检查项",
+          "anchor_type": "visual_structure",
+          "expected_observation": "画面显示带盘与磁带边缘、导带路径示意图，并标出七类可检查风险信号位置。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "画一张带盘与磁带边缘、导带路径的示意图，把可检查项标成可悬停的目标——卷绕松紧与边缘状态、翘曲、霉迹、粉化或脱落、黏连、异常气味、既往修补痕迹",
+          "required_state_ids": [
+            "baseline",
+            "p4_hover_signals:after:p4.winding_edge",
+            "p4_hover_signals:after:p4.warp",
+            "p4_hover_signals:after:p4.mold",
+            "p4_hover_signals:after:p4.shedding",
+            "p4_hover_signals:after:p4.sticking",
+            "p4_hover_signals:after:p4.odor",
+            "p4_hover_signals:after:p4.repair"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p4_no_chemical_diagnosis",
+          "page": 4,
+          "claim": "这些是风险信号，但不应仅凭单一外观或气味就对磁带材料下化学降解诊断",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面保留结论：不能仅凭单一外观或气味作出材料化学降解诊断。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "整页保留一句结论：这些都是风险信号，但不应仅凭单一外观或气味就对磁带材料下化学降解诊断",
+          "required_state_ids": [
+            "baseline",
+            "p4_hover_signals:after:p4.winding_edge",
+            "p4_hover_signals:after:p4.warp",
+            "p4_hover_signals:after:p4.mold",
+            "p4_hover_signals:after:p4.shedding",
+            "p4_hover_signals:after:p4.sticking",
+            "p4_hover_signals:after:p4.odor",
+            "p4_hover_signals:after:p4.repair"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.winding_edge",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.winding_edge",
+            "label": "卷绕松紧与边缘状态"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.warp",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.warp",
+            "label": "翘曲"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.mold",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.mold",
+            "label": "霉迹"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.shedding",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.shedding",
+            "label": "粉化或脱落"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.sticking",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.sticking",
+            "label": "黏连"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.odor",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.odor",
+            "label": "异常气味"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.repair",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.repair",
+            "label": "既往修补痕迹"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_hover_signals",
+            "page": 4,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_hover_signals:after:p4.winding_edge",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.winding_edge",
+                "label": "卷绕松紧与边缘状态"
+              },
+              {
+                "state_id": "p4_hover_signals:after:p4.warp",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.warp",
+                "label": "翘曲"
+              },
+              {
+                "state_id": "p4_hover_signals:after:p4.mold",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.mold",
+                "label": "霉迹"
+              },
+              {
+                "state_id": "p4_hover_signals:after:p4.shedding",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.shedding",
+                "label": "粉化或脱落"
+              },
+              {
+                "state_id": "p4_hover_signals:after:p4.sticking",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.sticking",
+                "label": "黏连"
+              },
+              {
+                "state_id": "p4_hover_signals:after:p4.odor",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.odor",
+                "label": "异常气味"
+              },
+              {
+                "state_id": "p4_hover_signals:after:p4.repair",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.repair",
+                "label": "既往修补痕迹"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_hover_signals:after:p4.winding_edge",
+              "p4_hover_signals:after:p4.warp",
+              "p4_hover_signals:after:p4.mold",
+              "p4_hover_signals:after:p4.shedding",
+              "p4_hover_signals:after:p4.sticking",
+              "p4_hover_signals:after:p4.odor",
+              "p4_hover_signals:after:p4.repair"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_hover_signals:after:p4.winding_edge",
+          "p4_hover_signals:after:p4.warp",
+          "p4_hover_signals:after:p4.mold",
+          "p4_hover_signals:after:p4.shedding",
+          "p4_hover_signals:after:p4.sticking",
+          "p4_hover_signals:after:p4.odor",
+          "p4_hover_signals:after:p4.repair"
+        ],
+        "anchor_bindings": {
+          "p4_signal_diagram": [
+            "baseline",
+            "p4_hover_signals:after:p4.winding_edge",
+            "p4_hover_signals:after:p4.warp",
+            "p4_hover_signals:after:p4.mold",
+            "p4_hover_signals:after:p4.shedding",
+            "p4_hover_signals:after:p4.sticking",
+            "p4_hover_signals:after:p4.odor",
+            "p4_hover_signals:after:p4.repair"
+          ],
+          "p4_no_chemical_diagnosis": [
+            "baseline",
+            "p4_hover_signals:after:p4.winding_edge",
+            "p4_hover_signals:after:p4.warp",
+            "p4_hover_signals:after:p4.mold",
+            "p4_hover_signals:after:p4.shedding",
+            "p4_hover_signals:after:p4.sticking",
+            "p4_hover_signals:after:p4.odor",
+            "p4_hover_signals:after:p4.repair"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "明确列出应当停止常规试播、转交具备相应条件人员评估的情形——发现疑似霉菌、明显黏连、严重变形，或在播放时出现异常阻力与声响",
+        "从‘看见异常信号’到‘决定要不要继续上机’，越过这些边界就不再自己硬试"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_stop_conditions",
+          "page": 5,
+          "claim": "发现疑似霉菌、明显黏连、严重变形或播放时异常阻力与声响时，应停止常规试播并转交具备相应条件人员评估",
+          "anchor_type": "fact",
+          "expected_observation": "页面列出应停止试播并转交评估的情形：疑似霉菌、明显黏连、严重变形、异常阻力与声响。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "明确列出应当停止常规试播、转交具备相应条件人员评估的情形——发现疑似霉菌、明显黏连、严重变形，或在播放时出现异常阻力与声响",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_boundary_conclusion",
+          "page": 5,
+          "claim": "越过这些边界就不再自己硬试",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面用阶段结论承接：从看见异常信号到决定是否继续上机，越界即停止硬试。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "从‘看见异常信号’到‘决定要不要继续上机’，越过这些边界就不再自己硬试",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p5_stop_conditions": [
+            "baseline"
+          ],
+          "p5_boundary_conclusion": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-3",
+          "page": 5,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "用一句阶段结论承接前后：从‘看见异常信号’到‘决定要不要继续上机’，越过这些边界就不再自己硬试，本页保持轻量、不堆数据。",
+          "source_span": "用一句阶段结论承接前后：从‘看见异常信号’到‘决定要不要继续上机’，越过这些边界就不再自己硬试，本页保持轻量、不堆数据。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明重放设备需要与磁带的轨道格式、带速和适用的均衡方式相匹配，任一项设错都会改变时长、频率响应或可听内容",
+        "磁头、导带路径、压带部件和卷盘驱动状态应在获准流程下检查，避免未知残留物污染后续载体"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_chain_match",
+          "page": 6,
+          "claim": "重放设备需与磁带的轨道格式、带速和适用均衡方式相匹配，任一项设错都会改变时长、频率响应或可听内容",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明设备须与轨道格式、带速、均衡方式匹配，错误会改变时长、频率响应或可听内容。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明重放设备需要与磁带的轨道格式、带速和适用的均衡方式相匹配，任一项设错都会改变时长、频率响应或可听内容",
+          "required_state_ids": [
+            "baseline",
+            "p6_replay_chain_steps:after:p6.track_format",
+            "p6_replay_chain_steps:after:p6.tape_speed",
+            "p6_replay_chain_steps:after:p6.equalization"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_transport_check",
+          "page": 6,
+          "claim": "磁头、导带路径、压带部件和卷盘驱动状态应在获准流程下检查，避免未知残留物污染后续载体",
+          "anchor_type": "fact",
+          "expected_observation": "页面要点说明磁头、导带路径、压带部件、卷盘驱动应在获准流程下检查以防污染。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "磁头、导带路径、压带部件和卷盘驱动状态应在获准流程下检查，避免未知残留物污染后续载体",
+          "required_state_ids": [
+            "baseline",
+            "p6_replay_chain_steps:after:p6.track_format",
+            "p6_replay_chain_steps:after:p6.tape_speed",
+            "p6_replay_chain_steps:after:p6.equalization"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_replay_chain_steps:after:p6.track_format",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.track_format",
+            "label": "确认轨道格式"
+          },
+          {
+            "state_id": "p6_replay_chain_steps:after:p6.tape_speed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.tape_speed",
+            "label": "确认带速"
+          },
+          {
+            "state_id": "p6_replay_chain_steps:after:p6.equalization",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.equalization",
+            "label": "确认均衡方式"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_replay_chain_steps",
+            "page": 6,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_replay_chain_steps:after:p6.track_format",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.track_format",
+                "label": "确认轨道格式"
+              },
+              {
+                "state_id": "p6_replay_chain_steps:after:p6.tape_speed",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.tape_speed",
+                "label": "确认带速"
+              },
+              {
+                "state_id": "p6_replay_chain_steps:after:p6.equalization",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.equalization",
+                "label": "确认均衡方式"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_replay_chain_steps:after:p6.track_format",
+              "p6_replay_chain_steps:after:p6.tape_speed",
+              "p6_replay_chain_steps:after:p6.equalization"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_replay_chain_steps:after:p6.track_format",
+          "p6_replay_chain_steps:after:p6.tape_speed",
+          "p6_replay_chain_steps:after:p6.equalization"
+        ],
+        "anchor_bindings": {
+          "p6_chain_match": [
+            "baseline",
+            "p6_replay_chain_steps:after:p6.track_format",
+            "p6_replay_chain_steps:after:p6.tape_speed",
+            "p6_replay_chain_steps:after:p6.equalization"
+          ],
+          "p6_transport_check": [
+            "baseline",
+            "p6_replay_chain_steps:after:p6.track_format",
+            "p6_replay_chain_steps:after:p6.tape_speed",
+            "p6_replay_chain_steps:after:p6.equalization"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "讲清安全试播应从最小必要范围开始，而不是一上来就完整播完整盘",
+        "先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_minimal_range",
+          "page": 7,
+          "claim": "安全试播应从最小必要范围开始，而不是一上来就完整播完整盘",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明安全试播从最小必要范围开始，不整盘完整播放。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "讲清安全试播应从最小必要范围开始，而不是一上来就完整播完整盘",
+          "required_state_ids": [
+            "baseline",
+            "p7_observation_stages:stage:p7.smooth",
+            "p7_observation_stages:stage:p7.tension",
+            "p7_observation_stages:stage:p7.shedding",
+            "p7_observation_stages:stage:p7.sound",
+            "p7_observation_stages:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_observation_points",
+          "page": 7,
+          "claim": "安全短试播需依次观察走带是否平稳、张力是否正常、有无脱落、声音是否异常",
+          "anchor_type": "sequence",
+          "expected_observation": "页面呈现四项有序观察重点：先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常",
+          "required_state_ids": [
+            "baseline",
+            "p7_observation_stages:stage:p7.smooth",
+            "p7_observation_stages:stage:p7.tension",
+            "p7_observation_stages:stage:p7.shedding",
+            "p7_observation_stages:stage:p7.sound"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_observation_stages:stage:p7.smooth",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.smooth",
+            "label": "走带是否平稳"
+          },
+          {
+            "state_id": "p7_observation_stages:stage:p7.tension",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.tension",
+            "label": "张力是否正常"
+          },
+          {
+            "state_id": "p7_observation_stages:stage:p7.shedding",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.shedding",
+            "label": "有无脱落"
+          },
+          {
+            "state_id": "p7_observation_stages:stage:p7.sound",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.sound",
+            "label": "声音是否异常"
+          },
+          {
+            "state_id": "p7_observation_stages:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_observation_stages",
+            "page": 7,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_observation_stages:stage:p7.smooth",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p7.smooth",
+                "label": "走带是否平稳"
+              },
+              {
+                "state_id": "p7_observation_stages:stage:p7.tension",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p7.tension",
+                "label": "张力是否正常"
+              },
+              {
+                "state_id": "p7_observation_stages:stage:p7.shedding",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p7.shedding",
+                "label": "有无脱落"
+              },
+              {
+                "state_id": "p7_observation_stages:stage:p7.sound",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p7.sound",
+                "label": "声音是否异常"
+              },
+              {
+                "state_id": "p7_observation_stages:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_observation_stages:stage:p7.smooth",
+              "p7_observation_stages:stage:p7.tension",
+              "p7_observation_stages:stage:p7.shedding",
+              "p7_observation_stages:stage:p7.sound",
+              "p7_observation_stages:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_reel_running",
+            "page": 7,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_reel_running:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_observation_stages:stage:p7.smooth",
+          "p7_observation_stages:stage:p7.tension",
+          "p7_observation_stages:stage:p7.shedding",
+          "p7_observation_stages:stage:p7.sound",
+          "p7_observation_stages:settled"
+        ],
+        "anchor_bindings": {
+          "p7_minimal_range": [
+            "baseline",
+            "p7_observation_stages:stage:p7.smooth",
+            "p7_observation_stages:stage:p7.tension",
+            "p7_observation_stages:stage:p7.shedding",
+            "p7_observation_stages:stage:p7.sound",
+            "p7_observation_stages:settled"
+          ],
+          "p7_observation_points": [
+            "baseline",
+            "p7_observation_stages:stage:p7.smooth",
+            "p7_observation_stages:stage:p7.tension",
+            "p7_observation_stages:stage:p7.shedding",
+            "p7_observation_stages:stage:p7.sound"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "呈现一张持续更新的转录记录表，字段包括载体标识、设备与关键设置、信号路径、操作人员、日期、观察到的异常、停止点和生成文件标识",
+        "保存文件、工作副本和校验信息属于不同的管理对象，应按机构数字保存流程分别记录"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_log_fields",
+          "page": 8,
+          "claim": "转录记录表字段包括载体标识、设备与关键设置、信号路径、操作人员、日期、观察到的异常、停止点和生成文件标识",
+          "anchor_type": "fact",
+          "expected_observation": "页面呈现转录记录表，列出上述八类字段。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "呈现一张持续更新的转录记录表，字段包括载体标识、设备与关键设置、信号路径、操作人员、日期、观察到的异常、停止点和生成文件标识",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_management_objects",
+          "page": 8,
+          "claim": "保存文件、工作副本和校验信息属于不同管理对象，应按机构数字保存流程分别记录",
+          "anchor_type": "fact",
+          "expected_observation": "页面分区说明保存文件、工作副本、校验信息为不同管理对象，需分别记录。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "保存文件、工作副本和校验信息属于不同的管理对象，应按机构数字保存流程分别记录",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_log_append",
+            "page": 8,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p8_log_fields": [
+            "baseline"
+          ],
+          "p8_management_objects": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "用一句话收束流程——体检、分流、匹配、短试播和记录都是为了在按播放键前多一层判断",
+        "热处理、清洁剂、重新粘接或拆改卷盘都不存在适用于所有磁带的通用做法，必须依据载体类型、风险和机构程序决定"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_summary",
+          "page": 9,
+          "claim": "体检、分流、匹配、短试播和记录都是为了在按播放键前多一层判断",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面用一句话收束：所有步骤都是为在播放前多一层判断。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用一句话收束流程——体检、分流、匹配、短试播和记录都是为了在按播放键前多一层判断",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_no_universal_method",
+          "page": 9,
+          "claim": "热处理、清洁剂、重新粘接或拆改卷盘不存在适用所有磁带的通用做法，必须依据载体类型、风险和机构程序决定",
+          "anchor_type": "fact",
+          "expected_observation": "页面明确无通用处理做法，须依载体类型、风险与机构程序决定。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "热处理、清洁剂、重新粘接或拆改卷盘都不存在适用于所有磁带的通用做法，必须依据载体类型、风险和机构程序决定",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_summary": [
+            "baseline"
+          ],
+          "p9_no_universal_method": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-5",
+          "page": 9,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "并重申本演示中的卷盘标签、异常照片标记和分流结果都是教学示例，不代表对真实馆藏的诊断。",
+          "source_span": "并重申本演示中的卷盘标签、异常照片标记和分流结果都是教学示例，不代表对真实馆藏的诊断。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p3_flip_layers",
+      "origin_contract_id": "p3_flip_layers",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "请让听众点击卷盘中央的‘翻面’按钮，在‘盒面信息’与‘实物观察’两层之间切换：切换后两侧字段一一对照，并高亮出现分歧的项",
+      "target": "卷盘中央的‘翻面’按钮",
+      "carrier_scope": "content",
+      "semantic_variable": "当前显示信息层",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p3.label_side",
+          "unit_kind": "checkpoint",
+          "label": "盒面信息",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p3.physical_side",
+          "unit_kind": "checkpoint",
+          "label": "实物观察",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "visual_highlight"
+          ]
+        }
+      ],
+      "required_states": [
+        "盒面信息",
+        "实物观察"
+      ],
+      "required_response_channels": [
+        "两侧字段一一对照",
+        "分歧项高亮"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "两侧字段一一对照",
+          "分歧项高亮"
+        ],
+        "per_unit": {
+          "p3.label_side": [
+            "visual_highlight"
+          ],
+          "p3.physical_side": [
+            "visual_highlight"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "两层信息都能切换到，字段一一对照并高亮出现分歧的项。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.label_side",
+            "label": "盒面信息"
+          },
+          {
+            "id": "p3.physical_side",
+            "label": "实物观察"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "盒面信息"
+          },
+          {
+            "id": "state-2",
+            "label": "实物观察"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "两侧字段一一对照"
+          },
+          {
+            "id": "channel-2",
+            "label": "分歧项高亮"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "两层信息都能切换到，字段一一对照并高亮出现分歧的项。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "两层信息都能切换到，字段一一对照并高亮出现分歧的项。",
+      "semantic_purpose": "帮助理解为何应先看实物再信标签、以实测记录为准。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_flip_layers",
+        "page": 3,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_flip_layers:after:p3.label_side",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.label_side",
+            "label": "盒面信息"
+          },
+          {
+            "state_id": "p3_flip_layers:after:p3.physical_side",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.physical_side",
+            "label": "实物观察"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_flip_layers:after:p3.label_side",
+          "p3_flip_layers:after:p3.physical_side"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_hover_signals",
+      "origin_contract_id": "p4_hover_signals",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "依次悬停任一目标时，右侧解释卡、该项的观察要点和一处橙色高亮一起切换到对应部位，让观众逐项看清每个信号长在哪、要看什么",
+      "target": "带盘示意图上的可检查风险信号目标",
+      "carrier_scope": "content",
+      "semantic_variable": "当前检查的风险信号",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 7,
+      "declared_units": [
+        {
+          "unit_id": "p4.winding_edge",
+          "unit_kind": "target",
+          "label": "卷绕松紧与边缘状态",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.warp",
+          "unit_kind": "target",
+          "label": "翘曲",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.mold",
+          "unit_kind": "target",
+          "label": "霉迹",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.shedding",
+          "unit_kind": "target",
+          "label": "粉化或脱落",
+          "ordinal": 4,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.sticking",
+          "unit_kind": "target",
+          "label": "黏连",
+          "ordinal": 5,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.odor",
+          "unit_kind": "target",
+          "label": "异常气味",
+          "ordinal": 6,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        },
+        {
+          "unit_id": "p4.repair",
+          "unit_kind": "target",
+          "label": "既往修补痕迹",
+          "ordinal": 7,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        }
+      ],
+      "required_states": [
+        "卷绕松紧与边缘状态",
+        "翘曲",
+        "霉迹",
+        "粉化或脱落",
+        "黏连",
+        "异常气味",
+        "既往修补痕迹"
+      ],
+      "required_response_channels": [
+        "解释卡",
+        "观察要点",
+        "橙色高亮"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "解释卡",
+          "观察要点",
+          "橙色高亮"
+        ],
+        "per_unit": {
+          "p4.winding_edge": [
+            "semantic_text",
+            "visual_highlight"
+          ],
+          "p4.warp": [
+            "semantic_text",
+            "visual_highlight"
+          ],
+          "p4.mold": [
+            "semantic_text",
+            "visual_highlight"
+          ],
+          "p4.shedding": [
+            "semantic_text",
+            "visual_highlight"
+          ],
+          "p4.sticking": [
+            "semantic_text",
+            "visual_highlight"
+          ],
+          "p4.odor": [
+            "semantic_text",
+            "visual_highlight"
+          ],
+          "p4.repair": [
+            "semantic_text",
+            "visual_highlight"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "依次悬停各目标时，解释卡、观察要点和橙色高亮同步切换到对应部位。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.winding_edge",
+            "label": "卷绕松紧与边缘状态"
+          },
+          {
+            "id": "p4.warp",
+            "label": "翘曲"
+          },
+          {
+            "id": "p4.mold",
+            "label": "霉迹"
+          },
+          {
+            "id": "p4.shedding",
+            "label": "粉化或脱落"
+          },
+          {
+            "id": "p4.sticking",
+            "label": "黏连"
+          },
+          {
+            "id": "p4.odor",
+            "label": "异常气味"
+          },
+          {
+            "id": "p4.repair",
+            "label": "既往修补痕迹"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "卷绕松紧与边缘状态"
+          },
+          {
+            "id": "state-2",
+            "label": "翘曲"
+          },
+          {
+            "id": "state-3",
+            "label": "霉迹"
+          },
+          {
+            "id": "state-4",
+            "label": "粉化或脱落"
+          },
+          {
+            "id": "state-5",
+            "label": "黏连"
+          },
+          {
+            "id": "state-6",
+            "label": "异常气味"
+          },
+          {
+            "id": "state-7",
+            "label": "既往修补痕迹"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "解释卡"
+          },
+          {
+            "id": "channel-2",
+            "label": "观察要点"
+          },
+          {
+            "id": "channel-3",
+            "label": "橙色高亮"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "依次悬停各目标时，解释卡、观察要点和橙色高亮同步切换到对应部位。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "依次悬停各目标时，解释卡、观察要点和橙色高亮同步切换到对应部位。",
+      "semantic_purpose": "让观众逐项看清每个风险信号长在哪、要看什么。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_hover_signals",
+        "page": 4,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.winding_edge",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.winding_edge",
+            "label": "卷绕松紧与边缘状态"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.warp",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.warp",
+            "label": "翘曲"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.mold",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.mold",
+            "label": "霉迹"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.shedding",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.shedding",
+            "label": "粉化或脱落"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.sticking",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.sticking",
+            "label": "黏连"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.odor",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.odor",
+            "label": "异常气味"
+          },
+          {
+            "state_id": "p4_hover_signals:after:p4.repair",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.repair",
+            "label": "既往修补痕迹"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_hover_signals:after:p4.winding_edge",
+          "p4_hover_signals:after:p4.warp",
+          "p4_hover_signals:after:p4.mold",
+          "p4_hover_signals:after:p4.shedding",
+          "p4_hover_signals:after:p4.sticking",
+          "p4_hover_signals:after:p4.odor",
+          "p4_hover_signals:after:p4.repair"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_replay_chain_steps",
+      "origin_contract_id": "p6_replay_chain_steps",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "请设一个由讲者点击‘下一步’手动推进的三阶段过程：第一步确认轨道格式、第二步确认带速、第三步确认均衡方式；每推进一步，链路示意图点亮对应环节并显示‘该项已知/未知’状态，累计结果同步更新",
+      "target": "重放链路示意图",
+      "carrier_scope": "content",
+      "semantic_variable": "重放链确认阶段",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.track_format",
+          "unit_kind": "step",
+          "label": "确认轨道格式",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p6.tape_speed",
+          "unit_kind": "step",
+          "label": "确认带速",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p6.equalization",
+          "unit_kind": "step",
+          "label": "确认均衡方式",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        }
+      ],
+      "required_states": [
+        "确认轨道格式",
+        "确认带速",
+        "确认均衡方式"
+      ],
+      "required_response_channels": [
+        "链路示意图点亮对应环节",
+        "已知/未知状态",
+        "累计结果更新"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "链路示意图点亮对应环节",
+          "已知/未知状态",
+          "累计结果更新"
+        ],
+        "per_unit": {
+          "p6.track_format": [
+            "process_state"
+          ],
+          "p6.tape_speed": [
+            "process_state"
+          ],
+          "p6.equalization": [
+            "process_state"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三步依次推进，链路各环节点亮并显示已知/未知状态，任一环节停在未知时提示不能直接批量转录。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.track_format",
+            "label": "确认轨道格式"
+          },
+          {
+            "id": "p6.tape_speed",
+            "label": "确认带速"
+          },
+          {
+            "id": "p6.equalization",
+            "label": "确认均衡方式"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "确认轨道格式"
+          },
+          {
+            "id": "state-2",
+            "label": "确认带速"
+          },
+          {
+            "id": "state-3",
+            "label": "确认均衡方式"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "链路示意图点亮对应环节"
+          },
+          {
+            "id": "channel-2",
+            "label": "已知/未知状态"
+          },
+          {
+            "id": "channel-3",
+            "label": "累计结果更新"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三步依次推进，链路各环节点亮并显示已知/未知状态，任一环节停在未知时提示不能直接批量转录。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三步依次推进，链路各环节点亮并显示已知/未知状态，任一环节停在未知时提示不能直接批量转录。",
+      "semantic_purpose": "解释重放链每环设置都要与磁带匹配、有未知项就不能开始批量转录。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_replay_chain_steps",
+        "page": 6,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_replay_chain_steps:after:p6.track_format",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.track_format",
+            "label": "确认轨道格式"
+          },
+          {
+            "state_id": "p6_replay_chain_steps:after:p6.tape_speed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.tape_speed",
+            "label": "确认带速"
+          },
+          {
+            "state_id": "p6_replay_chain_steps:after:p6.equalization",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.equalization",
+            "label": "确认均衡方式"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_replay_chain_steps:after:p6.track_format",
+          "p6_replay_chain_steps:after:p6.tape_speed",
+          "p6_replay_chain_steps:after:p6.equalization"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_observation_stages",
+      "origin_contract_id": "p7_observation_stages",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "自动分阶段演示观察重点：先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常；每个阶段的观察项依次点亮并保留，最终停在一个可阅读的完成态",
+      "target": "安全试播观察重点",
+      "carrier_scope": "content",
+      "semantic_variable": "当前观察阶段",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 4,
+      "declared_units": [
+        {
+          "unit_id": "p7.smooth",
+          "unit_kind": "step",
+          "label": "走带是否平稳",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p7.tension",
+          "unit_kind": "step",
+          "label": "张力是否正常",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p7.shedding",
+          "unit_kind": "step",
+          "label": "有无脱落",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        },
+        {
+          "unit_id": "p7.sound",
+          "unit_kind": "step",
+          "label": "声音是否异常",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "process_state"
+          ]
+        }
+      ],
+      "required_states": [
+        "走带是否平稳",
+        "张力是否正常",
+        "有无脱落",
+        "声音是否异常"
+      ],
+      "required_response_channels": [
+        "观察项点亮并保留",
+        "异常阶段橙色标出"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "观察项点亮并保留",
+          "异常阶段橙色标出"
+        ],
+        "per_unit": {
+          "p7.smooth": [
+            "process_state"
+          ],
+          "p7.tension": [
+            "process_state"
+          ],
+          "p7.shedding": [
+            "process_state"
+          ],
+          "p7.sound": [
+            "process_state"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "四个观察阶段依次点亮并保留，最终停在可阅读的完成态。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.smooth",
+            "label": "走带是否平稳"
+          },
+          {
+            "id": "p7.tension",
+            "label": "张力是否正常"
+          },
+          {
+            "id": "p7.shedding",
+            "label": "有无脱落"
+          },
+          {
+            "id": "p7.sound",
+            "label": "声音是否异常"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "走带是否平稳"
+          },
+          {
+            "id": "state-2",
+            "label": "张力是否正常"
+          },
+          {
+            "id": "state-3",
+            "label": "有无脱落"
+          },
+          {
+            "id": "state-4",
+            "label": "声音是否异常"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "观察项点亮并保留"
+          },
+          {
+            "id": "channel-2",
+            "label": "异常阶段橙色标出"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "四个观察阶段依次点亮并保留，最终停在可阅读的完成态。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "四个观察阶段依次点亮并保留，最终停在可阅读的完成态。",
+      "semantic_purpose": "演示安全短试播应依次观察走带、张力、脱落和声音，呼应异常即停手。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_observation_stages",
+        "page": 7,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_observation_stages:stage:p7.smooth",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.smooth",
+            "label": "走带是否平稳"
+          },
+          {
+            "state_id": "p7_observation_stages:stage:p7.tension",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.tension",
+            "label": "张力是否正常"
+          },
+          {
+            "state_id": "p7_observation_stages:stage:p7.shedding",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.shedding",
+            "label": "有无脱落"
+          },
+          {
+            "state_id": "p7_observation_stages:stage:p7.sound",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p7.sound",
+            "label": "声音是否异常"
+          },
+          {
+            "state_id": "p7_observation_stages:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_observation_stages:stage:p7.smooth",
+          "p7_observation_stages:stage:p7.tension",
+          "p7_observation_stages:stage:p7.shedding",
+          "p7_observation_stages:stage:p7.sound",
+          "p7_observation_stages:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_reel_running",
+      "origin_contract_id": "p7_reel_running",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "进入本页后，让带盘持续转动呈现走带状态",
+      "target": "带盘",
+      "carrier_scope": "content",
+      "semantic_variable": "走带状态",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "checkpoint-1",
+          "unit_kind": "checkpoint",
+          "label": "停留本页期间带盘持续转动呈现走带状态。",
+          "ordinal": 1,
+          "trigger": "auto-loop",
+          "expected_response_channels": [
+            "local_motion_or_transition"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "走带状态"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "走带状态"
+        ],
+        "per_unit": {
+          "checkpoint-1": [
+            "local_motion_or_transition"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "停留本页期间带盘持续转动呈现走带状态。"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "checkpoint-1",
+            "label": "停留本页期间带盘持续转动呈现走带状态。"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "走带状态"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "停留本页期间带盘持续转动呈现走带状态。"
+          }
+        ]
+      },
+      "completion_condition": "停留本页期间带盘持续转动呈现走带状态。",
+      "semantic_purpose": "呈现安全短试播时的实际走带状态。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_reel_running",
+        "page": 7,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_reel_running:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "checkpoint-1",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_reel_running:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_log_append",
+      "origin_contract_id": "p8_log_append",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让听众点击‘记录本次操作’，把前面几页得出的观察、决策与停止点逐行追加进日志，每追加一行，右侧的‘可追溯链条’随之延长",
+      "target": "转录记录日志",
+      "carrier_scope": "content",
+      "semantic_variable": "转录记录条目",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "checkpoint-1",
+          "unit_kind": "checkpoint",
+          "label": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "semantic_text"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "日志逐行追加",
+        "可追溯链条延长"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "日志逐行追加",
+          "可追溯链条延长"
+        ],
+        "per_unit": {
+          "checkpoint-1": [
+            "semantic_text"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "checkpoint-1",
+            "label": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "日志逐行追加"
+          },
+          {
+            "id": "channel-2",
+            "label": "可追溯链条延长"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。",
+      "semantic_purpose": "让观众看到判断如何变成可查记录、追溯链如何延长。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_log_append",
+        "page": 8,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_log_append:after:checkpoint-1",
+            "role": "after",
+            "required": true,
+            "unit_id": "checkpoint-1",
+            "label": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_log_append:after:checkpoint-1"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_flip_layers",
+      "page": 3,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_flip_layers:after:p3.label_side",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.label_side",
+          "label": "盒面信息"
+        },
+        {
+          "state_id": "p3_flip_layers:after:p3.physical_side",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.physical_side",
+          "label": "实物观察"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_flip_layers:after:p3.label_side",
+        "p3_flip_layers:after:p3.physical_side"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_hover_signals",
+      "page": 4,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_hover_signals:after:p4.winding_edge",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.winding_edge",
+          "label": "卷绕松紧与边缘状态"
+        },
+        {
+          "state_id": "p4_hover_signals:after:p4.warp",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.warp",
+          "label": "翘曲"
+        },
+        {
+          "state_id": "p4_hover_signals:after:p4.mold",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.mold",
+          "label": "霉迹"
+        },
+        {
+          "state_id": "p4_hover_signals:after:p4.shedding",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.shedding",
+          "label": "粉化或脱落"
+        },
+        {
+          "state_id": "p4_hover_signals:after:p4.sticking",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.sticking",
+          "label": "黏连"
+        },
+        {
+          "state_id": "p4_hover_signals:after:p4.odor",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.odor",
+          "label": "异常气味"
+        },
+        {
+          "state_id": "p4_hover_signals:after:p4.repair",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.repair",
+          "label": "既往修补痕迹"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_hover_signals:after:p4.winding_edge",
+        "p4_hover_signals:after:p4.warp",
+        "p4_hover_signals:after:p4.mold",
+        "p4_hover_signals:after:p4.shedding",
+        "p4_hover_signals:after:p4.sticking",
+        "p4_hover_signals:after:p4.odor",
+        "p4_hover_signals:after:p4.repair"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_replay_chain_steps",
+      "page": 6,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_replay_chain_steps:after:p6.track_format",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.track_format",
+          "label": "确认轨道格式"
+        },
+        {
+          "state_id": "p6_replay_chain_steps:after:p6.tape_speed",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.tape_speed",
+          "label": "确认带速"
+        },
+        {
+          "state_id": "p6_replay_chain_steps:after:p6.equalization",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.equalization",
+          "label": "确认均衡方式"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_replay_chain_steps:after:p6.track_format",
+        "p6_replay_chain_steps:after:p6.tape_speed",
+        "p6_replay_chain_steps:after:p6.equalization"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_observation_stages",
+      "page": 7,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_observation_stages:stage:p7.smooth",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p7.smooth",
+          "label": "走带是否平稳"
+        },
+        {
+          "state_id": "p7_observation_stages:stage:p7.tension",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p7.tension",
+          "label": "张力是否正常"
+        },
+        {
+          "state_id": "p7_observation_stages:stage:p7.shedding",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p7.shedding",
+          "label": "有无脱落"
+        },
+        {
+          "state_id": "p7_observation_stages:stage:p7.sound",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p7.sound",
+          "label": "声音是否异常"
+        },
+        {
+          "state_id": "p7_observation_stages:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_observation_stages:stage:p7.smooth",
+        "p7_observation_stages:stage:p7.tension",
+        "p7_observation_stages:stage:p7.shedding",
+        "p7_observation_stages:stage:p7.sound",
+        "p7_observation_stages:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_reel_running",
+      "page": 7,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_reel_running:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "checkpoint-1",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_reel_running:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_log_append",
+      "page": 8,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_log_append:after:checkpoint-1",
+          "role": "after",
+          "required": true,
+          "unit_id": "checkpoint-1",
+          "label": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_log_append:after:checkpoint-1"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_topic",
+      "page": 1,
+      "source_span": "副标题点明这是给视听档案同行讲的‘开卷磁带上机前体检与风险分流’",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_disclaimer",
+      "page": 1,
+      "source_span": "下方一行小字说明全程以教学示例演示，不代表对任何真实馆藏的诊断",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_preservation_goal",
+      "page": 2,
+      "source_span": "讲清保存性转录的目标不仅是生成一个音频文件，还包括‘以尽可能合适的设备重放原载体，并记录下重放条件与整条信号链的情况’",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_playable_not_ready",
+      "page": 2,
+      "source_span": "‘能够播放’并不等于‘适合继续播放’，更不等于‘已经完成保存’",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_two_layers",
+      "page": 3,
+      "source_span": "本页并排两层信息——一层是‘盒面/容器标签写的内容’，一层是‘上机前应实际记录的载体观察’",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_observation_fields",
+      "page": 3,
+      "source_span": "后者包括容器标签、卷盘类型、磁带宽度、卷绕方向、可见接头位置和已有馆藏标识",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_label_vs_physical",
+      "page": 3,
+      "source_span": "配一句说明‘不能仅凭盒面文字确定实际格式，标签与实物不一致时以实测记录为准’",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_signal_diagram",
+      "page": 4,
+      "source_span": "画一张带盘与磁带边缘、导带路径的示意图，把可检查项标成可悬停的目标——卷绕松紧与边缘状态、翘曲、霉迹、粉化或脱落、黏连、异常气味、既往修补痕迹",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_no_chemical_diagnosis",
+      "page": 4,
+      "source_span": "整页保留一句结论：这些都是风险信号，但不应仅凭单一外观或气味就对磁带材料下化学降解诊断",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_stop_conditions",
+      "page": 5,
+      "source_span": "明确列出应当停止常规试播、转交具备相应条件人员评估的情形——发现疑似霉菌、明显黏连、严重变形，或在播放时出现异常阻力与声响",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_boundary_conclusion",
+      "page": 5,
+      "source_span": "从‘看见异常信号’到‘决定要不要继续上机’，越过这些边界就不再自己硬试",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_chain_match",
+      "page": 6,
+      "source_span": "说明重放设备需要与磁带的轨道格式、带速和适用的均衡方式相匹配，任一项设错都会改变时长、频率响应或可听内容",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_transport_check",
+      "page": 6,
+      "source_span": "磁头、导带路径、压带部件和卷盘驱动状态应在获准流程下检查，避免未知残留物污染后续载体",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_minimal_range",
+      "page": 7,
+      "source_span": "讲清安全试播应从最小必要范围开始，而不是一上来就完整播完整盘",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_observation_points",
+      "page": 7,
+      "source_span": "先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_log_fields",
+      "page": 8,
+      "source_span": "呈现一张持续更新的转录记录表，字段包括载体标识、设备与关键设置、信号路径、操作人员、日期、观察到的异常、停止点和生成文件标识",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_management_objects",
+      "page": 8,
+      "source_span": "保存文件、工作副本和校验信息属于不同的管理对象，应按机构数字保存流程分别记录",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_summary",
+      "page": 9,
+      "source_span": "用一句话收束流程——体检、分流、匹配、短试播和记录都是为了在按播放键前多一层判断",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_no_universal_method",
+      "page": 9,
+      "source_span": "热处理、清洁剂、重新粘接或拆改卷盘都不存在适用于所有磁带的通用做法，必须依据载体类型、风险和机构程序决定",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 1,
+      "source_span": "下方一行小字说明全程以教学示例演示，不代表对任何真实馆藏的诊断。",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 3,
+      "source_span": "请让听众点击卷盘中央的‘翻面’按钮，在‘盒面信息’与‘实物观察’两层之间切换：切换后两侧字段一一对照，并高亮出现分歧的项，配一句说明‘不能仅凭盒面文字确定实际格式，标签与实物不一致时以实测记录为准’，帮助观众理解核验顺序为什么是先看实物再信标签。",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_flip_layers"
+    },
+    {
+      "requirement_id": "constraint-3",
+      "page": 5,
+      "source_span": "用一句阶段结论承接前后：从‘看见异常信号’到‘决定要不要继续上机’，越过这些边界就不再自己硬试，本页保持轻量、不堆数据。",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-4",
+      "page": 6,
+      "source_span": "当任一环节停在‘未知’时，页面给出提示：此时不能直接开始批量转录。",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "constraint-5",
+      "page": 9,
+      "source_span": "并重申本演示中的卷盘标签、异常照片标记和分流结果都是教学示例，不代表对真实馆藏的诊断。",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p3_flip_layers",
+      "page": 3,
+      "source_span": "请让听众点击卷盘中央的‘翻面’按钮，在‘盒面信息’与‘实物观察’两层之间切换：切换后两侧字段一一对照，并高亮出现分歧的项",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_flip_layers"
+    },
+    {
+      "requirement_id": "p4_hover_signals",
+      "page": 4,
+      "source_span": "依次悬停任一目标时，右侧解释卡、该项的观察要点和一处橙色高亮一起切换到对应部位，让观众逐项看清每个信号长在哪、要看什么",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_hover_signals"
+    },
+    {
+      "requirement_id": "p6_replay_chain_steps",
+      "page": 6,
+      "source_span": "请设一个由讲者点击‘下一步’手动推进的三阶段过程：第一步确认轨道格式、第二步确认带速、第三步确认均衡方式；每推进一步，链路示意图点亮对应环节并显示‘该项已知/未知’状态，累计结果同步更新",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_replay_chain_steps"
+    },
+    {
+      "requirement_id": "p7_observation_stages",
+      "page": 7,
+      "source_span": "自动分阶段演示观察重点：先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常；每个阶段的观察项依次点亮并保留，最终停在一个可阅读的完成态",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_observation_stages"
+    },
+    {
+      "requirement_id": "p7_reel_running",
+      "page": 7,
+      "source_span": "进入本页后，让带盘持续转动呈现走带状态",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_reel_running"
+    },
+    {
+      "requirement_id": "p8_log_append",
+      "page": 8,
+      "source_span": "让听众点击‘记录本次操作’，把前面几页得出的观察、决策与停止点逐行追加进日志，每追加一行，右侧的‘可追溯链条’随之延长",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_log_append"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p3_flip_layers",
+        "page": 3,
+        "source_span": "请让听众点击卷盘中央的‘翻面’按钮，在‘盒面信息’与‘实物观察’两层之间切换：切换后两侧字段一一对照，并高亮出现分歧的项",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_flip_layers"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_hover_signals",
+        "page": 4,
+        "source_span": "依次悬停任一目标时，右侧解释卡、该项的观察要点和一处橙色高亮一起切换到对应部位，让观众逐项看清每个信号长在哪、要看什么",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_hover_signals"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_replay_chain_steps",
+        "page": 6,
+        "source_span": "请设一个由讲者点击‘下一步’手动推进的三阶段过程：第一步确认轨道格式、第二步确认带速、第三步确认均衡方式；每推进一步，链路示意图点亮对应环节并显示‘该项已知/未知’状态，累计结果同步更新",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_replay_chain_steps"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_reel_running",
+        "page": 7,
+        "source_span": "进入本页后，让带盘持续转动呈现走带状态",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_reel_running"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_observation_stages",
+        "page": 7,
+        "source_span": "自动分阶段演示观察重点：先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常；每个阶段的观察项依次点亮并保留，最终停在一个可阅读的完成态",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_observation_stages"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_log_append",
+        "page": 8,
+        "source_span": "让听众点击‘记录本次操作’，把前面几页得出的观察、决策与停止点逐行追加进日志，每追加一行，右侧的‘可追溯链条’随之延长",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_log_append"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "selection_closure_adapter_version": "hard_selection_adapter_v3_exact_selection_closure",
+  "plan_sha256": "da8d22434cb1bcea36ae44fbac4b9a9a0b85b9c74c3bc79348fec0b37f68714f"
+}

@@ -1,0 +1,3319 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_g3_en_02",
+  "lang": "en",
+  "page_count": 9,
+  "difficulty_track": "hard_2d",
+  "query_sha256": "3745aa2b08f7dde6bb8b74014a3c849e7a40140cde177ee20c8cbe039eaeb1bb",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "Use \"Center the Light: Setting Köhler Illumination\" as the title and identify this as the supervised brightfield induction for first-time users of an adjustable transmitted-light microscope"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title_identity",
+          "page": 1,
+          "claim": "The cover uses the title \"Center the Light: Setting Köhler Illumination\" and identifies the deck as a supervised brightfield induction for first-time users of an adjustable transmitted-light microscope.",
+          "anchor_type": "entity",
+          "expected_observation": "The settled cover shows the exact title and states it is the supervised brightfield induction for first-time users of an adjustable transmitted-light microscope.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Use \"Center the Light: Setting Köhler Illumination\" as the title and identify this as the supervised brightfield induction for first-time users of an adjustable transmitted-light microscope",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title_identity": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the field diaphragm and the aperture diaphragm do different optical jobs and are not interchangeable brightness controls",
+        "the field diaphragm shapes the lit area conjugate with the specimen",
+        "the aperture diaphragm sits in a plane conjugate with the light source and governs the cone of illumination",
+        "this whole procedure assumes a compatible microscope that actually has both adjustable diaphragms"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_two_jobs",
+          "page": 2,
+          "claim": "The field diaphragm and the aperture diaphragm perform different optical jobs and are not interchangeable brightness controls.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page states the two diaphragms have distinct optical functions and are not brightness controls for one another.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the field diaphragm and the aperture diaphragm do different optical jobs and are not interchangeable brightness controls",
+          "required_state_ids": [
+            "baseline",
+            "p2_plane_hover:after:p2.lamp",
+            "p2_plane_hover:after:p2.field_plane",
+            "p2_plane_hover:after:p2.aperture_plane"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_field_role",
+          "page": 2,
+          "claim": "The field diaphragm shapes the lit area in a plane conjugate with the specimen.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states the field diaphragm shapes the lit area conjugate with the specimen.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the field diaphragm shapes the lit area conjugate with the specimen",
+          "required_state_ids": [
+            "baseline",
+            "p2_plane_hover:after:p2.lamp",
+            "p2_plane_hover:after:p2.field_plane",
+            "p2_plane_hover:after:p2.aperture_plane"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_aperture_role",
+          "page": 2,
+          "claim": "The aperture diaphragm sits in a plane conjugate with the light source and governs the cone of illumination.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states the aperture diaphragm is in a plane conjugate with the source and controls the illumination cone.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the aperture diaphragm sits in a plane conjugate with the light source and governs the cone of illumination",
+          "required_state_ids": [
+            "baseline",
+            "p2_plane_hover:after:p2.lamp",
+            "p2_plane_hover:after:p2.field_plane",
+            "p2_plane_hover:after:p2.aperture_plane"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_requires_both",
+          "page": 2,
+          "claim": "The procedure assumes a compatible microscope that actually has both adjustable diaphragms.",
+          "anchor_type": "fact",
+          "expected_observation": "The page notes the procedure presumes a microscope equipped with both adjustable diaphragms.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this whole procedure assumes a compatible microscope that actually has both adjustable diaphragms",
+          "required_state_ids": [
+            "baseline",
+            "p2_plane_hover:after:p2.lamp",
+            "p2_plane_hover:after:p2.field_plane",
+            "p2_plane_hover:after:p2.aperture_plane"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_plane_hover:after:p2.lamp",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.lamp",
+            "label": "lamp"
+          },
+          {
+            "state_id": "p2_plane_hover:after:p2.field_plane",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.field_plane",
+            "label": "field-diaphragm plane"
+          },
+          {
+            "state_id": "p2_plane_hover:after:p2.aperture_plane",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.aperture_plane",
+            "label": "aperture-diaphragm plane"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_plane_hover",
+            "page": 2,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_plane_hover:after:p2.lamp",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.lamp",
+                "label": "lamp"
+              },
+              {
+                "state_id": "p2_plane_hover:after:p2.field_plane",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.field_plane",
+                "label": "field-diaphragm plane"
+              },
+              {
+                "state_id": "p2_plane_hover:after:p2.aperture_plane",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.aperture_plane",
+                "label": "aperture-diaphragm plane"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_plane_hover:after:p2.lamp",
+              "p2_plane_hover:after:p2.field_plane",
+              "p2_plane_hover:after:p2.aperture_plane"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_plane_hover:after:p2.lamp",
+          "p2_plane_hover:after:p2.field_plane",
+          "p2_plane_hover:after:p2.aperture_plane"
+        ],
+        "anchor_bindings": {
+          "p2_two_jobs": [
+            "baseline",
+            "p2_plane_hover:after:p2.lamp",
+            "p2_plane_hover:after:p2.field_plane",
+            "p2_plane_hover:after:p2.aperture_plane"
+          ],
+          "p2_field_role": [
+            "baseline",
+            "p2_plane_hover:after:p2.lamp",
+            "p2_plane_hover:after:p2.field_plane",
+            "p2_plane_hover:after:p2.aperture_plane"
+          ],
+          "p2_aperture_role": [
+            "baseline",
+            "p2_plane_hover:after:p2.lamp",
+            "p2_plane_hover:after:p2.field_plane",
+            "p2_plane_hover:after:p2.aperture_plane"
+          ],
+          "p2_requires_both": [
+            "baseline",
+            "p2_plane_hover:after:p2.lamp",
+            "p2_plane_hover:after:p2.field_plane",
+            "p2_plane_hover:after:p2.aperture_plane"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "focus the specimen, close the field diaphragm, focus and center its image with the condenser, open the field diaphragm to the appropriate boundary, then set the aperture diaphragm",
+        "Present the alignment sequence for a compatible microscope as an ordered trail"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_alignment_sequence",
+          "page": 3,
+          "claim": "The alignment sequence is: focus the specimen, close the field diaphragm, focus and center its image with the condenser, open the field diaphragm to the appropriate boundary, then set the aperture diaphragm.",
+          "anchor_type": "sequence",
+          "expected_observation": "The settled page lists the five ordered alignment steps in the stated order.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "focus the specimen, close the field diaphragm, focus and center its image with the condenser, open the field diaphragm to the appropriate boundary, then set the aperture diaphragm",
+          "required_state_ids": [
+            "baseline",
+            "p3_step_trail:after:p3.s1",
+            "p3_step_trail:after:p3.s2",
+            "p3_step_trail:after:p3.s3",
+            "p3_step_trail:after:p3.s4",
+            "p3_step_trail:after:p3.s5"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p3_ordered_trail",
+          "page": 3,
+          "claim": "The alignment sequence for a compatible microscope is presented as an ordered trail.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "The steps are laid out as a single ordered trail structure.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "Present the alignment sequence for a compatible microscope as an ordered trail",
+          "required_state_ids": [
+            "baseline",
+            "p3_step_trail:after:p3.s1",
+            "p3_step_trail:after:p3.s2",
+            "p3_step_trail:after:p3.s3",
+            "p3_step_trail:after:p3.s4",
+            "p3_step_trail:after:p3.s5"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s1",
+            "label": "focus the specimen"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s2",
+            "label": "close the field diaphragm"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s3",
+            "label": "focus and center its image with the condenser"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s4",
+            "label": "open the field diaphragm to the appropriate boundary"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s5",
+            "label": "set the aperture diaphragm"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_step_trail",
+            "page": 3,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_step_trail:after:p3.s1",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.s1",
+                "label": "focus the specimen"
+              },
+              {
+                "state_id": "p3_step_trail:after:p3.s2",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.s2",
+                "label": "close the field diaphragm"
+              },
+              {
+                "state_id": "p3_step_trail:after:p3.s3",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.s3",
+                "label": "focus and center its image with the condenser"
+              },
+              {
+                "state_id": "p3_step_trail:after:p3.s4",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.s4",
+                "label": "open the field diaphragm to the appropriate boundary"
+              },
+              {
+                "state_id": "p3_step_trail:after:p3.s5",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.s5",
+                "label": "set the aperture diaphragm"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_step_trail:after:p3.s1",
+              "p3_step_trail:after:p3.s2",
+              "p3_step_trail:after:p3.s3",
+              "p3_step_trail:after:p3.s4",
+              "p3_step_trail:after:p3.s5"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_step_trail:after:p3.s1",
+          "p3_step_trail:after:p3.s2",
+          "p3_step_trail:after:p3.s3",
+          "p3_step_trail:after:p3.s4",
+          "p3_step_trail:after:p3.s5"
+        ],
+        "anchor_bindings": {
+          "p3_alignment_sequence": [
+            "baseline",
+            "p3_step_trail:after:p3.s1",
+            "p3_step_trail:after:p3.s2",
+            "p3_step_trail:after:p3.s3",
+            "p3_step_trail:after:p3.s4",
+            "p3_step_trail:after:p3.s5"
+          ],
+          "p3_ordered_trail": [
+            "baseline",
+            "p3_step_trail:after:p3.s1",
+            "p3_step_trail:after:p3.s2",
+            "p3_step_trail:after:p3.s3",
+            "p3_step_trail:after:p3.s4",
+            "p3_step_trail:after:p3.s5"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the field view resolves from a blurred specimen to a sharply focused specimen",
+        "the field diaphragm closes to leave a small bright polygon of light in a dark surround that reveals its edge"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_focus_stage",
+          "page": 4,
+          "claim": "The field view resolves from a blurred specimen to a sharply focused specimen.",
+          "anchor_type": "fact",
+          "expected_observation": "The page shows the specimen going from blurred to sharply focused.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the field view resolves from a blurred specimen to a sharply focused specimen",
+          "required_state_ids": [
+            "baseline",
+            "p4_staged_focus_close:stage:p4.focus"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p4_closed_polygon",
+          "page": 4,
+          "claim": "The field diaphragm closes to leave a small bright polygon of light in a dark surround whose edge is visible.",
+          "anchor_type": "fact",
+          "expected_observation": "The settled field shows a small bright polygon in a dark surround with a defined edge.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the field diaphragm closes to leave a small bright polygon of light in a dark surround that reveals its edge",
+          "required_state_ids": [
+            "baseline",
+            "p4_staged_focus_close:stage:p4.focus",
+            "p4_staged_focus_close:stage:p4.polygon",
+            "p4_staged_focus_close:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_staged_focus_close:stage:p4.focus",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p4.focus",
+            "label": "a sharply focused specimen"
+          },
+          {
+            "state_id": "p4_staged_focus_close:stage:p4.polygon",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p4.polygon",
+            "label": "closed-down bright polygon"
+          },
+          {
+            "state_id": "p4_staged_focus_close:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_staged_focus_close",
+            "page": 4,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_staged_focus_close:stage:p4.focus",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p4.focus",
+                "label": "a sharply focused specimen"
+              },
+              {
+                "state_id": "p4_staged_focus_close:stage:p4.polygon",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p4.polygon",
+                "label": "closed-down bright polygon"
+              },
+              {
+                "state_id": "p4_staged_focus_close:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_staged_focus_close:stage:p4.focus",
+              "p4_staged_focus_close:stage:p4.polygon",
+              "p4_staged_focus_close:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_staged_focus_close:stage:p4.focus",
+          "p4_staged_focus_close:stage:p4.polygon",
+          "p4_staged_focus_close:settled"
+        ],
+        "anchor_bindings": {
+          "p4_focus_stage": [
+            "baseline",
+            "p4_staged_focus_close:stage:p4.focus"
+          ],
+          "p4_closed_polygon": [
+            "baseline",
+            "p4_staged_focus_close:stage:p4.focus",
+            "p4_staged_focus_close:stage:p4.polygon",
+            "p4_staged_focus_close:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the closed field-diaphragm image is centered and sharpened using the condenser centering and focus adjustments",
+        "not by moving the specimen"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_center_condenser",
+          "page": 5,
+          "claim": "The closed field-diaphragm image is centered and sharpened using the condenser centering and focus adjustments.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states the field image is centered and sharpened with condenser centering and focus adjustments.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the closed field-diaphragm image is centered and sharpened using the condenser centering and focus adjustments",
+          "required_state_ids": [
+            "baseline",
+            "p5_condenser_drag:after:p5.handles"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_not_specimen",
+          "page": 5,
+          "claim": "Centering is achieved with the condenser, not by moving the specimen.",
+          "anchor_type": "fact",
+          "expected_observation": "The page clarifies centering is not done by moving the specimen.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "not by moving the specimen",
+          "required_state_ids": [
+            "baseline",
+            "p5_condenser_drag:after:p5.handles"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_condenser_drag:after:p5.handles",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.handles",
+            "label": "condenser centering handles"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_condenser_drag",
+            "page": 5,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_condenser_drag:after:p5.handles",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.handles",
+                "label": "condenser centering handles"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_condenser_drag:mid:p5.handles",
+              "p5_condenser_drag:after:p5.handles"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_condenser_drag:after:p5.handles"
+        ],
+        "anchor_bindings": {
+          "p5_center_condenser": [
+            "baseline",
+            "p5_condenser_drag:after:p5.handles"
+          ],
+          "p5_not_specimen": [
+            "baseline",
+            "p5_condenser_drag:after:p5.handles"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the field diaphragm is then opened just to the edge of the visible field",
+        "the aperture diaphragm is set afterward to balance resolution and contrast for the specimen at hand rather than to any fixed universal percentage",
+        "at the narrow checkpoint the specimen shows higher contrast and greater depth with softer detail, and at the wide checkpoint it shows finer resolution with lower contrast"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_open_field",
+          "page": 6,
+          "claim": "The field diaphragm is opened just to the edge of the visible field.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states the field diaphragm is opened just to the edge of the visible field.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the field diaphragm is then opened just to the edge of the visible field",
+          "required_state_ids": [
+            "baseline",
+            "p6_aperture_slider:after:p6.narrow",
+            "p6_aperture_slider:after:p6.wide"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_aperture_balance",
+          "page": 6,
+          "claim": "The aperture diaphragm is set afterward to balance resolution and contrast for the specimen at hand, not to any fixed universal percentage.",
+          "anchor_type": "fact",
+          "expected_observation": "The page states the aperture diaphragm is set to balance resolution and contrast per specimen, not to a universal percentage.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the aperture diaphragm is set afterward to balance resolution and contrast for the specimen at hand rather than to any fixed universal percentage",
+          "required_state_ids": [
+            "baseline",
+            "p6_aperture_slider:after:p6.narrow",
+            "p6_aperture_slider:after:p6.wide"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_aperture_tradeoff",
+          "page": 6,
+          "claim": "A narrow aperture yields higher contrast and greater depth with softer detail, while a wide aperture yields finer resolution with lower contrast.",
+          "anchor_type": "comparison",
+          "expected_observation": "The page contrasts narrow versus wide aperture results on contrast, depth, and resolution.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "at the narrow checkpoint the specimen shows higher contrast and greater depth with softer detail, and at the wide checkpoint it shows finer resolution with lower contrast",
+          "required_state_ids": [
+            "baseline",
+            "p6_aperture_slider:after:p6.narrow",
+            "p6_aperture_slider:after:p6.wide"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_aperture_slider:after:p6.narrow",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.narrow",
+            "label": "narrow"
+          },
+          {
+            "state_id": "p6_aperture_slider:after:p6.wide",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.wide",
+            "label": "wide"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_aperture_slider",
+            "page": 6,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_aperture_slider:after:p6.narrow",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.narrow",
+                "label": "narrow"
+              },
+              {
+                "state_id": "p6_aperture_slider:after:p6.wide",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.wide",
+                "label": "wide"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_aperture_slider:after:p6.narrow",
+              "p6_aperture_slider:after:p6.wide"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_aperture_slider:after:p6.narrow",
+          "p6_aperture_slider:after:p6.wide"
+        ],
+        "anchor_bindings": {
+          "p6_open_field": [
+            "baseline",
+            "p6_aperture_slider:after:p6.narrow",
+            "p6_aperture_slider:after:p6.wide"
+          ],
+          "p6_aperture_balance": [
+            "baseline",
+            "p6_aperture_slider:after:p6.narrow",
+            "p6_aperture_slider:after:p6.wide"
+          ],
+          "p6_aperture_tradeoff": [
+            "baseline",
+            "p6_aperture_slider:after:p6.narrow",
+            "p6_aperture_slider:after:p6.wide"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "three field states drawn from real practice — off-center illumination, an unfocused field-diaphragm edge, and a correctly even field",
+        "reveals its diagnosis and the specific corrective adjustment (re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed)"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_three_states",
+          "page": 7,
+          "claim": "The troubleshooting panel presents three field states: off-center illumination, an unfocused field-diaphragm edge, and a correctly even field.",
+          "anchor_type": "visual_structure",
+          "expected_observation": "The settled page shows three distinct field states covering off-center, unfocused edge, and correct even field.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "three field states drawn from real practice — off-center illumination, an unfocused field-diaphragm edge, and a correctly even field",
+          "required_state_ids": [
+            "baseline",
+            "p7_diagnose_click:after:p7.offcenter",
+            "p7_diagnose_click:after:p7.unfocused_edge",
+            "p7_diagnose_click:after:p7.even_field"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p7_state_fixes",
+          "page": 7,
+          "claim": "Each field state maps to a diagnosis and a specific corrective adjustment: re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed.",
+          "anchor_type": "relationship",
+          "expected_observation": "The page pairs each defect state with its diagnosis and the matching corrective adjustment.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "reveals its diagnosis and the specific corrective adjustment (re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed)",
+          "required_state_ids": [
+            "baseline",
+            "p7_diagnose_click:after:p7.offcenter",
+            "p7_diagnose_click:after:p7.unfocused_edge",
+            "p7_diagnose_click:after:p7.even_field"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_diagnose_click:after:p7.offcenter",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.offcenter",
+            "label": "off-center illumination"
+          },
+          {
+            "state_id": "p7_diagnose_click:after:p7.unfocused_edge",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.unfocused_edge",
+            "label": "an unfocused field-diaphragm edge"
+          },
+          {
+            "state_id": "p7_diagnose_click:after:p7.even_field",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.even_field",
+            "label": "a correctly even field"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_diagnose_click",
+            "page": 7,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_diagnose_click:after:p7.offcenter",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.offcenter",
+                "label": "off-center illumination"
+              },
+              {
+                "state_id": "p7_diagnose_click:after:p7.unfocused_edge",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.unfocused_edge",
+                "label": "an unfocused field-diaphragm edge"
+              },
+              {
+                "state_id": "p7_diagnose_click:after:p7.even_field",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.even_field",
+                "label": "a correctly even field"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_diagnose_click:after:p7.offcenter",
+              "p7_diagnose_click:after:p7.unfocused_edge",
+              "p7_diagnose_click:after:p7.even_field"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_diagnose_click:after:p7.offcenter",
+          "p7_diagnose_click:after:p7.unfocused_edge",
+          "p7_diagnose_click:after:p7.even_field"
+        ],
+        "anchor_bindings": {
+          "p7_three_states": [
+            "baseline",
+            "p7_diagnose_click:after:p7.offcenter",
+            "p7_diagnose_click:after:p7.unfocused_edge",
+            "p7_diagnose_click:after:p7.even_field"
+          ],
+          "p7_state_fixes": [
+            "baseline",
+            "p7_diagnose_click:after:p7.offcenter",
+            "p7_diagnose_click:after:p7.unfocused_edge",
+            "p7_diagnose_click:after:p7.even_field"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "the field-diaphragm framing, the condenser focus and centering, and the aperture setting for the new lens",
+        "this sequence is for brightfield and should not be carried unchanged into fluorescence, phase, or darkfield, and that sealed lamps are never realigned by the user"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_revisit_settings",
+          "page": 8,
+          "claim": "After an objective swap the settings to revisit are the field-diaphragm framing, the condenser focus and centering, and the aperture setting for the new lens.",
+          "anchor_type": "fact",
+          "expected_observation": "The page lists the field-diaphragm framing, condenser focus and centering, and aperture setting as the settings to revisit after an objective change.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "the field-diaphragm framing, the condenser focus and centering, and the aperture setting for the new lens",
+          "required_state_ids": [
+            "baseline",
+            "p8_revisit_click:after:p8.framing",
+            "p8_revisit_click:after:p8.condenser",
+            "p8_revisit_click:after:p8.aperture"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_mode_caveat",
+          "page": 8,
+          "claim": "This sequence is for brightfield and should not be carried unchanged into fluorescence, phase, or darkfield, and sealed lamps are never realigned by the user.",
+          "anchor_type": "fact",
+          "expected_observation": "The page notes the brightfield-only scope and that sealed lamps are not user-realigned.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "this sequence is for brightfield and should not be carried unchanged into fluorescence, phase, or darkfield, and that sealed lamps are never realigned by the user",
+          "required_state_ids": [
+            "baseline",
+            "p8_revisit_click:after:p8.framing",
+            "p8_revisit_click:after:p8.condenser",
+            "p8_revisit_click:after:p8.aperture"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_revisit_click:after:p8.framing",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.framing",
+            "label": "the field-diaphragm framing"
+          },
+          {
+            "state_id": "p8_revisit_click:after:p8.condenser",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.condenser",
+            "label": "the condenser focus and centering"
+          },
+          {
+            "state_id": "p8_revisit_click:after:p8.aperture",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.aperture",
+            "label": "the aperture setting for the new lens"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_revisit_click",
+            "page": 8,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_revisit_click:after:p8.framing",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.framing",
+                "label": "the field-diaphragm framing"
+              },
+              {
+                "state_id": "p8_revisit_click:after:p8.condenser",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.condenser",
+                "label": "the condenser focus and centering"
+              },
+              {
+                "state_id": "p8_revisit_click:after:p8.aperture",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.aperture",
+                "label": "the aperture setting for the new lens"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_revisit_click:after:p8.framing",
+              "p8_revisit_click:after:p8.condenser",
+              "p8_revisit_click:after:p8.aperture"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_revisit_click:after:p8.framing",
+          "p8_revisit_click:after:p8.condenser",
+          "p8_revisit_click:after:p8.aperture"
+        ],
+        "anchor_bindings": {
+          "p8_revisit_settings": [
+            "baseline",
+            "p8_revisit_click:after:p8.framing",
+            "p8_revisit_click:after:p8.condenser",
+            "p8_revisit_click:after:p8.aperture"
+          ],
+          "p8_mode_caveat": [
+            "baseline",
+            "p8_revisit_click:after:p8.framing",
+            "p8_revisit_click:after:p8.condenser",
+            "p8_revisit_click:after:p8.aperture"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "restating the five-step order and the distinct roles of the two diaphragms as a takeaway the learner can carry back to their own scope"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_recap",
+          "page": 9,
+          "claim": "The closing restates the five-step order and the distinct roles of the two diaphragms as a takeaway.",
+          "anchor_type": "conclusion",
+          "expected_observation": "The settled closing page restates the five-step order and the two diaphragms' distinct roles.",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "restating the five-step order and the distinct roles of the two diaphragms as a takeaway the learner can carry back to their own scope",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_recap": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_plane_hover",
+      "origin_contract_id": "p2_plane_hover",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Hovering the lamp, the field-diaphragm plane, and the aperture-diaphragm plane in turn highlights that stage on the optical-path ribbon and swaps in its role note, so learners can distinguish all three planes and see which one is conjugate with the specimen versus the source.",
+      "target": "optical-path ribbon planes (lamp, field-diaphragm plane, aperture-diaphragm plane)",
+      "carrier_scope": "content",
+      "semantic_variable": "highlighted optical plane",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.lamp",
+          "unit_kind": "target",
+          "label": "lamp",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "optical-path ribbon stage highlight",
+            "role note"
+          ]
+        },
+        {
+          "unit_id": "p2.field_plane",
+          "unit_kind": "target",
+          "label": "field-diaphragm plane",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "optical-path ribbon stage highlight",
+            "role note"
+          ]
+        },
+        {
+          "unit_id": "p2.aperture_plane",
+          "unit_kind": "target",
+          "label": "aperture-diaphragm plane",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "optical-path ribbon stage highlight",
+            "role note"
+          ]
+        }
+      ],
+      "required_states": [
+        "lamp highlighted",
+        "field-diaphragm plane highlighted",
+        "aperture-diaphragm plane highlighted"
+      ],
+      "required_response_channels": [
+        "optical-path ribbon stage highlight",
+        "role note"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "optical-path ribbon stage highlight",
+          "role note"
+        ],
+        "per_unit": {
+          "p2.lamp": [
+            "optical-path ribbon stage highlight",
+            "role note"
+          ],
+          "p2.field_plane": [
+            "optical-path ribbon stage highlight",
+            "role note"
+          ],
+          "p2.aperture_plane": [
+            "optical-path ribbon stage highlight",
+            "role note"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Each of the three planes can be hovered to highlight its ribbon stage and show its role note."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.lamp",
+            "label": "lamp"
+          },
+          {
+            "id": "p2.field_plane",
+            "label": "field-diaphragm plane"
+          },
+          {
+            "id": "p2.aperture_plane",
+            "label": "aperture-diaphragm plane"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "lamp highlighted"
+          },
+          {
+            "id": "state-2",
+            "label": "field-diaphragm plane highlighted"
+          },
+          {
+            "id": "state-3",
+            "label": "aperture-diaphragm plane highlighted"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "optical-path ribbon stage highlight"
+          },
+          {
+            "id": "channel-2",
+            "label": "role note"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Each of the three planes can be hovered to highlight its ribbon stage and show its role note."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Each of the three planes can be hovered to highlight its ribbon stage and show its role note.",
+      "semantic_purpose": "Help learners distinguish the three planes and which is conjugate with the specimen versus the source.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_plane_hover",
+        "page": 2,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_plane_hover:after:p2.lamp",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.lamp",
+            "label": "lamp"
+          },
+          {
+            "state_id": "p2_plane_hover:after:p2.field_plane",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.field_plane",
+            "label": "field-diaphragm plane"
+          },
+          {
+            "state_id": "p2_plane_hover:after:p2.aperture_plane",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.aperture_plane",
+            "label": "aperture-diaphragm plane"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_plane_hover:after:p2.lamp",
+          "p2_plane_hover:after:p2.field_plane",
+          "p2_plane_hover:after:p2.aperture_plane"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_step_trail",
+      "origin_contract_id": "p3_step_trail",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "A Next control advances through these five steps one at a time; each advance names the control being adjusted and the field appearance it should produce, completed steps stay marked as done, and the current step and the running checklist update together so the correct order is unmistakable.",
+      "target": "five-step alignment trail",
+      "carrier_scope": "content",
+      "semantic_variable": "current alignment step",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p3.s1",
+          "unit_kind": "step",
+          "label": "focus the specimen",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ]
+        },
+        {
+          "unit_id": "p3.s2",
+          "unit_kind": "step",
+          "label": "close the field diaphragm",
+          "ordinal": 2,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ]
+        },
+        {
+          "unit_id": "p3.s3",
+          "unit_kind": "step",
+          "label": "focus and center its image with the condenser",
+          "ordinal": 3,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ]
+        },
+        {
+          "unit_id": "p3.s4",
+          "unit_kind": "step",
+          "label": "open the field diaphragm to the appropriate boundary",
+          "ordinal": 4,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ]
+        },
+        {
+          "unit_id": "p3.s5",
+          "unit_kind": "step",
+          "label": "set the aperture diaphragm",
+          "ordinal": 5,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ]
+        }
+      ],
+      "required_states": [
+        "focus the specimen",
+        "close the field diaphragm",
+        "focus and center its image with the condenser",
+        "open the field diaphragm to the appropriate boundary",
+        "set the aperture diaphragm"
+      ],
+      "required_response_channels": [
+        "named control being adjusted",
+        "field appearance",
+        "running checklist"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "named control being adjusted",
+          "field appearance",
+          "running checklist"
+        ],
+        "per_unit": {
+          "p3.s1": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ],
+          "p3.s2": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ],
+          "p3.s3": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ],
+          "p3.s4": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ],
+          "p3.s5": [
+            "named control being adjusted",
+            "field appearance",
+            "running checklist"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The Next control advances through all five steps, keeping completed steps marked and updating the current step and checklist together."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.s1",
+            "label": "focus the specimen"
+          },
+          {
+            "id": "p3.s2",
+            "label": "close the field diaphragm"
+          },
+          {
+            "id": "p3.s3",
+            "label": "focus and center its image with the condenser"
+          },
+          {
+            "id": "p3.s4",
+            "label": "open the field diaphragm to the appropriate boundary"
+          },
+          {
+            "id": "p3.s5",
+            "label": "set the aperture diaphragm"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "focus the specimen"
+          },
+          {
+            "id": "state-2",
+            "label": "close the field diaphragm"
+          },
+          {
+            "id": "state-3",
+            "label": "focus and center its image with the condenser"
+          },
+          {
+            "id": "state-4",
+            "label": "open the field diaphragm to the appropriate boundary"
+          },
+          {
+            "id": "state-5",
+            "label": "set the aperture diaphragm"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "named control being adjusted"
+          },
+          {
+            "id": "channel-2",
+            "label": "field appearance"
+          },
+          {
+            "id": "channel-3",
+            "label": "running checklist"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The Next control advances through all five steps, keeping completed steps marked and updating the current step and checklist together."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "The Next control advances through all five steps, keeping completed steps marked and updating the current step and checklist together.",
+      "semantic_purpose": "Make the correct ordered alignment sequence unmistakable.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_step_trail",
+        "page": 3,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s1",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s1",
+            "label": "focus the specimen"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s2",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s2",
+            "label": "close the field diaphragm"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s3",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s3",
+            "label": "focus and center its image with the condenser"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s4",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s4",
+            "label": "open the field diaphragm to the appropriate boundary"
+          },
+          {
+            "state_id": "p3_step_trail:after:p3.s5",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.s5",
+            "label": "set the aperture diaphragm"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_step_trail:after:p3.s1",
+          "p3_step_trail:after:p3.s2",
+          "p3_step_trail:after:p3.s3",
+          "p3_step_trail:after:p3.s4",
+          "p3_step_trail:after:p3.s5"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_staged_focus_close",
+      "origin_contract_id": "p4_staged_focus_close",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "The staged view starts when the page opens, passes through these two named stages, keeps the focused state visible, and stops on the closed-down bright polygon that the next step will center.",
+      "target": "staged field view",
+      "carrier_scope": "content",
+      "semantic_variable": "field appearance stage",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p4.focus",
+          "unit_kind": "step",
+          "label": "a sharply focused specimen",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "field view"
+          ]
+        },
+        {
+          "unit_id": "p4.polygon",
+          "unit_kind": "step",
+          "label": "closed-down bright polygon",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "field view"
+          ]
+        }
+      ],
+      "required_states": [
+        "a blurred specimen",
+        "a sharply focused specimen",
+        "closed-down bright polygon"
+      ],
+      "required_response_channels": [
+        "field view"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "field view"
+        ],
+        "per_unit": {
+          "p4.focus": [
+            "field view"
+          ],
+          "p4.polygon": [
+            "field view"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "The staged view starts on page open, passes through the focus and close stages, and stops on the closed-down bright polygon."
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.focus",
+            "label": "a sharply focused specimen"
+          },
+          {
+            "id": "p4.polygon",
+            "label": "closed-down bright polygon"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "a blurred specimen"
+          },
+          {
+            "id": "state-2",
+            "label": "a sharply focused specimen"
+          },
+          {
+            "id": "state-3",
+            "label": "closed-down bright polygon"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "field view"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "The staged view starts on page open, passes through the focus and close stages, and stops on the closed-down bright polygon."
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "The staged view starts on page open, passes through the focus and close stages, and stops on the closed-down bright polygon.",
+      "semantic_purpose": "Show the opening focus-then-close stages that produce the polygon the next step will center.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_staged_focus_close",
+        "page": 4,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_staged_focus_close:stage:p4.focus",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p4.focus",
+            "label": "a sharply focused specimen"
+          },
+          {
+            "state_id": "p4_staged_focus_close:stage:p4.polygon",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p4.polygon",
+            "label": "closed-down bright polygon"
+          },
+          {
+            "state_id": "p4_staged_focus_close:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_staged_focus_close:stage:p4.focus",
+          "p4_staged_focus_close:stage:p4.polygon",
+          "p4_staged_focus_close:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_condenser_drag",
+      "origin_contract_id": "p5_condenser_drag",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Drag the on-screen condenser centering handles to move the bright polygon toward the middle; the polygon slides across the field while the centered-versus-offset indicator and the edge-sharpness readout update together, so learners see when the field image is both centered and crisply focused.",
+      "target": "bright polygon moved by condenser centering handles",
+      "carrier_scope": "content",
+      "semantic_variable": "polygon centering position",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p5.handles",
+          "unit_kind": "target",
+          "label": "condenser centering handles",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "centered-versus-offset indicator",
+            "edge-sharpness readout"
+          ]
+        }
+      ],
+      "required_states": [
+        "offset",
+        "centered"
+      ],
+      "required_response_channels": [
+        "centered-versus-offset indicator",
+        "edge-sharpness readout"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "centered-versus-offset indicator",
+          "edge-sharpness readout"
+        ],
+        "per_unit": {
+          "p5.handles": [
+            "centered-versus-offset indicator",
+            "edge-sharpness readout"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Dragging the handles slides the polygon toward the middle while the centering indicator and edge-sharpness readout update together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.handles",
+            "label": "condenser centering handles"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "offset"
+          },
+          {
+            "id": "state-2",
+            "label": "centered"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "centered-versus-offset indicator"
+          },
+          {
+            "id": "channel-2",
+            "label": "edge-sharpness readout"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Dragging the handles slides the polygon toward the middle while the centering indicator and edge-sharpness readout update together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Dragging the handles slides the polygon toward the middle while the centering indicator and edge-sharpness readout update together.",
+      "semantic_purpose": "Let learners see when the field image is both centered and crisply focused via the condenser.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_condenser_drag",
+        "page": 5,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_condenser_drag:mid:p5.handles",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p5.handles",
+            "label": "condenser centering handles操作中"
+          },
+          {
+            "state_id": "p5_condenser_drag:after:p5.handles",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.handles",
+            "label": "condenser centering handles"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_condenser_drag:mid:p5.handles",
+          "p5_condenser_drag:after:p5.handles"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_aperture_slider",
+      "origin_contract_id": "p6_aperture_slider",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "A slider moves the aperture diaphragm between narrow and wide; at the narrow checkpoint the specimen shows higher contrast and greater depth with softer detail, and at the wide checkpoint it shows finer resolution with lower contrast, while the aperture-plane disc diagram opens and closes alongside — reinforcing that this control shapes the illumination cone, not overall brightness.",
+      "target": "aperture diaphragm slider",
+      "carrier_scope": "content",
+      "semantic_variable": "aperture diaphragm opening",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p6.narrow",
+          "unit_kind": "checkpoint",
+          "label": "narrow",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "specimen appearance",
+            "aperture-plane disc diagram"
+          ]
+        },
+        {
+          "unit_id": "p6.wide",
+          "unit_kind": "checkpoint",
+          "label": "wide",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "specimen appearance",
+            "aperture-plane disc diagram"
+          ]
+        }
+      ],
+      "required_states": [
+        "narrow",
+        "wide"
+      ],
+      "required_response_channels": [
+        "specimen appearance",
+        "aperture-plane disc diagram"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "specimen appearance",
+          "aperture-plane disc diagram"
+        ],
+        "per_unit": {
+          "p6.narrow": [
+            "specimen appearance",
+            "aperture-plane disc diagram"
+          ],
+          "p6.wide": [
+            "specimen appearance",
+            "aperture-plane disc diagram"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Both narrow and wide checkpoints are reachable and show their linked specimen appearance and disc-diagram state."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.narrow",
+            "label": "narrow"
+          },
+          {
+            "id": "p6.wide",
+            "label": "wide"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "narrow"
+          },
+          {
+            "id": "state-2",
+            "label": "wide"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "specimen appearance"
+          },
+          {
+            "id": "channel-2",
+            "label": "aperture-plane disc diagram"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Both narrow and wide checkpoints are reachable and show their linked specimen appearance and disc-diagram state."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Both narrow and wide checkpoints are reachable and show their linked specimen appearance and disc-diagram state.",
+      "semantic_purpose": "Reinforce that the aperture control shapes the illumination cone, trading resolution against contrast, not overall brightness.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_aperture_slider",
+        "page": 6,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_aperture_slider:after:p6.narrow",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.narrow",
+            "label": "narrow"
+          },
+          {
+            "state_id": "p6_aperture_slider:after:p6.wide",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.wide",
+            "label": "wide"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_aperture_slider:after:p6.narrow",
+          "p6_aperture_slider:after:p6.wide"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_diagnose_click",
+      "origin_contract_id": "p7_diagnose_click",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Clicking each state reveals its diagnosis and the specific corrective adjustment (re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed), and both the written diagnosis and the highlighted control on the optical-path ribbon change together, so learners can match a defect they see to the right fix.",
+      "target": "troubleshooting field states",
+      "carrier_scope": "content",
+      "semantic_variable": "selected field defect state",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p7.offcenter",
+          "unit_kind": "target",
+          "label": "off-center illumination",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "written diagnosis",
+            "highlighted control on the optical-path ribbon"
+          ]
+        },
+        {
+          "unit_id": "p7.unfocused_edge",
+          "unit_kind": "target",
+          "label": "an unfocused field-diaphragm edge",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "written diagnosis",
+            "highlighted control on the optical-path ribbon"
+          ]
+        },
+        {
+          "unit_id": "p7.even_field",
+          "unit_kind": "target",
+          "label": "a correctly even field",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "written diagnosis",
+            "highlighted control on the optical-path ribbon"
+          ]
+        }
+      ],
+      "required_states": [
+        "off-center illumination",
+        "an unfocused field-diaphragm edge",
+        "a correctly even field"
+      ],
+      "required_response_channels": [
+        "written diagnosis",
+        "highlighted control on the optical-path ribbon"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "written diagnosis",
+          "highlighted control on the optical-path ribbon"
+        ],
+        "per_unit": {
+          "p7.offcenter": [
+            "written diagnosis",
+            "highlighted control on the optical-path ribbon"
+          ],
+          "p7.unfocused_edge": [
+            "written diagnosis",
+            "highlighted control on the optical-path ribbon"
+          ],
+          "p7.even_field": [
+            "written diagnosis",
+            "highlighted control on the optical-path ribbon"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Clicking each of the three states reveals its diagnosis and changes the written diagnosis and the highlighted ribbon control together."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.offcenter",
+            "label": "off-center illumination"
+          },
+          {
+            "id": "p7.unfocused_edge",
+            "label": "an unfocused field-diaphragm edge"
+          },
+          {
+            "id": "p7.even_field",
+            "label": "a correctly even field"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "off-center illumination"
+          },
+          {
+            "id": "state-2",
+            "label": "an unfocused field-diaphragm edge"
+          },
+          {
+            "id": "state-3",
+            "label": "a correctly even field"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "written diagnosis"
+          },
+          {
+            "id": "channel-2",
+            "label": "highlighted control on the optical-path ribbon"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Clicking each of the three states reveals its diagnosis and changes the written diagnosis and the highlighted ribbon control together."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Clicking each of the three states reveals its diagnosis and changes the written diagnosis and the highlighted ribbon control together.",
+      "semantic_purpose": "Help learners match a defect they see to the right corrective fix.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_diagnose_click",
+        "page": 7,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_diagnose_click:after:p7.offcenter",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.offcenter",
+            "label": "off-center illumination"
+          },
+          {
+            "state_id": "p7_diagnose_click:after:p7.unfocused_edge",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.unfocused_edge",
+            "label": "an unfocused field-diaphragm edge"
+          },
+          {
+            "state_id": "p7_diagnose_click:after:p7.even_field",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.even_field",
+            "label": "a correctly even field"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_diagnose_click:after:p7.offcenter",
+          "p7_diagnose_click:after:p7.unfocused_edge",
+          "p7_diagnose_click:after:p7.even_field"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_revisit_click",
+      "origin_contract_id": "p8_revisit_click",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "Clicking each affected setting on a reversible step trail marks it as \"revisit\" and shows why it shifts with magnification, so the restore routine is explicit.",
+      "target": "reversible step trail of affected settings",
+      "carrier_scope": "content",
+      "semantic_variable": "setting flagged for revisit",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.framing",
+          "unit_kind": "target",
+          "label": "the field-diaphragm framing",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "revisit marker",
+            "explanation of why it shifts with magnification"
+          ]
+        },
+        {
+          "unit_id": "p8.condenser",
+          "unit_kind": "target",
+          "label": "the condenser focus and centering",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "revisit marker",
+            "explanation of why it shifts with magnification"
+          ]
+        },
+        {
+          "unit_id": "p8.aperture",
+          "unit_kind": "target",
+          "label": "the aperture setting for the new lens",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "revisit marker",
+            "explanation of why it shifts with magnification"
+          ]
+        }
+      ],
+      "required_states": [
+        "revisit"
+      ],
+      "required_response_channels": [
+        "revisit marker",
+        "explanation of why it shifts with magnification"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "revisit marker",
+          "explanation of why it shifts with magnification"
+        ],
+        "per_unit": {
+          "p8.framing": [
+            "revisit marker",
+            "explanation of why it shifts with magnification"
+          ],
+          "p8.condenser": [
+            "revisit marker",
+            "explanation of why it shifts with magnification"
+          ],
+          "p8.aperture": [
+            "revisit marker",
+            "explanation of why it shifts with magnification"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "Clicking each affected setting marks it as \"revisit\" and shows why it shifts with magnification."
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.framing",
+            "label": "the field-diaphragm framing"
+          },
+          {
+            "id": "p8.condenser",
+            "label": "the condenser focus and centering"
+          },
+          {
+            "id": "p8.aperture",
+            "label": "the aperture setting for the new lens"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "revisit"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "revisit marker"
+          },
+          {
+            "id": "channel-2",
+            "label": "explanation of why it shifts with magnification"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "Clicking each affected setting marks it as \"revisit\" and shows why it shifts with magnification."
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "Clicking each affected setting marks it as \"revisit\" and shows why it shifts with magnification.",
+      "semantic_purpose": "Make explicit which settings must be restored after an objective change.",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_revisit_click",
+        "page": 8,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_revisit_click:after:p8.framing",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.framing",
+            "label": "the field-diaphragm framing"
+          },
+          {
+            "state_id": "p8_revisit_click:after:p8.condenser",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.condenser",
+            "label": "the condenser focus and centering"
+          },
+          {
+            "state_id": "p8_revisit_click:after:p8.aperture",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.aperture",
+            "label": "the aperture setting for the new lens"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_revisit_click:after:p8.framing",
+          "p8_revisit_click:after:p8.condenser",
+          "p8_revisit_click:after:p8.aperture"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_plane_hover",
+      "page": 2,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_plane_hover:after:p2.lamp",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.lamp",
+          "label": "lamp"
+        },
+        {
+          "state_id": "p2_plane_hover:after:p2.field_plane",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.field_plane",
+          "label": "field-diaphragm plane"
+        },
+        {
+          "state_id": "p2_plane_hover:after:p2.aperture_plane",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.aperture_plane",
+          "label": "aperture-diaphragm plane"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_plane_hover:after:p2.lamp",
+        "p2_plane_hover:after:p2.field_plane",
+        "p2_plane_hover:after:p2.aperture_plane"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_step_trail",
+      "page": 3,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_step_trail:after:p3.s1",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.s1",
+          "label": "focus the specimen"
+        },
+        {
+          "state_id": "p3_step_trail:after:p3.s2",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.s2",
+          "label": "close the field diaphragm"
+        },
+        {
+          "state_id": "p3_step_trail:after:p3.s3",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.s3",
+          "label": "focus and center its image with the condenser"
+        },
+        {
+          "state_id": "p3_step_trail:after:p3.s4",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.s4",
+          "label": "open the field diaphragm to the appropriate boundary"
+        },
+        {
+          "state_id": "p3_step_trail:after:p3.s5",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.s5",
+          "label": "set the aperture diaphragm"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_step_trail:after:p3.s1",
+        "p3_step_trail:after:p3.s2",
+        "p3_step_trail:after:p3.s3",
+        "p3_step_trail:after:p3.s4",
+        "p3_step_trail:after:p3.s5"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_staged_focus_close",
+      "page": 4,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_staged_focus_close:stage:p4.focus",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p4.focus",
+          "label": "a sharply focused specimen"
+        },
+        {
+          "state_id": "p4_staged_focus_close:stage:p4.polygon",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p4.polygon",
+          "label": "closed-down bright polygon"
+        },
+        {
+          "state_id": "p4_staged_focus_close:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_staged_focus_close:stage:p4.focus",
+        "p4_staged_focus_close:stage:p4.polygon",
+        "p4_staged_focus_close:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_condenser_drag",
+      "page": 5,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_condenser_drag:mid:p5.handles",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p5.handles",
+          "label": "condenser centering handles操作中"
+        },
+        {
+          "state_id": "p5_condenser_drag:after:p5.handles",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.handles",
+          "label": "condenser centering handles"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_condenser_drag:mid:p5.handles",
+        "p5_condenser_drag:after:p5.handles"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_aperture_slider",
+      "page": 6,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_aperture_slider:after:p6.narrow",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.narrow",
+          "label": "narrow"
+        },
+        {
+          "state_id": "p6_aperture_slider:after:p6.wide",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.wide",
+          "label": "wide"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_aperture_slider:after:p6.narrow",
+        "p6_aperture_slider:after:p6.wide"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_diagnose_click",
+      "page": 7,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_diagnose_click:after:p7.offcenter",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.offcenter",
+          "label": "off-center illumination"
+        },
+        {
+          "state_id": "p7_diagnose_click:after:p7.unfocused_edge",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.unfocused_edge",
+          "label": "an unfocused field-diaphragm edge"
+        },
+        {
+          "state_id": "p7_diagnose_click:after:p7.even_field",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.even_field",
+          "label": "a correctly even field"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_diagnose_click:after:p7.offcenter",
+        "p7_diagnose_click:after:p7.unfocused_edge",
+        "p7_diagnose_click:after:p7.even_field"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_revisit_click",
+      "page": 8,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_revisit_click:after:p8.framing",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.framing",
+          "label": "the field-diaphragm framing"
+        },
+        {
+          "state_id": "p8_revisit_click:after:p8.condenser",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.condenser",
+          "label": "the condenser focus and centering"
+        },
+        {
+          "state_id": "p8_revisit_click:after:p8.aperture",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.aperture",
+          "label": "the aperture setting for the new lens"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_revisit_click:after:p8.framing",
+        "p8_revisit_click:after:p8.condenser",
+        "p8_revisit_click:after:p8.aperture"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title_identity",
+      "page": 1,
+      "source_span": "Use \"Center the Light: Setting Köhler Illumination\" as the title and identify this as the supervised brightfield induction for first-time users of an adjustable transmitted-light microscope",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_two_jobs",
+      "page": 2,
+      "source_span": "the field diaphragm and the aperture diaphragm do different optical jobs and are not interchangeable brightness controls",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_field_role",
+      "page": 2,
+      "source_span": "the field diaphragm shapes the lit area conjugate with the specimen",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_aperture_role",
+      "page": 2,
+      "source_span": "the aperture diaphragm sits in a plane conjugate with the light source and governs the cone of illumination",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_requires_both",
+      "page": 2,
+      "source_span": "this whole procedure assumes a compatible microscope that actually has both adjustable diaphragms",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_alignment_sequence",
+      "page": 3,
+      "source_span": "focus the specimen, close the field diaphragm, focus and center its image with the condenser, open the field diaphragm to the appropriate boundary, then set the aperture diaphragm",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_ordered_trail",
+      "page": 3,
+      "source_span": "Present the alignment sequence for a compatible microscope as an ordered trail",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_focus_stage",
+      "page": 4,
+      "source_span": "the field view resolves from a blurred specimen to a sharply focused specimen",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_closed_polygon",
+      "page": 4,
+      "source_span": "the field diaphragm closes to leave a small bright polygon of light in a dark surround that reveals its edge",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_center_condenser",
+      "page": 5,
+      "source_span": "the closed field-diaphragm image is centered and sharpened using the condenser centering and focus adjustments",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_not_specimen",
+      "page": 5,
+      "source_span": "not by moving the specimen",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_open_field",
+      "page": 6,
+      "source_span": "the field diaphragm is then opened just to the edge of the visible field",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_aperture_balance",
+      "page": 6,
+      "source_span": "the aperture diaphragm is set afterward to balance resolution and contrast for the specimen at hand rather than to any fixed universal percentage",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_aperture_tradeoff",
+      "page": 6,
+      "source_span": "at the narrow checkpoint the specimen shows higher contrast and greater depth with softer detail, and at the wide checkpoint it shows finer resolution with lower contrast",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_three_states",
+      "page": 7,
+      "source_span": "three field states drawn from real practice — off-center illumination, an unfocused field-diaphragm edge, and a correctly even field",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_state_fixes",
+      "page": 7,
+      "source_span": "reveals its diagnosis and the specific corrective adjustment (re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed)",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_revisit_settings",
+      "page": 8,
+      "source_span": "the field-diaphragm framing, the condenser focus and centering, and the aperture setting for the new lens",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_mode_caveat",
+      "page": 8,
+      "source_span": "this sequence is for brightfield and should not be carried unchanged into fluorescence, phase, or darkfield, and that sealed lamps are never realigned by the user",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_recap",
+      "page": 9,
+      "source_span": "restating the five-step order and the distinct roles of the two diaphragms as a takeaway the learner can carry back to their own scope",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p2_plane_hover",
+      "page": 2,
+      "source_span": "Hovering the lamp, the field-diaphragm plane, and the aperture-diaphragm plane in turn highlights that stage on the optical-path ribbon and swaps in its role note, so learners can distinguish all three planes and see which one is conjugate with the specimen versus the source.",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_plane_hover"
+    },
+    {
+      "requirement_id": "p3_step_trail",
+      "page": 3,
+      "source_span": "A Next control advances through these five steps one at a time; each advance names the control being adjusted and the field appearance it should produce, completed steps stay marked as done, and the current step and the running checklist update together so the correct order is unmistakable.",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_step_trail"
+    },
+    {
+      "requirement_id": "p4_staged_focus_close",
+      "page": 4,
+      "source_span": "The staged view starts when the page opens, passes through these two named stages, keeps the focused state visible, and stops on the closed-down bright polygon that the next step will center.",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_staged_focus_close"
+    },
+    {
+      "requirement_id": "p5_condenser_drag",
+      "page": 5,
+      "source_span": "Drag the on-screen condenser centering handles to move the bright polygon toward the middle; the polygon slides across the field while the centered-versus-offset indicator and the edge-sharpness readout update together, so learners see when the field image is both centered and crisply focused.",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_condenser_drag"
+    },
+    {
+      "requirement_id": "p6_aperture_slider",
+      "page": 6,
+      "source_span": "A slider moves the aperture diaphragm between narrow and wide; at the narrow checkpoint the specimen shows higher contrast and greater depth with softer detail, and at the wide checkpoint it shows finer resolution with lower contrast, while the aperture-plane disc diagram opens and closes alongside — reinforcing that this control shapes the illumination cone, not overall brightness.",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_aperture_slider"
+    },
+    {
+      "requirement_id": "p7_diagnose_click",
+      "page": 7,
+      "source_span": "Clicking each state reveals its diagnosis and the specific corrective adjustment (re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed), and both the written diagnosis and the highlighted control on the optical-path ribbon change together, so learners can match a defect they see to the right fix.",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_diagnose_click"
+    },
+    {
+      "requirement_id": "p8_revisit_click",
+      "page": 8,
+      "source_span": "Clicking each affected setting on a reversible step trail marks it as \"revisit\" and shows why it shifts with magnification, so the restore routine is explicit.",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_revisit_click"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_plane_hover",
+        "page": 2,
+        "source_span": "Hovering the lamp, the field-diaphragm plane, and the aperture-diaphragm plane in turn highlights that stage on the optical-path ribbon and swaps in its role note, so learners can distinguish all three planes and see which one is conjugate with the specimen versus the source.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_plane_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_step_trail",
+        "page": 3,
+        "source_span": "A Next control advances through these five steps one at a time; each advance names the control being adjusted and the field appearance it should produce, completed steps stay marked as done, and the current step and the running checklist update together so the correct order is unmistakable.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_step_trail"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_staged_focus_close",
+        "page": 4,
+        "source_span": "The staged view starts when the page opens, passes through these two named stages, keeps the focused state visible, and stops on the closed-down bright polygon that the next step will center.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_staged_focus_close"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_condenser_drag",
+        "page": 5,
+        "source_span": "Drag the on-screen condenser centering handles to move the bright polygon toward the middle; the polygon slides across the field while the centered-versus-offset indicator and the edge-sharpness readout update together, so learners see when the field image is both centered and crisply focused.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_condenser_drag"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_aperture_slider",
+        "page": 6,
+        "source_span": "A slider moves the aperture diaphragm between narrow and wide; at the narrow checkpoint the specimen shows higher contrast and greater depth with softer detail, and at the wide checkpoint it shows finer resolution with lower contrast, while the aperture-plane disc diagram opens and closes alongside — reinforcing that this control shapes the illumination cone, not overall brightness.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_aperture_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_diagnose_click",
+        "page": 7,
+        "source_span": "Clicking each state reveals its diagnosis and the specific corrective adjustment (re-center with the condenser, refocus the field-diaphragm image, or confirm no change needed), and both the written diagnosis and the highlighted control on the optical-path ribbon change together, so learners can match a defect they see to the right fix.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_diagnose_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_revisit_click",
+        "page": 8,
+        "source_span": "Clicking each affected setting on a reversible step trail marks it as \"revisit\" and shows why it shifts with magnification, so the restore routine is explicit.",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_revisit_click"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "c74eb1aa380451e1464a467d18d5d36d281103f17c3ef22a72b5ae7a27e16e2a"
+}

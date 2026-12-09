@@ -1,0 +1,1348 @@
+{
+  "case_id": "qbv3_e3_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜为什么先别急着播",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜盒面说的 ≠ 实物是的",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "卷盘中央的‘翻面’按钮",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "请让听众点击卷盘中央的‘翻面’按钮，在‘盒面信息’与‘实物观察’两层之间切换：切换后两侧字段一一对照，并高亮出现分歧的项",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜带盘上的风险信号",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "带盘示意图上的可检查风险信号目标",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "依次悬停任一目标时，右侧解释卡、该项的观察要点和一处橙色高亮一起切换到对应部位，让观众逐项看清每个信号长在哪、要看什么",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜必须停手的边界",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜把重放链一环环装起来",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "重放链路示意图",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "请设一个由讲者点击‘下一步’手动推进的三阶段过程：第一步确认轨道格式、第二步确认带速、第三步确认均衡方式；每推进一步，链路示意图点亮对应环节并显示‘该项已知/未知’状态，累计结果同步更新",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜安全短试播怎么做",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "安全试播观察重点",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "自动分阶段演示观察重点：先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常；每个阶段的观察项依次点亮并保留，最终停在一个可阅读的完成态",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G3",
+      "page": 7,
+      "label_zh": "带盘",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "进入本页后，让带盘持续转动呈现走带状态",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK-2"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜一张会长大的转录日志",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "转录记录日志",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "让听众点击‘记录本次操作’，把前面几页得出的观察、决策与停止点逐行追加进日志，每追加一行，右侧的‘可追溯链条’随之延长",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜收束与免责",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“先别按播放键”，副标题点明这是给视听档案同行讲的‘开卷磁带上机前体检与风险分流’；下方一行小字说明全程以教学示例演示，不代表对任何真实馆藏的诊断。一卷磁带的棕色带盘从页侧缓缓转入、标题落定后停住即可，不放密集内容。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“先别按播放键”",
+              "副标题点明这是给视听档案同行讲的‘开卷磁带上机前体检与风险分流’"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜为什么先别急着播",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜为什么先别急着播」要求的内容。",
+          "source_span": "2. 第 2 页｜为什么先别急着播：讲清保存性转录的目标不仅是生成一个音频文件，还包括‘以尽可能合适的设备重放原载体，并记录下重放条件与整条信号链的情况’。明确一句关键提醒：‘能够播放’并不等于‘适合继续播放’，更不等于‘已经完成保存’，这也是后面每一步判断的出发点。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜为什么先别急着播",
+              "讲清保存性转录的目标不仅是生成一个音频文件",
+              "还包括‘以尽可能合适的设备重放原载体",
+              "并记录下重放条件与整条信号链的情况’",
+              "明确一句关键提醒",
+              "‘能够播放’并不等于‘适合继续播放’",
+              "更不等于‘已经完成保存’",
+              "这也是后面每一步判断的出发点"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜盒面说的 ≠ 实物是的",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜盒面说的 ≠ 实物是的」要求的内容。",
+          "source_span": "3. 第 3 页｜盒面说的 ≠ 实物是的：本页并排两层信息——一层是‘盒面/容器标签写的内容’，一层是‘上机前应实际记录的载体观察’，后者包括容器标签、卷盘类型、磁带宽度、卷绕方向、可见接头位置和已有馆藏标识。请让听众点击卷盘中央的‘翻面’按钮，在‘盒面信息’与‘实物观察’两层之间切换：切换后两侧字段一一对照，并高亮出现分歧的项，配一句说明‘不能仅凭盒面文字确定实际格式，标签与实物不一致时以实测记录为准’，帮助观众理解核验顺序为什么是先看实物再信标签。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜盒面说的 ≠ 实物是的",
+              "本页并排两层信息——一层是‘盒面",
+              "容器标签写的内容’",
+              "一层是‘上机前应实际记录的载体观察’",
+              "后者包括容器标签",
+              "卷盘类型",
+              "磁带宽度",
+              "卷绕方向",
+              "可见接头位置和已有馆藏标识",
+              "配一句说明‘不能仅凭盒面文字确定实际格式"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "卷盘中央的‘翻面’按钮：两层信息都能切换到，字段一一对照并高亮出现分歧的项。",
+          "source_span": "请让听众点击卷盘中央的‘翻面’按钮，在‘盒面信息’与‘实物观察’两层之间切换：切换后两侧字段一一对照，并高亮出现分歧的项",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 3 页与「卷盘中央的‘翻面’按钮」相关的主体区域",
+            "target_objects": [
+              "盒面信息",
+              "实物观察",
+              "两侧字段一一对照",
+              "分歧项高亮",
+              "卷盘中央的‘翻面’按钮"
+            ],
+            "trigger_targets": [
+              "盒面信息",
+              "实物观察"
+            ],
+            "response_targets": [
+              "两侧字段一一对照",
+              "分歧项高亮"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "两层信息都能切换到，字段一一对照并高亮出现分歧的项。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "盒面信息",
+                "实物观察"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p3.label_side",
+                  "unit_label": "盒面信息",
+                  "source_target": "盒面信息"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p3.physical_side",
+                  "unit_label": "实物观察",
+                  "source_target": "实物观察"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "盒面信息",
+              "实物观察"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p3.label_side",
+                "unit_kind": "checkpoint",
+                "label": "盒面信息",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p3.physical_side",
+                "unit_kind": "checkpoint",
+                "label": "实物观察",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜带盘上的风险信号",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜带盘上的风险信号」要求的内容。",
+          "source_span": "4. 第 4 页｜带盘上的风险信号：画一张带盘与磁带边缘、导带路径的示意图，把可检查项标成可悬停的目标——卷绕松紧与边缘状态、翘曲、霉迹、粉化或脱落、黏连、异常气味、既往修补痕迹。依次悬停任一目标时，右侧解释卡、该项的观察要点和一处橙色高亮一起切换到对应部位，让观众逐项看清每个信号长在哪、要看什么。整页保留一句结论：这些都是风险信号，但不应仅凭单一外观或气味就对磁带材料下化学降解诊断。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜带盘上的风险信号",
+              "画一张带盘与磁带边缘",
+              "导带路径的示意图",
+              "把可检查项标成可悬停的目标——卷绕松紧与边缘状态",
+              "翘曲",
+              "霉迹",
+              "粉化或脱落",
+              "黏连",
+              "异常气味",
+              "既往修补痕迹"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "带盘示意图上的可检查风险信号目标：依次悬停各目标时，解释卡、观察要点和橙色高亮同步切换到对应部位。",
+          "source_span": "依次悬停任一目标时，右侧解释卡、该项的观察要点和一处橙色高亮一起切换到对应部位，让观众逐项看清每个信号长在哪、要看什么",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 4 页与「带盘示意图上的可检查风险信号目标」相关的主体区域",
+            "target_objects": [
+              "卷绕松紧与边缘状态",
+              "翘曲",
+              "霉迹",
+              "粉化或脱落",
+              "黏连",
+              "异常气味",
+              "既往修补痕迹",
+              "解释卡",
+              "观察要点",
+              "橙色高亮",
+              "带盘示意图上的可检查风险信号目标"
+            ],
+            "trigger_targets": [
+              "卷绕松紧与边缘状态",
+              "翘曲",
+              "霉迹",
+              "粉化或脱落",
+              "黏连",
+              "异常气味",
+              "既往修补痕迹"
+            ],
+            "response_targets": [
+              "解释卡",
+              "观察要点",
+              "橙色高亮"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "依次悬停各目标时，解释卡、观察要点和橙色高亮同步切换到对应部位。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "卷绕松紧与边缘状态",
+              "翘曲",
+              "霉迹",
+              "粉化或脱落",
+              "黏连",
+              "异常气味",
+              "既往修补痕迹"
+            ],
+            "explanation_targets": [
+              "解释卡",
+              "观察要点"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "橙色高亮"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "卷绕松紧与边缘状态",
+                "翘曲",
+                "霉迹",
+                "粉化或脱落",
+                "黏连",
+                "异常气味",
+                "既往修补痕迹"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 7,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p4.winding_edge",
+                  "unit_label": "卷绕松紧与边缘状态",
+                  "source_target": "卷绕松紧与边缘状态"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p4.warp",
+                  "unit_label": "翘曲",
+                  "source_target": "翘曲"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p4.mold",
+                  "unit_label": "霉迹",
+                  "source_target": "霉迹"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p4.shedding",
+                  "unit_label": "粉化或脱落",
+                  "source_target": "粉化或脱落"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "hover",
+                  "unit_id": "p4.sticking",
+                  "unit_label": "黏连",
+                  "source_target": "黏连"
+                },
+                {
+                  "operation_id": "operation-6",
+                  "ordinal": 6,
+                  "action": "hover",
+                  "unit_id": "p4.odor",
+                  "unit_label": "异常气味",
+                  "source_target": "异常气味"
+                },
+                {
+                  "operation_id": "operation-7",
+                  "ordinal": 7,
+                  "action": "hover",
+                  "unit_id": "p4.repair",
+                  "unit_label": "既往修补痕迹",
+                  "source_target": "既往修补痕迹"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "卷绕松紧与边缘状态",
+              "翘曲",
+              "霉迹",
+              "粉化或脱落",
+              "黏连",
+              "异常气味",
+              "既往修补痕迹"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.winding_edge",
+                "unit_kind": "target",
+                "label": "卷绕松紧与边缘状态",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.warp",
+                "unit_kind": "target",
+                "label": "翘曲",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.mold",
+                "unit_kind": "target",
+                "label": "霉迹",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.shedding",
+                "unit_kind": "target",
+                "label": "粉化或脱落",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.sticking",
+                "unit_kind": "target",
+                "label": "黏连",
+                "ordinal": 5,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.odor",
+                "unit_kind": "target",
+                "label": "异常气味",
+                "ordinal": 6,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.repair",
+                "unit_kind": "target",
+                "label": "既往修补痕迹",
+                "ordinal": 7,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜必须停手的边界",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜必须停手的边界」要求的内容。",
+          "source_span": "5. 第 5 页｜必须停手的边界：明确列出应当停止常规试播、转交具备相应条件人员评估的情形——发现疑似霉菌、明显黏连、严重变形，或在播放时出现异常阻力与声响。用一句阶段结论承接前后：从‘看见异常信号’到‘决定要不要继续上机’，越过这些边界就不再自己硬试，本页保持轻量、不堆数据。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜必须停手的边界",
+              "明确列出应当停止常规试播",
+              "转交具备相应条件人员评估的情形——发现疑似霉菌",
+              "明显黏连",
+              "严重变形",
+              "或在播放时出现异常阻力与声响",
+              "用一句阶段结论承接前后",
+              "从‘看见异常信号’到‘决定要不要继续上机’",
+              "越过这些边界就不再自己硬试",
+              "本页保持轻量"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜把重放链一环环装起来",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜把重放链一环环装起来」要求的内容。",
+          "source_span": "6. 第 6 页｜把重放链一环环装起来：说明重放设备需要与磁带的轨道格式、带速和适用的均衡方式相匹配，任一项设错都会改变时长、频率响应或可听内容。请设一个由讲者点击‘下一步’手动推进的三阶段过程：第一步确认轨道格式、第二步确认带速、第三步确认均衡方式；每推进一步，链路示意图点亮对应环节并显示‘该项已知/未知’状态，累计结果同步更新。当任一环节停在‘未知’时，页面给出提示：此时不能直接开始批量转录。另配一句要点，磁头、导带路径、压带部件和卷盘驱动状态应在获准流程下检查，避免未知残留物污染后续载体。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜把重放链一环环装起来",
+              "说明重放设备需要与磁带的轨道格式",
+              "带速和适用的均衡方式相匹配",
+              "任一项设错都会改变时长",
+              "频率响应或可听内容",
+              "当任一环节停在‘未知’时",
+              "页面给出提示",
+              "此时不能直接开始批量转录",
+              "另配一句要点",
+              "磁头"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "重放链路示意图：三步依次推进，链路各环节点亮并显示已知/未知状态，任一环节停在未知时提示不能直接批量转录。",
+          "source_span": "请设一个由讲者点击‘下一步’手动推进的三阶段过程：第一步确认轨道格式、第二步确认带速、第三步确认均衡方式；每推进一步，链路示意图点亮对应环节并显示‘该项已知/未知’状态，累计结果同步更新",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 6 页与「重放链路示意图」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "链路示意图点亮对应环节",
+              "已知/未知状态",
+              "累计结果更新",
+              "重放链路示意图"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "链路示意图点亮对应环节",
+              "已知/未知状态",
+              "累计结果更新"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "三步依次推进，链路各环节点亮并显示已知/未知状态，任一环节停在未知时提示不能直接批量转录。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.tape_speed",
+                  "unit_label": "确认带速",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.equalization",
+                  "unit_label": "确认均衡方式",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p6.track_format"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "确认轨道格式",
+              "确认带速",
+              "确认均衡方式"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.track_format",
+                "unit_kind": "step",
+                "label": "确认轨道格式",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.tape_speed",
+                "unit_kind": "step",
+                "label": "确认带速",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.equalization",
+                "unit_kind": "step",
+                "label": "确认均衡方式",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜安全短试播怎么做",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜安全短试播怎么做」要求的内容。",
+          "source_span": "7. 第 7 页｜安全短试播怎么做：讲清安全试播应从最小必要范围开始，而不是一上来就完整播完整盘。进入本页后，让带盘持续转动呈现走带状态，并自动分阶段演示观察重点：先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常；每个阶段的观察项依次点亮并保留，最终停在一个可阅读的完成态。若演示到异常阶段，用橙色标出，呼应第 5 页‘出现异常阻力与声响就停手’。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜安全短试播怎么做",
+              "讲清安全试播应从最小必要范围开始",
+              "而不是一上来就完整播完整盘",
+              "若演示到异常阶段",
+              "用橙色标出",
+              "呼应第 5 页‘出现异常阻力与声响就停手’"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "安全试播观察重点：四个观察阶段依次点亮并保留，最终停在可阅读的完成态。",
+          "source_span": "自动分阶段演示观察重点：先看走带是否平稳、再看张力是否正常、再看有无脱落、最后听声音是否异常；每个阶段的观察项依次点亮并保留，最终停在一个可阅读的完成态",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 7 页与「安全试播观察重点」相关的主体区域",
+            "target_objects": [
+              "观察项点亮并保留",
+              "异常阶段橙色标出",
+              "安全试播观察重点"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "观察项点亮并保留",
+              "异常阶段橙色标出"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "四个观察阶段依次点亮并保留，最终停在可阅读的完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "观察项点亮并保留",
+                "异常阶段橙色标出"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "走带是否平稳",
+              "张力是否正常",
+              "有无脱落",
+              "声音是否异常"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.smooth",
+                "unit_kind": "step",
+                "label": "走带是否平稳",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.tension",
+                "unit_kind": "step",
+                "label": "张力是否正常",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.shedding",
+                "unit_kind": "step",
+                "label": "有无脱落",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.sound",
+                "unit_kind": "step",
+                "label": "声音是否异常",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P7-HOOK"
+        },
+        {
+          "id": "P7-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "带盘：停留本页期间带盘持续转动呈现走带状态。",
+          "source_span": "进入本页后，让带盘持续转动呈现走带状态",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 7 页与「带盘」相关的主体区域",
+            "target_objects": [
+              "走带状态",
+              "带盘"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "走带状态"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "停留本页期间带盘持续转动呈现走带状态。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "走带状态"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "停留本页期间带盘持续转动呈现走带状态。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "走带状态",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "checkpoint-1",
+                "unit_kind": "checkpoint",
+                "label": "停留本页期间带盘持续转动呈现走带状态。",
+                "ordinal": 1,
+                "trigger": "auto-loop",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G3",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P7-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜一张会长大的转录日志",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜一张会长大的转录日志」要求的内容。",
+          "source_span": "8. 第 8 页｜一张会长大的转录日志：呈现一张持续更新的转录记录表，字段包括载体标识、设备与关键设置、信号路径、操作人员、日期、观察到的异常、停止点和生成文件标识。让听众点击‘记录本次操作’，把前面几页得出的观察、决策与停止点逐行追加进日志，每追加一行，右侧的‘可追溯链条’随之延长，观众能看到判断是怎样变成可查记录的。同时用一小块分区说明：保存文件、工作副本和校验信息属于不同的管理对象，应按机构数字保存流程分别记录。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜一张会长大的转录日志",
+              "呈现一张持续更新的转录记录表",
+              "字段包括载体标识",
+              "设备与关键设置",
+              "信号路径",
+              "操作人员",
+              "日期",
+              "观察到的异常",
+              "停止点和生成文件标识",
+              "观众能看到判断是怎样变成可查记录的"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "转录记录日志：点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。",
+          "source_span": "让听众点击‘记录本次操作’，把前面几页得出的观察、决策与停止点逐行追加进日志，每追加一行，右侧的‘可追溯链条’随之延长",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 8 页与「转录记录日志」相关的主体区域",
+            "target_objects": [
+              "转录记录日志",
+              "日志逐行追加",
+              "可追溯链条延长"
+            ],
+            "trigger_targets": [
+              "转录记录日志"
+            ],
+            "response_targets": [
+              "日志逐行追加",
+              "可追溯链条延长"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "转录记录日志"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "checkpoint-1",
+                  "unit_label": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。",
+                  "source_target": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "checkpoint-1",
+                "unit_kind": "checkpoint",
+                "label": "点击‘记录本次操作’后逐行追加观察、决策与停止点，可追溯链条随之延长。",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束与免责",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束与免责」要求的内容。",
+          "source_span": "9. 第 9 页｜收束与免责：用一句话收束流程——体检、分流、匹配、短试播和记录都是为了在按播放键前多一层判断。再明确一条边界：热处理、清洁剂、重新粘接或拆改卷盘都不存在适用于所有磁带的通用做法，必须依据载体类型、风险和机构程序决定；并重申本演示中的卷盘标签、异常照片标记和分流结果都是教学示例，不代表对真实馆藏的诊断。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束与免责",
+              "用一句话收束流程——体检",
+              "分流",
+              "匹配",
+              "短试播和记录都是为了在按播放键前多一层判断",
+              "再明确一条边界",
+              "热处理",
+              "清洁剂",
+              "重新粘接或拆改卷盘都不存在适用于所有磁带的通用做法",
+              "必须依据载体类型"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

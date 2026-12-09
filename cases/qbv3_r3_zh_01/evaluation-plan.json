@@ -1,0 +1,4029 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_r3_zh_01",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "high_interaction",
+  "query_sha256": "d1fda5dcc6522af197bc3d5740ccaaaea32c27a393bde7581ad85124821e57ac",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "主标题“公式复制断裂的审计优先级价值”",
+        "再用一句核心问题“结构差异能否变成可解释的审计排序，而不是被全部误报为错误？”建立预期"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_main_title",
+          "page": 1,
+          "claim": "封面主标题为“公式复制断裂的审计优先级价值”",
+          "anchor_type": "entity",
+          "expected_observation": "封面显示主标题“公式复制断裂的审计优先级价值”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "主标题“公式复制断裂的审计优先级价值”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_core_question",
+          "page": 1,
+          "claim": "封面用核心问题“结构差异能否变成可解释的审计排序，而不是被全部误报为错误？”建立预期",
+          "anchor_type": "fact",
+          "expected_observation": "封面出现核心问题句，明确结构差异能否转化为可解释审计排序而非全部误报。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "再用一句核心问题“结构差异能否变成可解释的审计排序，而不是被全部误报为错误？”建立预期",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_main_title": [
+            "baseline"
+          ],
+          "p1_core_question": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并列列出电子表格错误的五种类型——错误引用、遗漏范围、复制后未更新的公式、硬编码常量、业务逻辑错误",
+        "并明确指出结构检测只能覆盖其中一部分",
+        "补一句本方法定位是“提示风险优先级”，不是“证明工作簿正确”",
+        "并用不同底色区分“结构可见”与“需业务语义判断”两类"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_five_error_types",
+          "page": 2,
+          "claim": "列出电子表格错误的五种类型：错误引用、遗漏范围、复制后未更新的公式、硬编码常量、业务逻辑错误",
+          "anchor_type": "entity",
+          "expected_observation": "页面并列出现五种错误类型且命名正确。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并列列出电子表格错误的五种类型——错误引用、遗漏范围、复制后未更新的公式、硬编码常量、业务逻辑错误",
+          "required_state_ids": [
+            "baseline",
+            "p2_error_types_stage:stage:p2.type1",
+            "p2_error_types_stage:stage:p2.type2",
+            "p2_error_types_stage:stage:p2.type3",
+            "p2_error_types_stage:stage:p2.type4",
+            "p2_error_types_stage:stage:p2.type5"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_structure_partial",
+          "page": 2,
+          "claim": "结构检测只能覆盖这些错误类型中的一部分",
+          "anchor_type": "fact",
+          "expected_observation": "页面明确说明结构检测只覆盖部分错误类型。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并明确指出结构检测只能覆盖其中一部分",
+          "required_state_ids": [
+            "baseline",
+            "p2_error_types_stage:stage:p2.type1",
+            "p2_error_types_stage:stage:p2.type2",
+            "p2_error_types_stage:stage:p2.type3",
+            "p2_error_types_stage:stage:p2.type4",
+            "p2_error_types_stage:stage:p2.type5",
+            "p2_error_types_stage:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_positioning",
+          "page": 2,
+          "claim": "本方法定位是“提示风险优先级”，不是“证明工作簿正确”",
+          "anchor_type": "fact",
+          "expected_observation": "页面出现方法定位说明，区分风险优先级提示与证明正确。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "补一句本方法定位是“提示风险优先级”，不是“证明工作簿正确”",
+          "required_state_ids": [
+            "baseline",
+            "p2_error_types_stage:stage:p2.type1",
+            "p2_error_types_stage:stage:p2.type2",
+            "p2_error_types_stage:stage:p2.type3",
+            "p2_error_types_stage:stage:p2.type4",
+            "p2_error_types_stage:stage:p2.type5",
+            "p2_error_types_stage:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_two_categories",
+          "page": 2,
+          "claim": "用不同底色区分“结构可见”与“需业务语义判断”两类错误",
+          "anchor_type": "visual_structure",
+          "expected_observation": "五种类型按底色分为结构可见与需业务语义判断两组。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并用不同底色区分“结构可见”与“需业务语义判断”两类",
+          "required_state_ids": [
+            "baseline",
+            "p2_error_types_stage:stage:p2.type1",
+            "p2_error_types_stage:stage:p2.type2",
+            "p2_error_types_stage:stage:p2.type3",
+            "p2_error_types_stage:stage:p2.type4",
+            "p2_error_types_stage:stage:p2.type5",
+            "p2_error_types_stage:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type1",
+            "label": "错误引用"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type2",
+            "label": "遗漏范围"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type3",
+            "label": "复制后未更新的公式"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type4",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type4",
+            "label": "硬编码常量"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type5",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type5",
+            "label": "业务逻辑错误"
+          },
+          {
+            "state_id": "p2_error_types_stage:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_error_types_stage",
+            "page": 2,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_error_types_stage:stage:p2.type1",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.type1",
+                "label": "错误引用"
+              },
+              {
+                "state_id": "p2_error_types_stage:stage:p2.type2",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.type2",
+                "label": "遗漏范围"
+              },
+              {
+                "state_id": "p2_error_types_stage:stage:p2.type3",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.type3",
+                "label": "复制后未更新的公式"
+              },
+              {
+                "state_id": "p2_error_types_stage:stage:p2.type4",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.type4",
+                "label": "硬编码常量"
+              },
+              {
+                "state_id": "p2_error_types_stage:stage:p2.type5",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p2.type5",
+                "label": "业务逻辑错误"
+              },
+              {
+                "state_id": "p2_error_types_stage:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_error_types_stage:stage:p2.type1",
+              "p2_error_types_stage:stage:p2.type2",
+              "p2_error_types_stage:stage:p2.type3",
+              "p2_error_types_stage:stage:p2.type4",
+              "p2_error_types_stage:stage:p2.type5",
+              "p2_error_types_stage:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_error_types_stage:stage:p2.type1",
+          "p2_error_types_stage:stage:p2.type2",
+          "p2_error_types_stage:stage:p2.type3",
+          "p2_error_types_stage:stage:p2.type4",
+          "p2_error_types_stage:stage:p2.type5",
+          "p2_error_types_stage:settled"
+        ],
+        "anchor_bindings": {
+          "p2_five_error_types": [
+            "baseline",
+            "p2_error_types_stage:stage:p2.type1",
+            "p2_error_types_stage:stage:p2.type2",
+            "p2_error_types_stage:stage:p2.type3",
+            "p2_error_types_stage:stage:p2.type4",
+            "p2_error_types_stage:stage:p2.type5"
+          ],
+          "p2_structure_partial": [
+            "baseline",
+            "p2_error_types_stage:stage:p2.type1",
+            "p2_error_types_stage:stage:p2.type2",
+            "p2_error_types_stage:stage:p2.type3",
+            "p2_error_types_stage:stage:p2.type4",
+            "p2_error_types_stage:stage:p2.type5",
+            "p2_error_types_stage:settled"
+          ],
+          "p2_positioning": [
+            "baseline",
+            "p2_error_types_stage:stage:p2.type1",
+            "p2_error_types_stage:stage:p2.type2",
+            "p2_error_types_stage:stage:p2.type3",
+            "p2_error_types_stage:stage:p2.type4",
+            "p2_error_types_stage:stage:p2.type5",
+            "p2_error_types_stage:settled"
+          ],
+          "p2_two_categories": [
+            "baseline",
+            "p2_error_types_stage:stage:p2.type1",
+            "p2_error_types_stage:stage:p2.type2",
+            "p2_error_types_stage:stage:p2.type3",
+            "p2_error_types_stage:stage:p2.type4",
+            "p2_error_types_stage:stage:p2.type5",
+            "p2_error_types_stage:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明把公式转换为相对引用等规范化形式，可以识别位置不同但结构相似的公式家族",
+        "而同一区域内公式模式的突然变化可作为审计候选信号——但也可能来自小计、边界条件或合法业务例外"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_normalization",
+          "page": 3,
+          "claim": "把公式转换为相对引用等规范化形式可识别位置不同但结构相似的公式家族",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明规范化公式用于识别结构相似的公式家族。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明把公式转换为相对引用等规范化形式，可以识别位置不同但结构相似的公式家族",
+          "required_state_ids": [
+            "baseline",
+            "p3_candidate_click:after:p3.candidate"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_pattern_signal",
+          "page": 3,
+          "claim": "公式模式突然变化可作为审计候选信号，但也可能来自小计、边界条件或合法业务例外",
+          "anchor_type": "fact",
+          "expected_observation": "页面同时呈现模式变化作为候选信号及其可能的合法来源。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "而同一区域内公式模式的突然变化可作为审计候选信号——但也可能来自小计、边界条件或合法业务例外",
+          "required_state_ids": [
+            "baseline",
+            "p3_candidate_click:after:p3.candidate"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_candidate_click:after:p3.candidate",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.candidate",
+            "label": "异常候选单元格"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_candidate_click",
+            "page": 3,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_candidate_click:after:p3.candidate",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.candidate",
+                "label": "异常候选单元格"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_candidate_click:after:p3.candidate"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_candidate_click:after:p3.candidate"
+        ],
+        "anchor_bindings": {
+          "p3_normalization": [
+            "baseline",
+            "p3_candidate_click:after:p3.candidate"
+          ],
+          "p3_pattern_signal": [
+            "baseline",
+            "p3_candidate_click:after:p3.candidate"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "用含 Input、Rates、Calc、Summary 四张工作表的示例工作簿",
+        "（公式数量、植入异常数与审计耗时均标注为示例数据）",
+        "说明依赖图能表示单元格与工作表之间的引用关系，并观察异常单元格的上游来源与下游影响范围"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_four_sheets",
+          "page": 4,
+          "claim": "示例工作簿包含 Input、Rates、Calc、Summary 四张工作表",
+          "anchor_type": "entity",
+          "expected_observation": "跨表依赖图中出现 Input、Rates、Calc、Summary 四张工作表。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用含 Input、Rates、Calc、Summary 四张工作表的示例工作簿",
+          "required_state_ids": [
+            "baseline",
+            "p4_node_hover:after:p4.input",
+            "p4_node_hover:after:p4.rates",
+            "p4_node_hover:after:p4.calc",
+            "p4_node_hover:after:p4.summary"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p4_example_data",
+          "page": 4,
+          "claim": "公式数量、植入异常数与审计耗时均标注为示例数据",
+          "anchor_type": "fact",
+          "expected_observation": "页面把公式数量、植入异常数与审计耗时明确标注为示例数据。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "（公式数量、植入异常数与审计耗时均标注为示例数据）",
+          "required_state_ids": [
+            "baseline",
+            "p4_node_hover:after:p4.input",
+            "p4_node_hover:after:p4.rates",
+            "p4_node_hover:after:p4.calc",
+            "p4_node_hover:after:p4.summary",
+            "p4_node_hover:after:p4.anomaly"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p4_dependency_graph",
+          "page": 4,
+          "claim": "依赖图表示单元格与工作表之间的引用关系，并展示异常单元格的上游来源与下游影响范围",
+          "anchor_type": "relationship",
+          "expected_observation": "依赖图呈现引用关系，并可看出异常单元格的上下游范围。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明依赖图能表示单元格与工作表之间的引用关系，并观察异常单元格的上游来源与下游影响范围",
+          "required_state_ids": [
+            "baseline",
+            "p4_node_hover:after:p4.input",
+            "p4_node_hover:after:p4.rates",
+            "p4_node_hover:after:p4.calc",
+            "p4_node_hover:after:p4.summary",
+            "p4_node_hover:after:p4.anomaly"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.input",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.input",
+            "label": "Input"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.rates",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.rates",
+            "label": "Rates"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.calc",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.calc",
+            "label": "Calc"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.summary",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.summary",
+            "label": "Summary"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.anomaly",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.anomaly",
+            "label": "异常节点"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_direction_pulse",
+            "page": 4,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_direction_pulse:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_node_hover",
+            "page": 4,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_node_hover:after:p4.input",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.input",
+                "label": "Input"
+              },
+              {
+                "state_id": "p4_node_hover:after:p4.rates",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.rates",
+                "label": "Rates"
+              },
+              {
+                "state_id": "p4_node_hover:after:p4.calc",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.calc",
+                "label": "Calc"
+              },
+              {
+                "state_id": "p4_node_hover:after:p4.summary",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.summary",
+                "label": "Summary"
+              },
+              {
+                "state_id": "p4_node_hover:after:p4.anomaly",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.anomaly",
+                "label": "异常节点"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_node_hover:after:p4.input",
+              "p4_node_hover:after:p4.rates",
+              "p4_node_hover:after:p4.calc",
+              "p4_node_hover:after:p4.summary",
+              "p4_node_hover:after:p4.anomaly"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_node_hover:after:p4.input",
+          "p4_node_hover:after:p4.rates",
+          "p4_node_hover:after:p4.calc",
+          "p4_node_hover:after:p4.summary",
+          "p4_node_hover:after:p4.anomaly"
+        ],
+        "anchor_bindings": {
+          "p4_four_sheets": [
+            "baseline",
+            "p4_node_hover:after:p4.input",
+            "p4_node_hover:after:p4.rates",
+            "p4_node_hover:after:p4.calc",
+            "p4_node_hover:after:p4.summary"
+          ],
+          "p4_example_data": [
+            "baseline",
+            "p4_node_hover:after:p4.input",
+            "p4_node_hover:after:p4.rates",
+            "p4_node_hover:after:p4.calc",
+            "p4_node_hover:after:p4.summary",
+            "p4_node_hover:after:p4.anomaly"
+          ],
+          "p4_dependency_graph": [
+            "baseline",
+            "p4_node_hover:after:p4.input",
+            "p4_node_hover:after:p4.rates",
+            "p4_node_hover:after:p4.calc",
+            "p4_node_hover:after:p4.summary",
+            "p4_node_hover:after:p4.anomaly"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "设置“复制断裂、依赖异常、硬编码常量”三个可点选的候选信号",
+        "请让评审人看清没有任何单一信号能同时压低误报又不漏检",
+        "气味只是风险提示、不是错误证明"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_three_signals",
+          "page": 5,
+          "claim": "设置“复制断裂、依赖异常、硬编码常量”三个可点选候选信号",
+          "anchor_type": "entity",
+          "expected_observation": "页面提供复制断裂、依赖异常、硬编码常量三个可点选信号。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "设置“复制断裂、依赖异常、硬编码常量”三个可点选的候选信号",
+          "required_state_ids": [
+            "baseline",
+            "p5_signal_switch:after:p5.copybreak",
+            "p5_signal_switch:after:p5.depanomaly",
+            "p5_signal_switch:after:p5.hardcoded"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p5_no_single_signal",
+          "page": 5,
+          "claim": "没有任何单一信号能同时压低误报又不漏检",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面让评审看清单一信号无法同时压低误报与避免漏检。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "请让评审人看清没有任何单一信号能同时压低误报又不漏检",
+          "required_state_ids": [
+            "baseline",
+            "p5_signal_switch:after:p5.copybreak",
+            "p5_signal_switch:after:p5.depanomaly",
+            "p5_signal_switch:after:p5.hardcoded"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p5_smell_hint",
+          "page": 5,
+          "claim": "气味只是风险提示、不是错误证明",
+          "anchor_type": "fact",
+          "expected_observation": "页面强调气味为风险提示而非错误证明。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "气味只是风险提示、不是错误证明",
+          "required_state_ids": [
+            "baseline",
+            "p5_signal_switch:after:p5.copybreak",
+            "p5_signal_switch:after:p5.depanomaly",
+            "p5_signal_switch:after:p5.hardcoded"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_signal_switch:after:p5.copybreak",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.copybreak",
+            "label": "复制断裂"
+          },
+          {
+            "state_id": "p5_signal_switch:after:p5.depanomaly",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.depanomaly",
+            "label": "依赖异常"
+          },
+          {
+            "state_id": "p5_signal_switch:after:p5.hardcoded",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.hardcoded",
+            "label": "硬编码常量"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_risk_pulse",
+            "page": 5,
+            "strategy_id": "animation.sustained_semantic_roi",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_risk_pulse:observed"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          },
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_signal_switch",
+            "page": 5,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_signal_switch:after:p5.copybreak",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.copybreak",
+                "label": "复制断裂"
+              },
+              {
+                "state_id": "p5_signal_switch:after:p5.depanomaly",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.depanomaly",
+                "label": "依赖异常"
+              },
+              {
+                "state_id": "p5_signal_switch:after:p5.hardcoded",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.hardcoded",
+                "label": "硬编码常量"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_signal_switch:after:p5.copybreak",
+              "p5_signal_switch:after:p5.depanomaly",
+              "p5_signal_switch:after:p5.hardcoded"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_signal_switch:after:p5.copybreak",
+          "p5_signal_switch:after:p5.depanomaly",
+          "p5_signal_switch:after:p5.hardcoded"
+        ],
+        "anchor_bindings": {
+          "p5_three_signals": [
+            "baseline",
+            "p5_signal_switch:after:p5.copybreak",
+            "p5_signal_switch:after:p5.depanomaly",
+            "p5_signal_switch:after:p5.hardcoded"
+          ],
+          "p5_no_single_signal": [
+            "baseline",
+            "p5_signal_switch:after:p5.copybreak",
+            "p5_signal_switch:after:p5.depanomaly",
+            "p5_signal_switch:after:p5.hardcoded"
+          ],
+          "p5_smell_hint": [
+            "baseline",
+            "p5_signal_switch:after:p5.copybreak",
+            "p5_signal_switch:after:p5.depanomaly",
+            "p5_signal_switch:after:p5.hardcoded"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "强调验证要设审计名额（预算）而不是任意统计阈值",
+        "比较本方法排序与随机顺序基线在同一预算下暴露的有效异常条数",
+        "页面同时标注评价将综合准确率相关指标、前若干条有效异常、审计时间与评审者之间的一致性",
+        "这里的审计预算，就是评审人最多愿意逐条复核多少个候选"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_budget_not_threshold",
+          "page": 6,
+          "claim": "验证要设审计名额（预算）而不是任意统计阈值",
+          "anchor_type": "fact",
+          "expected_observation": "页面强调以审计名额预算而非任意统计阈值进行验证。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "强调验证要设审计名额（预算）而不是任意统计阈值",
+          "required_state_ids": [
+            "baseline",
+            "p6_budget_slider:after:p6.q10",
+            "p6_budget_slider:after:p6.q20",
+            "p6_budget_slider:after:p6.q30"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_baseline_compare",
+          "page": 6,
+          "claim": "在同一预算下比较本方法排序与随机顺序基线暴露的有效异常条数",
+          "anchor_type": "comparison",
+          "expected_observation": "只检查两种排序在相同审计预算下比较，页面给出的命中数、曲线和审计时间能够相互回算；不核验 query 未提供的外部实验数据。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "比较本方法排序与随机顺序基线在同一预算下暴露的有效异常条数",
+          "required_state_ids": [
+            "baseline",
+            "p6_budget_slider:after:p6.q10",
+            "p6_budget_slider:after:p6.q20",
+            "p6_budget_slider:after:p6.q30"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_evaluation_metrics",
+          "page": 6,
+          "claim": "评价综合准确率相关指标、前若干条有效异常、审计时间与评审者之间的一致性",
+          "anchor_type": "fact",
+          "expected_observation": "页面标注评价所用的多项指标。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "页面同时标注评价将综合准确率相关指标、前若干条有效异常、审计时间与评审者之间的一致性",
+          "required_state_ids": [
+            "baseline",
+            "p6_budget_slider:after:p6.q10",
+            "p6_budget_slider:after:p6.q20",
+            "p6_budget_slider:after:p6.q30"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_plain_language_budget",
+          "page": 6,
+          "claim": "这里的审计预算，就是评审人最多愿意逐条复核多少个候选",
+          "anchor_type": "fact",
+          "expected_observation": "The page visibly communicates: 这里的审计预算，就是评审人最多愿意逐条复核多少个候选",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "这里的审计预算，就是评审人最多愿意逐条复核多少个候选",
+          "required_state_ids": [
+            "baseline",
+            "p6_budget_slider:after:p6.q10",
+            "p6_budget_slider:after:p6.q20",
+            "p6_budget_slider:after:p6.q30"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_budget_slider:after:p6.q10",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.q10",
+            "label": "10 条"
+          },
+          {
+            "state_id": "p6_budget_slider:after:p6.q20",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.q20",
+            "label": "20 条"
+          },
+          {
+            "state_id": "p6_budget_slider:after:p6.q30",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.q30",
+            "label": "30 条"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_budget_slider",
+            "page": 6,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_budget_slider:after:p6.q10",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.q10",
+                "label": "10 条"
+              },
+              {
+                "state_id": "p6_budget_slider:after:p6.q20",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.q20",
+                "label": "20 条"
+              },
+              {
+                "state_id": "p6_budget_slider:after:p6.q30",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.q30",
+                "label": "30 条"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_budget_slider:after:p6.q10",
+              "p6_budget_slider:after:p6.q20",
+              "p6_budget_slider:after:p6.q30"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_budget_slider:after:p6.q10",
+          "p6_budget_slider:after:p6.q20",
+          "p6_budget_slider:after:p6.q30"
+        ],
+        "anchor_bindings": {
+          "p6_budget_not_threshold": [
+            "baseline",
+            "p6_budget_slider:after:p6.q10",
+            "p6_budget_slider:after:p6.q20",
+            "p6_budget_slider:after:p6.q30"
+          ],
+          "p6_baseline_compare": [
+            "baseline",
+            "p6_budget_slider:after:p6.q10",
+            "p6_budget_slider:after:p6.q20",
+            "p6_budget_slider:after:p6.q30"
+          ],
+          "p6_evaluation_metrics": [
+            "baseline",
+            "p6_budget_slider:after:p6.q10",
+            "p6_budget_slider:after:p6.q20",
+            "p6_budget_slider:after:p6.q30"
+          ],
+          "p6_plain_language_budget": [
+            "baseline",
+            "p6_budget_slider:after:p6.q10",
+            "p6_budget_slider:after:p6.q20",
+            "p6_budget_slider:after:p6.q30"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "说明验证需明确真值建立方式与训练/测试隔离",
+        "并同步累计更新混淆矩阵的四格数字与当前一致率",
+        "这里的混淆矩阵，就是把正确命中、漏掉、误报和正确排除各有多少列成四格；一致率表示评审判断与既定真值有多大比例相同"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_truth_isolation",
+          "page": 7,
+          "claim": "验证需明确真值建立方式与训练/测试隔离",
+          "anchor_type": "fact",
+          "expected_observation": "页面说明真值建立方式与训练/测试隔离的必要性。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明验证需明确真值建立方式与训练/测试隔离",
+          "required_state_ids": [
+            "baseline",
+            "p7_reveal_step:after:p7.revealnext"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_confusion_matrix",
+          "page": 7,
+          "claim": "累计更新混淆矩阵的四格数字与当前一致率",
+          "anchor_type": "visual_structure",
+          "expected_observation": "只检查四格数字与页面逐条揭示的真值标签累计一致，一致率可由已展示数据回算；不把未提供的外部真值当作答案。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并同步累计更新混淆矩阵的四格数字与当前一致率",
+          "required_state_ids": [
+            "baseline",
+            "p7_reveal_step:after:p7.revealnext"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_plain_language_matrix",
+          "page": 7,
+          "claim": "这里的混淆矩阵，就是把正确命中、漏掉、误报和正确排除各有多少列成四格；一致率表示评审判断与既定真值有多大比例相同",
+          "anchor_type": "fact",
+          "expected_observation": "The page visibly communicates: 这里的混淆矩阵，就是把正确命中、漏掉、误报和正确排除各有多少列成四格；一致率表示评审判断与既定真值有多大比例相同",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "这里的混淆矩阵，就是把正确命中、漏掉、误报和正确排除各有多少列成四格；一致率表示评审判断与既定真值有多大比例相同",
+          "required_state_ids": [
+            "baseline",
+            "p7_reveal_step:after:p7.revealnext"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_reveal_step:after:p7.revealnext",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.revealnext",
+            "label": "揭示下一条"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p7_reveal_step",
+            "page": 7,
+            "strategy_id": "process.manual_step_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p7_reveal_step:after:p7.revealnext",
+                "role": "after",
+                "required": true,
+                "unit_id": "p7.revealnext",
+                "label": "揭示下一条"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p7_reveal_step:after:p7.revealnext"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p7_reveal_step:after:p7.revealnext"
+        ],
+        "anchor_bindings": {
+          "p7_truth_isolation": [
+            "baseline",
+            "p7_reveal_step:after:p7.revealnext"
+          ],
+          "p7_confusion_matrix": [
+            "baseline",
+            "p7_reveal_step:after:p7.revealnext"
+          ],
+          "p7_plain_language_matrix": [
+            "baseline",
+            "p7_reveal_step:after:p7.revealnext"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并排给出三类意见——算法解释、业务注释、独立评审意见",
+        "用一个结构上明显断裂却在业务上完全合法的例子",
+        "说明最终判断必须结合业务语义与人工复核，结构证据不能单独定案"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_three_opinions",
+          "page": 8,
+          "claim": "对同一候选单元格并排给出算法解释、业务注释、独立评审意见三类意见",
+          "anchor_type": "comparison",
+          "expected_observation": "页面并排呈现算法解释、业务注释、独立评审意见三类意见。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并排给出三类意见——算法解释、业务注释、独立评审意见",
+          "required_state_ids": [
+            "baseline",
+            "p8_panel_switch:after:p8.algo",
+            "p8_panel_switch:after:p8.business",
+            "p8_panel_switch:after:p8.review"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_legal_valid_example",
+          "page": 8,
+          "claim": "用一个结构上明显断裂却在业务上完全合法的例子说明",
+          "anchor_type": "fact",
+          "expected_observation": "只检查页面给出一个具名示例，并清楚解释其为何结构断裂但在该页声明的业务语义下合法；不判断未提供的真实业务规则。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用一个结构上明显断裂却在业务上完全合法的例子",
+          "required_state_ids": [
+            "baseline",
+            "p8_panel_switch:after:p8.algo",
+            "p8_panel_switch:after:p8.business",
+            "p8_panel_switch:after:p8.review"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p8_structure_not_alone",
+          "page": 8,
+          "claim": "最终判断必须结合业务语义与人工复核，结构证据不能单独定案",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面得出结构证据不能单独定案、需结合业务语义与人工复核的结论。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明最终判断必须结合业务语义与人工复核，结构证据不能单独定案",
+          "required_state_ids": [
+            "baseline",
+            "p8_panel_switch:after:p8.algo",
+            "p8_panel_switch:after:p8.business",
+            "p8_panel_switch:after:p8.review"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_panel_switch:after:p8.algo",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.algo",
+            "label": "算法解释"
+          },
+          {
+            "state_id": "p8_panel_switch:after:p8.business",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.business",
+            "label": "业务注释"
+          },
+          {
+            "state_id": "p8_panel_switch:after:p8.review",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.review",
+            "label": "独立评审意见"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_panel_switch",
+            "page": 8,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_panel_switch:after:p8.algo",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.algo",
+                "label": "算法解释"
+              },
+              {
+                "state_id": "p8_panel_switch:after:p8.business",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.business",
+                "label": "业务注释"
+              },
+              {
+                "state_id": "p8_panel_switch:after:p8.review",
+                "role": "after",
+                "required": true,
+                "unit_id": "p8.review",
+                "label": "独立评审意见"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_panel_switch:after:p8.algo",
+              "p8_panel_switch:after:p8.business",
+              "p8_panel_switch:after:p8.review"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_panel_switch:after:p8.algo",
+          "p8_panel_switch:after:p8.business",
+          "p8_panel_switch:after:p8.review"
+        ],
+        "anchor_bindings": {
+          "p8_three_opinions": [
+            "baseline",
+            "p8_panel_switch:after:p8.algo",
+            "p8_panel_switch:after:p8.business",
+            "p8_panel_switch:after:p8.review"
+          ],
+          "p8_legal_valid_example": [
+            "baseline",
+            "p8_panel_switch:after:p8.algo",
+            "p8_panel_switch:after:p8.business",
+            "p8_panel_switch:after:p8.review"
+          ],
+          "p8_structure_not_alone": [
+            "baseline",
+            "p8_panel_switch:after:p8.algo",
+            "p8_panel_switch:after:p8.business",
+            "p8_panel_switch:after:p8.review"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "用一句话收束研究结论应限定为“可能提高审计优先级排序”，不能宣称系统证明工作簿正确",
+        "分列两点待评审确认——人工植入错误与自然工作簿中的真实错误须分开报告、不可直接外推，以及隐藏工作表、命名区域、外部链接与宏等未纳入分析的结构须显式声明"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_conclusion_limit",
+          "page": 9,
+          "claim": "研究结论限定为“可能提高审计优先级排序”，不能宣称系统证明工作簿正确",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面收束结论限定为可能提高审计优先级排序，不宣称证明工作簿正确。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用一句话收束研究结论应限定为“可能提高审计优先级排序”，不能宣称系统证明工作簿正确",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p9_review_points",
+          "page": 9,
+          "claim": "分列两点待评审确认：植入错误与自然真实错误须分开报告、不可外推，且隐藏工作表、命名区域、外部链接与宏等未纳入结构须显式声明",
+          "anchor_type": "fact",
+          "expected_observation": "页面分列两点待评审确认：植入错误与自然真实错误分开报告不可外推；未纳入分析的结构须显式声明。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "分列两点待评审确认——人工植入错误与自然工作簿中的真实错误须分开报告、不可直接外推，以及隐藏工作表、命名区域、外部链接与宏等未纳入分析的结构须显式声明",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p9_conclusion_limit": [
+            "baseline"
+          ],
+          "p9_review_points": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_error_types_stage",
+      "origin_contract_id": "p2_error_types_stage",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "五种类型按顺序自动逐条亮起、已亮起的保留，最后停在完整列表，并用不同底色区分“结构可见”与“需业务语义判断”两类，帮助评审人先看清方法的能力边界。",
+      "target": "五种错误类型列表",
+      "carrier_scope": "content",
+      "semantic_variable": "已呈现的错误类型",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p2.type1",
+          "unit_kind": "step",
+          "label": "错误引用",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "类型条亮起"
+          ]
+        },
+        {
+          "unit_id": "p2.type2",
+          "unit_kind": "step",
+          "label": "遗漏范围",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "类型条亮起"
+          ]
+        },
+        {
+          "unit_id": "p2.type3",
+          "unit_kind": "step",
+          "label": "复制后未更新的公式",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "类型条亮起"
+          ]
+        },
+        {
+          "unit_id": "p2.type4",
+          "unit_kind": "step",
+          "label": "硬编码常量",
+          "ordinal": 4,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "类型条亮起"
+          ]
+        },
+        {
+          "unit_id": "p2.type5",
+          "unit_kind": "step",
+          "label": "业务逻辑错误",
+          "ordinal": 5,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "类型条亮起"
+          ]
+        }
+      ],
+      "required_states": [
+        "错误引用",
+        "遗漏范围",
+        "复制后未更新的公式",
+        "硬编码常量",
+        "业务逻辑错误"
+      ],
+      "required_response_channels": [
+        "类型条亮起",
+        "底色分类"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "类型条亮起",
+          "底色分类"
+        ],
+        "per_unit": {
+          "p2.type1": [
+            "类型条亮起"
+          ],
+          "p2.type2": [
+            "类型条亮起"
+          ],
+          "p2.type3": [
+            "类型条亮起"
+          ],
+          "p2.type4": [
+            "类型条亮起"
+          ],
+          "p2.type5": [
+            "类型条亮起"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "五种类型按顺序全部亮起并保留，最后停在带两类底色的完整列表。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.type1",
+            "label": "错误引用"
+          },
+          {
+            "id": "p2.type2",
+            "label": "遗漏范围"
+          },
+          {
+            "id": "p2.type3",
+            "label": "复制后未更新的公式"
+          },
+          {
+            "id": "p2.type4",
+            "label": "硬编码常量"
+          },
+          {
+            "id": "p2.type5",
+            "label": "业务逻辑错误"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "错误引用"
+          },
+          {
+            "id": "state-2",
+            "label": "遗漏范围"
+          },
+          {
+            "id": "state-3",
+            "label": "复制后未更新的公式"
+          },
+          {
+            "id": "state-4",
+            "label": "硬编码常量"
+          },
+          {
+            "id": "state-5",
+            "label": "业务逻辑错误"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "类型条亮起"
+          },
+          {
+            "id": "channel-2",
+            "label": "底色分类"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "五种类型按顺序全部亮起并保留，最后停在带两类底色的完整列表。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "五种类型按顺序全部亮起并保留，最后停在带两类底色的完整列表。",
+      "semantic_purpose": "让评审人看清结构检测能覆盖的错误类型及方法的能力边界。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_error_types_stage",
+        "page": 2,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type1",
+            "label": "错误引用"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type2",
+            "label": "遗漏范围"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type3",
+            "label": "复制后未更新的公式"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type4",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type4",
+            "label": "硬编码常量"
+          },
+          {
+            "state_id": "p2_error_types_stage:stage:p2.type5",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p2.type5",
+            "label": "业务逻辑错误"
+          },
+          {
+            "state_id": "p2_error_types_stage:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_error_types_stage:stage:p2.type1",
+          "p2_error_types_stage:stage:p2.type2",
+          "p2_error_types_stage:stage:p2.type3",
+          "p2_error_types_stage:stage:p2.type4",
+          "p2_error_types_stage:stage:p2.type5",
+          "p2_error_types_stage:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_candidate_click",
+      "origin_contract_id": "p3_candidate_click",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让评审人点击网格中任一异常候选单元格：点击后同步展开它的规范化公式、所属公式家族的其他成员，以及该家族里“模式一致”与“模式断裂”的成员分布，让人直接看到断裂是相对家族而言、而非孤立判定。",
+      "target": "异常候选单元格",
+      "carrier_scope": "content",
+      "semantic_variable": "被检查的候选单元格及其公式家族",
+      "trigger": "click",
+      "unit_quantifier": "any",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p3.candidate",
+          "unit_kind": "target",
+          "label": "异常候选单元格",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "规范化公式",
+            "所属公式家族的其他成员",
+            "模式一致与模式断裂的成员分布"
+          ]
+        }
+      ],
+      "required_states": [
+        "模式一致",
+        "模式断裂"
+      ],
+      "required_response_channels": [
+        "规范化公式",
+        "所属公式家族的其他成员",
+        "模式一致与模式断裂的成员分布"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "规范化公式",
+          "所属公式家族的其他成员",
+          "模式一致与模式断裂的成员分布"
+        ],
+        "per_unit": {
+          "p3.candidate": [
+            "规范化公式",
+            "所属公式家族的其他成员",
+            "模式一致与模式断裂的成员分布"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点击任一候选单元格后同步展开其规范化公式、家族成员及模式一致与断裂分布。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.candidate",
+            "label": "异常候选单元格"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "模式一致"
+          },
+          {
+            "id": "state-2",
+            "label": "模式断裂"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "规范化公式"
+          },
+          {
+            "id": "channel-2",
+            "label": "所属公式家族的其他成员"
+          },
+          {
+            "id": "channel-3",
+            "label": "模式一致与模式断裂的成员分布"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点击任一候选单元格后同步展开其规范化公式、家族成员及模式一致与断裂分布。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点击任一候选单元格后同步展开其规范化公式、家族成员及模式一致与断裂分布。",
+      "semantic_purpose": "让人看到断裂是相对公式家族而言、而非孤立判定。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_candidate_click",
+        "page": 3,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_candidate_click:after:p3.candidate",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.candidate",
+            "label": "异常候选单元格"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_candidate_click:after:p3.candidate"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_direction_pulse",
+      "origin_contract_id": "p4_direction_pulse",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "依赖连线上有一层持续的方向脉冲，表示引用由上游流向下游",
+      "target": "依赖连线方向脉冲",
+      "carrier_scope": "content",
+      "semantic_variable": "引用方向",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p4.pulse",
+          "unit_kind": "target",
+          "label": "方向脉冲",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "方向脉冲"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "方向脉冲"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "方向脉冲"
+        ],
+        "per_unit": {
+          "p4.pulse": [
+            "方向脉冲"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "依赖连线上持续显示由上游流向下游的方向脉冲。"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.pulse",
+            "label": "方向脉冲"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "方向脉冲"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "依赖连线上持续显示由上游流向下游的方向脉冲。"
+          }
+        ]
+      },
+      "completion_condition": "依赖连线上持续显示由上游流向下游的方向脉冲。",
+      "semantic_purpose": "表示引用由上游流向下游。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_direction_pulse",
+        "page": 4,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_direction_pulse:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p4.pulse",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_direction_pulse:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_node_hover",
+      "origin_contract_id": "p4_node_hover",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "当鼠标依次悬停 Input、Rates、Calc、Summary 或某个异常节点时，其上游链路、下游受影响单元格与跨表跳转数量一起高亮并给出读数，让评审人比较不同节点的波及范围。",
+      "target": "依赖图节点",
+      "carrier_scope": "content",
+      "semantic_variable": "当前悬停节点的波及范围",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 5,
+      "declared_units": [
+        {
+          "unit_id": "p4.input",
+          "unit_kind": "target",
+          "label": "Input",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ]
+        },
+        {
+          "unit_id": "p4.rates",
+          "unit_kind": "target",
+          "label": "Rates",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ]
+        },
+        {
+          "unit_id": "p4.calc",
+          "unit_kind": "target",
+          "label": "Calc",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ]
+        },
+        {
+          "unit_id": "p4.summary",
+          "unit_kind": "target",
+          "label": "Summary",
+          "ordinal": 4,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ]
+        },
+        {
+          "unit_id": "p4.anomaly",
+          "unit_kind": "target",
+          "label": "异常节点",
+          "ordinal": 5,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "上游链路",
+        "下游受影响单元格",
+        "跨表跳转数量"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "上游链路",
+          "下游受影响单元格",
+          "跨表跳转数量"
+        ],
+        "per_unit": {
+          "p4.input": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ],
+          "p4.rates": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ],
+          "p4.calc": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ],
+          "p4.summary": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ],
+          "p4.anomaly": [
+            "上游链路",
+            "下游受影响单元格",
+            "跨表跳转数量"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "依次悬停各节点均高亮其上游链路、下游受影响单元格并给出跨表跳转读数。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.input",
+            "label": "Input"
+          },
+          {
+            "id": "p4.rates",
+            "label": "Rates"
+          },
+          {
+            "id": "p4.calc",
+            "label": "Calc"
+          },
+          {
+            "id": "p4.summary",
+            "label": "Summary"
+          },
+          {
+            "id": "p4.anomaly",
+            "label": "异常节点"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "上游链路"
+          },
+          {
+            "id": "channel-2",
+            "label": "下游受影响单元格"
+          },
+          {
+            "id": "channel-3",
+            "label": "跨表跳转数量"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "依次悬停各节点均高亮其上游链路、下游受影响单元格并给出跨表跳转读数。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "依次悬停各节点均高亮其上游链路、下游受影响单元格并给出跨表跳转读数。",
+      "semantic_purpose": "让评审人比较不同节点的波及范围。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_node_hover",
+        "page": 4,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.input",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.input",
+            "label": "Input"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.rates",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.rates",
+            "label": "Rates"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.calc",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.calc",
+            "label": "Calc"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.summary",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.summary",
+            "label": "Summary"
+          },
+          {
+            "state_id": "p4_node_hover:after:p4.anomaly",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.anomaly",
+            "label": "异常节点"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_node_hover:after:p4.input",
+          "p4_node_hover:after:p4.rates",
+          "p4_node_hover:after:p4.calc",
+          "p4_node_hover:after:p4.summary",
+          "p4_node_hover:after:p4.anomaly"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_risk_pulse",
+      "origin_contract_id": "p5_risk_pulse",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "队列顶部的高风险候选带有持续的风险脉冲，脉冲的节奏与强度随该候选的风险等级变化，入场后持续可见",
+      "target": "高风险候选风险脉冲",
+      "carrier_scope": "foreground",
+      "semantic_variable": "候选的风险等级",
+      "trigger": "while-active",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p5.riskpulse",
+          "unit_kind": "target",
+          "label": "风险脉冲",
+          "ordinal": 1,
+          "trigger": "while-active",
+          "expected_response_channels": [
+            "脉冲的节奏与强度"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "脉冲的节奏与强度"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "脉冲的节奏与强度"
+        ],
+        "per_unit": {
+          "p5.riskpulse": [
+            "脉冲的节奏与强度"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "队列顶部高风险候选入场后持续显示节奏与强度随风险等级变化的脉冲。"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.riskpulse",
+            "label": "风险脉冲"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "脉冲的节奏与强度"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "队列顶部高风险候选入场后持续显示节奏与强度随风险等级变化的脉冲。"
+          }
+        ]
+      },
+      "completion_condition": "队列顶部高风险候选入场后持续显示节奏与强度随风险等级变化的脉冲。",
+      "semantic_purpose": "帮助评审人一眼锁定当前排序里最应优先复核的条目。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_risk_pulse",
+        "page": 5,
+        "strategy_id": "animation.sustained_semantic_roi",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_risk_pulse:observed",
+            "role": "observed",
+            "required": true,
+            "unit_id": "p5.riskpulse",
+            "label": "持续运动观察状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_risk_pulse:observed"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_signal_switch",
+      "origin_contract_id": "p5_signal_switch",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点选不同信号时，右侧审计队列的排序、每条候选的解释标签，以及被纳入队列的“合法例外”标注三处同时更新——例如切到硬编码常量会把若干边界条件当作候选、切到依赖异常会重排跨表节点",
+      "target": "候选信号选择",
+      "carrier_scope": "content",
+      "semantic_variable": "当前选定的候选信号",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.copybreak",
+          "unit_kind": "target",
+          "label": "复制断裂",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "审计队列的排序",
+            "每条候选的解释标签",
+            "合法例外标注"
+          ]
+        },
+        {
+          "unit_id": "p5.depanomaly",
+          "unit_kind": "target",
+          "label": "依赖异常",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "审计队列的排序",
+            "每条候选的解释标签",
+            "合法例外标注"
+          ]
+        },
+        {
+          "unit_id": "p5.hardcoded",
+          "unit_kind": "target",
+          "label": "硬编码常量",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "审计队列的排序",
+            "每条候选的解释标签",
+            "合法例外标注"
+          ]
+        }
+      ],
+      "required_states": [
+        "复制断裂",
+        "依赖异常",
+        "硬编码常量"
+      ],
+      "required_response_channels": [
+        "审计队列的排序",
+        "每条候选的解释标签",
+        "合法例外标注"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "审计队列的排序",
+          "每条候选的解释标签",
+          "合法例外标注"
+        ],
+        "per_unit": {
+          "p5.copybreak": [
+            "审计队列的排序",
+            "每条候选的解释标签",
+            "合法例外标注"
+          ],
+          "p5.depanomaly": [
+            "审计队列的排序",
+            "每条候选的解释标签",
+            "合法例外标注"
+          ],
+          "p5.hardcoded": [
+            "审计队列的排序",
+            "每条候选的解释标签",
+            "合法例外标注"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "点选每个信号时审计队列排序、解释标签与合法例外标注三处同时更新。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.copybreak",
+            "label": "复制断裂"
+          },
+          {
+            "id": "p5.depanomaly",
+            "label": "依赖异常"
+          },
+          {
+            "id": "p5.hardcoded",
+            "label": "硬编码常量"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "复制断裂"
+          },
+          {
+            "id": "state-2",
+            "label": "依赖异常"
+          },
+          {
+            "id": "state-3",
+            "label": "硬编码常量"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "审计队列的排序"
+          },
+          {
+            "id": "channel-2",
+            "label": "每条候选的解释标签"
+          },
+          {
+            "id": "channel-3",
+            "label": "合法例外标注"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "点选每个信号时审计队列排序、解释标签与合法例外标注三处同时更新。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "点选每个信号时审计队列排序、解释标签与合法例外标注三处同时更新。",
+      "semantic_purpose": "让评审人看清没有单一信号能同时压低误报又不漏检。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_signal_switch",
+        "page": 5,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_signal_switch:after:p5.copybreak",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.copybreak",
+            "label": "复制断裂"
+          },
+          {
+            "state_id": "p5_signal_switch:after:p5.depanomaly",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.depanomaly",
+            "label": "依赖异常"
+          },
+          {
+            "state_id": "p5_signal_switch:after:p5.hardcoded",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.hardcoded",
+            "label": "硬编码常量"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_signal_switch:after:p5.copybreak",
+          "p5_signal_switch:after:p5.depanomaly",
+          "p5_signal_switch:after:p5.hardcoded"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_budget_slider",
+      "origin_contract_id": "p6_budget_slider",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "拖动“审计名额”滑杆在 10 条、20 条、30 条三个检查点之间切换，比较本方法排序与随机顺序基线在同一预算下暴露的有效异常条数；每到一个检查点，两条方法的命中曲线、前若干条中的有效异常数与所需审计时间一起更新。",
+      "target": "审计名额滑杆",
+      "carrier_scope": "content",
+      "semantic_variable": "审计名额预算",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p6.q10",
+          "unit_kind": "checkpoint",
+          "label": "10 条",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "两条方法的命中曲线",
+            "前若干条中的有效异常数",
+            "所需审计时间"
+          ]
+        },
+        {
+          "unit_id": "p6.q20",
+          "unit_kind": "checkpoint",
+          "label": "20 条",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "两条方法的命中曲线",
+            "前若干条中的有效异常数",
+            "所需审计时间"
+          ]
+        },
+        {
+          "unit_id": "p6.q30",
+          "unit_kind": "checkpoint",
+          "label": "30 条",
+          "ordinal": 3,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "两条方法的命中曲线",
+            "前若干条中的有效异常数",
+            "所需审计时间"
+          ]
+        }
+      ],
+      "required_states": [
+        "10 条",
+        "20 条",
+        "30 条"
+      ],
+      "required_response_channels": [
+        "两条方法的命中曲线",
+        "前若干条中的有效异常数",
+        "所需审计时间"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "两条方法的命中曲线",
+          "前若干条中的有效异常数",
+          "所需审计时间"
+        ],
+        "per_unit": {
+          "p6.q10": [
+            "两条方法的命中曲线",
+            "前若干条中的有效异常数",
+            "所需审计时间"
+          ],
+          "p6.q20": [
+            "两条方法的命中曲线",
+            "前若干条中的有效异常数",
+            "所需审计时间"
+          ],
+          "p6.q30": [
+            "两条方法的命中曲线",
+            "前若干条中的有效异常数",
+            "所需审计时间"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三个检查点都能到达，并各自更新两方法命中曲线、有效异常数与审计时间。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.q10",
+            "label": "10 条"
+          },
+          {
+            "id": "p6.q20",
+            "label": "20 条"
+          },
+          {
+            "id": "p6.q30",
+            "label": "30 条"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "10 条"
+          },
+          {
+            "id": "state-2",
+            "label": "20 条"
+          },
+          {
+            "id": "state-3",
+            "label": "30 条"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "两条方法的命中曲线"
+          },
+          {
+            "id": "channel-2",
+            "label": "前若干条中的有效异常数"
+          },
+          {
+            "id": "channel-3",
+            "label": "所需审计时间"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三个检查点都能到达，并各自更新两方法命中曲线、有效异常数与审计时间。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三个检查点都能到达，并各自更新两方法命中曲线、有效异常数与审计时间。",
+      "semantic_purpose": "在同一预算下比较本方法排序与随机基线暴露的有效异常。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_budget_slider",
+        "page": 6,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_budget_slider:after:p6.q10",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.q10",
+            "label": "10 条"
+          },
+          {
+            "state_id": "p6_budget_slider:after:p6.q20",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.q20",
+            "label": "20 条"
+          },
+          {
+            "state_id": "p6_budget_slider:after:p6.q30",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.q30",
+            "label": "30 条"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_budget_slider:after:p6.q10",
+          "p6_budget_slider:after:p6.q20",
+          "p6_budget_slider:after:p6.q30"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p7_reveal_step",
+      "origin_contract_id": "p7_reveal_step",
+      "contract_role": "equal",
+      "page": 7,
+      "axis": "declared_dynamic",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "由讲者点击“揭示下一条”逐条推进，每揭示一条就展示该条的标注依据（业务语义说明），并同步累计更新混淆矩阵的四格数字与当前一致率，让评审人体会人工判断与标注真值之间的差距从何而来。",
+      "target": "候选真值揭示",
+      "carrier_scope": "content",
+      "semantic_variable": "已揭示真值与累计一致情况",
+      "trigger": "manual-step",
+      "unit_quantifier": "all",
+      "minimum_successes": 1,
+      "declared_units": [
+        {
+          "unit_id": "p7.revealnext",
+          "unit_kind": "step",
+          "label": "揭示下一条",
+          "ordinal": 1,
+          "trigger": "manual-step",
+          "expected_response_channels": [
+            "标注依据",
+            "混淆矩阵的四格数字",
+            "当前一致率"
+          ]
+        }
+      ],
+      "required_states": [],
+      "required_response_channels": [
+        "标注依据",
+        "混淆矩阵的四格数字",
+        "当前一致率"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "标注依据",
+          "混淆矩阵的四格数字",
+          "当前一致率"
+        ],
+        "per_unit": {
+          "p7.revealnext": [
+            "标注依据",
+            "混淆矩阵的四格数字",
+            "当前一致率"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "讲者逐条点击“揭示下一条”，每揭示一条即展示标注依据并累计更新混淆矩阵四格与一致率。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p7.revealnext",
+            "label": "揭示下一条"
+          }
+        ],
+        "states": [],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "标注依据"
+          },
+          {
+            "id": "channel-2",
+            "label": "混淆矩阵的四格数字"
+          },
+          {
+            "id": "channel-3",
+            "label": "当前一致率"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "讲者逐条点击“揭示下一条”，每揭示一条即展示标注依据并累计更新混淆矩阵四格与一致率。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "讲者逐条点击“揭示下一条”，每揭示一条即展示标注依据并累计更新混淆矩阵四格与一致率。",
+      "semantic_purpose": "让评审人体会人工判断与标注真值之间的差距从何而来。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p7_reveal_step",
+        "page": 7,
+        "strategy_id": "process.manual_step_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p7_reveal_step:after:p7.revealnext",
+            "role": "after",
+            "required": true,
+            "unit_id": "p7.revealnext",
+            "label": "揭示下一条"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p7_reveal_step:after:p7.revealnext"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_panel_switch",
+      "origin_contract_id": "p8_panel_switch",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "点击切换这三个面板时，中间的结论条同步显示“三方是否一致”，并高亮出现分歧的位置",
+      "target": "三类意见面板",
+      "carrier_scope": "content",
+      "semantic_variable": "当前显示的意见面板与三方一致性",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.algo",
+          "unit_kind": "target",
+          "label": "算法解释",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "结论条三方是否一致",
+            "分歧位置高亮"
+          ]
+        },
+        {
+          "unit_id": "p8.business",
+          "unit_kind": "target",
+          "label": "业务注释",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "结论条三方是否一致",
+            "分歧位置高亮"
+          ]
+        },
+        {
+          "unit_id": "p8.review",
+          "unit_kind": "target",
+          "label": "独立评审意见",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "结论条三方是否一致",
+            "分歧位置高亮"
+          ]
+        }
+      ],
+      "required_states": [
+        "算法解释",
+        "业务注释",
+        "独立评审意见"
+      ],
+      "required_response_channels": [
+        "结论条三方是否一致",
+        "分歧位置高亮"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "结论条三方是否一致",
+          "分歧位置高亮"
+        ],
+        "per_unit": {
+          "p8.algo": [
+            "结论条三方是否一致",
+            "分歧位置高亮"
+          ],
+          "p8.business": [
+            "结论条三方是否一致",
+            "分歧位置高亮"
+          ],
+          "p8.review": [
+            "结论条三方是否一致",
+            "分歧位置高亮"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "切换三个面板时结论条同步显示三方是否一致并高亮分歧位置。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.algo",
+            "label": "算法解释"
+          },
+          {
+            "id": "p8.business",
+            "label": "业务注释"
+          },
+          {
+            "id": "p8.review",
+            "label": "独立评审意见"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "算法解释"
+          },
+          {
+            "id": "state-2",
+            "label": "业务注释"
+          },
+          {
+            "id": "state-3",
+            "label": "独立评审意见"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "结论条三方是否一致"
+          },
+          {
+            "id": "channel-2",
+            "label": "分歧位置高亮"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "切换三个面板时结论条同步显示三方是否一致并高亮分歧位置。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "切换三个面板时结论条同步显示三方是否一致并高亮分歧位置。",
+      "semantic_purpose": "说明结构证据不能单独定案，判断需结合业务语义与人工复核。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_panel_switch",
+        "page": 8,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_panel_switch:after:p8.algo",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.algo",
+            "label": "算法解释"
+          },
+          {
+            "state_id": "p8_panel_switch:after:p8.business",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.business",
+            "label": "业务注释"
+          },
+          {
+            "state_id": "p8_panel_switch:after:p8.review",
+            "role": "after",
+            "required": true,
+            "unit_id": "p8.review",
+            "label": "独立评审意见"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_panel_switch:after:p8.algo",
+          "p8_panel_switch:after:p8.business",
+          "p8_panel_switch:after:p8.review"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_error_types_stage",
+      "page": 2,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_error_types_stage:stage:p2.type1",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.type1",
+          "label": "错误引用"
+        },
+        {
+          "state_id": "p2_error_types_stage:stage:p2.type2",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.type2",
+          "label": "遗漏范围"
+        },
+        {
+          "state_id": "p2_error_types_stage:stage:p2.type3",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.type3",
+          "label": "复制后未更新的公式"
+        },
+        {
+          "state_id": "p2_error_types_stage:stage:p2.type4",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.type4",
+          "label": "硬编码常量"
+        },
+        {
+          "state_id": "p2_error_types_stage:stage:p2.type5",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p2.type5",
+          "label": "业务逻辑错误"
+        },
+        {
+          "state_id": "p2_error_types_stage:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_error_types_stage:stage:p2.type1",
+        "p2_error_types_stage:stage:p2.type2",
+        "p2_error_types_stage:stage:p2.type3",
+        "p2_error_types_stage:stage:p2.type4",
+        "p2_error_types_stage:stage:p2.type5",
+        "p2_error_types_stage:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_candidate_click",
+      "page": 3,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_candidate_click:after:p3.candidate",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.candidate",
+          "label": "异常候选单元格"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_candidate_click:after:p3.candidate"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_direction_pulse",
+      "page": 4,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_direction_pulse:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p4.pulse",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_direction_pulse:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_node_hover",
+      "page": 4,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_node_hover:after:p4.input",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.input",
+          "label": "Input"
+        },
+        {
+          "state_id": "p4_node_hover:after:p4.rates",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.rates",
+          "label": "Rates"
+        },
+        {
+          "state_id": "p4_node_hover:after:p4.calc",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.calc",
+          "label": "Calc"
+        },
+        {
+          "state_id": "p4_node_hover:after:p4.summary",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.summary",
+          "label": "Summary"
+        },
+        {
+          "state_id": "p4_node_hover:after:p4.anomaly",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.anomaly",
+          "label": "异常节点"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_node_hover:after:p4.input",
+        "p4_node_hover:after:p4.rates",
+        "p4_node_hover:after:p4.calc",
+        "p4_node_hover:after:p4.summary",
+        "p4_node_hover:after:p4.anomaly"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_risk_pulse",
+      "page": 5,
+      "strategy_id": "animation.sustained_semantic_roi",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_risk_pulse:observed",
+          "role": "observed",
+          "required": true,
+          "unit_id": "p5.riskpulse",
+          "label": "持续运动观察状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_risk_pulse:observed"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_signal_switch",
+      "page": 5,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_signal_switch:after:p5.copybreak",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.copybreak",
+          "label": "复制断裂"
+        },
+        {
+          "state_id": "p5_signal_switch:after:p5.depanomaly",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.depanomaly",
+          "label": "依赖异常"
+        },
+        {
+          "state_id": "p5_signal_switch:after:p5.hardcoded",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.hardcoded",
+          "label": "硬编码常量"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_signal_switch:after:p5.copybreak",
+        "p5_signal_switch:after:p5.depanomaly",
+        "p5_signal_switch:after:p5.hardcoded"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_budget_slider",
+      "page": 6,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_budget_slider:after:p6.q10",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.q10",
+          "label": "10 条"
+        },
+        {
+          "state_id": "p6_budget_slider:after:p6.q20",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.q20",
+          "label": "20 条"
+        },
+        {
+          "state_id": "p6_budget_slider:after:p6.q30",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.q30",
+          "label": "30 条"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_budget_slider:after:p6.q10",
+        "p6_budget_slider:after:p6.q20",
+        "p6_budget_slider:after:p6.q30"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p7_reveal_step",
+      "page": 7,
+      "strategy_id": "process.manual_step_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p7_reveal_step:after:p7.revealnext",
+          "role": "after",
+          "required": true,
+          "unit_id": "p7.revealnext",
+          "label": "揭示下一条"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p7_reveal_step:after:p7.revealnext"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_panel_switch",
+      "page": 8,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_panel_switch:after:p8.algo",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.algo",
+          "label": "算法解释"
+        },
+        {
+          "state_id": "p8_panel_switch:after:p8.business",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.business",
+          "label": "业务注释"
+        },
+        {
+          "state_id": "p8_panel_switch:after:p8.review",
+          "role": "after",
+          "required": true,
+          "unit_id": "p8.review",
+          "label": "独立评审意见"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_panel_switch:after:p8.algo",
+        "p8_panel_switch:after:p8.business",
+        "p8_panel_switch:after:p8.review"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_main_title",
+      "page": 1,
+      "source_span": "主标题“公式复制断裂的审计优先级价值”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_core_question",
+      "page": 1,
+      "source_span": "再用一句核心问题“结构差异能否变成可解释的审计排序，而不是被全部误报为错误？”建立预期",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_five_error_types",
+      "page": 2,
+      "source_span": "并列列出电子表格错误的五种类型——错误引用、遗漏范围、复制后未更新的公式、硬编码常量、业务逻辑错误",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_structure_partial",
+      "page": 2,
+      "source_span": "并明确指出结构检测只能覆盖其中一部分",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_positioning",
+      "page": 2,
+      "source_span": "补一句本方法定位是“提示风险优先级”，不是“证明工作簿正确”",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_two_categories",
+      "page": 2,
+      "source_span": "并用不同底色区分“结构可见”与“需业务语义判断”两类",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_normalization",
+      "page": 3,
+      "source_span": "说明把公式转换为相对引用等规范化形式，可以识别位置不同但结构相似的公式家族",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_pattern_signal",
+      "page": 3,
+      "source_span": "而同一区域内公式模式的突然变化可作为审计候选信号——但也可能来自小计、边界条件或合法业务例外",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_four_sheets",
+      "page": 4,
+      "source_span": "用含 Input、Rates、Calc、Summary 四张工作表的示例工作簿",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_example_data",
+      "page": 4,
+      "source_span": "（公式数量、植入异常数与审计耗时均标注为示例数据）",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_dependency_graph",
+      "page": 4,
+      "source_span": "说明依赖图能表示单元格与工作表之间的引用关系，并观察异常单元格的上游来源与下游影响范围",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_three_signals",
+      "page": 5,
+      "source_span": "设置“复制断裂、依赖异常、硬编码常量”三个可点选的候选信号",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_no_single_signal",
+      "page": 5,
+      "source_span": "请让评审人看清没有任何单一信号能同时压低误报又不漏检",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_smell_hint",
+      "page": 5,
+      "source_span": "气味只是风险提示、不是错误证明",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_budget_not_threshold",
+      "page": 6,
+      "source_span": "强调验证要设审计名额（预算）而不是任意统计阈值",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_baseline_compare",
+      "page": 6,
+      "source_span": "比较本方法排序与随机顺序基线在同一预算下暴露的有效异常条数",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_evaluation_metrics",
+      "page": 6,
+      "source_span": "页面同时标注评价将综合准确率相关指标、前若干条有效异常、审计时间与评审者之间的一致性",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_plain_language_budget",
+      "page": 6,
+      "source_span": "这里的审计预算，就是评审人最多愿意逐条复核多少个候选",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_truth_isolation",
+      "page": 7,
+      "source_span": "说明验证需明确真值建立方式与训练/测试隔离",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_confusion_matrix",
+      "page": 7,
+      "source_span": "并同步累计更新混淆矩阵的四格数字与当前一致率",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_plain_language_matrix",
+      "page": 7,
+      "source_span": "这里的混淆矩阵，就是把正确命中、漏掉、误报和正确排除各有多少列成四格；一致率表示评审判断与既定真值有多大比例相同",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_three_opinions",
+      "page": 8,
+      "source_span": "并排给出三类意见——算法解释、业务注释、独立评审意见",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_legal_valid_example",
+      "page": 8,
+      "source_span": "用一个结构上明显断裂却在业务上完全合法的例子",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_structure_not_alone",
+      "page": 8,
+      "source_span": "说明最终判断必须结合业务语义与人工复核，结构证据不能单独定案",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_conclusion_limit",
+      "page": 9,
+      "source_span": "用一句话收束研究结论应限定为“可能提高审计优先级排序”，不能宣称系统证明工作簿正确",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_review_points",
+      "page": 9,
+      "source_span": "分列两点待评审确认——人工植入错误与自然工作簿中的真实错误须分开报告、不可直接外推，以及隐藏工作表、命名区域、外部链接与宏等未纳入分析的结构须显式声明",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 8,
+      "source_span": "用一个结构上明显断裂却在业务上完全合法的例子，说明最终判断必须结合业务语义与人工复核，结构证据不能单独定案。",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 9,
+      "source_span": "第 9 页｜结论与边界：用一句话收束研究结论应限定为“可能提高审计优先级排序”，不能宣称系统证明工作簿正确；",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "p2_error_types_stage",
+      "page": 2,
+      "source_span": "五种类型按顺序自动逐条亮起、已亮起的保留，最后停在完整列表，并用不同底色区分“结构可见”与“需业务语义判断”两类，帮助评审人先看清方法的能力边界。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_error_types_stage"
+    },
+    {
+      "requirement_id": "p3_candidate_click",
+      "page": 3,
+      "source_span": "让评审人点击网格中任一异常候选单元格：点击后同步展开它的规范化公式、所属公式家族的其他成员，以及该家族里“模式一致”与“模式断裂”的成员分布，让人直接看到断裂是相对家族而言、而非孤立判定。",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_candidate_click"
+    },
+    {
+      "requirement_id": "p4_direction_pulse",
+      "page": 4,
+      "source_span": "依赖连线上有一层持续的方向脉冲，表示引用由上游流向下游",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_direction_pulse"
+    },
+    {
+      "requirement_id": "p4_node_hover",
+      "page": 4,
+      "source_span": "当鼠标依次悬停 Input、Rates、Calc、Summary 或某个异常节点时，其上游链路、下游受影响单元格与跨表跳转数量一起高亮并给出读数，让评审人比较不同节点的波及范围。",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_node_hover"
+    },
+    {
+      "requirement_id": "p5_risk_pulse",
+      "page": 5,
+      "source_span": "队列顶部的高风险候选带有持续的风险脉冲，脉冲的节奏与强度随该候选的风险等级变化，入场后持续可见",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_risk_pulse"
+    },
+    {
+      "requirement_id": "p5_signal_switch",
+      "page": 5,
+      "source_span": "点选不同信号时，右侧审计队列的排序、每条候选的解释标签，以及被纳入队列的“合法例外”标注三处同时更新——例如切到硬编码常量会把若干边界条件当作候选、切到依赖异常会重排跨表节点",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_signal_switch"
+    },
+    {
+      "requirement_id": "p6_budget_slider",
+      "page": 6,
+      "source_span": "拖动“审计名额”滑杆在 10 条、20 条、30 条三个检查点之间切换，比较本方法排序与随机顺序基线在同一预算下暴露的有效异常条数；每到一个检查点，两条方法的命中曲线、前若干条中的有效异常数与所需审计时间一起更新。",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_budget_slider"
+    },
+    {
+      "requirement_id": "p7_reveal_step",
+      "page": 7,
+      "source_span": "由讲者点击“揭示下一条”逐条推进，每揭示一条就展示该条的标注依据（业务语义说明），并同步累计更新混淆矩阵的四格数字与当前一致率，让评审人体会人工判断与标注真值之间的差距从何而来。",
+      "owner": "declared_dynamic",
+      "owner_id": "p7_reveal_step"
+    },
+    {
+      "requirement_id": "p8_panel_switch",
+      "page": 8,
+      "source_span": "点击切换这三个面板时，中间的结论条同步显示“三方是否一致”，并高亮出现分歧的位置",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_panel_switch"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_error_types_stage",
+        "page": 2,
+        "source_span": "五种类型按顺序自动逐条亮起、已亮起的保留，最后停在完整列表，并用不同底色区分“结构可见”与“需业务语义判断”两类，帮助评审人先看清方法的能力边界。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_error_types_stage"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_candidate_click",
+        "page": 3,
+        "source_span": "让评审人点击网格中任一异常候选单元格：点击后同步展开它的规范化公式、所属公式家族的其他成员，以及该家族里“模式一致”与“模式断裂”的成员分布，让人直接看到断裂是相对家族而言、而非孤立判定。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_candidate_click"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_node_hover",
+        "page": 4,
+        "source_span": "当鼠标依次悬停 Input、Rates、Calc、Summary 或某个异常节点时，其上游链路、下游受影响单元格与跨表跳转数量一起高亮并给出读数，让评审人比较不同节点的波及范围。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_node_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_direction_pulse",
+        "page": 4,
+        "source_span": "依赖连线上有一层持续的方向脉冲，表示引用由上游流向下游",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_direction_pulse"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_signal_switch",
+        "page": 5,
+        "source_span": "点选不同信号时，右侧审计队列的排序、每条候选的解释标签，以及被纳入队列的“合法例外”标注三处同时更新——例如切到硬编码常量会把若干边界条件当作候选、切到依赖异常会重排跨表节点",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_signal_switch"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_risk_pulse",
+        "page": 5,
+        "source_span": "队列顶部的高风险候选带有持续的风险脉冲，脉冲的节奏与强度随该候选的风险等级变化，入场后持续可见",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_risk_pulse"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_budget_slider",
+        "page": 6,
+        "source_span": "拖动“审计名额”滑杆在 10 条、20 条、30 条三个检查点之间切换，比较本方法排序与随机顺序基线在同一预算下暴露的有效异常条数；每到一个检查点，两条方法的命中曲线、前若干条中的有效异常数与所需审计时间一起更新。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_budget_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p7_reveal_step",
+        "page": 7,
+        "source_span": "由讲者点击“揭示下一条”逐条推进，每揭示一条就展示该条的标注依据（业务语义说明），并同步累计更新混淆矩阵的四格数字与当前一致率，让评审人体会人工判断与标注真值之间的差距从何而来。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p7_reveal_step"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_panel_switch",
+        "page": 8,
+        "source_span": "点击切换这三个面板时，中间的结论条同步显示“三方是否一致”，并高亮出现分歧的位置",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_panel_switch"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "9ffe8e49339d05e97d0c6392ebbbaa406316bd43a09505951fc7e638b91112d9"
+}

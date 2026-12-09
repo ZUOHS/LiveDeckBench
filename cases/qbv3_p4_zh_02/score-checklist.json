@@ -1,0 +1,1324 @@
+{
+  "case_id": "qbv3_p4_zh_02",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜它们为什么会退役",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_zh": "职业生涯时间带",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "进入本页时时间带上的年龄刻度按顺序自动亮起并停在退役节点",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜服役期 vs 退役期",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P3-G2",
+      "page": 3,
+      "label_zh": "时间/阶段滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "请放一根可拖动的时间/阶段滑杆，至少设“清晨出勤”“高峰引路”“居家休息”三个有名称的检查点；拖动滑杆时，上方的日间作息条（工作时段与休息时段的比例）和下方的心理压力曲线同时变化",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P3-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P3-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜刚回家的它有点手足无措",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "居家场景标签",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "依次悬停时，右侧的行为解读、对应的表现描述和一句安抚建议一起切换，帮助家庭提前理解并接纳这段适应期",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜你准备好了吗",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "领养匹配自检清单",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "每勾选或取消一项，页面顶部的匹配度状态条要在“尚需准备 / 基本符合 / 非常适合”三个状态间实时切换，同时旁边给出一句对应的评估反馈",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜先说清楚两件事",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "两张说明卡",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "请把这两点做成可由讲者点击“继续”逐步展开的两张说明卡，点一次出现一条，已出现的内容保留，让现场沟通节奏可控",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜从理解到接它回家",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "三件事汇聚入口",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "把前面确认过的三件事——身体在变老、心理需要过渡、家庭要有时间与预算——依次汇聚成一个指向下一页领养行动的入口",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜现场填写领养意向表",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "温和的引导动作",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "配一个温和的引导动作，如意向表卡片轻轻抬起、暖黄安全带线条重新连向一只安坐的老犬剪影，收束在温暖而不煽情的画面",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 8 页",
+      "source_span": "8 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“解下导盲鞍”，副标题点明这是关于导盲犬退役后如何安享晚年的领养倡导，并注明面向城市家庭与爱心人士；一条象征导盲鞍安全带的暖黄线条从画面一侧轻轻松开、缓缓垂落，标题落定后保持静止，暗示“工作结束了”。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“解下导盲鞍”",
+              "副标题点明这是关于导盲犬退役后如何安享晚年的领养倡导",
+              "并注明面向城市家庭与爱心人士"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜它们为什么会退役",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜它们为什么会退役」要求的内容。",
+          "source_span": "2. 第 2 页｜它们为什么会退役：说明导盲犬通常在 8-10 岁左右退役，此时视力、关节等身体机能开始下降；补充一句它们大半生都在为主人负重前行，退役是身体发出的信号。画面上给出一条从幼犬训练到成年服役、再到 8-10 岁退役的横向时间带，进入本页时时间带上的年龄刻度按顺序自动亮起并停在退役节点，让观众直观看到这是一只走过完整职业生涯的老犬。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜它们为什么会退役",
+              "说明导盲犬通常在 8-10 岁左右退役",
+              "此时视力",
+              "关节等身体机能开始下降"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "职业生涯时间带：年龄刻度按顺序自动亮起并停在退役节点。",
+          "source_span": "进入本页时时间带上的年龄刻度按顺序自动亮起并停在退役节点",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 2 页与「职业生涯时间带」相关的主体区域",
+            "target_objects": [
+              "年龄刻度",
+              "职业生涯时间带"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "年龄刻度"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "年龄刻度按顺序自动亮起并停在退役节点。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "年龄刻度"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "幼犬训练",
+              "成年服役",
+              "8-10 岁退役"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p2.stage1",
+                "unit_kind": "step",
+                "label": "幼犬训练",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.stage2",
+                "unit_kind": "step",
+                "label": "成年服役",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.stage3",
+                "unit_kind": "step",
+                "label": "8-10 岁退役",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜服役期 vs 退役期",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜服役期 vs 退役期」要求的内容。",
+          "source_span": "3. 第 3 页｜服役期 vs 退役期：并排对比一只导盲犬“服役期”与“退役期”的一天。请放一根可拖动的时间/阶段滑杆，至少设“清晨出勤”“高峰引路”“居家休息”三个有名称的检查点；拖动滑杆时，上方的日间作息条（工作时段与休息时段的比例）和下方的心理压力曲线同时变化——服役期作息被工作填满、压力曲线维持在高位且起伏明显，退役期作息大幅留白、压力曲线整体回落趋平。让观众看清退役不只是“少上班”，而是从高度专注、压抑天性的状态整体松弛下来。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜服役期 vs 退役期",
+              "并排对比一只导盲犬“服役期”与“退役期”的一天",
+              "——服役期作息被工作填满",
+              "压力曲线维持在高位且起伏明显",
+              "退役期作息大幅留白",
+              "压力曲线整体回落趋平",
+              "让观众看清退役不只是“少上班”",
+              "而是从高度专注",
+              "压抑天性的状态整体松弛下来"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "时间/阶段滑杆：三个检查点均可到达，作息条与压力曲线随之同步变化。",
+          "source_span": "请放一根可拖动的时间/阶段滑杆，至少设“清晨出勤”“高峰引路”“居家休息”三个有名称的检查点；拖动滑杆时，上方的日间作息条（工作时段与休息时段的比例）和下方的心理压力曲线同时变化",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 3 页与「时间/阶段滑杆」相关的主体区域",
+            "target_objects": [
+              "时间/阶段滑杆",
+              "日间作息条",
+              "心理压力曲线"
+            ],
+            "trigger_targets": [
+              "时间/阶段滑杆"
+            ],
+            "response_targets": [
+              "日间作息条",
+              "心理压力曲线"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "三个检查点均可到达，作息条与压力曲线随之同步变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "时间/阶段",
+            "declared_checkpoints": [
+              "清晨出勤",
+              "高峰引路",
+              "居家休息"
+            ],
+            "linked_state_targets": [
+              "日间作息条",
+              "心理压力曲线"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "清晨出勤",
+                "高峰引路",
+                "居家休息"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p3.cp1",
+                  "unit_label": "清晨出勤",
+                  "source_target": "时间/阶段",
+                  "checkpoint": "清晨出勤"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p3.cp2",
+                  "unit_label": "高峰引路",
+                  "source_target": "时间/阶段",
+                  "checkpoint": "高峰引路"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p3.cp3",
+                  "unit_label": "居家休息",
+                  "source_target": "时间/阶段",
+                  "checkpoint": "居家休息"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "清晨出勤",
+              "高峰引路",
+              "居家休息"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p3.cp1",
+                "unit_kind": "checkpoint",
+                "label": "清晨出勤",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p3.cp2",
+                "unit_kind": "checkpoint",
+                "label": "高峰引路",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p3.cp3",
+                "unit_kind": "checkpoint",
+                "label": "居家休息",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P3-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜刚回家的它有点手足无措",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜刚回家的它有点手足无措」要求的内容。",
+          "source_span": "4. 第 4 页｜刚回家的它有点手足无措：说明退役犬习惯了压抑天性、高度专注的工作状态，初入普通家庭时可能出现两种表现——不知所措（像还在等指令而不敢自由活动），或过度粘人（把新主人当成新的依靠）。给出三个可悬停的居家场景标签，例如“进门时”“独处时”“主人离开时”；依次悬停时，右侧的行为解读、对应的表现描述和一句安抚建议一起切换，帮助家庭提前理解并接纳这段适应期。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜刚回家的它有点手足无措",
+              "说明退役犬习惯了压抑天性",
+              "高度专注的工作状态",
+              "初入普通家庭时可能出现两种表现——不知所措（像还在等指令而不敢自由活动）",
+              "或过度粘人（把新主人当成新的依靠）",
+              "给出三个可悬停的居家场景标签",
+              "例如“进门时”“独处时”“主人离开时”"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "居家场景标签：依次悬停三个场景标签时，右侧三项内容随之切换。",
+          "source_span": "依次悬停时，右侧的行为解读、对应的表现描述和一句安抚建议一起切换，帮助家庭提前理解并接纳这段适应期",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 4 页与「居家场景标签」相关的主体区域",
+            "target_objects": [
+              "进门时",
+              "独处时",
+              "主人离开时",
+              "行为解读",
+              "表现描述",
+              "安抚建议",
+              "居家场景标签"
+            ],
+            "trigger_targets": [
+              "进门时",
+              "独处时",
+              "主人离开时"
+            ],
+            "response_targets": [
+              "行为解读",
+              "表现描述",
+              "安抚建议"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "依次悬停三个场景标签时，右侧三项内容随之切换。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "进门时",
+              "独处时",
+              "主人离开时"
+            ],
+            "explanation_targets": [
+              "行为解读",
+              "表现描述",
+              "安抚建议"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "进门时",
+                "独处时",
+                "主人离开时"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p4.sc1",
+                  "unit_label": "进门时",
+                  "source_target": "进门时"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p4.sc2",
+                  "unit_label": "独处时",
+                  "source_target": "独处时"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p4.sc3",
+                  "unit_label": "主人离开时",
+                  "source_target": "主人离开时"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "依次悬停三个场景标签时，右侧三项内容随之切换。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p4.sc1",
+                "unit_kind": "target",
+                "label": "进门时",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.sc2",
+                "unit_kind": "target",
+                "label": "独处时",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.sc3",
+                "unit_kind": "target",
+                "label": "主人离开时",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜你准备好了吗",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜你准备好了吗」要求的内容。",
+          "source_span": "5. 第 5 页｜你准备好了吗：做一份可交互的领养匹配自检清单，围绕两条硬门槛——“有足够的时间陪伴老年犬”和“能够承担老年犬的医疗费用”，拆成至少四个可点击勾选的条目（如每天固定陪伴时长、能否接受关节炎等老年病的长期照护、有无稳定的医疗预算、居住环境是否适合行动变缓的老犬）。每勾选或取消一项，页面顶部的匹配度状态条要在“尚需准备 / 基本符合 / 非常适合”三个状态间实时切换，同时旁边给出一句对应的评估反馈，让家庭当场看到自己离“合格领养人”还差什么。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜你准备好了吗",
+              "做一份可交互的领养匹配自检清单",
+              "围绕两条硬门槛——“有足够的时间陪伴老年犬”和“能够承担老年犬的医疗费用”",
+              "拆成至少四个可点击勾选的条目（如每天固定陪伴时长",
+              "能否接受关节炎等老年病的长期照护",
+              "有无稳定的医疗预算",
+              "居住环境是否适合行动变缓的老犬）",
+              "让家庭当场看到自己离“合格领养人”还差什么"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "领养匹配自检清单：每勾选或取消一项，状态条在三种状态间切换并给出对应评估反馈。",
+          "source_span": "每勾选或取消一项，页面顶部的匹配度状态条要在“尚需准备 / 基本符合 / 非常适合”三个状态间实时切换，同时旁边给出一句对应的评估反馈",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 5 页与「领养匹配自检清单」相关的主体区域",
+            "target_objects": [
+              "每天固定陪伴时长",
+              "能否接受关节炎等老年病的长期照护",
+              "有无稳定的医疗预算",
+              "居住环境是否适合行动变缓的老犬",
+              "匹配度状态条",
+              "评估反馈",
+              "领养匹配自检清单"
+            ],
+            "trigger_targets": [
+              "每天固定陪伴时长",
+              "能否接受关节炎等老年病的长期照护",
+              "有无稳定的医疗预算",
+              "居住环境是否适合行动变缓的老犬"
+            ],
+            "response_targets": [
+              "匹配度状态条",
+              "评估反馈"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "每勾选或取消一项，状态条在三种状态间切换并给出对应评估反馈。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "每天固定陪伴时长",
+                "能否接受关节炎等老年病的长期照护",
+                "有无稳定的医疗预算",
+                "居住环境是否适合行动变缓的老犬"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.item1",
+                  "unit_label": "每天固定陪伴时长",
+                  "source_target": "每天固定陪伴时长"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.item2",
+                  "unit_label": "能否接受关节炎等老年病的长期照护",
+                  "source_target": "能否接受关节炎等老年病的长期照护"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.item3",
+                  "unit_label": "有无稳定的医疗预算",
+                  "source_target": "有无稳定的医疗预算"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p5.item4",
+                  "unit_label": "居住环境是否适合行动变缓的老犬",
+                  "source_target": "居住环境是否适合行动变缓的老犬"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "尚需准备",
+              "基本符合",
+              "非常适合"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p5.item1",
+                "unit_kind": "target",
+                "label": "每天固定陪伴时长",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.item2",
+                "unit_kind": "target",
+                "label": "能否接受关节炎等老年病的长期照护",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.item3",
+                "unit_kind": "target",
+                "label": "有无稳定的医疗预算",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.item4",
+                "unit_kind": "target",
+                "label": "居住环境是否适合行动变缓的老犬",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜先说清楚两件事",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜先说清楚两件事」要求的内容。",
+          "source_span": "6. 第 6 页｜先说清楚两件事：用正向、诚实的方式澄清两个常见误解——退役后的它不再承担导盲工作，回到家里就是一只需要被照顾的普通老狗；领养判断应建立在家庭的陪伴能力和长期医疗准备上。请把这两点做成可由讲者点击“继续”逐步展开的两张说明卡，点一次出现一条，已出现的内容保留，让现场沟通节奏可控。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜先说清楚两件事",
+              "用正向",
+              "诚实的方式澄清两个常见误解——退役后的它不再承担导盲工作",
+              "回到家里就是一只需要被照顾的普通老狗"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "两张说明卡：点一次出现一条，两条依次展开且已出现内容保留。",
+          "source_span": "请把这两点做成可由讲者点击“继续”逐步展开的两张说明卡，点一次出现一条，已出现的内容保留，让现场沟通节奏可控",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 6 页与「两张说明卡」相关的主体区域",
+            "target_objects": [
+              "继续",
+              "说明卡",
+              "两张说明卡"
+            ],
+            "trigger_targets": [
+              "继续"
+            ],
+            "response_targets": [
+              "说明卡"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "点一次出现一条，两条依次展开且已出现内容保留。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "继续"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.card2",
+                  "unit_label": "领养判断应建立在家庭的陪伴能力和长期医疗准备上",
+                  "source_target": "继续"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p6.card1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "退役后的它不再承担导盲工作，回到家里就是一只需要被照顾的普通老狗",
+              "领养判断应建立在家庭的陪伴能力和长期医疗准备上"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p6.card1",
+                "unit_kind": "step",
+                "label": "退役后的它不再承担导盲工作，回到家里就是一只需要被照顾的普通老狗",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.card2",
+                "unit_kind": "step",
+                "label": "领养判断应建立在家庭的陪伴能力和长期医疗准备上",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜从理解到接它回家",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜从理解到接它回家」要求的内容。",
+          "source_span": "7. 第 7 页｜从理解到接它回家：作为过渡收束，用一句“它陪你看清了路，现在换你陪它慢慢变老”承接前面的内容；把前面确认过的三件事——身体在变老、心理需要过渡、家庭要有时间与预算——依次汇聚成一个指向下一页领养行动的入口。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜从理解到接它回家",
+              "作为过渡收束",
+              "用一句“它陪你看清了路",
+              "现在换你陪它慢慢变老”承接前面的内容"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "三件事汇聚入口：三件事依次汇聚并形成指向下一页领养行动的入口。",
+          "source_span": "把前面确认过的三件事——身体在变老、心理需要过渡、家庭要有时间与预算——依次汇聚成一个指向下一页领养行动的入口",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 7 页与「三件事汇聚入口」相关的主体区域",
+            "target_objects": [
+              "领养行动入口",
+              "三件事汇聚入口"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "领养行动入口"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "三件事依次汇聚并形成指向下一页领养行动的入口。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "领养行动入口"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "身体在变老",
+              "心理需要过渡",
+              "家庭要有时间与预算"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p7.point1",
+                "unit_kind": "step",
+                "label": "身体在变老",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.point2",
+                "unit_kind": "step",
+                "label": "心理需要过渡",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p7.point3",
+                "unit_kind": "step",
+                "label": "家庭要有时间与预算",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜现场填写领养意向表",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜现场填写领养意向表」要求的内容。",
+          "source_span": "8. 第 8 页｜现场填写领养意向表：明确的行动号召页，写清此刻就可以在公益展区领取并填写领养意向表，注明填表不等于立即带回、而是进入评估流程的第一步；配一个温和的引导动作，如意向表卡片轻轻抬起、暖黄安全带线条重新连向一只安坐的老犬剪影，收束在温暖而不煽情的画面。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜现场填写领养意向表",
+              "明确的行动号召页",
+              "写清此刻就可以在公益展区领取并填写领养意向表",
+              "注明填表不等于立即带回",
+              "而是进入评估流程的第一步"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "温和的引导动作：卡片轻轻抬起、安全带线条重新连向老犬剪影，收束在温暖画面。",
+          "source_span": "配一个温和的引导动作，如意向表卡片轻轻抬起、暖黄安全带线条重新连向一只安坐的老犬剪影，收束在温暖而不煽情的画面",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 8 页与「温和的引导动作」相关的主体区域",
+            "target_objects": [
+              "引导画面",
+              "温和的引导动作"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "引导画面"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "卡片轻轻抬起、安全带线条重新连向老犬剪影，收束在温暖画面。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "引导画面"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "意向表卡片轻轻抬起",
+              "暖黄安全带线条重新连向一只安坐的老犬剪影"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p8.m1",
+                "unit_kind": "step",
+                "label": "意向表卡片轻轻抬起",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p8.m2",
+                "unit_kind": "step",
+                "label": "暖黄安全带线条重新连向一只安坐的老犬剪影",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

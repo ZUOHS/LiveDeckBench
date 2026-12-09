@@ -1,0 +1,1295 @@
+{
+  "case_id": "qbv3_e4_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜先看懂这根杠杆",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_zh": "叉车两侧力矩",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "货物力矩箭头和配重箭头在内容落定后保持轻微的反向摆动，并随重心位置显示哪一侧更接近失衡。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜载荷中心距到底量哪里",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜货物往前一寸，力矩就变了",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "货物在货叉上的位置",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "让驾驶员把“货物卡片”从“贴近叉背”拖到“前移到货叉端部”两个有业务意义的落点；拖动时载荷中心线、相对稳定余量和前轮支点警示同步变化，但不虚构任何品牌叉车的具体数值。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜同样重量，不同长度",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "三种货物长度工况",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "依次悬停时，右侧同时切换载荷中心示意、是否需要降容或停下核对的判断，以及应查阅的当前车辆载荷曲线位置，让驾驶员看到长度增大为何会降低实际起重量。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜高位前倾为何危险",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "门架姿态对比",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "点击“低位直立”和“高位前倾”两种状态时，门架姿态、合成重心位置和前轮支点警示同时切换，不把它写成某个型号的固定极限。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜把三个请求分到正确闸门",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "三张作业请求卡",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "source_span": "让驾驶员拖动“重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求”三张作业卡，分别放进“可继续”“先查曲线”“立即停止”三个判断区；放错时只指出缺少的证据，放对后显示相应理由。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜举升前的五项确认",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "举升前五项确认",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "每点一项，旁边显示它从哪里确认以及尚缺什么；只有五项都被确认，页面才显示“可以进入下一步现场判断”，而不是直接宣称安全。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜收束",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：标题用“货物没超重，为什么叉车仍会前翻？”，副标题点明这是高位货架作业中的载荷中心距培训；只保留标题、培训对象和一条货叉轮廓。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "标题用“货物没超重",
+              "为什么叉车仍会前翻",
+              "副标题点明这是高位货架作业中的载荷中心距培训"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜先看懂这根杠杆",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜先看懂这根杠杆」要求的内容。",
+          "source_span": "2. 第 2 页｜先看懂这根杠杆：说明叉车可看作以前轮中心为支点的杠杆系统，货物一侧的力矩与车体配重一侧相互制衡。货物力矩箭头和配重箭头在内容落定后保持轻微的反向摆动，并随重心位置显示哪一侧更接近失衡。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜先看懂这根杠杆",
+              "说明叉车可看作以前轮中心为支点的杠杆系统",
+              "货物一侧的力矩与车体配重一侧相互制衡"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "叉车两侧力矩：两侧箭头持续表达相反力矩，失衡提示随重心位置一致变化。",
+          "source_span": "货物力矩箭头和配重箭头在内容落定后保持轻微的反向摆动，并随重心位置显示哪一侧更接近失衡。",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 2 页与「叉车两侧力矩」相关的主体区域",
+            "target_objects": [
+              "两侧箭头反向摆动",
+              "失衡侧提示",
+              "叉车两侧力矩"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "两侧箭头反向摆动",
+              "失衡侧提示"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "两侧箭头持续表达相反力矩，失衡提示随重心位置一致变化。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "两侧箭头反向摆动",
+                "失衡侧提示"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "两侧箭头持续表达相反力矩，失衡提示随重心位置一致变化。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "力矩平衡状态",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.force",
+                "unit_kind": "target",
+                "label": "货物力矩箭头",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜载荷中心距到底量哪里",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜载荷中心距到底量哪里」要求的内容。",
+          "source_span": "3. 第 3 页｜载荷中心距到底量哪里：把载荷中心距定义为“货物重心到货叉垂直段前壁的水平距离”，并用同一件货物的侧视图标出货叉前壁、货物重心和这段水平距离；强调它不是货物总长，也不是货叉长度。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜载荷中心距到底量哪里",
+              "把载荷中心距定义为“货物重心到货叉垂直段前壁的水平距离”",
+              "并用同一件货物的侧视图标出货叉前壁",
+              "货物重心和这段水平距离"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜货物往前一寸，力矩就变了",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜货物往前一寸，力矩就变了」要求的内容。",
+          "source_span": "4. 第 4 页｜货物往前一寸，力矩就变了：让驾驶员把“货物卡片”从“贴近叉背”拖到“前移到货叉端部”两个有业务意义的落点；拖动时载荷中心线、相对稳定余量和前轮支点警示同步变化，但不虚构任何品牌叉车的具体数值。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜货物往前一寸，力矩就变了",
+              "第 4 页｜货物往前一寸",
+              "力矩就变了"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "货物在货叉上的位置：货物可拖到两个落点，三项反馈随位置同步变化。",
+          "source_span": "让驾驶员把“货物卡片”从“贴近叉背”拖到“前移到货叉端部”两个有业务意义的落点；拖动时载荷中心线、相对稳定余量和前轮支点警示同步变化，但不虚构任何品牌叉车的具体数值。",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 4 页与「货物在货叉上的位置」相关的主体区域",
+            "target_objects": [
+              "货物卡片",
+              "载荷中心线",
+              "相对稳定余量",
+              "前轮支点警示",
+              "货物在货叉上的位置"
+            ],
+            "trigger_targets": [
+              "货物卡片"
+            ],
+            "response_targets": [
+              "载荷中心线",
+              "相对稳定余量",
+              "前轮支点警示"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "货物可拖到两个落点，三项反馈随位置同步变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "货物卡片"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.cargo",
+                  "unit_label": "货物卡片",
+                  "source_target": "贴近叉背",
+                  "destination_target": "前移到货叉端部"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "贴近叉背",
+              "前移到货叉端部"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.cargo",
+                "unit_kind": "target",
+                "label": "货物卡片",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "贴近叉背",
+                "destination_target": "前移到货叉端部"
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜同样重量，不同长度",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜同样重量，不同长度」要求的内容。",
+          "source_span": "5. 第 5 页｜同样重量，不同长度：并排放“较短货物”“较长货物”“尺寸不明”三张工况卡。依次悬停时，右侧同时切换载荷中心示意、是否需要降容或停下核对的判断，以及应查阅的当前车辆载荷曲线位置，让驾驶员看到长度增大为何会降低实际起重量。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜同样重量，不同长度",
+              "并排放“较短货物”“较长货物”“尺寸不明”三张工况卡"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "三种货物长度工况：三个工况都可悬停并同步切换三类反馈。",
+          "source_span": "依次悬停时，右侧同时切换载荷中心示意、是否需要降容或停下核对的判断，以及应查阅的当前车辆载荷曲线位置，让驾驶员看到长度增大为何会降低实际起重量。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 5 页与「三种货物长度工况」相关的主体区域",
+            "target_objects": [
+              "较短货物",
+              "较长货物",
+              "尺寸不明",
+              "载荷中心示意",
+              "降容或停下核对判断",
+              "载荷曲线位置",
+              "三种货物长度工况"
+            ],
+            "trigger_targets": [
+              "较短货物",
+              "较长货物",
+              "尺寸不明"
+            ],
+            "response_targets": [
+              "载荷中心示意",
+              "降容或停下核对判断",
+              "载荷曲线位置"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "三个工况都可悬停并同步切换三类反馈。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "较短货物",
+              "较长货物",
+              "尺寸不明"
+            ],
+            "explanation_targets": [
+              "载荷中心示意",
+              "降容或停下核对判断"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [
+              "载荷曲线位置"
+            ],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "载荷曲线位置"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "较短货物",
+                "较长货物",
+                "尺寸不明"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p5.short",
+                  "unit_label": "较短货物",
+                  "source_target": "较短货物"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p5.long",
+                  "unit_label": "较长货物",
+                  "source_target": "较长货物"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p5.unknown",
+                  "unit_label": "尺寸不明",
+                  "source_target": "尺寸不明"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "三个工况都可悬停并同步切换三类反馈。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p5.short",
+                "unit_kind": "target",
+                "label": "较短货物",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.long",
+                "unit_kind": "target",
+                "label": "较长货物",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              },
+              {
+                "unit_id": "p5.unknown",
+                "unit_kind": "target",
+                "label": "尺寸不明",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "chart_or_map_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜高位前倾为何危险",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜高位前倾为何危险」要求的内容。",
+          "source_span": "6. 第 6 页｜高位前倾为何危险：说明高位举升时门架轻微前倾会放大重心前移并增加前翻风险。点击“低位直立”和“高位前倾”两种状态时，门架姿态、合成重心位置和前轮支点警示同时切换，不把它写成某个型号的固定极限。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜高位前倾为何危险",
+              "说明高位举升时门架轻微前倾会放大重心前移并增加前翻风险"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "门架姿态对比：两种状态可切换且三项反馈一致变化。",
+          "source_span": "点击“低位直立”和“高位前倾”两种状态时，门架姿态、合成重心位置和前轮支点警示同时切换，不把它写成某个型号的固定极限。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 6 页与「门架姿态对比」相关的主体区域",
+            "target_objects": [
+              "低位直立",
+              "高位前倾",
+              "门架姿态",
+              "合成重心位置",
+              "前轮支点警示",
+              "门架姿态对比"
+            ],
+            "trigger_targets": [
+              "低位直立",
+              "高位前倾"
+            ],
+            "response_targets": [
+              "门架姿态",
+              "合成重心位置",
+              "前轮支点警示"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "两种状态可切换且三项反馈一致变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "低位直立",
+                "高位前倾"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.low",
+                  "unit_label": "低位直立",
+                  "source_target": "低位直立"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.high",
+                  "unit_label": "高位前倾",
+                  "source_target": "高位前倾"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "两种状态可切换且三项反馈一致变化。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p6.low",
+                "unit_kind": "target",
+                "label": "低位直立",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.high",
+                "unit_kind": "target",
+                "label": "高位前倾",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜把三个请求分到正确闸门",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜把三个请求分到正确闸门」要求的内容。",
+          "source_span": "7. 第 7 页｜把三个请求分到正确闸门：让驾驶员拖动“重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求”三张作业卡，分别放进“可继续”“先查曲线”“立即停止”三个判断区；放错时只指出缺少的证据，放对后显示相应理由。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜把三个请求分到正确闸门"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "三张作业请求卡：三张卡都可拖放，错误和正确落点得到不同反馈。",
+          "source_span": "让驾驶员拖动“重量已知但尺寸不明”“较长货物仍按额定载重处理”“高位前倾请求”三张作业卡，分别放进“可继续”“先查曲线”“立即停止”三个判断区；放错时只指出缺少的证据，放对后显示相应理由。",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 7 页与「三张作业请求卡」相关的主体区域",
+            "target_objects": [
+              "重量已知但尺寸不明",
+              "较长货物仍按额定载重处理",
+              "高位前倾请求",
+              "所在判断区",
+              "缺失证据或正确理由",
+              "三张作业请求卡"
+            ],
+            "trigger_targets": [
+              "重量已知但尺寸不明",
+              "较长货物仍按额定载重处理",
+              "高位前倾请求"
+            ],
+            "response_targets": [
+              "所在判断区",
+              "缺失证据或正确理由"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "三张卡都可拖放，错误和正确落点得到不同反馈。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "重量已知但尺寸不明",
+                "较长货物仍按额定载重处理",
+                "高位前倾请求"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.unknown",
+                  "unit_label": "重量已知但尺寸不明",
+                  "source_target": "三张作业请求卡",
+                  "destination_target": "重量已知但尺寸不明"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.long",
+                  "unit_label": "较长货物仍按额定载重处理",
+                  "source_target": "三张作业请求卡",
+                  "destination_target": "较长货物仍按额定载重处理"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p7.tilt",
+                  "unit_label": "高位前倾请求",
+                  "source_target": "三张作业请求卡",
+                  "destination_target": "高位前倾请求"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "可继续",
+              "先查曲线",
+              "立即停止"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p7.unknown",
+                "unit_kind": "target",
+                "label": "重量已知但尺寸不明",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三张作业请求卡",
+                "destination_target": "重量已知但尺寸不明"
+              },
+              {
+                "unit_id": "p7.long",
+                "unit_kind": "target",
+                "label": "较长货物仍按额定载重处理",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三张作业请求卡",
+                "destination_target": "较长货物仍按额定载重处理"
+              },
+              {
+                "unit_id": "p7.tilt",
+                "unit_kind": "target",
+                "label": "高位前倾请求",
+                "ordinal": 3,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "三张作业请求卡",
+                "destination_target": "高位前倾请求"
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜举升前的五项确认",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜举升前的五项确认」要求的内容。",
+          "source_span": "8. 第 8 页｜举升前的五项确认：设置“货物重量”“货物深度”“载荷中心”“门架姿态”“当前车辆载荷曲线”五个可点击项目。每点一项，旁边显示它从哪里确认以及尚缺什么；只有五项都被确认，页面才显示“可以进入下一步现场判断”，而不是直接宣称安全。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜举升前的五项确认",
+              "设置“货物重量”“货物深度”“载荷中心”“门架姿态”“当前车辆载荷曲线”五个可点击项目"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "举升前五项确认：五项分别可点，全部确认后才出现进入现场判断的状态。",
+          "source_span": "每点一项，旁边显示它从哪里确认以及尚缺什么；只有五项都被确认，页面才显示“可以进入下一步现场判断”，而不是直接宣称安全。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 8 页与「举升前五项确认」相关的主体区域",
+            "target_objects": [
+              "货物重量",
+              "货物深度",
+              "载荷中心",
+              "门架姿态",
+              "当前车辆载荷曲线",
+              "确认来源",
+              "缺失信息",
+              "下一步状态",
+              "举升前五项确认"
+            ],
+            "trigger_targets": [
+              "货物重量",
+              "货物深度",
+              "载荷中心",
+              "门架姿态",
+              "当前车辆载荷曲线"
+            ],
+            "response_targets": [
+              "确认来源",
+              "缺失信息",
+              "下一步状态"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "五项分别可点，全部确认后才出现进入现场判断的状态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "货物重量",
+                "货物深度",
+                "载荷中心",
+                "门架姿态",
+                "当前车辆载荷曲线"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8.weight",
+                  "unit_label": "货物重量",
+                  "source_target": "货物重量"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8.depth",
+                  "unit_label": "货物深度",
+                  "source_target": "货物深度"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p8.center",
+                  "unit_label": "载荷中心",
+                  "source_target": "载荷中心"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p8.mast",
+                  "unit_label": "门架姿态",
+                  "source_target": "门架姿态"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p8.chart",
+                  "unit_label": "当前车辆载荷曲线",
+                  "source_target": "当前车辆载荷曲线"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "未确认",
+              "部分确认",
+              "五项确认"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 5,
+            "declared_units": [
+              {
+                "unit_id": "p8.weight",
+                "unit_kind": "target",
+                "label": "货物重量",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.depth",
+                "unit_kind": "target",
+                "label": "货物深度",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.center",
+                "unit_kind": "target",
+                "label": "载荷中心",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.mast",
+                "unit_kind": "target",
+                "label": "门架姿态",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.chart",
+                "unit_kind": "target",
+                "label": "当前车辆载荷曲线",
+                "ordinal": 5,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束」要求的内容。",
+          "source_span": "9. 第 9 页｜收束：留下三句话——额定载重不能脱离载荷中心理解、货物越长越要查曲线、高位前倾请求必须停下来重新判断；画面停在货叉、支点和重心三者关系的简图上。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束",
+              "留下三句话——额定载重不能脱离载荷中心理解",
+              "货物越长越要查曲线",
+              "高位前倾请求必须停下来重新判断"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

@@ -1,0 +1,1630 @@
+{
+  "case_id": "qbv3_p5_zh_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“从风箱到音栓”，副标题点明这是一份管风琴整音学徒岗位的面试陈述，并说明现场会展示风路模型、听辨记录与工作日志；页面下方一行小字标注“示例申请档案，材料均为演示用途”。标题稳稳落定后保持静止，只留一缕淡蓝气流从风箱方向缓缓掠过页底。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“从风箱到音栓”",
+              "副标题点明这是一份管风琴整音学徒岗位的面试陈述",
+              "并说明现场会展示风路模型",
+              "听辨记录与工作日志"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        },
+        {
+          "id": "P1-CA1",
+          "kind": "continuous_animation",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "淡蓝气流：停留在本页时淡蓝气流持续从风箱方向缓缓掠过页底，标题保持静止。",
+          "source_span": "标题稳稳落定后保持静止，只留一缕淡蓝气流从风箱方向缓缓掠过页底。",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 1 页与「淡蓝气流」相关的主体区域",
+            "target_objects": [
+              "气流从风箱方向掠过页底",
+              "淡蓝气流"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "气流从风箱方向掠过页底"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "停留在本页时淡蓝气流持续从风箱方向缓缓掠过页底，标题保持静止。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "气流从风箱方向掠过页底"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "停留在本页时淡蓝气流持续从风箱方向缓缓掠过页底，标题保持静止。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "供风气流走向",
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p1.airflow",
+                "unit_kind": "target",
+                "label": "淡蓝气流",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P1-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜先说清整音与调律的分工",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜先说清整音与调律的分工」要求的内容。",
+          "source_span": "2. 第 2 页｜先说清整音与调律的分工：写明在管风琴语境里，整音主要处理音管的起音与音色表现，调律主要处理音高关系，而具体分工会因工坊和项目而不同；再补一条参考——ISO 16:1975 把 A4=440 Hz 定为标准调音参考频率，但历史乐器可能遵循自身音高体系，我不会把 A440 当成所有修复项目的强制目标。进入本页时两个概念卡片先后就位，各自的一句边界说明随之淡入，帮助评委看清我不会混淆这两件事。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜先说清整音与调律的分工",
+              "写明在管风琴语境里",
+              "整音主要处理音管的起音与音色表现",
+              "调律主要处理音高关系",
+              "而具体分工会因工坊和项目而不同"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "整音与调律概念卡片：两个概念卡片先后就位且各自边界说明淡入完成后停在安静可读态。",
+          "source_span": "进入本页时两个概念卡片先后就位，各自的一句边界说明随之淡入，帮助评委看清我不会混淆这两件事。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 2 页与「整音与调律概念卡片」相关的主体区域",
+            "target_objects": [
+              "边界说明淡入",
+              "整音与调律概念卡片"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "边界说明淡入"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "两个概念卡片先后就位且各自边界说明淡入完成后停在安静可读态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "边界说明淡入"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "两个概念卡片先后就位",
+              "边界说明淡入"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p2.voicing_card",
+                "unit_kind": "step",
+                "label": "整音",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p2.tuning_card",
+                "unit_kind": "step",
+                "label": "调律",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜我的工作方法",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜我的工作方法」要求的内容。",
+          "source_span": "3. 第 3 页｜我的工作方法：进入本页后按固定顺序自动播放四个阶段——先听与看、再定位变量、每次只改变一个可控因素、记录并复核；每完成一步都保留在屏幕上连成一条流程线，最终停在四步齐全、可整体阅读的完成态，让评委看到这是一套可复述的习惯而非口号。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜我的工作方法"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "工作方法四阶段流程线：四个阶段按固定顺序依次播放并保留在屏幕上，最终停在四步齐全、可整体阅读的完成态。",
+          "source_span": "进入本页后按固定顺序自动播放四个阶段——先听与看、再定位变量、每次只改变一个可控因素、记录并复核；每完成一步都保留在屏幕上连成一条流程线，最终停在四步齐全、可整体阅读的完成态，让评委看到这是一套可复述的习惯而非口号。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 3 页与「工作方法四阶段流程线」相关的主体区域",
+            "target_objects": [
+              "流程线",
+              "工作方法四阶段流程线"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "流程线"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "四个阶段按固定顺序依次播放并保留在屏幕上，最终停在四步齐全、可整体阅读的完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "流程线"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "先听与看",
+              "再定位变量",
+              "每次只改变一个可控因素",
+              "记录并复核"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p3.step1",
+                "unit_kind": "step",
+                "label": "先听与看",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.step2",
+                "unit_kind": "step",
+                "label": "再定位变量",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.step3",
+                "unit_kind": "step",
+                "label": "每次只改变一个可控因素",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.step4",
+                "unit_kind": "step",
+                "label": "记录并复核",
+                "ordinal": 4,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜风路的空间结构（核心）",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜风路的空间结构（核心）」要求的内容。",
+          "source_span": "4. 第 4 页｜风路的空间结构（核心）：用 Three.js 实时构建一个剖开的典型概念风路三维场景，含鼓风与储风系统、风道、风箱、受动作机构控制的阀件以及上方的音管；可以用鼠标拖动旋转视角观察纵深，视角变化时各部件的上下游关系始终保持可辨认。进入后场景沿供风端到音管端依次点亮“供风—风箱—阀件—音管”四段，配同步出现的名称标签；随后点击任一部件时，该部件高亮、旁边给出它的作用说明，并在风路上标出我会重点检查的可能泄漏位置。请说明这是概念示意，不代表所有管风琴结构完全相同。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜风路的空间结构（核心）",
+              "用 Three",
+              "js 实时构建一个剖开的典型概念风路三维场景",
+              "含鼓风与储风系统",
+              "风道",
+              "风箱",
+              "受动作机构控制的阀件以及上方的音管"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "风路部件：点击任一部件时该部件高亮，并给出其作用说明及风路上的可能泄漏位置。",
+          "source_span": "随后点击任一部件时，该部件高亮、旁边给出它的作用说明，并在风路上标出我会重点检查的可能泄漏位置。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 4 页与「风路部件」相关的主体区域",
+            "target_objects": [
+              "鼓风与储风系统",
+              "风道",
+              "风箱",
+              "阀件",
+              "音管",
+              "部件高亮",
+              "作用说明",
+              "可能泄漏位置",
+              "风路部件"
+            ],
+            "trigger_targets": [
+              "鼓风与储风系统",
+              "风道",
+              "风箱",
+              "阀件",
+              "音管"
+            ],
+            "response_targets": [
+              "部件高亮",
+              "作用说明",
+              "可能泄漏位置"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击任一部件时该部件高亮，并给出其作用说明及风路上的可能泄漏位置。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "鼓风与储风系统",
+                "风道",
+                "风箱",
+                "阀件",
+                "音管"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 5,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.blower",
+                  "unit_label": "鼓风与储风系统",
+                  "source_target": "鼓风与储风系统"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.duct",
+                  "unit_label": "风道",
+                  "source_target": "风道"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4.windchest",
+                  "unit_label": "风箱",
+                  "source_target": "风箱"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p4.valve",
+                  "unit_label": "阀件",
+                  "source_target": "阀件"
+                },
+                {
+                  "operation_id": "operation-5",
+                  "ordinal": 5,
+                  "action": "click",
+                  "unit_id": "p4.pipe",
+                  "unit_label": "音管",
+                  "source_target": "音管"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "部件高亮"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.blower",
+                "unit_kind": "target",
+                "label": "鼓风与储风系统",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.duct",
+                "unit_kind": "target",
+                "label": "风道",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.windchest",
+                "unit_kind": "target",
+                "label": "风箱",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.valve",
+                "unit_kind": "target",
+                "label": "阀件",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p4.pipe",
+                "unit_kind": "target",
+                "label": "音管",
+                "ordinal": 5,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text",
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        },
+        {
+          "id": "P4-H2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "剖开的风路三维场景：用鼠标拖动旋转视角观察纵深时，各部件的上下游关系始终保持可辨认。",
+          "source_span": "可以用鼠标拖动旋转视角观察纵深，视角变化时各部件的上下游关系始终保持可辨认。",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 4 页与「剖开的风路三维场景」相关的主体区域",
+            "target_objects": [
+              "典型概念风路三维场景",
+              "视角纵深",
+              "上下游关系可辨认",
+              "剖开的风路三维场景"
+            ],
+            "trigger_targets": [
+              "典型概念风路三维场景"
+            ],
+            "response_targets": [
+              "视角纵深",
+              "上下游关系可辨认"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "用鼠标拖动旋转视角观察纵深时，各部件的上下游关系始终保持可辨认。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "典型概念风路三维场景"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4.scene",
+                  "unit_label": "典型概念风路三维场景",
+                  "source_target": "剖开的风路三维场景",
+                  "destination_target": "典型概念风路三维场景"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "用鼠标拖动旋转视角观察纵深时，各部件的上下游关系始终保持可辨认。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.scene",
+                "unit_kind": "target",
+                "label": "典型概念风路三维场景",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "剖开的风路三维场景",
+                "destination_target": "典型概念风路三维场景"
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜键盘、音栓与哪些音管发声",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜键盘、音栓与哪些音管发声」要求的内容。",
+          "source_span": "5. 第 5 页｜键盘、音栓与哪些音管发声：说明键盘或踏板动作决定哪些音被触发，音栓通常用于选择或组合音列，两套控制共同决定最终哪些音管发声。给出一排可点击的音栓，点击切换其接通/断开状态；每次切换时，上方对应的音列高亮范围、正在发声的音管以及一行“当前被接通音列”的读数同步更新，让评委直观看到音栓组合如何改变发声集合。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜键盘、音栓与哪些音管发声",
+              "说明键盘或踏板动作决定哪些音被触发",
+              "音栓通常用于选择或组合音列",
+              "两套控制共同决定最终哪些音管发声"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "可点击的音栓：点击音栓切换接通/断开时，音列高亮范围、正在发声的音管与读数同步更新。",
+          "source_span": "给出一排可点击的音栓，点击切换其接通/断开状态；每次切换时，上方对应的音列高亮范围、正在发声的音管以及一行“当前被接通音列”的读数同步更新，让评委直观看到音栓组合如何改变发声集合。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 5 页与「可点击的音栓」相关的主体区域",
+            "target_objects": [
+              "音栓",
+              "音列高亮范围",
+              "正在发声的音管",
+              "当前被接通音列",
+              "可点击的音栓"
+            ],
+            "trigger_targets": [
+              "音栓"
+            ],
+            "response_targets": [
+              "音列高亮范围",
+              "正在发声的音管",
+              "当前被接通音列"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击音栓切换接通/断开时，音列高亮范围、正在发声的音管与读数同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "音栓"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.stop",
+                  "unit_label": "音栓",
+                  "source_target": "音栓"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "接通",
+              "断开"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.stop",
+                "unit_kind": "target",
+                "label": "音栓",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜训练用唇管检查表",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜训练用唇管检查表」要求的内容。",
+          "source_span": "6. 第 6 页｜训练用唇管检查表：展示我作品集里一组训练用唇管的检查表，每行记录观察对象、操作前状态、单次操作和复核结果。悬停任一行时，右侧同步切换出该行对应的观察要点、操作前后对照说明和一处需复核的提示，让评委逐行核对我“每次只动一个因素并复核”的记录方式。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜训练用唇管检查表",
+              "展示我作品集里一组训练用唇管的检查表",
+              "每行记录观察对象",
+              "操作前状态",
+              "单次操作和复核结果"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "唇管检查表行：悬停任一行时，右侧同步切换出该行对应的观察要点、操作前后对照说明和需复核提示。",
+          "source_span": "悬停任一行时，右侧同步切换出该行对应的观察要点、操作前后对照说明和一处需复核的提示，让评委逐行核对我“每次只动一个因素并复核”的记录方式。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 6 页与「唇管检查表行」相关的主体区域",
+            "target_objects": [
+              "任一行",
+              "观察要点",
+              "操作前后对照说明",
+              "需复核的提示",
+              "唇管检查表行"
+            ],
+            "trigger_targets": [
+              "任一行"
+            ],
+            "response_targets": [
+              "观察要点",
+              "操作前后对照说明",
+              "需复核的提示"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停任一行时，右侧同步切换出该行对应的观察要点、操作前后对照说明和需复核提示。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "任一行"
+            ],
+            "explanation_targets": [
+              "观察要点",
+              "操作前后对照说明",
+              "需复核的提示"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "任一行"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p6.row",
+                  "unit_label": "任一行",
+                  "source_target": "任一行"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "悬停任一行时，右侧同步切换出该行对应的观察要点、操作前后对照说明和需复核提示。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.row",
+                "unit_kind": "target",
+                "label": "任一行",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜两段录音的比较方法",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜两段录音的比较方法」要求的内容。",
+          "source_span": "7. 第 7 页｜两段录音的比较方法：提供同一训练音管的两段录音及其频谱视图，仅用于展示我如何做对照，并不宣称音质取得了可量化提升。请评委先点击“录音 A / 录音 B”分别试听并查看对应频谱；再拖动一条“频段对照”滑杆，让它在“低频端 — 中频区 — 高频端”三个位置之间移动，滑杆停在每个位置时，上下两段频谱在该频段的差异区被同步框出、频段名称随之更新、并给出一句“此处差异待验证”的中性说明，帮助评委看清我是按频段逐段做比较而不是笼统下结论。随后点击“揭示我的记录”，此时展开我当时的操作日志与保留意见——包括哪些差异我认为需要进一步验证。请明确不要写出任何音准或频谱改善的百分比结论。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜两段录音的比较方法",
+              "提供同一训练音管的两段录音及其频谱视图",
+              "仅用于展示我如何做对照",
+              "并不宣称音质取得了可量化提升",
+              "随后点击“揭示我的记录”",
+              "此时展开我当时的操作日志与保留意见——包括哪些差异我认为需要进一步验证",
+              "请明确不要写出任何音准或频谱改善的百分比结论"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "频段对照滑杆：滑杆在低频端、中频区、高频端三个位置都能停下，并在各位置同步框出差异区、更新频段名称并给出中性说明。",
+          "source_span": "再拖动一条“频段对照”滑杆，让它在“低频端 — 中频区 — 高频端”三个位置之间移动，滑杆停在每个位置时，上下两段频谱在该频段的差异区被同步框出、频段名称随之更新、并给出一句“此处差异待验证”的中性说明，帮助评委看清我是按频段逐段做比较而不是笼统下结论。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 7 页与「频段对照滑杆」相关的主体区域",
+            "target_objects": [
+              "频段对照滑杆",
+              "差异区框出",
+              "频段名称",
+              "此处差异待验证说明"
+            ],
+            "trigger_targets": [
+              "频段对照滑杆"
+            ],
+            "response_targets": [
+              "差异区框出",
+              "频段名称",
+              "此处差异待验证说明"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "滑杆在低频端、中频区、高频端三个位置都能停下，并在各位置同步框出差异区、更新频段名称并给出中性说明。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "当前比较频段",
+            "declared_checkpoints": [
+              "低频端",
+              "中频区",
+              "高频端"
+            ],
+            "linked_state_targets": [
+              "差异区框出",
+              "频段名称",
+              "此处差异待验证说明"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "低频端",
+                "中频区",
+                "高频端"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.low",
+                  "unit_label": "低频端",
+                  "source_target": "当前比较频段",
+                  "checkpoint": "低频端"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.mid",
+                  "unit_label": "中频区",
+                  "source_target": "当前比较频段",
+                  "checkpoint": "中频区"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p7.high",
+                  "unit_label": "高频端",
+                  "source_target": "当前比较频段",
+                  "checkpoint": "高频端"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "低频端",
+              "中频区",
+              "高频端"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p7.low",
+                "unit_kind": "checkpoint",
+                "label": "低频端",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.mid",
+                "unit_kind": "checkpoint",
+                "label": "中频区",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.high",
+                "unit_kind": "checkpoint",
+                "label": "高频端",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        },
+        {
+          "id": "P7-H2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "录音 A / 录音 B：点击录音 A 与录音 B 都能分别试听并查看对应频谱。",
+          "source_span": "请评委先点击“录音 A / 录音 B”分别试听并查看对应频谱；",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 7 页与「录音 A / 录音 B」相关的主体区域",
+            "target_objects": [
+              "录音 A",
+              "录音 B",
+              "试听",
+              "对应频谱",
+              "录音 A / 录音 B"
+            ],
+            "trigger_targets": [
+              "录音 A",
+              "录音 B"
+            ],
+            "response_targets": [
+              "试听",
+              "对应频谱"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击录音 A 与录音 B 都能分别试听并查看对应频谱。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "录音 A",
+                "录音 B"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p7.recA",
+                  "unit_label": "录音 A",
+                  "source_target": "录音 A"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p7.recB",
+                  "unit_label": "录音 B",
+                  "source_target": "录音 B"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "录音 A",
+              "录音 B"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p7.recA",
+                "unit_kind": "target",
+                "label": "录音 A",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.recB",
+                "unit_kind": "target",
+                "label": "录音 B",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜疑似漏风时我怎么判断（复杂交互）",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜疑似漏风时我怎么判断（复杂交互）」要求的内容。",
+          "source_span": "8. 第 8 页｜疑似漏风时我怎么判断（复杂交互）：还原一次台架练习中发现疑似漏风的情形，给出“继续调整、隔离检查、停手并报告”三个可选择的处置。选择任一处置后，画面同时改变三类反馈：风路上受影响区域的状态标记、一段说明该选择后果的文字、以及一个“是否符合我的边界”的判定；请把“隔离问题并请导师复核”呈现为我实际采取的做法，用于说明遇到不确定和不可逆风险时我会停手请示。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜疑似漏风时我怎么判断（复杂交互）",
+              "还原一次台架练习中发现疑似漏风的情形",
+              "给出“继续调整",
+              "隔离检查",
+              "停手并报告”三个可选择的处置",
+              "请把“隔离问题并请导师复核”呈现为我实际采取的做法",
+              "用于说明遇到不确定和不可逆风险时我会停手请示"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "疑似漏风处置选项：选择任一处置后同时改变受影响区域状态标记、后果说明文字与是否符合边界的判定。",
+          "source_span": "选择任一处置后，画面同时改变三类反馈：风路上受影响区域的状态标记、一段说明该选择后果的文字、以及一个“是否符合我的边界”的判定；",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 8 页与「疑似漏风处置选项」相关的主体区域",
+            "target_objects": [
+              "继续调整",
+              "隔离检查",
+              "停手并报告",
+              "受影响区域的状态标记",
+              "说明该选择后果的文字",
+              "是否符合我的边界的判定",
+              "疑似漏风处置选项"
+            ],
+            "trigger_targets": [
+              "继续调整",
+              "隔离检查",
+              "停手并报告"
+            ],
+            "response_targets": [
+              "受影响区域的状态标记",
+              "说明该选择后果的文字",
+              "是否符合我的边界的判定"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "选择任一处置后同时改变受影响区域状态标记、后果说明文字与是否符合边界的判定。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "继续调整",
+                "隔离检查",
+                "停手并报告"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p8.continue",
+                  "unit_label": "继续调整",
+                  "source_target": "继续调整"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p8.isolate",
+                  "unit_label": "隔离检查",
+                  "source_target": "隔离检查"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p8.stop",
+                  "unit_label": "停手并报告",
+                  "source_target": "停手并报告"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "继续调整",
+              "隔离检查",
+              "停手并报告"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.continue",
+                "unit_kind": "target",
+                "label": "继续调整",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.isolate",
+                "unit_kind": "target",
+                "label": "隔离检查",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p8.stop",
+                "unit_kind": "target",
+                "label": "停手并报告",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜收束",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜收束」要求的内容。",
+          "source_span": "9. 第 9 页｜收束：能力图与试工请求：把我的能力汇成一张可展开的个人图——已能执行的基础检查与记录、已附上的示例证据、以及标注为“待培养、需请示”的边界项；点击各分支可展开对应细节。同页给出入职首月计划：学习工坊术语与安全规则、跟随资深技师完整记录一套流程、接受听辨盲测并复盘；最后明确提出请求：希望获得一次受监督的台架试工，让评委用真实任务继续验证我的工作习惯。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜收束",
+              "能力图与试工请求",
+              "同页给出入职首月计划",
+              "学习工坊术语与安全规则",
+              "跟随资深技师完整记录一套流程",
+              "接受听辨盲测并复盘"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "个人能力图分支：点击各分支都能展开对应细节。",
+          "source_span": "把我的能力汇成一张可展开的个人图——已能执行的基础检查与记录、已附上的示例证据、以及标注为“待培养、需请示”的边界项；点击各分支可展开对应细节。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 9 页与「个人能力图分支」相关的主体区域",
+            "target_objects": [
+              "已能执行的基础检查与记录",
+              "已附上的示例证据",
+              "待培养、需请示",
+              "展开对应细节",
+              "个人能力图分支"
+            ],
+            "trigger_targets": [
+              "已能执行的基础检查与记录",
+              "已附上的示例证据",
+              "待培养、需请示"
+            ],
+            "response_targets": [
+              "展开对应细节"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击各分支都能展开对应细节。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "已能执行的基础检查与记录",
+                "已附上的示例证据",
+                "待培养、需请示"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p9.executable",
+                  "unit_label": "已能执行的基础检查与记录",
+                  "source_target": "已能执行的基础检查与记录"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p9.evidence",
+                  "unit_label": "已附上的示例证据",
+                  "source_target": "已附上的示例证据"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p9.boundary",
+                  "unit_label": "待培养、需请示",
+                  "source_target": "待培养、需请示"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "点击各分支都能展开对应细节。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p9.executable",
+                "unit_kind": "target",
+                "label": "已能执行的基础检查与记录",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p9.evidence",
+                "unit_kind": "target",
+                "label": "已附上的示例证据",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p9.boundary",
+                "unit_kind": "target",
+                "label": "待培养、需请示",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P1-CA1",
+      "page": 1,
+      "type": "continuous_animation",
+      "strength": "light",
+      "source_span": "标题稳稳落定后保持静止，只留一缕淡蓝气流从风箱方向缓缓掠过页底。",
+      "object": "淡蓝气流",
+      "expected_motion": "停留在本页时淡蓝气流持续从风箱方向缓缓掠过页底，标题保持静止。",
+      "semantic_purpose": "以安静的气流暗示供风走向，营造可读的封面氛围。",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P1-HOOK"
+    },
+    {
+      "id": "P2-AN1",
+      "page": 2,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "进入本页时两个概念卡片先后就位，各自的一句边界说明随之淡入，帮助评委看清我不会混淆这两件事。",
+      "object": "整音与调律概念卡片",
+      "expected_motion": "两个概念卡片先后就位且各自边界说明淡入完成后停在安静可读态。",
+      "semantic_purpose": "帮助评委看清整音与调律的分工不被混淆。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "进入本页后按固定顺序自动播放四个阶段——先听与看、再定位变量、每次只改变一个可控因素、记录并复核；每完成一步都保留在屏幕上连成一条流程线，最终停在四步齐全、可整体阅读的完成态，让评委看到这是一套可复述的习惯而非口号。",
+      "object": "工作方法四阶段流程线",
+      "expected_motion": "四个阶段按固定顺序依次播放并保留在屏幕上，最终停在四步齐全、可整体阅读的完成态。",
+      "semantic_purpose": "展示这是一套可复述的工作习惯而非口号。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "随后点击任一部件时，该部件高亮、旁边给出它的作用说明，并在风路上标出我会重点检查的可能泄漏位置。",
+      "object": "风路部件",
+      "expected_feedback": "点击任一部件时该部件高亮，并给出其作用说明及风路上的可能泄漏位置。",
+      "semantic_purpose": "解释各部件的作用及我会重点检查的泄漏位置。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P4-H2-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "可以用鼠标拖动旋转视角观察纵深，视角变化时各部件的上下游关系始终保持可辨认。",
+      "object": "剖开的风路三维场景",
+      "expected_feedback": "用鼠标拖动旋转视角观察纵深时，各部件的上下游关系始终保持可辨认。",
+      "semantic_purpose": "通过实时旋转观察风路的纵深与部件上下游空间关系。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK-2"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "给出一排可点击的音栓，点击切换其接通/断开状态；每次切换时，上方对应的音列高亮范围、正在发声的音管以及一行“当前被接通音列”的读数同步更新，让评委直观看到音栓组合如何改变发声集合。",
+      "object": "可点击的音栓",
+      "expected_feedback": "点击音栓切换接通/断开时，音列高亮范围、正在发声的音管与读数同步更新。",
+      "semantic_purpose": "直观展示音栓组合如何改变最终发声的音管集合。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "悬停任一行时，右侧同步切换出该行对应的观察要点、操作前后对照说明和一处需复核的提示，让评委逐行核对我“每次只动一个因素并复核”的记录方式。",
+      "object": "唇管检查表行",
+      "expected_feedback": "悬停任一行时，右侧同步切换出该行对应的观察要点、操作前后对照说明和需复核提示。",
+      "semantic_purpose": "让评委逐行核对每次只动一个因素并复核的记录方式。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "再拖动一条“频段对照”滑杆，让它在“低频端 — 中频区 — 高频端”三个位置之间移动，滑杆停在每个位置时，上下两段频谱在该频段的差异区被同步框出、频段名称随之更新、并给出一句“此处差异待验证”的中性说明，帮助评委看清我是按频段逐段做比较而不是笼统下结论。",
+      "object": "频段对照滑杆",
+      "expected_feedback": "滑杆在低频端、中频区、高频端三个位置都能停下，并在各位置同步框出差异区、更新频段名称并给出中性说明。",
+      "semantic_purpose": "展示按频段逐段做对照而非笼统下结论。",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK"
+    },
+    {
+      "id": "P7-H2-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "请评委先点击“录音 A / 录音 B”分别试听并查看对应频谱；",
+      "object": "录音 A / 录音 B",
+      "expected_feedback": "点击录音 A 与录音 B 都能分别试听并查看对应频谱。",
+      "semantic_purpose": "提供两段录音供逐一试听与频谱查看以做对照。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P7-HOOK-2"
+    },
+    {
+      "id": "P8-IN1",
+      "page": 8,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "选择任一处置后，画面同时改变三类反馈：风路上受影响区域的状态标记、一段说明该选择后果的文字、以及一个“是否符合我的边界”的判定；",
+      "object": "疑似漏风处置选项",
+      "expected_feedback": "选择任一处置后同时改变受影响区域状态标记、后果说明文字与是否符合边界的判定。",
+      "semantic_purpose": "说明遇到不确定和不可逆风险时如何做处置判断并停手请示。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P8-HOOK"
+    },
+    {
+      "id": "P9-IN1",
+      "page": 9,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "把我的能力汇成一张可展开的个人图——已能执行的基础检查与记录、已附上的示例证据、以及标注为“待培养、需请示”的边界项；点击各分支可展开对应细节。",
+      "object": "个人能力图分支",
+      "expected_feedback": "点击各分支都能展开对应细节。",
+      "semantic_purpose": "展示能力构成及明确标注的待培养、需请示边界项。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P9-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

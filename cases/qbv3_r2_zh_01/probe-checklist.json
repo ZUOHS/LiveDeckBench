@@ -1,0 +1,1191 @@
+{
+  "case_id": "qbv3_r2_zh_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。"
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“看起来一样，不一定能比”，副标题说明这是一份以 Open Repair Data Standard 为参照的开放维修数据可比性观察报告，面向社区维修网络与循环经济决策者；底部一行小字点明示例为 90 条虚构维修事件。标题与副标题轻入场后保持静止，背景是一张极淡的记录清单纹理。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“看起来一样",
+              "不一定能比”",
+              "副标题说明这是一份以 Open Repair Data Standard 为参照的开放维修数据可比性观察报告",
+              "面向社区维修网络与循环经济决策者"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜三家组织的“同词不同义”",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜三家组织的“同词不同义”」要求的内容。",
+          "source_span": "2. 第 2 页｜三家组织的“同词不同义”：并排呈现组织 A、B、C，说明三家都在记录里用“修好”“可修”“未修”这样的词，但结案时点和状态定义可能不同，因此不能默认互换。悬停任意一家组织时，右侧同步切出该组织对“修好/未修”的示例判定说明与一句可比性提示，让听众直接对比三家在同一批用词背后的差异。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜三家组织的“同词不同义”",
+              "并排呈现组织 A",
+              "说明三家都在记录里用“修好”“可修”“未修”这样的词",
+              "但结案时点和状态定义可能不同",
+              "因此不能默认互换"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "组织 A、B、C：悬停三家组织时右侧都能切出该组织的判定说明与可比性提示。",
+          "source_span": "悬停任意一家组织时，右侧同步切出该组织对“修好/未修”的示例判定说明与一句可比性提示，让听众直接对比三家在同一批用词背后的差异。",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 2 页与「组织 A、B、C」相关的主体区域",
+            "target_objects": [
+              "A",
+              "B",
+              "C",
+              "示例判定说明",
+              "可比性提示",
+              "组织 A、B、C"
+            ],
+            "trigger_targets": [
+              "A",
+              "B",
+              "C"
+            ],
+            "response_targets": [
+              "示例判定说明",
+              "可比性提示"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停三家组织时右侧都能切出该组织的判定说明与可比性提示。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "A",
+              "B",
+              "C"
+            ],
+            "explanation_targets": [
+              "示例判定说明",
+              "可比性提示"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "A",
+                "B",
+                "C"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p2.orgA",
+                  "unit_label": "A",
+                  "source_target": "A"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p2.orgB",
+                  "unit_label": "B",
+                  "source_target": "B"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p2.orgC",
+                  "unit_label": "C",
+                  "source_target": "C"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "悬停组织 A",
+              "悬停组织 B",
+              "悬停组织 C"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p2.orgA",
+                "unit_kind": "target",
+                "label": "A",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p2.orgB",
+                "unit_kind": "target",
+                "label": "B",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p2.orgC",
+                "unit_kind": "target",
+                "label": "C",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜字段完整度缺失矩阵",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜字段完整度缺失矩阵」要求的内容。",
+          "source_span": "3. 第 3 页｜字段完整度缺失矩阵：以 90 条记录为总量展示五个字段的完整情况——产品类别 90 条、问题描述 72 条、维修结果 84 条、产品年龄 45 条、使用零件 27 条，并强调这些数值仅用于演示缺失，不能据此判断组织的管理质量或技术能力。本页进入时，五个字段条形按完整度从高到低依次填充、计数逐格跳动，最后停在上述可读数值。点击矩阵中任一字段格子时，下方联动列出在“只保留该字段完整记录”的口径下会被排除的记录数量与受影响组织；再拖动上方“最低完整度要求”滑杆，在“接受全部字段”和“只接受完整度最高的字段”两个检查点之间移动时，未达标字段依次变灰、可用于共同比较的记录总量随之下降，让读者看到门槛越严、能横比的样本越少。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜字段完整度缺失矩阵",
+              "以 90 条记录为总量展示五个字段的完整情况——产品类别 90 条",
+              "问题描述 72 条",
+              "维修结果 84 条",
+              "产品年龄 45 条",
+              "使用零件 27 条",
+              "并强调这些数值仅用于演示缺失",
+              "不能据此判断组织的管理质量或技术能力",
+              "本页进入时",
+              "五个字段条形按完整度从高到低依次填充"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "最低完整度要求滑杆：滑杆在两个检查点之间移动时，未达标字段变灰、可比记录总量随之变化。",
+          "source_span": "再拖动上方“最低完整度要求”滑杆，在“接受全部字段”和“只接受完整度最高的字段”两个检查点之间移动时，未达标字段依次变灰、可用于共同比较的记录总量随之下降，让读者看到门槛越严、能横比的样本越少。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 3 页与「最低完整度要求滑杆」相关的主体区域",
+            "target_objects": [
+              "最低完整度要求滑杆",
+              "未达标字段依次变灰",
+              "可用于共同比较的记录总量"
+            ],
+            "trigger_targets": [
+              "最低完整度要求滑杆"
+            ],
+            "response_targets": [
+              "未达标字段依次变灰",
+              "可用于共同比较的记录总量"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "滑杆在两个检查点之间移动时，未达标字段变灰、可比记录总量随之变化。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "最低完整度门槛",
+            "declared_checkpoints": [
+              "接受全部字段",
+              "只接受完整度最高的字段"
+            ],
+            "linked_state_targets": [
+              "未达标字段依次变灰",
+              "可用于共同比较的记录总量"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "接受全部字段",
+                "只接受完整度最高的字段"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p3.accept_all",
+                  "unit_label": "接受全部字段",
+                  "source_target": "最低完整度门槛",
+                  "checkpoint": "接受全部字段"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p3.accept_top",
+                  "unit_label": "只接受完整度最高的字段",
+                  "source_target": "最低完整度门槛",
+                  "checkpoint": "只接受完整度最高的字段"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "接受全部字段",
+              "只接受完整度最高的字段"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p3.accept_all",
+                "unit_kind": "checkpoint",
+                "label": "接受全部字段",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p3.accept_top",
+                "unit_kind": "checkpoint",
+                "label": "只接受完整度最高的字段",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜原始本地标签 vs. ORDS 共享标签",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜原始本地标签 vs. ORDS 共享标签」要求的内容。",
+          "source_span": "4. 第 4 页｜原始本地标签 vs. ORDS 共享标签：展示同一批记录在“原始本地标签”和“映射到 ORDS 共享标签”两种视图下的产品类别分布与对应分母。提供一个切换开关，在两种视图间来回切换时，类别数量、每类记录条数和参与统计的总分母同时更新，让读者看清映射前后类别如何合并或拆分、分母如何变化；同时提示无法无损映射的本地标签应保留为未知或单独类别，不宜为凑统一指标强行归并。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜原始本地标签 vs. ORDS 共享标签",
+              "展示同一批记录在“原始本地标签”和“映射到 ORDS 共享标签”两种视图下的产品类别分布与对应分母"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "本地标签/共享标签切换开关：在两种视图间切换时类别数量、每类条数和总分母同步更新。",
+          "source_span": "提供一个切换开关，在两种视图间来回切换时，类别数量、每类记录条数和参与统计的总分母同时更新，让读者看清映射前后类别如何合并或拆分、分母如何变化",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 4 页与「本地标签/共享标签切换开关」相关的主体区域",
+            "target_objects": [
+              "原始本地标签",
+              "映射到 ORDS 共享标签",
+              "类别数量",
+              "每类记录条数",
+              "参与统计的总分母",
+              "本地标签/共享标签切换开关"
+            ],
+            "trigger_targets": [
+              "原始本地标签",
+              "映射到 ORDS 共享标签"
+            ],
+            "response_targets": [
+              "类别数量",
+              "每类记录条数",
+              "参与统计的总分母"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "在两种视图间切换时类别数量、每类条数和总分母同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "原始本地标签",
+                "映射到 ORDS 共享标签"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4.local",
+                  "unit_label": "原始本地标签",
+                  "source_target": "原始本地标签"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4.ords",
+                  "unit_label": "映射到 ORDS 共享标签",
+                  "source_target": "映射到 ORDS 共享标签"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "原始本地标签视图",
+              "映射到 ORDS 共享标签视图"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p4.local",
+                "unit_kind": "checkpoint",
+                "label": "原始本地标签",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4.ords",
+                "unit_kind": "checkpoint",
+                "label": "映射到 ORDS 共享标签",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜换一个观察单位，结论就变",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜换一个观察单位，结论就变」要求的内容。",
+          "source_span": "5. 第 5 页｜换一个观察单位，结论就变：设置“维修事件 / 产品 / 参与者”三个可选观察单位标签，这是本页核心交互，共三个可区分状态。切到任一单位时，画面同步改变三处反馈：主计数（当前单位下的记录量）、一条“重复记录与不可比风险”提示、以及一段“此单位下哪些比较仍成立”的说明；强调比较前必须先核对观察单位是事件、产品还是参与者，这些单位不能默认互换。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜换一个观察单位，结论就变",
+              "设置“维修事件",
+              "产品",
+              "参与者”三个可选观察单位标签",
+              "这是本页核心交互",
+              "共三个可区分状态"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "观察单位标签：切到三个观察单位时主计数、风险提示和成立说明三处同步改变。",
+          "source_span": "切到任一单位时，画面同步改变三处反馈：主计数（当前单位下的记录量）、一条“重复记录与不可比风险”提示、以及一段“此单位下哪些比较仍成立”的说明",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 5 页与「观察单位标签」相关的主体区域",
+            "target_objects": [
+              "维修事件",
+              "产品",
+              "参与者",
+              "主计数",
+              "重复记录与不可比风险",
+              "此单位下哪些比较仍成立",
+              "观察单位标签"
+            ],
+            "trigger_targets": [
+              "维修事件",
+              "产品",
+              "参与者"
+            ],
+            "response_targets": [
+              "主计数",
+              "重复记录与不可比风险",
+              "此单位下哪些比较仍成立"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "切到三个观察单位时主计数、风险提示和成立说明三处同步改变。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "维修事件",
+                "产品",
+                "参与者"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.event",
+                  "unit_label": "维修事件",
+                  "source_target": "维修事件"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.product",
+                  "unit_label": "产品",
+                  "source_target": "产品"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.participant",
+                  "unit_label": "参与者",
+                  "source_target": "参与者"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "维修事件",
+              "产品",
+              "参与者"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p5.event",
+                "unit_kind": "target",
+                "label": "维修事件",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.product",
+                "unit_kind": "target",
+                "label": "产品",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.participant",
+                "unit_kind": "target",
+                "label": "参与者",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜强行合并结果标签会丢什么",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜强行合并结果标签会丢什么」要求的内容。",
+          "source_span": "6. 第 6 页｜强行合并结果标签会丢什么：呈现两个含义不同的结果标签（例如“当场修好”与“判定可修但未当场完成”）。让讲者把其中一个标签拖到另一个标签上表示合并，落定后立即弹出被隐藏的语义损失说明——合并后成功率分子如何被抬高、原本的差异如何消失；点击“撤销”即可恢复两类分开的状态，用来演示为何无损映射不成立时应保留单独类别。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜强行合并结果标签会丢什么",
+              "呈现两个含义不同的结果标签（例如“当场修好”与“判定可修但未当场完成”）",
+              "用来演示为何无损映射不成立时应保留单独类别"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.drag_object_or_surface",
+          "check": "两个结果标签：拖动合并后弹出语义损失说明，点击撤销可恢复分开状态。",
+          "source_span": "让讲者把其中一个标签拖到另一个标签上表示合并，落定后立即弹出被隐藏的语义损失说明——合并后成功率分子如何被抬高、原本的差异如何消失；点击“撤销”即可恢复两类分开的状态",
+          "structured": {
+            "strategy_id": "interaction.drag_surface_or_object",
+            "location": "第 6 页与「两个结果标签」相关的主体区域",
+            "target_objects": [
+              "当场修好",
+              "判定可修但未当场完成",
+              "语义损失说明",
+              "两个结果标签"
+            ],
+            "trigger_targets": [
+              "当场修好",
+              "判定可修但未当场完成"
+            ],
+            "response_targets": [
+              "语义损失说明"
+            ],
+            "trigger": "drag_declared_target",
+            "expected_observation": "拖动合并后弹出语义损失说明，点击撤销可恢复分开状态。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "exact_declared_operations",
+              "action": "execute_operation_plan",
+              "targets": [
+                "当场修好",
+                "判定可修但未当场完成"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p6.fixed",
+                  "unit_label": "当场修好",
+                  "source_target": "两个结果标签",
+                  "destination_target": "当场修好"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p6.repairable",
+                  "unit_label": "判定可修但未当场完成",
+                  "source_target": "两个结果标签",
+                  "destination_target": "判定可修但未当场完成"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "mid",
+                "after"
+              ]
+            },
+            "declared_states": [
+              "两类分开",
+              "合并后"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p6.fixed",
+                "unit_kind": "target",
+                "label": "当场修好",
+                "ordinal": 1,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "两个结果标签",
+                "destination_target": "当场修好"
+              },
+              {
+                "unit_id": "p6.repairable",
+                "unit_kind": "target",
+                "label": "判定可修但未当场完成",
+                "ordinal": 2,
+                "trigger": "drag",
+                "expected_response_channels": [
+                  "object_or_surface_transform"
+                ],
+                "source_target": "两个结果标签",
+                "destination_target": "判定可修但未当场完成"
+              }
+            ]
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜政策背景与它的边界",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜政策背景与它的边界」要求的内容。",
+          "source_span": "7. 第 7 页｜政策背景与它的边界：简述欧盟 Directive (EU) 2024/1799 建立了促进商品维修的共同规则这一背景，同时明确标注一条边界——不能据此推断社区维修活动必须采用 ORDS，ORDS 也不是法律强制标准、更不能保证跨组织数据完全可比。用背景框与边界框左右对照，避免观众把政策背景误读成强制要求。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜政策背景与它的边界",
+              "简述欧盟 Directive (EU) 2024",
+              "1799 建立了促进商品维修的共同规则这一背景",
+              "同时明确标注一条边界——不能据此推断社区维修活动必须采用 ORDS",
+              "ORDS 也不是法律强制标准",
+              "更不能保证跨组织数据完全可比",
+              "用背景框与边界框左右对照",
+              "避免观众把政策背景误读成强制要求"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜哪些能比、哪些只能描述、哪些要补采",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜哪些能比、哪些只能描述、哪些要补采」要求的内容。",
+          "source_span": "8. 第 8 页｜哪些能比、哪些只能描述、哪些要补采：把五个字段归入三档结论——具备比较条件、只能描述性展示、需要补充采集，并说明依据来自前面的缺失与映射观察。本页进入时，五个字段先并列出现，随后按顺序分三个阶段依次归位到对应档位：先落定“具备比较条件”一档、再落定“只能描述性展示”、最后落定“需要补充采集”，每一档就位时同步亮出该档的判断依据，已归位的字段保持停留在可读的最终布局。同时明确不会发布任何地区、国家、品牌或组织的维修表现排名，也不把维修事件成功率等同于产品可修复性或废弃物减量。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜哪些能比、哪些只能描述、哪些要补采",
+              "把五个字段归入三档结论——具备比较条件",
+              "只能描述性展示",
+              "需要补充采集",
+              "并说明依据来自前面的缺失与映射观察",
+              "同时明确不会发布任何地区",
+              "国家",
+              "品牌或组织的维修表现排名",
+              "也不把维修事件成功率等同于产品可修复性或废弃物减量"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "五个字段的三档归位：三个阶段依次归位，每档就位时亮出依据，已归位字段停留在最终布局。",
+          "source_span": "本页进入时，五个字段先并列出现，随后按顺序分三个阶段依次归位到对应档位：先落定“具备比较条件”一档、再落定“只能描述性展示”、最后落定“需要补充采集”，每一档就位时同步亮出该档的判断依据，已归位的字段保持停留在可读的最终布局。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 8 页与「五个字段的三档归位」相关的主体区域",
+            "target_objects": [
+              "判断依据",
+              "五个字段的三档归位"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "判断依据"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "三个阶段依次归位，每档就位时亮出依据，已归位字段停留在最终布局。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "判断依据"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "并列出现",
+              "具备比较条件就位",
+              "只能描述性展示就位",
+              "需要补充采集就位"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p8.tier1",
+                "unit_kind": "step",
+                "label": "具备比较条件",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p8.tier2",
+                "unit_kind": "step",
+                "label": "只能描述性展示",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p8.tier3",
+                "unit_kind": "step",
+                "label": "需要补充采集",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜引用前的三步检查",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜引用前的三步检查」要求的内容。",
+          "source_span": "9. 第 9 页｜引用前的三步检查：以收束页收尾，给出发布或引用维修数据前的三条自检——先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯；三条依次汇聚成一句结论：“先对齐定义，再谈成功率。”",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜引用前的三步检查",
+              "以收束页收尾"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "三条自检汇聚：三条自检依次汇聚并停在结论句“先对齐定义，再谈成功率。”",
+          "source_span": "给出发布或引用维修数据前的三条自检——先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯；三条依次汇聚成一句结论：“先对齐定义，再谈成功率。”",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 9 页与「三条自检汇聚」相关的主体区域",
+            "target_objects": [
+              "结论句",
+              "三条自检汇聚"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "结论句"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "三条自检依次汇聚并停在结论句“先对齐定义，再谈成功率。”",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "结论句"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "三条自检并列",
+              "汇聚为结论句"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p9.check1",
+                "unit_kind": "step",
+                "label": "核对观察单位",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.check2",
+                "unit_kind": "step",
+                "label": "检查字段缺失口径",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p9.check3",
+                "unit_kind": "step",
+                "label": "确认标签映射是否可追溯",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P8-AN1",
+      "page": 8,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "本页进入时，五个字段先并列出现，随后按顺序分三个阶段依次归位到对应档位：先落定“具备比较条件”一档、再落定“只能描述性展示”、最后落定“需要补充采集”，每一档就位时同步亮出该档的判断依据，已归位的字段保持停留在可读的最终布局。",
+      "object": "五个字段的三档归位",
+      "expected_motion": "三个阶段依次归位，每档就位时亮出依据，已归位字段停留在最终布局。",
+      "semantic_purpose": "按顺序说明哪些字段能比、哪些只能描述、哪些要补采及其依据。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P8-HOOK"
+    },
+    {
+      "id": "P9-AN1",
+      "page": 9,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "给出发布或引用维修数据前的三条自检——先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯；三条依次汇聚成一句结论：“先对齐定义，再谈成功率。”",
+      "object": "三条自检汇聚",
+      "expected_motion": "三条自检依次汇聚并停在结论句“先对齐定义，再谈成功率。”",
+      "semantic_purpose": "把三步检查收束成一句可记住的结论。",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P9-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "悬停任意一家组织时，右侧同步切出该组织对“修好/未修”的示例判定说明与一句可比性提示，让听众直接对比三家在同一批用词背后的差异。",
+      "object": "组织 A、B、C",
+      "expected_feedback": "悬停三家组织时右侧都能切出该组织的判定说明与可比性提示。",
+      "semantic_purpose": "让听众直接对比三家在同一批用词背后的判定差异。",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P3-IN1",
+      "page": 3,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "再拖动上方“最低完整度要求”滑杆，在“接受全部字段”和“只接受完整度最高的字段”两个检查点之间移动时，未达标字段依次变灰、可用于共同比较的记录总量随之下降，让读者看到门槛越严、能横比的样本越少。",
+      "object": "最低完整度要求滑杆",
+      "expected_feedback": "滑杆在两个检查点之间移动时，未达标字段变灰、可比记录总量随之变化。",
+      "semantic_purpose": "让读者看到门槛越严、能横比的样本越少。",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "提供一个切换开关，在两种视图间来回切换时，类别数量、每类记录条数和参与统计的总分母同时更新，让读者看清映射前后类别如何合并或拆分、分母如何变化",
+      "object": "本地标签/共享标签切换开关",
+      "expected_feedback": "在两种视图间切换时类别数量、每类条数和总分母同步更新。",
+      "semantic_purpose": "让读者看清映射前后类别如何合并或拆分、分母如何变化。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "切到任一单位时，画面同步改变三处反馈：主计数（当前单位下的记录量）、一条“重复记录与不可比风险”提示、以及一段“此单位下哪些比较仍成立”的说明",
+      "object": "观察单位标签",
+      "expected_feedback": "切到三个观察单位时主计数、风险提示和成立说明三处同步改变。",
+      "semantic_purpose": "让读者看到换观察单位会改变计数与可比结论。",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P6-IN1",
+      "page": 6,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "让讲者把其中一个标签拖到另一个标签上表示合并，落定后立即弹出被隐藏的语义损失说明——合并后成功率分子如何被抬高、原本的差异如何消失；点击“撤销”即可恢复两类分开的状态",
+      "object": "两个结果标签",
+      "expected_feedback": "拖动合并后弹出语义损失说明，点击撤销可恢复分开状态。",
+      "semantic_purpose": "演示强行合并结果标签会抬高成功率分子并抹去差异。",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "note": "由 compiler 从 query source_span 和 template schema 组合生成，不含固定 40/60 权重。",
+      "selection_id": "SEL-P6-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

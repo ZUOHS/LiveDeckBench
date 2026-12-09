@@ -1,0 +1,3331 @@
+{
+  "case_id": "qbv3_g2_en_01",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v8_manual_step_full_state_coverage",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "9 pages"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "9 pages"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Offline single-file delivery",
+      "bindings": {
+        "target": [
+          "9 pages"
+        ],
+        "trigger": "package_audit",
+        "response": "9 pages",
+        "checkpoints": [],
+        "source_span": "9 pages",
+        "requirement": "9 pages",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "9 pages",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 1 | Cover / Opening",
+            "Use \"Follow the Fish\" as the title with the subtitle \"Your first ten minutes on the Oregon shore",
+            "name this as a Bonneville Lock",
+            "Dam arrival orientation"
+          ],
+          "location_candidates": [
+            "Main content area on page 1"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 1 | Cover / Opening",
+          "Use \"Follow the Fish\" as the title with the subtitle \"Your first ten minutes on the Oregon shore",
+          "name this as a Bonneville Lock",
+          "Dam arrival orientation"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "1. Page 1 | Cover / Opening: Use \"Follow the Fish\" as the title with the subtitle \"Your first ten minutes on the Oregon shore,\" and name this as a Bonneville Lock and Dam arrival orientation; a thin Columbia-blue water band drifts gently along the bottom, then the title and band hold still.",
+        "page": 1,
+        "target_objects": [
+          "Page 1 | Cover / Opening",
+          "Use \"Follow the Fish\" as the title with the subtitle \"Your first ten minutes on the Oregon shore",
+          "name this as a Bonneville Lock",
+          "Dam arrival orientation"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 1"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 2 | Two journeys, one place",
+            "State the core idea that visitors",
+            "fish travel two separate but spatially related routes through the same site—people move through the public visitor center",
+            "fish-viewing areas",
+            "dam overlooks",
+            "while salmon move through the fish-passage facilities",
+            "Show the ochre visitor ribbon",
+            "teal fish line side by side",
+            "add a note that the two are related but never share the same corridor"
+          ],
+          "location_candidates": [
+            "Main content area on page 2"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 2 | Two journeys, one place",
+          "State the core idea that visitors",
+          "fish travel two separate but spatially related routes through the same site—people move through the public visitor center",
+          "fish-viewing areas",
+          "dam overlooks",
+          "while salmon move through the fish-passage facilities",
+          "Show the ochre visitor ribbon",
+          "teal fish line side by side",
+          "add a note that the two are related but never share the same corridor"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "2. Page 2 | Two journeys, one place: State the core idea that visitors and fish travel two separate but spatially related routes through the same site—people move through the public visitor center, fish-viewing areas, and dam overlooks, while salmon move through the fish-passage facilities. Show the ochre visitor ribbon and the teal fish line side by side, and add a note that the two are related but never share the same corridor. Give both ribbons a gentle, continuous flow in their direction of travel—the ochre visitor ribbon drifting toward the overlooks and the teal fish line moving upstream—so the two travel directions stay legible at a glance while the corridors remain clearly apart.",
+        "page": 2,
+        "target_objects": [
+          "Page 2 | Two journeys, one place",
+          "State the core idea that visitors",
+          "fish travel two separate but spatially related routes through the same site—people move through the public visitor center",
+          "fish-viewing areas",
+          "dam overlooks",
+          "while salmon move through the fish-passage facilities",
+          "Show the ochre visitor ribbon",
+          "teal fish line side by side",
+          "add a note that the two are related but never share the same corridor"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 2"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-HOOK",
+      "template_id": "animation.sustained_semantic",
+      "page": 2,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "settled_interval",
+        "trigger": {
+          "family": "elapsed_time",
+          "declared": "auto-loop"
+        },
+        "carrier": {
+          "type": "target_roi",
+          "declared_targets": [
+            "visitor ribbon flow direction",
+            "fish line flow direction",
+            "ochre visitor ribbon and teal fish line"
+          ],
+          "location_candidates": [
+            "visitor ribbon flow direction",
+            "fish line flow direction",
+            "ochre visitor ribbon and teal fish line",
+            "Page 2 area related to ochre visitor ribbon and teal fish line"
+          ]
+        },
+        "temporal_pattern": [
+          "continuous"
+        ],
+        "response": {
+          "channels": [
+            "local_motion_or_transition"
+          ],
+          "declared_targets": [
+            "visitor ribbon flow direction",
+            "fish line flow direction"
+          ],
+          "expected_observation": "Both ribbons keep a gentle continuous flow in their travel direction while the page is active and the corridors stay clearly apart."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "animation.sustained_semantic_roi",
+          "requirements": [
+            "target_roi_timeline",
+            "full_page_locator_frame",
+            "strongest_adjacent_frame_pair",
+            "semantic_motion_summary"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p2.ochre",
+            "unit_kind": "target",
+            "label": "ochre visitor ribbon",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "local_motion_or_transition"
+            ]
+          },
+          {
+            "unit_id": "p2.teal",
+            "unit_kind": "target",
+            "label": "teal fish line",
+            "ordinal": 2,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "local_motion_or_transition"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Sustained semantic foreground motion",
+      "bindings": {
+        "target": [
+          "visitor ribbon flow direction",
+          "fish line flow direction",
+          "ochre visitor ribbon and teal fish line"
+        ],
+        "trigger": "auto-loop",
+        "response": "Both ribbons keep a gentle continuous flow in their travel direction while the page is active and the corridors stay clearly apart.",
+        "checkpoints": [],
+        "source_span": "Give both ribbons a gentle, continuous flow in their direction of travel—the ochre visitor ribbon drifting toward the overlooks and the teal fish line moving upstream—so the two travel directions stay legible at a glance while the corridors remain clearly apart.",
+        "page": 2,
+        "target_objects": [
+          "visitor ribbon flow direction",
+          "fish line flow direction",
+          "ochre visitor ribbon and teal fish line"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "visitor ribbon flow direction",
+          "fish line flow direction"
+        ],
+        "expected_observation": "Both ribbons keep a gentle continuous flow in their travel direction while the page is active and the corridors stay clearly apart.",
+        "location_candidates": [
+          "visitor ribbon flow direction",
+          "fish line flow direction",
+          "ochre visitor ribbon and teal fish line",
+          "Page 2 area related to ochre visitor ribbon and teal fish line"
+        ],
+        "action_params": {
+          "mode": "post_settle_timeline",
+          "action": "wait_and_sample_declared_targets",
+          "targets": [
+            "visitor ribbon flow direction",
+            "fish line flow direction"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot",
+            "pixel_change"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "Both ribbons keep a gentle continuous flow in their travel direction while the page is active and the corridors stay clearly apart.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_roi_timeline",
+          "full_page_locator_frame",
+          "strongest_adjacent_frame_pair",
+          "semantic_motion_summary"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p2_ribbon_flow",
+        "declared_states": [
+          "ochre drifting toward the overlooks",
+          "teal moving upstream"
+        ],
+        "declared_checkpoints": [],
+        "semantic_variable": "travel direction of each route",
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p2.ochre",
+            "unit_kind": "target",
+            "label": "ochre visitor ribbon",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "local_motion_or_transition"
+            ]
+          },
+          {
+            "unit_id": "p2.teal",
+            "unit_kind": "target",
+            "label": "teal fish line",
+            "ordinal": 2,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "local_motion_or_transition"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "motion_binding_valid",
+          "target_roi_timeline_valid",
+          "target_changes_across_multiple_intervals"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_keeps_changing",
+        "motion_phase_or_direction_matches",
+        "stable_reference_does_not_drift"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 3 | Public places to orient around",
+            "Name four public places this orientation may point families toward—the visitor center",
+            "fish-viewing area",
+            "dam overlooks facing the powerhouse",
+            "spillway",
+            "nearby Bonneville Fish Hatchery",
+            "Present the hatchery as a separate optional attraction with its own access"
+          ],
+          "location_candidates": [
+            "Main content area on page 3"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 3 | Public places to orient around",
+          "Name four public places this orientation may point families toward—the visitor center",
+          "fish-viewing area",
+          "dam overlooks facing the powerhouse",
+          "spillway",
+          "nearby Bonneville Fish Hatchery",
+          "Present the hatchery as a separate optional attraction with its own access"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "3. Page 3 | Public places to orient around: Name four public places this orientation may point families toward—the visitor center, the fish-viewing area, the dam overlooks facing the powerhouse and spillway, and nearby Bonneville Fish Hatchery. Present the hatchery as a separate optional attraction with its own access, not as the next leg of one official walking sequence. Clicking each named place reveals what it is and what visitors can do there, so the purpose and access context of all four places become distinct.",
+        "page": 3,
+        "target_objects": [
+          "Page 3 | Public places to orient around",
+          "Name four public places this orientation may point families toward—the visitor center",
+          "fish-viewing area",
+          "dam overlooks facing the powerhouse",
+          "spillway",
+          "nearby Bonneville Fish Hatchery",
+          "Present the hatchery as a separate optional attraction with its own access"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 3"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 3,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "visitor center",
+            "fish-viewing area",
+            "dam overlooks",
+            "Bonneville Fish Hatchery",
+            "place identity",
+            "what visitors can do there",
+            "access context",
+            "four named public places"
+          ],
+          "location_candidates": [
+            "visitor center",
+            "fish-viewing area",
+            "dam overlooks",
+            "Bonneville Fish Hatchery",
+            "place identity",
+            "what visitors can do there",
+            "access context",
+            "four named public places",
+            "Page 3 area related to four named public places"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "place identity",
+            "what visitors can do there",
+            "access context"
+          ],
+          "expected_observation": "Each of the four named places can be clicked to reveal its purpose and access context, including the hatchery's separate access."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p3.visitor_center",
+            "unit_kind": "target",
+            "label": "visitor center",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p3.fish_viewing",
+            "unit_kind": "target",
+            "label": "fish-viewing area",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p3.overlooks",
+            "unit_kind": "target",
+            "label": "dam overlooks",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p3.hatchery",
+            "unit_kind": "target",
+            "label": "Bonneville Fish Hatchery",
+            "ordinal": 4,
+            "trigger": "click",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "visitor center",
+          "fish-viewing area",
+          "dam overlooks",
+          "Bonneville Fish Hatchery",
+          "place identity",
+          "what visitors can do there",
+          "access context",
+          "four named public places"
+        ],
+        "trigger": "click",
+        "response": "Each of the four named places can be clicked to reveal its purpose and access context, including the hatchery's separate access.",
+        "checkpoints": [],
+        "source_span": "Clicking each named place reveals what it is and what visitors can do there, so the purpose and access context of all four places become distinct.",
+        "page": 3,
+        "target_objects": [
+          "visitor center",
+          "fish-viewing area",
+          "dam overlooks",
+          "Bonneville Fish Hatchery",
+          "place identity",
+          "what visitors can do there",
+          "access context",
+          "four named public places"
+        ],
+        "trigger_targets": [
+          "visitor center",
+          "fish-viewing area",
+          "dam overlooks",
+          "Bonneville Fish Hatchery"
+        ],
+        "response_targets": [
+          "place identity",
+          "what visitors can do there",
+          "access context"
+        ],
+        "expected_observation": "Each of the four named places can be clicked to reveal its purpose and access context, including the hatchery's separate access.",
+        "location_candidates": [
+          "visitor center",
+          "fish-viewing area",
+          "dam overlooks",
+          "Bonneville Fish Hatchery",
+          "place identity",
+          "what visitors can do there",
+          "access context",
+          "four named public places",
+          "Page 3 area related to four named public places"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "visitor center",
+            "fish-viewing area",
+            "dam overlooks",
+            "Bonneville Fish Hatchery"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 4,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p3.visitor_center",
+              "unit_label": "visitor center",
+              "source_target": "visitor center"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p3.fish_viewing",
+              "unit_label": "fish-viewing area",
+              "source_target": "fish-viewing area"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p3.overlooks",
+              "unit_label": "dam overlooks",
+              "source_target": "dam overlooks"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "click",
+              "unit_id": "p3.hatchery",
+              "unit_label": "Bonneville Fish Hatchery",
+              "source_target": "Bonneville Fish Hatchery"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each of the four named places can be clicked to reveal its purpose and access context, including the hatchery's separate access.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p3_zone_reveal",
+        "declared_states": [
+          "visitor center revealed",
+          "fish-viewing area revealed",
+          "dam overlooks revealed",
+          "hatchery revealed"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p3.visitor_center",
+            "unit_kind": "target",
+            "label": "visitor center",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p3.fish_viewing",
+            "unit_kind": "target",
+            "label": "fish-viewing area",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p3.overlooks",
+            "unit_kind": "target",
+            "label": "dam overlooks",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p3.hatchery",
+            "unit_kind": "target",
+            "label": "Bonneville Fish Hatchery",
+            "ordinal": 4,
+            "trigger": "click",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 4 | Cutaway of the levels (built with Three.js)",
+            "Build a real-time",
+            "operable 3D cutaway of the site as a labeled schematic",
+            "showing the river surface",
+            "fish-passage level below",
+            "visitor viewing level",
+            "major dam structures of powerhouse",
+            "spillway stacked in their relative heights",
+            "Mark the whole cutaway as schematic",
+            "not a survey-accurate engineering drawing"
+          ],
+          "location_candidates": [
+            "Main content area on page 4"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 4 | Cutaway of the levels (built with Three.js)",
+          "Build a real-time",
+          "operable 3D cutaway of the site as a labeled schematic",
+          "showing the river surface",
+          "fish-passage level below",
+          "visitor viewing level",
+          "major dam structures of powerhouse",
+          "spillway stacked in their relative heights",
+          "Mark the whole cutaway as schematic",
+          "not a survey-accurate engineering drawing"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "4. Page 4 | Cutaway of the levels (built with Three.js): Build a real-time, operable 3D cutaway of the site as a labeled schematic, showing the river surface, the fish-passage level below, the visitor viewing level, and the major dam structures of powerhouse and spillway stacked in their relative heights. Let visitors drag to orbit the viewpoint and move the pointer to shift the cross-section, so as the view turns the four stacked levels stay labeled and legible; the scene also cycles automatically through highlighting river, fish-passage, visitor, and structure levels in order, keeping each highlighted layer visible as the next joins, to show how depth and elevation relate. An elevation slider also lets the ranger sweep upward from the river surface through the fish-passage level, the visitor viewing level, and the structure tops; as it moves, the matching level highlights and its schematic elevation label updates together, so families can read how far each zone sits above the water. Mark the whole cutaway as schematic, not a survey-accurate engineering drawing.",
+        "page": 4,
+        "target_objects": [
+          "Page 4 | Cutaway of the levels (built with Three.js)",
+          "Build a real-time",
+          "operable 3D cutaway of the site as a labeled schematic",
+          "showing the river surface",
+          "fish-passage level below",
+          "visitor viewing level",
+          "major dam structures of powerhouse",
+          "spillway stacked in their relative heights",
+          "Mark the whole cutaway as schematic",
+          "not a survey-accurate engineering drawing"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 4"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK",
+      "template_id": "interaction.drag_object_or_surface",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "direct_drag",
+          "declared": "drag"
+        },
+        "carrier": {
+          "type": "interactive_object_or_surface",
+          "declared_targets": [
+            "river surface",
+            "fish-passage level",
+            "visitor viewing level",
+            "powerhouse and spillway",
+            "level label legibility",
+            "highlighted layer",
+            "3D cutaway of the site"
+          ],
+          "location_candidates": [
+            "river surface",
+            "fish-passage level",
+            "visitor viewing level",
+            "powerhouse and spillway",
+            "level label legibility",
+            "highlighted layer",
+            "3D cutaway of the site",
+            "Page 4 area related to 3D cutaway of the site"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "object_or_surface_transform"
+          ],
+          "declared_targets": [
+            "level label legibility",
+            "highlighted layer"
+          ],
+          "expected_observation": "Dragging orbits the viewpoint and moving the pointer shifts the cross-section while all four levels stay labeled and legible, and the scene cycles automatically through highlighting all four levels in order, keeping each highlighted layer visible as the next joins."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.drag_surface_or_object",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p4.river_surface",
+            "unit_kind": "target",
+            "label": "river surface",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ],
+            "source_target": "3D cutaway of the site",
+            "destination_target": "river surface"
+          },
+          {
+            "unit_id": "p4.fish_passage",
+            "unit_kind": "target",
+            "label": "fish-passage level",
+            "ordinal": 2,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ],
+            "source_target": "3D cutaway of the site",
+            "destination_target": "fish-passage level"
+          },
+          {
+            "unit_id": "p4.visitor_viewing",
+            "unit_kind": "target",
+            "label": "visitor viewing level",
+            "ordinal": 3,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ],
+            "source_target": "3D cutaway of the site",
+            "destination_target": "visitor viewing level"
+          },
+          {
+            "unit_id": "p4.structures",
+            "unit_kind": "target",
+            "label": "powerhouse and spillway",
+            "ordinal": 4,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ],
+            "source_target": "3D cutaway of the site",
+            "destination_target": "powerhouse and spillway"
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Object or surface drag",
+      "bindings": {
+        "target": [
+          "river surface",
+          "fish-passage level",
+          "visitor viewing level",
+          "powerhouse and spillway",
+          "level label legibility",
+          "highlighted layer",
+          "3D cutaway of the site"
+        ],
+        "trigger": "drag",
+        "response": "Dragging orbits the viewpoint and moving the pointer shifts the cross-section while all four levels stay labeled and legible, and the scene cycles automatically through highlighting all four levels in order, keeping each highlighted layer visible as the next joins.",
+        "checkpoints": [],
+        "source_span": "Let visitors drag to orbit the viewpoint and move the pointer to shift the cross-section, so as the view turns the four stacked levels stay labeled and legible; the scene also cycles automatically through highlighting river, fish-passage, visitor, and structure levels in order, keeping each highlighted layer visible as the next joins, to show how depth and elevation relate",
+        "page": 4,
+        "target_objects": [
+          "river surface",
+          "fish-passage level",
+          "visitor viewing level",
+          "powerhouse and spillway",
+          "level label legibility",
+          "highlighted layer",
+          "3D cutaway of the site"
+        ],
+        "trigger_targets": [
+          "river surface",
+          "fish-passage level",
+          "visitor viewing level",
+          "powerhouse and spillway"
+        ],
+        "response_targets": [
+          "level label legibility",
+          "highlighted layer"
+        ],
+        "expected_observation": "Dragging orbits the viewpoint and moving the pointer shifts the cross-section while all four levels stay labeled and legible, and the scene cycles automatically through highlighting all four levels in order, keeping each highlighted layer visible as the next joins.",
+        "location_candidates": [
+          "river surface",
+          "fish-passage level",
+          "visitor viewing level",
+          "powerhouse and spillway",
+          "level label legibility",
+          "highlighted layer",
+          "3D cutaway of the site",
+          "Page 4 area related to 3D cutaway of the site"
+        ],
+        "action_params": {
+          "mode": "exact_declared_operations",
+          "action": "execute_operation_plan",
+          "targets": [
+            "river surface",
+            "fish-passage level",
+            "visitor viewing level",
+            "powerhouse and spillway"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 4,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p4.river_surface",
+              "unit_label": "river surface",
+              "source_target": "3D cutaway of the site",
+              "destination_target": "river surface"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p4.fish_passage",
+              "unit_label": "fish-passage level",
+              "source_target": "3D cutaway of the site",
+              "destination_target": "fish-passage level"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p4.visitor_viewing",
+              "unit_label": "visitor viewing level",
+              "source_target": "3D cutaway of the site",
+              "destination_target": "visitor viewing level"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "drag",
+              "unit_id": "p4.structures",
+              "unit_label": "powerhouse and spillway",
+              "source_target": "3D cutaway of the site",
+              "destination_target": "powerhouse and spillway"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "mid",
+            "after"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Dragging orbits the viewpoint and moving the pointer shifts the cross-section while all four levels stay labeled and legible, and the scene cycles automatically through highlighting all four levels in order, keeping each highlighted layer visible as the next joins.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "spatial_scene",
+        "origin_contract_id": "p4_cutaway_scene",
+        "declared_states": [
+          "four stacked levels labeled and legible while orbiting",
+          "river highlighted",
+          "fish-passage highlighted",
+          "visitor highlighted",
+          "structure highlighted"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p4.river_surface",
+            "unit_kind": "target",
+            "label": "river surface",
+            "ordinal": 1,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ],
+            "source_target": "3D cutaway of the site",
+            "destination_target": "river surface"
+          },
+          {
+            "unit_id": "p4.fish_passage",
+            "unit_kind": "target",
+            "label": "fish-passage level",
+            "ordinal": 2,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ],
+            "source_target": "3D cutaway of the site",
+            "destination_target": "fish-passage level"
+          },
+          {
+            "unit_id": "p4.visitor_viewing",
+            "unit_kind": "target",
+            "label": "visitor viewing level",
+            "ordinal": 3,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ],
+            "source_target": "3D cutaway of the site",
+            "destination_target": "visitor viewing level"
+          },
+          {
+            "unit_id": "p4.structures",
+            "unit_kind": "target",
+            "label": "powerhouse and spillway",
+            "ordinal": 4,
+            "trigger": "drag",
+            "expected_response_channels": [
+              "object_or_surface_transform"
+            ],
+            "source_target": "3D cutaway of the site",
+            "destination_target": "powerhouse and spillway"
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "drag_target_located",
+          "pointer_sequence_accepted",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_or_view_changes",
+        "released_state_matches_request"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK-2",
+      "template_id": "interaction.slider_or_scrubber",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.slider_range_control",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "value_slider_scrubber",
+          "declared": "slider"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "elevation slider",
+            "matching level highlight",
+            "schematic elevation label"
+          ],
+          "location_candidates": [
+            "elevation slider",
+            "matching level highlight",
+            "schematic elevation label",
+            "Page 4 area related to elevation slider"
+          ]
+        },
+        "temporal_pattern": [
+          "checkpointed"
+        ],
+        "response": {
+          "channels": [
+            "numeric_value",
+            "semantic_text",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "matching level highlight",
+            "schematic elevation label"
+          ],
+          "expected_observation": "As the slider moves upward through the four levels, the matching level highlights and its schematic elevation label update together."
+        },
+        "relation": {
+          "types": [
+            "checkpoint_correspondence"
+          ],
+          "checkpoints": [
+            "river surface",
+            "fish-passage level",
+            "visitor viewing level",
+            "structure tops"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.slider_range_control",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p4.slider_river_surface",
+            "unit_kind": "checkpoint",
+            "label": "river surface",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p4.slider_fish_passage",
+            "unit_kind": "checkpoint",
+            "label": "fish-passage level",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p4.slider_visitor_viewing",
+            "unit_kind": "checkpoint",
+            "label": "visitor viewing level",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p4.slider_structure_tops",
+            "unit_kind": "checkpoint",
+            "label": "structure tops",
+            "ordinal": 4,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Slider or scrubber linkage",
+      "bindings": {
+        "target": [
+          "elevation slider",
+          "matching level highlight",
+          "schematic elevation label"
+        ],
+        "trigger": "slider",
+        "response": "As the slider moves upward through the four levels, the matching level highlights and its schematic elevation label update together.",
+        "checkpoints": [
+          "river surface",
+          "fish-passage level",
+          "visitor viewing level",
+          "structure tops"
+        ],
+        "source_span": "An elevation slider also lets the ranger sweep upward from the river surface through the fish-passage level, the visitor viewing level, and the structure tops; as it moves, the matching level highlights and its schematic elevation label updates together, so families can read how far each zone sits above the water.",
+        "page": 4,
+        "target_objects": [
+          "elevation slider",
+          "matching level highlight",
+          "schematic elevation label"
+        ],
+        "trigger_targets": [
+          "elevation slider"
+        ],
+        "response_targets": [
+          "matching level highlight",
+          "schematic elevation label"
+        ],
+        "expected_observation": "As the slider moves upward through the four levels, the matching level highlights and its schematic elevation label update together.",
+        "location_candidates": [
+          "elevation slider",
+          "matching level highlight",
+          "schematic elevation label",
+          "Page 4 area related to elevation slider"
+        ],
+        "action_params": {
+          "mode": "declared_checkpoints",
+          "action": "set_range_value_or_drag_handle",
+          "checkpoints": [
+            "river surface",
+            "fish-passage level",
+            "visitor viewing level",
+            "structure tops"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 4,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p4.slider_river_surface",
+              "unit_label": "river surface",
+              "source_target": "elevation swept upward from the river surface",
+              "checkpoint": "river surface"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p4.slider_fish_passage",
+              "unit_label": "fish-passage level",
+              "source_target": "elevation swept upward from the river surface",
+              "checkpoint": "fish-passage level"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p4.slider_visitor_viewing",
+              "unit_label": "visitor viewing level",
+              "source_target": "elevation swept upward from the river surface",
+              "checkpoint": "visitor viewing level"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "drag",
+              "unit_id": "p4.slider_structure_tops",
+              "unit_label": "structure tops",
+              "source_target": "elevation swept upward from the river surface",
+              "checkpoint": "structure tops"
+            }
+          ],
+          "require_all_declared": true,
+          "capture_per_checkpoint": [
+            "control_value",
+            "linked_dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "As the slider moves upward through the four levels, the matching level highlights and its schematic elevation label update together.",
+          "checkpoints": [
+            {
+              "value": "river surface",
+              "expected_response": "As the slider moves upward through the four levels, the matching level highlights and its schematic elevation label update together."
+            },
+            {
+              "value": "fish-passage level",
+              "expected_response": "As the slider moves upward through the four levels, the matching level highlights and its schematic elevation label update together."
+            },
+            {
+              "value": "visitor viewing level",
+              "expected_response": "As the slider moves upward through the four levels, the matching level highlights and its schematic elevation label update together."
+            },
+            {
+              "value": "structure tops",
+              "expected_response": "As the slider moves upward through the four levels, the matching level highlights and its schematic elevation label update together."
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "spatial_scene",
+        "origin_contract_id": "p4_elevation_slider",
+        "declared_states": [
+          "river surface swept",
+          "fish-passage level swept",
+          "visitor viewing level swept",
+          "structure tops swept"
+        ],
+        "declared_checkpoints": [
+          "river surface",
+          "fish-passage level",
+          "visitor viewing level",
+          "structure tops"
+        ],
+        "controlled_variable": "elevation swept upward from the river surface",
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p4.slider_river_surface",
+            "unit_kind": "checkpoint",
+            "label": "river surface",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p4.slider_fish_passage",
+            "unit_kind": "checkpoint",
+            "label": "fish-passage level",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p4.slider_visitor_viewing",
+            "unit_kind": "checkpoint",
+            "label": "visitor viewing level",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          },
+          {
+            "unit_id": "p4.slider_structure_tops",
+            "unit_kind": "checkpoint",
+            "label": "structure tops",
+            "ordinal": 4,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "semantic_text"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "control_moved",
+          "declared_checkpoints_reached",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "linked_state_updates_at_checkpoints",
+        "control_and_state_semantically_consistent"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 5 | What you can see from each stop",
+            "Present the fish-viewing area",
+            "dam overlooks as observation points",
+            "describe honestly what each one looks out on—the viewing windows toward the fish ladder",
+            "overlooks toward the powerhouse",
+            "spillway",
+            "river"
+          ],
+          "location_candidates": [
+            "Main content area on page 5"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 5 | What you can see from each stop",
+          "Present the fish-viewing area",
+          "dam overlooks as observation points",
+          "describe honestly what each one looks out on—the viewing windows toward the fish ladder",
+          "overlooks toward the powerhouse",
+          "spillway",
+          "river"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "5. Page 5 | What you can see from each stop: Present the fish-viewing area and the dam overlooks as observation points and describe honestly what each one looks out on—the viewing windows toward the fish ladder, and the overlooks toward the powerhouse, spillway, and river. Hovering each observation point in turn updates its description, its sight line on the map, and a plain note that fish sightings depend on the season and are not guaranteed, so visitors can compare what each stop offers before walking there.",
+        "page": 5,
+        "target_objects": [
+          "Page 5 | What you can see from each stop",
+          "Present the fish-viewing area",
+          "dam overlooks as observation points",
+          "describe honestly what each one looks out on—the viewing windows toward the fish ladder",
+          "overlooks toward the powerhouse",
+          "spillway",
+          "river"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 5"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "interaction.hover_semantic",
+      "page": 5,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "hover_enter_leave",
+          "declared": "hover"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "fish-viewing area",
+            "dam overlooks",
+            "description",
+            "sight line on the map",
+            "seasonal note",
+            "observation points"
+          ],
+          "location_candidates": [
+            "fish-viewing area",
+            "dam overlooks",
+            "description",
+            "sight line on the map",
+            "seasonal note",
+            "observation points",
+            "Page 5 area related to observation points"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition",
+          "reversible"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "numeric_value",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "description",
+            "sight line on the map",
+            "seasonal note"
+          ],
+          "expected_observation": "Hovering each observation point updates its description, its sight line on the map, and the seasonal sightings note."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.hover_tooltip_or_highlight",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p5.fish_viewing",
+            "unit_kind": "target",
+            "label": "fish-viewing area",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "semantic_text",
+              "chart_or_map_state"
+            ]
+          },
+          {
+            "unit_id": "p5.overlooks",
+            "unit_kind": "target",
+            "label": "dam overlooks",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "semantic_text",
+              "chart_or_map_state"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic hover response",
+      "bindings": {
+        "target": [
+          "fish-viewing area",
+          "dam overlooks",
+          "description",
+          "sight line on the map",
+          "seasonal note",
+          "observation points"
+        ],
+        "trigger": "hover",
+        "response": "Hovering each observation point updates its description, its sight line on the map, and the seasonal sightings note.",
+        "checkpoints": [],
+        "source_span": "Hovering each observation point in turn updates its description, its sight line on the map, and a plain note that fish sightings depend on the season and are not guaranteed, so visitors can compare what each stop offers before walking there.",
+        "page": 5,
+        "target_objects": [
+          "fish-viewing area",
+          "dam overlooks",
+          "description",
+          "sight line on the map",
+          "seasonal note",
+          "observation points"
+        ],
+        "trigger_targets": [
+          "fish-viewing area",
+          "dam overlooks"
+        ],
+        "response_targets": [
+          "description",
+          "sight line on the map",
+          "seasonal note"
+        ],
+        "expected_observation": "Hovering each observation point updates its description, its sight line on the map, and the seasonal sightings note.",
+        "location_candidates": [
+          "fish-viewing area",
+          "dam overlooks",
+          "description",
+          "sight line on the map",
+          "seasonal note",
+          "observation points",
+          "Page 5 area related to observation points"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "hover_target",
+          "targets": [
+            "fish-viewing area",
+            "dam overlooks"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 2,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "hover",
+              "unit_id": "p5.fish_viewing",
+              "unit_label": "fish-viewing area",
+              "source_target": "fish-viewing area"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "hover",
+              "unit_id": "p5.overlooks",
+              "unit_label": "dam overlooks",
+              "source_target": "dam overlooks"
+            }
+          ],
+          "phases": [
+            "before",
+            "hover"
+          ],
+          "ambient_baseline": true
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Hovering each observation point updates its description, its sight line on the map, and the seasonal sightings note.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p5_observation_hover",
+        "declared_states": [
+          "fish-viewing area described",
+          "dam overlooks described"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p5.fish_viewing",
+            "unit_kind": "target",
+            "label": "fish-viewing area",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "semantic_text",
+              "chart_or_map_state"
+            ]
+          },
+          {
+            "unit_id": "p5.overlooks",
+            "unit_kind": "target",
+            "label": "dam overlooks",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "semantic_text",
+              "chart_or_map_state"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "hover_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_hovered_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit",
+        "mouseleave_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 6 | Paths in parallel",
+            "Show the visitor ribbon",
+            "teal fish-passage line as two markers moving along separate paths"
+          ],
+          "location_candidates": [
+            "Main content area on page 6"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 6 | Paths in parallel",
+          "Show the visitor ribbon",
+          "teal fish-passage line as two markers moving along separate paths"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "6. Page 6 | Paths in parallel: Show the visitor ribbon and the teal fish-passage line as two markers moving along separate paths. Add a \"Next comparison\" control that advances through three labelled spatial comparisons: visitor at the visitor center while fish approach the passage, visitor at the fish-viewing area while fish move through the passage, and visitor at the overlooks while fish exit upstream. Each tap updates both markers and a short location note, while a visible label states that these are schematic spatial comparisons rather than synchronized journeys. Between taps the markers keep a gentle looping drift that represents route direction only, and both paths remain clearly distinct in color and position throughout.",
+        "page": 6,
+        "target_objects": [
+          "Page 6 | Paths in parallel",
+          "Show the visitor ribbon",
+          "teal fish-passage line as two markers moving along separate paths"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 6"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "animation.sustained_semantic",
+      "page": 6,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "settled_interval",
+        "trigger": {
+          "family": "elapsed_time",
+          "declared": "auto-loop"
+        },
+        "carrier": {
+          "type": "target_roi",
+          "declared_targets": [
+            "looping drift motion",
+            "the two route markers"
+          ],
+          "location_candidates": [
+            "looping drift motion",
+            "the two route markers",
+            "Page 6 area related to the two route markers"
+          ]
+        },
+        "temporal_pattern": [
+          "continuous"
+        ],
+        "response": {
+          "channels": [
+            "local_motion_or_transition"
+          ],
+          "declared_targets": [
+            "looping drift motion"
+          ],
+          "expected_observation": "Between taps both markers keep a gentle looping drift while the two paths remain distinct in color and position."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "animation.sustained_semantic_roi",
+          "requirements": [
+            "target_roi_timeline",
+            "full_page_locator_frame",
+            "strongest_adjacent_frame_pair",
+            "semantic_motion_summary"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p6.markers.1",
+            "unit_kind": "target",
+            "label": "the markers 1",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "local_motion_or_transition"
+            ]
+          },
+          {
+            "unit_id": "p6.markers.2",
+            "unit_kind": "target",
+            "label": "the markers 2",
+            "ordinal": 2,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "local_motion_or_transition"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Sustained semantic foreground motion",
+      "bindings": {
+        "target": [
+          "looping drift motion",
+          "the two route markers"
+        ],
+        "trigger": "auto-loop",
+        "response": "Between taps both markers keep a gentle looping drift while the two paths remain distinct in color and position.",
+        "checkpoints": [],
+        "source_span": "Between taps the markers keep a gentle looping drift that represents route direction only, and both paths remain clearly distinct in color and position throughout.",
+        "page": 6,
+        "target_objects": [
+          "looping drift motion",
+          "the two route markers"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "looping drift motion"
+        ],
+        "expected_observation": "Between taps both markers keep a gentle looping drift while the two paths remain distinct in color and position.",
+        "location_candidates": [
+          "looping drift motion",
+          "the two route markers",
+          "Page 6 area related to the two route markers"
+        ],
+        "action_params": {
+          "mode": "post_settle_timeline",
+          "action": "wait_and_sample_declared_targets",
+          "targets": [
+            "looping drift motion"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot",
+            "pixel_change"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "Between taps both markers keep a gentle looping drift while the two paths remain distinct in color and position.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_roi_timeline",
+          "full_page_locator_frame",
+          "strongest_adjacent_frame_pair",
+          "semantic_motion_summary"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_marker_drift",
+        "declared_states": [
+          "gentle looping drift"
+        ],
+        "declared_checkpoints": [],
+        "semantic_variable": "route direction",
+        "unit_quantifier": "all",
+        "minimum_successes": 2,
+        "declared_units": [
+          {
+            "unit_id": "p6.markers.1",
+            "unit_kind": "target",
+            "label": "the markers 1",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "local_motion_or_transition"
+            ]
+          },
+          {
+            "unit_id": "p6.markers.2",
+            "unit_kind": "target",
+            "label": "the markers 2",
+            "ordinal": 2,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "local_motion_or_transition"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "motion_binding_valid",
+          "target_roi_timeline_valid",
+          "target_changes_across_multiple_intervals"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_keeps_changing",
+        "motion_phase_or_direction_matches",
+        "stable_reference_does_not_drift"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK-2",
+      "template_id": "process.manual_step",
+      "page": 6,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.manual_step_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "manual_process_step",
+          "declared": "manual-step"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "Next comparison",
+            "visitor marker position",
+            "fish marker position",
+            "location note",
+            "schematic comparison label",
+            "visitor and fish markers across three spatial comparisons"
+          ],
+          "location_candidates": [
+            "Next comparison",
+            "visitor marker position",
+            "fish marker position",
+            "location note",
+            "schematic comparison label",
+            "visitor and fish markers across three spatial comparisons",
+            "Page 6 area related to visitor and fish markers across three spatial comparisons"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence",
+          "repeated"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "visitor marker position",
+            "fish marker position",
+            "location note",
+            "schematic comparison label"
+          ],
+          "expected_observation": "Each tap advances to one of the three labelled spatial comparisons and preserves the explicit schematic-not-synchronized caveat."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.manual_step_sequence",
+          "requirements": [
+            "target_resolution_trace",
+            "step_click_log",
+            "process_frames",
+            "dom_states"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.stage_visitor_center",
+            "unit_kind": "step",
+            "label": "visitor at the visitor center while fish approach the passage",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.stage_fish_viewing",
+            "unit_kind": "step",
+            "label": "visitor at the fish-viewing area while fish move through the passage",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.stage_overlooks",
+            "unit_kind": "step",
+            "label": "visitor at the overlooks while fish exit upstream",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Manual step process",
+      "bindings": {
+        "target": [
+          "Next comparison",
+          "visitor marker position",
+          "fish marker position",
+          "location note",
+          "schematic comparison label",
+          "visitor and fish markers across three spatial comparisons"
+        ],
+        "trigger": "manual-step",
+        "response": "Each tap advances to one of the three labelled spatial comparisons and preserves the explicit schematic-not-synchronized caveat.",
+        "checkpoints": [],
+        "source_span": "Add a \"Next comparison\" control that advances through three labelled spatial comparisons: visitor at the visitor center while fish approach the passage, visitor at the fish-viewing area while fish move through the passage, and visitor at the overlooks while fish exit upstream. Each tap updates both markers and a short location note, while a visible label states that these are schematic spatial comparisons rather than synchronized journeys.",
+        "page": 6,
+        "target_objects": [
+          "Next comparison",
+          "visitor marker position",
+          "fish marker position",
+          "location note",
+          "schematic comparison label",
+          "visitor and fish markers across three spatial comparisons"
+        ],
+        "trigger_targets": [
+          "Next comparison"
+        ],
+        "response_targets": [
+          "visitor marker position",
+          "fish marker position",
+          "location note",
+          "schematic comparison label"
+        ],
+        "expected_observation": "Each tap advances to one of the three labelled spatial comparisons and preserves the explicit schematic-not-synchronized caveat.",
+        "location_candidates": [
+          "Next comparison",
+          "visitor marker position",
+          "fish marker position",
+          "location note",
+          "schematic comparison label",
+          "visitor and fish markers across three spatial comparisons",
+          "Page 6 area related to visitor and fish markers across three spatial comparisons"
+        ],
+        "action_params": {
+          "mode": "adaptive_until_terminal_or_no_change",
+          "action": "click_ranked_manual_step_target",
+          "targets": [
+            "Next comparison"
+          ],
+          "target_mode": "query_declared_or_presenter_control_family",
+          "minimum_distinct_states": 3,
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p6.stage_visitor_center",
+              "unit_label": "visitor at the visitor center while fish approach the passage",
+              "source_target": "Next comparison"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p6.stage_fish_viewing",
+              "unit_label": "visitor at the fish-viewing area while fish move through the passage",
+              "source_target": "Next comparison"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p6.stage_overlooks",
+              "unit_label": "visitor at the overlooks while fish exit upstream",
+              "source_target": "Next comparison"
+            }
+          ],
+          "initial_observation_unit_ids": [],
+          "capture_per_state": [
+            "clicked_target",
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Each tap advances to one of the three labelled spatial comparisons and preserves the explicit schematic-not-synchronized caveat.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "step_click_log",
+          "process_frames",
+          "dom_states"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_next_leg",
+        "declared_states": [
+          "visitor at the visitor center while fish approach the passage",
+          "visitor at the fish-viewing area while fish move through the passage",
+          "visitor at the overlooks while fish exit upstream"
+        ],
+        "declared_checkpoints": [],
+        "control_family": "presenter_manual_step",
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.stage_visitor_center",
+            "unit_kind": "step",
+            "label": "visitor at the visitor center while fish approach the passage",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.stage_fish_viewing",
+            "unit_kind": "step",
+            "label": "visitor at the fish-viewing area while fish move through the passage",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          },
+          {
+            "unit_id": "p6.stage_overlooks",
+            "unit_kind": "step",
+            "label": "visitor at the overlooks while fish exit upstream",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "process_state"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "runtime_and_navigation_valid",
+          "accepted_steps_detected"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_progresses",
+        "declared_states_are_distinct",
+        "state_semantics_match_request",
+        "reset_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 7 | Choose your visit plan",
+            "Offer three illustrative visit-plan templates—a standard visit",
+            "shorter visit",
+            "accessibility-focused plan—selected by clicking each choice",
+            "Build them only from currently public visitor areas",
+            "mark them as subject to posted closures",
+            "access notices",
+            "rather than calling them official routes"
+          ],
+          "location_candidates": [
+            "Main content area on page 7"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 7 | Choose your visit plan",
+          "Offer three illustrative visit-plan templates—a standard visit",
+          "shorter visit",
+          "accessibility-focused plan—selected by clicking each choice",
+          "Build them only from currently public visitor areas",
+          "mark them as subject to posted closures",
+          "access notices",
+          "rather than calling them official routes"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "7. Page 7 | Choose your visit plan: Offer three illustrative visit-plan templates—a standard visit, a shorter visit, and an accessibility-focused plan—selected by clicking each choice. Build them only from currently public visitor areas and mark them as subject to posted closures and access notices, rather than calling them official routes. Selecting an option updates the highlighted plan on the map, the ordered list of places it includes, and the access-and-effort notes together, so a chaperone can compare all three without implying access through roads, barriers, or restricted operational areas.",
+        "page": 7,
+        "target_objects": [
+          "Page 7 | Choose your visit plan",
+          "Offer three illustrative visit-plan templates—a standard visit",
+          "shorter visit",
+          "accessibility-focused plan—selected by clicking each choice",
+          "Build them only from currently public visitor areas",
+          "mark them as subject to posted closures",
+          "access notices",
+          "rather than calling them official routes"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 7"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 7,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "standard visit",
+            "shorter visit",
+            "accessibility-focused plan",
+            "highlighted path on the map",
+            "ordered list of stops",
+            "access-and-effort notes",
+            "illustrative visit-plan templates"
+          ],
+          "location_candidates": [
+            "standard visit",
+            "shorter visit",
+            "accessibility-focused plan",
+            "highlighted path on the map",
+            "ordered list of stops",
+            "access-and-effort notes",
+            "illustrative visit-plan templates",
+            "Page 7 area related to illustrative visit-plan templates"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "highlighted path on the map",
+            "ordered list of stops",
+            "access-and-effort notes"
+          ],
+          "expected_observation": "Selecting each illustrative plan updates its highlighted map plan, ordered place list, and access-and-effort notes together."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p7.standard",
+            "unit_kind": "target",
+            "label": "standard visit",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "visual_highlight",
+              "chart_or_map_state"
+            ]
+          },
+          {
+            "unit_id": "p7.shorter",
+            "unit_kind": "target",
+            "label": "shorter visit",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "visual_highlight",
+              "chart_or_map_state"
+            ]
+          },
+          {
+            "unit_id": "p7.accessibility",
+            "unit_kind": "target",
+            "label": "accessibility-focused plan",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "visual_highlight",
+              "chart_or_map_state"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "standard visit",
+          "shorter visit",
+          "accessibility-focused plan",
+          "highlighted path on the map",
+          "ordered list of stops",
+          "access-and-effort notes",
+          "illustrative visit-plan templates"
+        ],
+        "trigger": "click",
+        "response": "Selecting each illustrative plan updates its highlighted map plan, ordered place list, and access-and-effort notes together.",
+        "checkpoints": [],
+        "source_span": "Selecting an option updates the highlighted plan on the map, the ordered list of places it includes, and the access-and-effort notes together, so a chaperone can compare all three without implying access through roads, barriers, or restricted operational areas.",
+        "page": 7,
+        "target_objects": [
+          "standard visit",
+          "shorter visit",
+          "accessibility-focused plan",
+          "highlighted path on the map",
+          "ordered list of stops",
+          "access-and-effort notes",
+          "illustrative visit-plan templates"
+        ],
+        "trigger_targets": [
+          "standard visit",
+          "shorter visit",
+          "accessibility-focused plan"
+        ],
+        "response_targets": [
+          "highlighted path on the map",
+          "ordered list of stops",
+          "access-and-effort notes"
+        ],
+        "expected_observation": "Selecting each illustrative plan updates its highlighted map plan, ordered place list, and access-and-effort notes together.",
+        "location_candidates": [
+          "standard visit",
+          "shorter visit",
+          "accessibility-focused plan",
+          "highlighted path on the map",
+          "ordered list of stops",
+          "access-and-effort notes",
+          "illustrative visit-plan templates",
+          "Page 7 area related to illustrative visit-plan templates"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "standard visit",
+            "shorter visit",
+            "accessibility-focused plan"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p7.standard",
+              "unit_label": "standard visit",
+              "source_target": "standard visit"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p7.shorter",
+              "unit_label": "shorter visit",
+              "source_target": "shorter visit"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p7.accessibility",
+              "unit_label": "accessibility-focused plan",
+              "source_target": "accessibility-focused plan"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Selecting each illustrative plan updates its highlighted map plan, ordered place list, and access-and-effort notes together.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p7_route_select",
+        "declared_states": [
+          "standard visit selected",
+          "shorter visit selected",
+          "accessibility-focused plan selected"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p7.standard",
+            "unit_kind": "target",
+            "label": "standard visit",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "visual_highlight",
+              "chart_or_map_state"
+            ]
+          },
+          {
+            "unit_id": "p7.shorter",
+            "unit_kind": "target",
+            "label": "shorter visit",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "visual_highlight",
+              "chart_or_map_state"
+            ]
+          },
+          {
+            "unit_id": "p7.accessibility",
+            "unit_kind": "target",
+            "label": "accessibility-focused plan",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "visual_highlight",
+              "chart_or_map_state"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 8 | The nearby hatchery",
+            "Explain that Bonneville Fish Hatchery is a separate nearby public attraction with its own access",
+            "hours",
+            "name the visitor areas it offers as described in ODFW materials",
+            "it to what the public can visit",
+            "remind families to check current ODFW access information",
+            "do not draw the hatchery as a continuation of the dam walking path"
+          ],
+          "location_candidates": [
+            "Main content area on page 8"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 8 | The nearby hatchery",
+          "Explain that Bonneville Fish Hatchery is a separate nearby public attraction with its own access",
+          "hours",
+          "name the visitor areas it offers as described in ODFW materials",
+          "it to what the public can visit",
+          "remind families to check current ODFW access information",
+          "do not draw the hatchery as a continuation of the dam walking path"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "8. Page 8 | The nearby hatchery: Explain that Bonneville Fish Hatchery is a separate nearby public attraction with its own access and hours, and name the visitor areas it offers as described in ODFW materials. Keep it to what the public can visit, remind families to check current ODFW access information, and do not draw the hatchery as a continuation of the dam walking path.",
+        "page": 8,
+        "target_objects": [
+          "Page 8 | The nearby hatchery",
+          "Explain that Bonneville Fish Hatchery is a separate nearby public attraction with its own access",
+          "hours",
+          "name the visitor areas it offers as described in ODFW materials",
+          "it to what the public can visit",
+          "remind families to check current ODFW access information",
+          "do not draw the hatchery as a continuation of the dam walking path"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 8"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P9-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 9,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 9 | Before you go",
+            "Close with a light recap that the visitor route",
+            "fish route run parallel",
+            "that overlooks",
+            "viewing areas are the places to watch",
+            "that everyone should stay on the marked public paths"
+          ],
+          "location_candidates": [
+            "Main content area on page 9"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 9 | Before you go",
+          "Close with a light recap that the visitor route",
+          "fish route run parallel",
+          "that overlooks",
+          "viewing areas are the places to watch",
+          "that everyone should stay on the marked public paths"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "9. Page 9 | Before you go: Close with a light recap that the visitor route and fish route run parallel, that overlooks and viewing areas are the places to watch, and that everyone should stay on the marked public paths; the ochre route ribbon settles into a simple \"enjoy your visit\" endpoint.",
+        "page": 9,
+        "target_objects": [
+          "Page 9 | Before you go",
+          "Close with a light recap that the visitor route",
+          "fish route run parallel",
+          "that overlooks",
+          "viewing areas are the places to watch",
+          "that everyone should stay on the marked public paths"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 9"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 9
+        },
+        "expectations": {
+          "before": "page 9 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-CA1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P4-HOOK-2": [
+          "P4-H2-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-CA1"
+        ],
+        "SEL-P6-HOOK-2": [
+          "P6-AN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-IN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P2-HOOK": [
+          "P2-CA1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-IN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-IN1"
+        ],
+        "SEL-P4-HOOK-2": [
+          "P4-H2-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-CA1"
+        ],
+        "SEL-P6-HOOK-2": [
+          "P6-AN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P7-HOOK": [
+          "P7-IN1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ]
+      }
+    }
+  }
+}

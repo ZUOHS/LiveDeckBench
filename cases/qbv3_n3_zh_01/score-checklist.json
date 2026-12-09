@@ -1,0 +1,1826 @@
+{
+  "case_id": "qbv3_n3_zh_01",
+  "checklist_version": "v2_atomic_contract_groups",
+  "checklist_schema_version": "page_structured_atomic_grouped_v2",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "zh",
+    "batching": "one_query_specific_atom_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true,
+    "within_contract_group": "equal_mean_of_valid_atoms",
+    "across_contract_groups": "severity_weighted_mean"
+  },
+  "principles": [
+    "Checklist 只抽 query 明说的 instruction-following contract。",
+    "motion_tone 不派生 contract。",
+    "strong process_motion 和 strong interaction 使用 group scoring；light hook 低权重或效果轨。",
+    "同一 source-span 拆出的 atoms 先在 contract group 内聚合；不要把模板/自由项写成固定比例或权重。"
+  ],
+  "contract_groups": [
+    {
+      "id": "P1-G1",
+      "page": 1,
+      "label_zh": "第 1 页｜封面/开场",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P1-C1"
+      ],
+      "selection_ids": [
+        "SEL-P1-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G1",
+      "page": 2,
+      "label_zh": "第 2 页｜先分清三件事",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P2-C1"
+      ],
+      "selection_ids": [
+        "SEL-P2-CONTENT"
+      ]
+    },
+    {
+      "id": "P2-G2",
+      "page": 2,
+      "label_zh": "字符/编码/字形三张卡片",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "source_span": "悬停三张卡片中的任意一张时，右侧的示意方框、举例说明与一句“容易误会的点”一起切换到该项",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P2-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P2-HOOK"
+      ]
+    },
+    {
+      "id": "P3-G1",
+      "page": 3,
+      "label_zh": "第 3 页｜这一年的社区",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P3-C1"
+      ],
+      "selection_ids": [
+        "SEL-P3-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G1",
+      "page": 4,
+      "label_zh": "第 4 页｜1080 个条目流向四类任务",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P4-C1"
+      ],
+      "selection_ids": [
+        "SEL-P4-CONTENT"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "page": 4,
+      "label_zh": "1080 个方框组成的河流",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "animation.sustained_semantic",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "source_span": "让 1080 个空白方框像一条河从页顶持续缓缓流下，按互斥归类汇入四条支流并显示计数——部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161；河流的流动是持续的。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-CA1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK"
+      ]
+    },
+    {
+      "id": "P4-G3",
+      "page": 4,
+      "label_zh": "任务支流",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "点击任意一条支流时，只保留该类方框继续流动、其余淡出，并在下方给出这一类“具体在处理什么”的一句解释，再次点击可恢复四条并流。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P4-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P4-HOOK-2"
+      ]
+    },
+    {
+      "id": "P5-G1",
+      "page": 5,
+      "label_zh": "第 5 页｜一个条目怎么长成",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P5-C1"
+      ],
+      "selection_ids": [
+        "SEL-P5-CONTENT"
+      ]
+    },
+    {
+      "id": "P5-G2",
+      "page": 5,
+      "label_zh": "示例条目 G-042 的成长流程",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.manual_step",
+      "strategy_id": "process.manual_step_sequence",
+      "source_span": "由我点击“下一步”手动逐步推进它的五个阶段——参考来源核对 → 部件或依赖草拟 → KAGE 编辑 → 同伴复核 → 项目字体预览。每推进一步，中央方框里就多长出对应阶段的成果（先是引用来源标签，再是拆出的部件草稿，直到最后显出可预览字形），已完成阶段留在流程带上高亮，当前步骤和“已走到第几步”同步更新。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P5-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P5-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G1",
+      "page": 6,
+      "label_zh": "第 6 页｜部件是怎么拼起来的",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P6-C1"
+      ],
+      "selection_ids": [
+        "SEL-P6-CONTENT"
+      ]
+    },
+    {
+      "id": "P6-G2",
+      "page": 6,
+      "label_zh": "部件树节点",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "点击树上的任一部件节点可将它继续展开",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P6-G3",
+      "page": 6,
+      "label_zh": "关系视图切换",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "并且提供“左右 / 上下 / 包围”三个关系视图切换：切换时部件的排布方式、每个部件旁的关系标注、以及页面下方“这一步还需要人来定什么”的提示这三处同时改变，让听众看清描述关系与最终字形之间的距离。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P6-H2-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P6-HOOK"
+      ]
+    },
+    {
+      "id": "P7-G1",
+      "page": 7,
+      "label_zh": "第 7 页｜修订是来回磨出来的",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P7-C1"
+      ],
+      "selection_ids": [
+        "SEL-P7-CONTENT"
+      ]
+    },
+    {
+      "id": "P7-G2",
+      "page": 7,
+      "label_zh": "修订滑杆",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "source_span": "用一条修订滑杆在它的历次修订之间前后拖动，至少标出“初稿”“被退回”“再修订”三个具名检查点。滑杆停到某个检查点时，中央字形的部件位置或笔形随之改变、旁边显示该次的复核意见、顶部的“第几版 / 共几版”读数同步更新，让人直观看到一条退回意见如何改变了部件位置或笔形。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P7-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P7-HOOK"
+      ]
+    },
+    {
+      "id": "P8-G1",
+      "page": 8,
+      "label_zh": "第 8 页｜年末的三种去向与依赖复用",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P8-C1"
+      ],
+      "selection_ids": [
+        "SEL-P8-CONTENT"
+      ]
+    },
+    {
+      "id": "P8-G2",
+      "page": 8,
+      "label_zh": "年度时间线的三种状态方框",
+      "axis": "dynamic",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "source_span": "进入本页后，按年度时间线自动分阶段把结果铺满格纸——先显出 802 个并入项目发布版的条目、再标出 194 个退回修订、最后留下 84 个仍在开放复核的方框，三种状态各自计数并停在可读的完成态。",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P8-AN1"
+      ],
+      "selection_ids": [
+        "SEL-P8-HOOK"
+      ]
+    },
+    {
+      "id": "P9-G1",
+      "page": 9,
+      "label_zh": "第 9 页｜未完成，是明年的邀请",
+      "axis": "static",
+      "severity": "major",
+      "atom_ids": [
+        "P9-C1"
+      ],
+      "selection_ids": [
+        "SEL-P9-CONTENT"
+      ]
+    },
+    {
+      "id": "P9-G2",
+      "page": 9,
+      "label_zh": "四类开放复核分组",
+      "axis": "interaction",
+      "severity": "critical",
+      "hook_role": "light",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "source_span": "点击某一类时，对应的一批空白方框亮起并显示“可认领”的入口与该类需要做的事，作为面向听众的下一年度共修邀请；",
+      "aggregation": "equal_mean_within_group",
+      "atom_ids": [
+        "P9-IN1"
+      ],
+      "selection_ids": [
+        "SEL-P9-HOOK"
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "text": "输出为单个 HTML 文件",
+      "source_span": "单个 HTML 文件",
+      "severity": "critical",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "file_audit"
+      ],
+      "selection_id": "SEL-D1"
+    },
+    {
+      "id": "D5",
+      "text": "共 9 页",
+      "source_span": "9 页",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace",
+        "dom_outline"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "第 1 页｜封面/开场",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 1 页「第 1 页｜封面/开场」要求的内容。",
+          "source_span": "1. 第 1 页｜封面/开场：主标题“方框里长出字”，副标题写明这是开源字形协作项目的年末线上发布会暨待复核条目共修回顾。背景是一整片空白方格，标题落定后，其中几个方格里极缓地浮现出一两笔墨迹，暗示“字还没长满”，随后保持安静。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 1 页主体内容区",
+            "target_objects": [
+              "第 1 页｜封面/开场",
+              "主标题“方框里长出字”",
+              "副标题写明这是开源字形协作项目的年末线上发布会暨待复核条目共修回顾",
+              "背景是一整片空白方格",
+              "标题落定后",
+              "其中几个方格里极缓地浮现出一两笔墨迹",
+              "暗示“字还没长满”",
+              "随后保持安静"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P1-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "第 2 页｜先分清三件事",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 2 页「第 2 页｜先分清三件事」要求的内容。",
+          "source_span": "2. 第 2 页｜先分清三件事：并排给出“字符 / 编码 / 字形”三张卡片，用一句话讲清 Unicode 的区分——字符是文本处理中被编码的抽象单位，字形是这个字符在具体字体或书写环境里的视觉表现，二者不是永远一一对应的。悬停三张卡片中的任意一张时，右侧的示意方框、举例说明与一句“容易误会的点”一起切换到该项（例如切到“字形”时提示：同一字符在不同字体、时代、地区可以有不同字形，但那不等于变成了不同字符）。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 2 页主体内容区",
+            "target_objects": [
+              "第 2 页｜先分清三件事",
+              "并排给出“字符",
+              "编码",
+              "字形”三张卡片",
+              "用一句话讲清 Unicode 的区分——字符是文本处理中被编码的抽象单位",
+              "字形是这个字符在具体字体或书写环境里的视觉表现",
+              "二者不是永远一一对应的",
+              "（例如切到“字形”时提示",
+              "同一字符在不同字体",
+              "时代"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P2-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "字符/编码/字形三张卡片：悬停任一张卡片时右侧三处内容同步切换到该项，三张卡片均可切换。",
+          "source_span": "悬停三张卡片中的任意一张时，右侧的示意方框、举例说明与一句“容易误会的点”一起切换到该项",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "第 2 页与「字符/编码/字形三张卡片」相关的主体区域",
+            "target_objects": [
+              "字符",
+              "编码",
+              "字形",
+              "示意方框",
+              "举例说明",
+              "容易误会的点",
+              "字符/编码/字形三张卡片"
+            ],
+            "trigger_targets": [
+              "字符",
+              "编码",
+              "字形"
+            ],
+            "response_targets": [
+              "示意方框",
+              "举例说明",
+              "容易误会的点"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "悬停任一张卡片时右侧三处内容同步切换到该项，三张卡片均可切换。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "字符",
+              "编码",
+              "字形"
+            ],
+            "explanation_targets": [
+              "示意方框",
+              "举例说明",
+              "容易误会的点"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "字符",
+                "编码",
+                "字形"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p2.character",
+                  "unit_label": "字符",
+                  "source_target": "字符"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p2.encoding",
+                  "unit_label": "编码",
+                  "source_target": "编码"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p2.glyph",
+                  "unit_label": "字形",
+                  "source_target": "字形"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "字符",
+              "编码",
+              "字形"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p2.character",
+                "unit_kind": "target",
+                "label": "字符",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p2.encoding",
+                "unit_kind": "target",
+                "label": "编码",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p2.glyph",
+                "unit_kind": "target",
+                "label": "字形",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P2-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "第 3 页｜这一年的社区",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 3 页「第 3 页｜这一年的社区」要求的内容。",
+          "source_span": "3. 第 3 页｜这一年的社区：用格纸上的计数块呈现关键示例数字——96 名贡献者、围绕 1080 个目标字形条目、提交了 3240 条修订记录、全年办了 12 次社区复核夜、有 28 名贡献者完成了本年度自己的第一个并入条目。补充说明这些都是本项目的内部示例数据。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 3 页主体内容区",
+            "target_objects": [
+              "第 3 页｜这一年的社区",
+              "用格纸上的计数块呈现关键示例数字——96 名贡献者",
+              "围绕 1080 个目标字形条目",
+              "提交了 3240 条修订记录",
+              "全年办了 12 次社区复核夜",
+              "有 28 名贡献者完成了本年度自己的第一个并入条目",
+              "补充说明这些都是本项目的内部示例数据"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P3-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P3-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "第 4 页｜1080 个条目流向四类任务",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 4 页「第 4 页｜1080 个条目流向四类任务」要求的内容。",
+          "source_span": "4. 第 4 页｜1080 个条目流向四类任务：让 1080 个空白方框像一条河从页顶持续缓缓流下，按互斥归类汇入四条支流并显示计数——部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161；河流的流动是持续的。点击任意一条支流时，只保留该类方框继续流动、其余淡出，并在下方给出这一类“具体在处理什么”的一句解释，再次点击可恢复四条并流。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 4 页主体内容区",
+            "target_objects": [
+              "第 4 页｜1080 个条目流向四类任务"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P4-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-CA1",
+          "kind": "continuous_animation",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "animation.sustained_semantic",
+          "check": "1080 个方框组成的河流：河流持续从页顶流下并汇入四条支流，各支流显示对应计数。",
+          "source_span": "让 1080 个空白方框像一条河从页顶持续缓缓流下，按互斥归类汇入四条支流并显示计数——部件比例或对齐 412、笔形清理 286、来源与参考核对 221、依赖关系清理 161；河流的流动是持续的。",
+          "structured": {
+            "strategy_id": "animation.sustained_semantic_roi",
+            "location": "第 4 页与「1080 个方框组成的河流」相关的主体区域",
+            "target_objects": [
+              "支流计数",
+              "1080 个方框组成的河流"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "支流计数"
+            ],
+            "trigger": "time_sample_after_entry_settle",
+            "expected_observation": "河流持续从页顶流下并汇入四条支流，各支流显示对应计数。",
+            "evidence_needed": [
+              "target_roi_timeline",
+              "full_page_locator_frame",
+              "strongest_adjacent_frame_pair",
+              "semantic_motion_summary"
+            ],
+            "scoring_mode": "atomic_declared_continuous_0_to_5",
+            "sampling_plan": {
+              "mode": "post_settle_timeline",
+              "action": "wait_and_sample_declared_targets",
+              "targets": [
+                "支流计数"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot",
+                "pixel_change"
+              ]
+            },
+            "declared_states": [
+              "河流持续从页顶流下并汇入四条支流，各支流显示对应计数。"
+            ],
+            "declared_checkpoints": [],
+            "semantic_variable": "条目在四类任务中的分布",
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4.stream_proportion",
+                "unit_kind": "target",
+                "label": "部件比例或对齐 412",
+                "ordinal": 1,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p4.stream_stroke",
+                "unit_kind": "target",
+                "label": "笔形清理 286",
+                "ordinal": 2,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p4.stream_source",
+                "unit_kind": "target",
+                "label": "来源与参考核对 221",
+                "ordinal": 3,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              },
+              {
+                "unit_id": "p4.stream_dependency",
+                "unit_kind": "target",
+                "label": "依赖关系清理 161",
+                "ordinal": 4,
+                "trigger": "while-active",
+                "expected_response_channels": [
+                  "local_motion_or_transition"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G2",
+          "atomic_role": "declared_sustained_motion",
+          "selection_id": "SEL-P4-HOOK"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "任务支流：点击任一支流可聚焦该类并显示解释，再次点击恢复四条并流。",
+          "source_span": "点击任意一条支流时，只保留该类方框继续流动、其余淡出，并在下方给出这一类“具体在处理什么”的一句解释，再次点击可恢复四条并流。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 4 页与「任务支流」相关的主体区域",
+            "target_objects": [
+              "部件比例或对齐 412",
+              "笔形清理 286",
+              "来源与参考核对 221",
+              "依赖关系清理 161",
+              "只保留该类方框流动其余淡出",
+              "该类具体在处理什么的解释",
+              "任务支流"
+            ],
+            "trigger_targets": [
+              "部件比例或对齐 412",
+              "笔形清理 286",
+              "来源与参考核对 221",
+              "依赖关系清理 161"
+            ],
+            "response_targets": [
+              "只保留该类方框流动其余淡出",
+              "该类具体在处理什么的解释"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击任一支流可聚焦该类并显示解释，再次点击恢复四条并流。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "部件比例或对齐 412",
+                "笔形清理 286",
+                "来源与参考核对 221",
+                "依赖关系清理 161"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4c.proportion",
+                  "unit_label": "部件比例或对齐 412",
+                  "source_target": "部件比例或对齐 412"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4c.stroke",
+                  "unit_label": "笔形清理 286",
+                  "source_target": "笔形清理 286"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4c.source",
+                  "unit_label": "来源与参考核对 221",
+                  "source_target": "来源与参考核对 221"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p4c.dependency",
+                  "unit_label": "依赖关系清理 161",
+                  "source_target": "依赖关系清理 161"
+                }
+              ],
+              "lifecycle_operation_count": 4,
+              "lifecycle_operations": [
+                {
+                  "operation_id": "lifecycle-operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p4c.proportion",
+                  "unit_label": "部件比例或对齐 412",
+                  "source_target": "部件比例或对齐 412",
+                  "lifecycle_role": "return"
+                },
+                {
+                  "operation_id": "lifecycle-operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p4c.stroke",
+                  "unit_label": "笔形清理 286",
+                  "source_target": "笔形清理 286",
+                  "lifecycle_role": "return"
+                },
+                {
+                  "operation_id": "lifecycle-operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p4c.source",
+                  "unit_label": "来源与参考核对 221",
+                  "source_target": "来源与参考核对 221",
+                  "lifecycle_role": "return"
+                },
+                {
+                  "operation_id": "lifecycle-operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p4c.dependency",
+                  "unit_label": "依赖关系清理 161",
+                  "source_target": "依赖关系清理 161",
+                  "lifecycle_role": "return"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "单类聚焦",
+              "四条并流"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p4c.proportion",
+                "unit_kind": "target",
+                "label": "部件比例或对齐 412",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4c.stroke",
+                "unit_kind": "target",
+                "label": "笔形清理 286",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4c.source",
+                "unit_kind": "target",
+                "label": "来源与参考核对 221",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4c.dependency",
+                "unit_kind": "target",
+                "label": "依赖关系清理 161",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P4-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P4-HOOK-2"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "第 5 页｜一个条目怎么长成",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 5 页「第 5 页｜一个条目怎么长成」要求的内容。",
+          "source_span": "5. 第 5 页｜一个条目怎么长成：以示例条目 G-042 为例（编号仅用于演示），由我点击“下一步”手动逐步推进它的五个阶段——参考来源核对 → 部件或依赖草拟 → KAGE 编辑 → 同伴复核 → 项目字体预览。每推进一步，中央方框里就多长出对应阶段的成果（先是引用来源标签，再是拆出的部件草稿，直到最后显出可预览字形），已完成阶段留在流程带上高亮，当前步骤和“已走到第几步”同步更新。请注明这只是本项目对该条目的流程，并不代表 GlyphWiki 对所有条目都采用同一套审核制度。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 5 页主体内容区",
+            "target_objects": [
+              "第 5 页｜一个条目怎么长成",
+              "以示例条目 G-042 为例（编号仅用于演示）",
+              "请注明这只是本项目对该条目的流程",
+              "并不代表 GlyphWiki 对所有条目都采用同一套审核制度"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P5-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "示例条目 G-042 的成长流程：点击下一步逐阶推进直到最后显出可预览字形，已完成阶段留在流程带高亮。",
+          "source_span": "由我点击“下一步”手动逐步推进它的五个阶段——参考来源核对 → 部件或依赖草拟 → KAGE 编辑 → 同伴复核 → 项目字体预览。每推进一步，中央方框里就多长出对应阶段的成果（先是引用来源标签，再是拆出的部件草稿，直到最后显出可预览字形），已完成阶段留在流程带上高亮，当前步骤和“已走到第几步”同步更新。",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "第 5 页与「示例条目 G-042 的成长流程」相关的主体区域",
+            "target_objects": [
+              "下一步",
+              "中央方框成果",
+              "流程带高亮",
+              "当前步骤与已走到第几步读数",
+              "示例条目 G-042 的成长流程"
+            ],
+            "trigger_targets": [
+              "下一步"
+            ],
+            "response_targets": [
+              "中央方框成果",
+              "流程带高亮",
+              "当前步骤与已走到第几步读数"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "点击下一步逐阶推进直到最后显出可预览字形，已完成阶段留在流程带高亮。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "下一步"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.s2",
+                  "unit_label": "部件或依赖草拟",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.s3",
+                  "unit_label": "KAGE 编辑",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.s4",
+                  "unit_label": "同伴复核",
+                  "source_target": "下一步"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p5.s5",
+                  "unit_label": "项目字体预览",
+                  "source_target": "下一步"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p5.s1"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "参考来源核对",
+              "部件或依赖草拟",
+              "KAGE 编辑",
+              "同伴复核",
+              "项目字体预览"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p5.s1",
+                "unit_kind": "step",
+                "label": "参考来源核对",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.s2",
+                "unit_kind": "step",
+                "label": "部件或依赖草拟",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.s3",
+                "unit_kind": "step",
+                "label": "KAGE 编辑",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.s4",
+                "unit_kind": "step",
+                "label": "同伴复核",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p5.s5",
+                "unit_kind": "step",
+                "label": "项目字体预览",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "contract_group": "P5-G2",
+          "atomic_role": "manual_process_sequence",
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "第 6 页｜部件是怎么拼起来的",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 6 页「第 6 页｜部件是怎么拼起来的」要求的内容。",
+          "source_span": "6. 第 6 页｜部件是怎么拼起来的：展示一个示例字形的部件树，说明表意文字描述可以用左右、上下、包围等空间关系表达部件之间的组合，但这种描述只说关系、不能单独规定最终的轮廓、笔形和比例。点击树上的任一部件节点可将它继续展开，并且提供“左右 / 上下 / 包围”三个关系视图切换：切换时部件的排布方式、每个部件旁的关系标注、以及页面下方“这一步还需要人来定什么”的提示这三处同时改变，让听众看清描述关系与最终字形之间的距离。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 6 页主体内容区",
+            "target_objects": [
+              "第 6 页｜部件是怎么拼起来的",
+              "展示一个示例字形的部件树",
+              "说明表意文字描述可以用左右",
+              "上下",
+              "包围等空间关系表达部件之间的组合",
+              "但这种描述只说关系",
+              "不能单独规定最终的轮廓",
+              "笔形和比例"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P6-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "部件树节点：点击任一部件节点可将其继续展开。",
+          "source_span": "点击树上的任一部件节点可将它继续展开",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 6 页与「部件树节点」相关的主体区域",
+            "target_objects": [
+              "部件节点",
+              "节点继续展开",
+              "部件树节点"
+            ],
+            "trigger_targets": [
+              "部件节点"
+            ],
+            "response_targets": [
+              "节点继续展开"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击任一部件节点可将其继续展开。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "部件节点"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 1,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.node",
+                  "unit_label": "部件节点",
+                  "source_target": "部件节点"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "点击任一部件节点可将其继续展开。"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.node",
+                "unit_kind": "target",
+                "label": "部件节点",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        },
+        {
+          "id": "P6-H2-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "关系视图切换：三个关系视图都能切换，且部件排布、关系标注与下方提示三处同步改变。",
+          "source_span": "并且提供“左右 / 上下 / 包围”三个关系视图切换：切换时部件的排布方式、每个部件旁的关系标注、以及页面下方“这一步还需要人来定什么”的提示这三处同时改变，让听众看清描述关系与最终字形之间的距离。",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 6 页与「关系视图切换」相关的主体区域",
+            "target_objects": [
+              "左右",
+              "上下",
+              "包围",
+              "部件的排布方式",
+              "每个部件旁的关系标注",
+              "这一步还需要人来定什么的提示",
+              "关系视图切换"
+            ],
+            "trigger_targets": [
+              "左右",
+              "上下",
+              "包围"
+            ],
+            "response_targets": [
+              "部件的排布方式",
+              "每个部件旁的关系标注",
+              "这一步还需要人来定什么的提示"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "三个关系视图都能切换，且部件排布、关系标注与下方提示三处同步改变。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "左右",
+                "上下",
+                "包围"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.leftright",
+                  "unit_label": "左右",
+                  "source_target": "左右"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.topbottom",
+                  "unit_label": "上下",
+                  "source_target": "上下"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p6.enclose",
+                  "unit_label": "包围",
+                  "source_target": "包围"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "左右",
+              "上下",
+              "包围"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p6.leftright",
+                "unit_kind": "target",
+                "label": "左右",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.topbottom",
+                "unit_kind": "target",
+                "label": "上下",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p6.enclose",
+                "unit_kind": "target",
+                "label": "包围",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P6-G3",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "第 7 页｜修订是来回磨出来的",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 7 页「第 7 页｜修订是来回磨出来的」要求的内容。",
+          "source_span": "7. 第 7 页｜修订是来回磨出来的：取一个示例条目，用一条修订滑杆在它的历次修订之间前后拖动，至少标出“初稿”“被退回”“再修订”三个具名检查点。滑杆停到某个检查点时，中央字形的部件位置或笔形随之改变、旁边显示该次的复核意见、顶部的“第几版 / 共几版”读数同步更新，让人直观看到一条退回意见如何改变了部件位置或笔形。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 7 页主体内容区",
+            "target_objects": [
+              "第 7 页｜修订是来回磨出来的",
+              "取一个示例条目"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P7-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "修订滑杆：滑杆停到三个具名检查点时，字形、复核意见与版本读数同步更新。",
+          "source_span": "用一条修订滑杆在它的历次修订之间前后拖动，至少标出“初稿”“被退回”“再修订”三个具名检查点。滑杆停到某个检查点时，中央字形的部件位置或笔形随之改变、旁边显示该次的复核意见、顶部的“第几版 / 共几版”读数同步更新，让人直观看到一条退回意见如何改变了部件位置或笔形。",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "第 7 页与「修订滑杆」相关的主体区域",
+            "target_objects": [
+              "修订滑杆",
+              "中央字形的部件位置或笔形",
+              "该次的复核意见",
+              "第几版/共几版读数"
+            ],
+            "trigger_targets": [
+              "修订滑杆"
+            ],
+            "response_targets": [
+              "中央字形的部件位置或笔形",
+              "该次的复核意见",
+              "第几版/共几版读数"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "滑杆停到三个具名检查点时，字形、复核意见与版本读数同步更新。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "controlled_variable": "当前所处的修订版本",
+            "declared_checkpoints": [
+              "初稿",
+              "被退回",
+              "再修订"
+            ],
+            "linked_state_targets": [
+              "中央字形的部件位置或笔形",
+              "该次的复核意见",
+              "第几版/共几版读数"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "初稿",
+                "被退回",
+                "再修订"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.draft",
+                  "unit_label": "初稿",
+                  "source_target": "当前所处的修订版本",
+                  "checkpoint": "初稿"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.returned",
+                  "unit_label": "被退回",
+                  "source_target": "当前所处的修订版本",
+                  "checkpoint": "被退回"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p7.revised",
+                  "unit_label": "再修订",
+                  "source_target": "当前所处的修订版本",
+                  "checkpoint": "再修订"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "初稿",
+              "被退回",
+              "再修订"
+            ],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p7.draft",
+                "unit_kind": "checkpoint",
+                "label": "初稿",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p7.returned",
+                "unit_kind": "checkpoint",
+                "label": "被退回",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              },
+              {
+                "unit_id": "p7.revised",
+                "unit_kind": "checkpoint",
+                "label": "再修订",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "numeric_value"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P7-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "第 8 页｜年末的三种去向与依赖复用",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 8 页「第 8 页｜年末的三种去向与依赖复用」要求的内容。",
+          "source_span": "8. 第 8 页｜年末的三种去向与依赖复用：进入本页后，按年度时间线自动分阶段把结果铺满格纸——先显出 802 个并入项目发布版的条目、再标出 194 个退回修订、最后留下 84 个仍在开放复核的方框，三种状态各自计数并停在可读的完成态。同时点出在 802 个已并入条目中，511 个复用了至少一个项目现有部件、291 个未记录现有部件复用，并说明这只是该项目的内部依赖记录，用来体现部件复用的价值。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 8 页主体内容区",
+            "target_objects": [
+              "第 8 页｜年末的三种去向与依赖复用",
+              "同时点出在 802 个已并入条目中",
+              "511 个复用了至少一个项目现有部件",
+              "291 个未记录现有部件复用",
+              "并说明这只是该项目的内部依赖记录",
+              "用来体现部件复用的价值"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P8-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P8-CONTENT"
+        },
+        {
+          "id": "P8-AN1",
+          "kind": "process_motion",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "年度时间线的三种状态方框：按时间线依次显出三种状态并各自计数，最终停在可读的完成态。",
+          "source_span": "进入本页后，按年度时间线自动分阶段把结果铺满格纸——先显出 802 个并入项目发布版的条目、再标出 194 个退回修订、最后留下 84 个仍在开放复核的方框，三种状态各自计数并停在可读的完成态。",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "第 8 页与「年度时间线的三种状态方框」相关的主体区域",
+            "target_objects": [
+              "铺满格纸的方框",
+              "状态计数",
+              "年度时间线的三种状态方框"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "铺满格纸的方框",
+              "状态计数"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "按时间线依次显出三种状态并各自计数，最终停在可读的完成态。",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "atomic_light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "铺满格纸的方框",
+                "状态计数"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "802 个并入",
+              "194 个退回修订",
+              "84 个开放复核"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p8.merged",
+                "unit_kind": "step",
+                "label": "802 个并入项目发布版的条目",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p8.returned",
+                "unit_kind": "step",
+                "label": "194 个退回修订",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p8.open",
+                "unit_kind": "step",
+                "label": "84 个仍在开放复核的方框",
+                "ordinal": 3,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P8-G2",
+          "atomic_role": "process_sequence",
+          "selection_id": "SEL-P8-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "第 9 页｜未完成，是明年的邀请",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "atom",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "呈现第 9 页「第 9 页｜未完成，是明年的邀请」要求的内容。",
+          "source_span": "9. 第 9 页｜未完成，是明年的邀请：把仍处于开放复核的 84 个方框单独保留在格纸上，按“部件比例或对齐 / 笔形清理 / 来源与参考核对 / 依赖关系清理”四类分组。点击某一类时，对应的一批空白方框亮起并显示“可认领”的入口与该类需要做的事，作为面向听众的下一年度共修邀请；用一句“这些方框还等着有人来把字长满”收束全篇。",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "第 9 页主体内容区",
+            "target_objects": [
+              "第 9 页｜未完成，是明年的邀请",
+              "把仍处于开放复核的 84 个方框单独保留在格纸上",
+              "按“部件比例或对齐",
+              "笔形清理",
+              "来源与参考核对",
+              "依赖关系清理”四类分组",
+              "用一句“这些方框还等着有人来把字长满”收束全篇"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "页面内容与 query 的本页主题和要点一致，并且可读。",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "atomic_semantic_content_0_to_5"
+          },
+          "contract_group": "P9-G1",
+          "atomic_role": "page_content_presence",
+          "selection_id": "SEL-P9-CONTENT"
+        },
+        {
+          "id": "P9-IN1",
+          "kind": "interaction",
+          "weight": "atom",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "四类开放复核分组：点击任一类别都能点亮对应方框并显示可认领入口与该类待办。",
+          "source_span": "点击某一类时，对应的一批空白方框亮起并显示“可认领”的入口与该类需要做的事，作为面向听众的下一年度共修邀请；",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "第 9 页与「四类开放复核分组」相关的主体区域",
+            "target_objects": [
+              "部件比例或对齐",
+              "笔形清理",
+              "来源与参考核对",
+              "依赖关系清理",
+              "对应一批空白方框亮起",
+              "可认领的入口",
+              "该类需要做的事",
+              "四类开放复核分组"
+            ],
+            "trigger_targets": [
+              "部件比例或对齐",
+              "笔形清理",
+              "来源与参考核对",
+              "依赖关系清理"
+            ],
+            "response_targets": [
+              "对应一批空白方框亮起",
+              "可认领的入口",
+              "该类需要做的事"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "点击任一类别都能点亮对应方框并显示可认领入口与该类待办。",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "atomic_light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "部件比例或对齐",
+                "笔形清理",
+                "来源与参考核对",
+                "依赖关系清理"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p9.proportion",
+                  "unit_label": "部件比例或对齐",
+                  "source_target": "部件比例或对齐"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p9.stroke",
+                  "unit_label": "笔形清理",
+                  "source_target": "笔形清理"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p9.source",
+                  "unit_label": "来源与参考核对",
+                  "source_target": "来源与参考核对"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p9.dependency",
+                  "unit_label": "依赖关系清理",
+                  "source_target": "依赖关系清理"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "部件比例或对齐",
+              "笔形清理",
+              "来源与参考核对",
+              "依赖关系清理"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "any",
+            "minimum_successes": 1,
+            "declared_units": [
+              {
+                "unit_id": "p9.proportion",
+                "unit_kind": "target",
+                "label": "部件比例或对齐",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p9.stroke",
+                "unit_kind": "target",
+                "label": "笔形清理",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p9.source",
+                "unit_kind": "target",
+                "label": "来源与参考核对",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p9.dependency",
+                "unit_kind": "target",
+                "label": "依赖关系清理",
+                "ordinal": 4,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "contract_group": "P9-G2",
+          "atomic_role": "semantic_interaction_feedback",
+          "selection_id": "SEL-P9-HOOK"
+        }
+      ]
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

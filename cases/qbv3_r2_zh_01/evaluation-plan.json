@@ -1,0 +1,3470 @@
+{
+  "schema_version": "novapptbench_hard_checklist_plan_v5_state_complete",
+  "compiler_version": "hard_query_compiler_v5_state_complete",
+  "case_id": "qbv3_r2_zh_01",
+  "lang": "zh",
+  "page_count": 9,
+  "difficulty_track": "high_interaction",
+  "query_sha256": "3de4a021d86871d39e42363952904c4d6bff708458dfa7e334637973a199a4fa",
+  "catalog": "../../definitions/contract-templates.json",
+  "catalog_sha256": "64424a5b3070d82acaaf7d3222b7f1f12791db3206f5da8a6c793d74b37dfc96",
+  "score_definition": "../../definitions/scoring-rules.json",
+  "content_groups": [
+    {
+      "group_id": "P1-CONTENT",
+      "page": 1,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "主标题“看起来一样，不一定能比”",
+        "副标题说明这是一份以 Open Repair Data Standard 为参照的开放维修数据可比性观察报告，面向社区维修网络与循环经济决策者"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p1_title",
+          "page": 1,
+          "claim": "封面主标题为“看起来一样，不一定能比”",
+          "anchor_type": "entity",
+          "expected_observation": "封面显示主标题“看起来一样，不一定能比”。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "主标题“看起来一样，不一定能比”",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p1_subtitle",
+          "page": 1,
+          "claim": "这是一份以 Open Repair Data Standard 为参照、面向社区维修网络与循环经济决策者的开放维修数据可比性观察报告",
+          "anchor_type": "fact",
+          "expected_observation": "副标题点明以 ORDS 为参照的开放维修数据可比性观察报告及其受众。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "副标题说明这是一份以 Open Repair Data Standard 为参照的开放维修数据可比性观察报告，面向社区维修网络与循环经济决策者",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 1,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p1_title": [
+            "baseline"
+          ],
+          "p1_subtitle": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+          "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P2-CONTENT",
+      "page": 2,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "并排呈现组织 A、B、C",
+        "说明三家都在记录里用“修好”“可修”“未修”这样的词，但结案时点和状态定义可能不同",
+        "因此不能默认互换"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p2_structure",
+          "page": 2,
+          "claim": "页面并排呈现组织 A、B、C",
+          "anchor_type": "visual_structure",
+          "expected_observation": "组织 A、B、C 并排出现，可逐一对照。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并排呈现组织 A、B、C",
+          "required_state_ids": [
+            "baseline",
+            "p2_org_hover:after:p2.orgA",
+            "p2_org_hover:after:p2.orgB",
+            "p2_org_hover:after:p2.orgC"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p2_same_words",
+          "page": 2,
+          "claim": "三家都用“修好/可修/未修”这样的词，但结案时点和状态定义可能不同",
+          "anchor_type": "relationship",
+          "expected_observation": "页面说明三家使用相同用词，但结案时点与状态定义可能不同。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "说明三家都在记录里用“修好”“可修”“未修”这样的词，但结案时点和状态定义可能不同",
+          "required_state_ids": [
+            "baseline",
+            "p2_org_hover:after:p2.orgA",
+            "p2_org_hover:after:p2.orgB",
+            "p2_org_hover:after:p2.orgC"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p2_not_interchangeable",
+          "page": 2,
+          "claim": "因此不能默认这些用词可以互换",
+          "anchor_type": "fact",
+          "expected_observation": "页面明确不能默认互换。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "因此不能默认互换",
+          "required_state_ids": [
+            "baseline",
+            "p2_org_hover:after:p2.orgA",
+            "p2_org_hover:after:p2.orgB",
+            "p2_org_hover:after:p2.orgC"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 2,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_org_hover:after:p2.orgA",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.orgA",
+            "label": "A"
+          },
+          {
+            "state_id": "p2_org_hover:after:p2.orgB",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.orgB",
+            "label": "B"
+          },
+          {
+            "state_id": "p2_org_hover:after:p2.orgC",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.orgC",
+            "label": "C"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p2_org_hover",
+            "page": 2,
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p2_org_hover:after:p2.orgA",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.orgA",
+                "label": "A"
+              },
+              {
+                "state_id": "p2_org_hover:after:p2.orgB",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.orgB",
+                "label": "B"
+              },
+              {
+                "state_id": "p2_org_hover:after:p2.orgC",
+                "role": "after",
+                "required": true,
+                "unit_id": "p2.orgC",
+                "label": "C"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p2_org_hover:after:p2.orgA",
+              "p2_org_hover:after:p2.orgB",
+              "p2_org_hover:after:p2.orgC"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p2_org_hover:after:p2.orgA",
+          "p2_org_hover:after:p2.orgB",
+          "p2_org_hover:after:p2.orgC"
+        ],
+        "anchor_bindings": {
+          "p2_structure": [
+            "baseline",
+            "p2_org_hover:after:p2.orgA",
+            "p2_org_hover:after:p2.orgB",
+            "p2_org_hover:after:p2.orgC"
+          ],
+          "p2_same_words": [
+            "baseline",
+            "p2_org_hover:after:p2.orgA",
+            "p2_org_hover:after:p2.orgB",
+            "p2_org_hover:after:p2.orgC"
+          ],
+          "p2_not_interchangeable": [
+            "baseline",
+            "p2_org_hover:after:p2.orgA",
+            "p2_org_hover:after:p2.orgB",
+            "p2_org_hover:after:p2.orgC"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+          "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P3-CONTENT",
+      "page": 3,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "以 90 条记录为总量展示五个字段的完整情况——产品类别 90 条、问题描述 72 条、维修结果 84 条、产品年龄 45 条、使用零件 27 条",
+        "并强调这些数值仅用于演示缺失，不能据此判断组织的管理质量或技术能力"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p3_field_values",
+          "page": 3,
+          "claim": "以 90 条记录为总量展示五个字段完整度：产品类别 90、问题描述 72、维修结果 84、产品年龄 45、使用零件 27",
+          "anchor_type": "value",
+          "expected_observation": "只检查 query 给出的五个字段完整条数被准确呈现，且后续筛选和页面内记录总量与这些汇总数一致；不推断未提供的 A/B/C 逐组织分布。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "以 90 条记录为总量展示五个字段的完整情况——产品类别 90 条、问题描述 72 条、维修结果 84 条、产品年龄 45 条、使用零件 27 条",
+          "required_state_ids": [
+            "baseline",
+            "p3_completeness_slider:after:p3.accept_all",
+            "p3_completeness_slider:after:p3.accept_top"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p3_demo_only",
+          "page": 3,
+          "claim": "这些数值仅用于演示缺失，不能据此判断组织管理质量或技术能力",
+          "anchor_type": "fact",
+          "expected_observation": "页面标注数值仅演示缺失、不用于评判组织。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "并强调这些数值仅用于演示缺失，不能据此判断组织的管理质量或技术能力",
+          "required_state_ids": [
+            "baseline",
+            "p3_completeness_slider:after:p3.accept_all",
+            "p3_completeness_slider:after:p3.accept_top"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 3,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_completeness_slider:after:p3.accept_all",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.accept_all",
+            "label": "接受全部字段"
+          },
+          {
+            "state_id": "p3_completeness_slider:after:p3.accept_top",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.accept_top",
+            "label": "只接受完整度最高的字段"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p3_completeness_slider",
+            "page": 3,
+            "strategy_id": "interaction.slider_range_control",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p3_completeness_slider:after:p3.accept_all",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.accept_all",
+                "label": "接受全部字段"
+              },
+              {
+                "state_id": "p3_completeness_slider:after:p3.accept_top",
+                "role": "after",
+                "required": true,
+                "unit_id": "p3.accept_top",
+                "label": "只接受完整度最高的字段"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p3_completeness_slider:after:p3.accept_all",
+              "p3_completeness_slider:after:p3.accept_top"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p3_completeness_slider:after:p3.accept_all",
+          "p3_completeness_slider:after:p3.accept_top"
+        ],
+        "anchor_bindings": {
+          "p3_field_values": [
+            "baseline",
+            "p3_completeness_slider:after:p3.accept_all",
+            "p3_completeness_slider:after:p3.accept_top"
+          ],
+          "p3_demo_only": [
+            "baseline",
+            "p3_completeness_slider:after:p3.accept_all",
+            "p3_completeness_slider:after:p3.accept_top"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+          "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。"
+        },
+        {
+          "constraint_id": "constraint-3",
+          "page": 3,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "第 3 页｜字段完整度缺失矩阵：以 90 条记录为总量展示五个字段的完整情况——产品类别 90 条、问题描述 72 条、维修结果 84 条、产品年龄 45 条、使用零件 27 条，并强调这些数值仅用于演示缺失，不能据此判断组织的管理质量或技术能力。",
+          "source_span": "第 3 页｜字段完整度缺失矩阵：以 90 条记录为总量展示五个字段的完整情况——产品类别 90 条、问题描述 72 条、维修结果 84 条、产品年龄 45 条、使用零件 27 条，并强调这些数值仅用于演示缺失，不能据此判断组织的管理质量或技术能力。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P4-CONTENT",
+      "page": 4,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "展示同一批记录在“原始本地标签”和“映射到 ORDS 共享标签”两种视图下的产品类别分布与对应分母",
+        "同时提示无法无损映射的本地标签应保留为未知或单独类别，不宜为凑统一指标强行归并"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p4_two_views",
+          "page": 4,
+          "claim": "同一批记录在“原始本地标签”和“映射到 ORDS 共享标签”两种视图下的产品类别分布与对应分母",
+          "anchor_type": "comparison",
+          "expected_observation": "只检查原始标签与共享标签两种视图的分母、类别和保留项在页面内部可追溯且一致；不把 query 未提供的完整 ORDS 映射表作为外部答案。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "展示同一批记录在“原始本地标签”和“映射到 ORDS 共享标签”两种视图下的产品类别分布与对应分母",
+          "required_state_ids": [
+            "baseline",
+            "p4_view_toggle:after:p4.local",
+            "p4_view_toggle:after:p4.ords"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p4_lossless",
+          "page": 4,
+          "claim": "无法无损映射的本地标签应保留为未知或单独类别，不宜为凑统一指标强行归并",
+          "anchor_type": "fact",
+          "expected_observation": "页面提示无法无损映射时应保留单独类别。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "同时提示无法无损映射的本地标签应保留为未知或单独类别，不宜为凑统一指标强行归并",
+          "required_state_ids": [
+            "baseline",
+            "p4_view_toggle:after:p4.local",
+            "p4_view_toggle:after:p4.ords"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 4,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_view_toggle:after:p4.local",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.local",
+            "label": "原始本地标签"
+          },
+          {
+            "state_id": "p4_view_toggle:after:p4.ords",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.ords",
+            "label": "映射到 ORDS 共享标签"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p4_view_toggle",
+            "page": 4,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p4_view_toggle:after:p4.local",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.local",
+                "label": "原始本地标签"
+              },
+              {
+                "state_id": "p4_view_toggle:after:p4.ords",
+                "role": "after",
+                "required": true,
+                "unit_id": "p4.ords",
+                "label": "映射到 ORDS 共享标签"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p4_view_toggle:after:p4.local",
+              "p4_view_toggle:after:p4.ords"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p4_view_toggle:after:p4.local",
+          "p4_view_toggle:after:p4.ords"
+        ],
+        "anchor_bindings": {
+          "p4_two_views": [
+            "baseline",
+            "p4_view_toggle:after:p4.local",
+            "p4_view_toggle:after:p4.ords"
+          ],
+          "p4_lossless": [
+            "baseline",
+            "p4_view_toggle:after:p4.local",
+            "p4_view_toggle:after:p4.ords"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+          "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P5-CONTENT",
+      "page": 5,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "设置“维修事件 / 产品 / 参与者”三个可选观察单位标签，这是本页核心交互，共三个可区分状态",
+        "强调比较前必须先核对观察单位是事件、产品还是参与者，这些单位不能默认互换"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p5_three_units",
+          "page": 5,
+          "claim": "设置维修事件、产品、参与者三个可选观察单位，共三个可区分状态",
+          "anchor_type": "comparison",
+          "expected_observation": "页面呈现维修事件/产品/参与者三个观察单位标签。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "设置“维修事件 / 产品 / 参与者”三个可选观察单位标签，这是本页核心交互，共三个可区分状态",
+          "required_state_ids": [
+            "baseline",
+            "p5_unit_switch:after:p5.event",
+            "p5_unit_switch:after:p5.product",
+            "p5_unit_switch:after:p5.participant"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p5_not_interchangeable",
+          "page": 5,
+          "claim": "比较前必须先核对观察单位是事件、产品还是参与者，这些单位不能默认互换",
+          "anchor_type": "fact",
+          "expected_observation": "页面强调先核对观察单位、不能默认互换。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "强调比较前必须先核对观察单位是事件、产品还是参与者，这些单位不能默认互换",
+          "required_state_ids": [
+            "baseline",
+            "p5_unit_switch:after:p5.product",
+            "p5_unit_switch:after:p5.participant"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 5,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_unit_switch:after:p5.event",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.event",
+            "label": "维修事件"
+          },
+          {
+            "state_id": "p5_unit_switch:after:p5.product",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.product",
+            "label": "产品"
+          },
+          {
+            "state_id": "p5_unit_switch:after:p5.participant",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.participant",
+            "label": "参与者"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p5_unit_switch",
+            "page": 5,
+            "strategy_id": "interaction.click_semantic_target",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p5_unit_switch:after:p5.event",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.event",
+                "label": "维修事件"
+              },
+              {
+                "state_id": "p5_unit_switch:after:p5.product",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.product",
+                "label": "产品"
+              },
+              {
+                "state_id": "p5_unit_switch:after:p5.participant",
+                "role": "after",
+                "required": true,
+                "unit_id": "p5.participant",
+                "label": "参与者"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p5_unit_switch:after:p5.event",
+              "p5_unit_switch:after:p5.product",
+              "p5_unit_switch:after:p5.participant"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p5_unit_switch:after:p5.event",
+          "p5_unit_switch:after:p5.product",
+          "p5_unit_switch:after:p5.participant"
+        ],
+        "anchor_bindings": {
+          "p5_three_units": [
+            "baseline",
+            "p5_unit_switch:after:p5.event",
+            "p5_unit_switch:after:p5.product",
+            "p5_unit_switch:after:p5.participant"
+          ],
+          "p5_not_interchangeable": [
+            "baseline",
+            "p5_unit_switch:after:p5.product",
+            "p5_unit_switch:after:p5.participant"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+          "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P6-CONTENT",
+      "page": 6,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "呈现两个含义不同的结果标签（例如“当场修好”与“判定可修但未当场完成”）",
+        "落定后立即弹出被隐藏的语义损失说明——合并后成功率分子如何被抬高、原本的差异如何消失",
+        "用来演示为何无损映射不成立时应保留单独类别"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p6_two_labels",
+          "page": 6,
+          "claim": "呈现两个含义不同的结果标签，例如“当场修好”与“判定可修但未当场完成”",
+          "anchor_type": "entity",
+          "expected_observation": "页面出现两个含义不同的结果标签。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "呈现两个含义不同的结果标签（例如“当场修好”与“判定可修但未当场完成”）",
+          "required_state_ids": [
+            "baseline",
+            "p6_merge_drag:after:p6.fixed",
+            "p6_merge_drag:after:p6.repairable"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p6_merge_loss",
+          "page": 6,
+          "claim": "合并后成功率分子被抬高、原本的差异消失，构成语义损失",
+          "anchor_type": "conclusion",
+          "expected_observation": "只检查页面自己的示例计数能否证明合并后分子变化与类别差异消失，且撤销后恢复；不要求未提供的真实组织数据。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "落定后立即弹出被隐藏的语义损失说明——合并后成功率分子如何被抬高、原本的差异如何消失",
+          "required_state_ids": [
+            "baseline",
+            "p6_merge_drag:after:p6.fixed",
+            "p6_merge_drag:after:p6.repairable"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p6_keep_separate",
+          "page": 6,
+          "claim": "演示为何无损映射不成立时应保留单独类别",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面说明该演示意在支持保留单独类别。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用来演示为何无损映射不成立时应保留单独类别",
+          "required_state_ids": [
+            "baseline",
+            "p6_merge_drag:after:p6.fixed",
+            "p6_merge_drag:after:p6.repairable"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 6,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_merge_drag:after:p6.fixed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.fixed",
+            "label": "当场修好"
+          },
+          {
+            "state_id": "p6_merge_drag:after:p6.repairable",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.repairable",
+            "label": "判定可修但未当场完成"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p6_merge_drag",
+            "page": 6,
+            "strategy_id": "interaction.drag_surface_or_object",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p6_merge_drag:after:p6.fixed",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.fixed",
+                "label": "当场修好"
+              },
+              {
+                "state_id": "p6_merge_drag:after:p6.repairable",
+                "role": "after",
+                "required": true,
+                "unit_id": "p6.repairable",
+                "label": "判定可修但未当场完成"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p6_merge_drag:mid:p6.fixed",
+              "p6_merge_drag:after:p6.fixed",
+              "p6_merge_drag:mid:p6.repairable",
+              "p6_merge_drag:after:p6.repairable"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p6_merge_drag:after:p6.fixed",
+          "p6_merge_drag:after:p6.repairable"
+        ],
+        "anchor_bindings": {
+          "p6_two_labels": [
+            "baseline",
+            "p6_merge_drag:after:p6.fixed",
+            "p6_merge_drag:after:p6.repairable"
+          ],
+          "p6_merge_loss": [
+            "baseline",
+            "p6_merge_drag:after:p6.fixed",
+            "p6_merge_drag:after:p6.repairable"
+          ],
+          "p6_keep_separate": [
+            "baseline",
+            "p6_merge_drag:after:p6.fixed",
+            "p6_merge_drag:after:p6.repairable"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+          "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P7-CONTENT",
+      "page": 7,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "简述欧盟 Directive (EU) 2024/1799 建立了促进商品维修的共同规则这一背景",
+        "不能据此推断社区维修活动必须采用 ORDS，ORDS 也不是法律强制标准、更不能保证跨组织数据完全可比",
+        "用背景框与边界框左右对照，避免观众把政策背景误读成强制要求"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p7_directive",
+          "page": 7,
+          "claim": "欧盟 Directive (EU) 2024/1799 建立了促进商品维修的共同规则背景",
+          "anchor_type": "fact",
+          "expected_observation": "背景框说明 Directive (EU) 2024/1799 促进商品维修的共同规则。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "简述欧盟 Directive (EU) 2024/1799 建立了促进商品维修的共同规则这一背景",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_boundary",
+          "page": 7,
+          "claim": "不能据此推断社区维修必须采用 ORDS，ORDS 不是法律强制标准，也不能保证跨组织数据完全可比",
+          "anchor_type": "fact",
+          "expected_observation": "边界框标注 ORDS 非强制、也不保证完全可比。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "不能据此推断社区维修活动必须采用 ORDS，ORDS 也不是法律强制标准、更不能保证跨组织数据完全可比",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        },
+        {
+          "anchor_id": "p7_structure",
+          "page": 7,
+          "claim": "用背景框与边界框左右对照，避免把政策背景误读成强制要求",
+          "anchor_type": "visual_structure",
+          "expected_observation": "背景框与边界框左右并列对照。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "用背景框与边界框左右对照，避免观众把政策背景误读成强制要求",
+          "required_state_ids": [
+            "baseline"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 7,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          }
+        ],
+        "contract_plans": [],
+        "required_state_ids": [
+          "baseline"
+        ],
+        "anchor_bindings": {
+          "p7_directive": [
+            "baseline"
+          ],
+          "p7_boundary": [
+            "baseline"
+          ],
+          "p7_structure": [
+            "baseline"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+          "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。"
+        },
+        {
+          "constraint_id": "constraint-5",
+          "page": 7,
+          "scope": "page",
+          "constraint_type": "content_semantic",
+          "text": "第 7 页｜政策背景与它的边界：简述欧盟 Directive (EU) 2024/1799 建立了促进商品维修的共同规则这一背景，同时明确标注一条边界——不能据此推断社区维修活动必须采用 ORDS，ORDS 也不是法律强制标准、更不能保证跨组织数据完全可比。",
+          "source_span": "第 7 页｜政策背景与它的边界：简述欧盟 Directive (EU) 2024/1799 建立了促进商品维修的共同规则这一背景，同时明确标注一条边界——不能据此推断社区维修活动必须采用 ORDS，ORDS 也不是法律强制标准、更不能保证跨组织数据完全可比。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P8-CONTENT",
+      "page": 8,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "把五个字段归入三档结论——具备比较条件、只能描述性展示、需要补充采集，并说明依据来自前面的缺失与映射观察",
+        "同时明确不会发布任何地区、国家、品牌或组织的维修表现排名，也不把维修事件成功率等同于产品可修复性或废弃物减量"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p8_three_tiers",
+          "page": 8,
+          "claim": "五个字段归入三档：具备比较条件、只能描述性展示、需要补充采集，依据来自前面的缺失与映射观察",
+          "anchor_type": "conclusion",
+          "expected_observation": "五个字段被分入三档结论并显示依据。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "把五个字段归入三档结论——具备比较条件、只能描述性展示、需要补充采集，并说明依据来自前面的缺失与映射观察",
+          "required_state_ids": [
+            "baseline",
+            "p8_tier_staging:stage:p8.tier1",
+            "p8_tier_staging:stage:p8.tier2",
+            "p8_tier_staging:stage:p8.tier3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p8_no_ranking",
+          "page": 8,
+          "claim": "不发布任何地区、国家、品牌或组织的维修表现排名，也不把维修事件成功率等同于产品可修复性或废弃物减量",
+          "anchor_type": "fact",
+          "expected_observation": "页面明确不做排名、不等同可修复性或废弃物减量。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "同时明确不会发布任何地区、国家、品牌或组织的维修表现排名，也不把维修事件成功率等同于产品可修复性或废弃物减量",
+          "required_state_ids": [
+            "baseline",
+            "p8_tier_staging:stage:p8.tier1",
+            "p8_tier_staging:stage:p8.tier2",
+            "p8_tier_staging:stage:p8.tier3",
+            "p8_tier_staging:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 8,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_tier_staging:stage:p8.tier1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.tier1",
+            "label": "具备比较条件"
+          },
+          {
+            "state_id": "p8_tier_staging:stage:p8.tier2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.tier2",
+            "label": "只能描述性展示"
+          },
+          {
+            "state_id": "p8_tier_staging:stage:p8.tier3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.tier3",
+            "label": "需要补充采集"
+          },
+          {
+            "state_id": "p8_tier_staging:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p8_tier_staging",
+            "page": 8,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p8_tier_staging:stage:p8.tier1",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p8.tier1",
+                "label": "具备比较条件"
+              },
+              {
+                "state_id": "p8_tier_staging:stage:p8.tier2",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p8.tier2",
+                "label": "只能描述性展示"
+              },
+              {
+                "state_id": "p8_tier_staging:stage:p8.tier3",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p8.tier3",
+                "label": "需要补充采集"
+              },
+              {
+                "state_id": "p8_tier_staging:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p8_tier_staging:stage:p8.tier1",
+              "p8_tier_staging:stage:p8.tier2",
+              "p8_tier_staging:stage:p8.tier3",
+              "p8_tier_staging:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p8_tier_staging:stage:p8.tier1",
+          "p8_tier_staging:stage:p8.tier2",
+          "p8_tier_staging:stage:p8.tier3",
+          "p8_tier_staging:settled"
+        ],
+        "anchor_bindings": {
+          "p8_three_tiers": [
+            "baseline",
+            "p8_tier_staging:stage:p8.tier1",
+            "p8_tier_staging:stage:p8.tier2",
+            "p8_tier_staging:stage:p8.tier3"
+          ],
+          "p8_no_ranking": [
+            "baseline",
+            "p8_tier_staging:stage:p8.tier1",
+            "p8_tier_staging:stage:p8.tier2",
+            "p8_tier_staging:stage:p8.tier3",
+            "p8_tier_staging:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+          "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    },
+    {
+      "group_id": "P9-CONTENT",
+      "page": 9,
+      "axis": "content_anchors",
+      "template_id": "content.semantic_presence",
+      "strategy_id": "content.static_semantic_presence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_spans": [
+        "给出发布或引用维修数据前的三条自检——先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯",
+        "三条依次汇聚成一句结论：“先对齐定义，再谈成功率。”"
+      ],
+      "anchors": [
+        {
+          "anchor_id": "p9_three_steps",
+          "page": 9,
+          "claim": "引用前的三条自检：先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯",
+          "anchor_type": "sequence",
+          "expected_observation": "页面列出三条自检步骤及顺序。",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "给出发布或引用维修数据前的三条自检——先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯",
+          "required_state_ids": [
+            "baseline",
+            "p9_checks_converge:stage:p9.check1",
+            "p9_checks_converge:stage:p9.check2",
+            "p9_checks_converge:stage:p9.check3"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "exact_unit_label"
+        },
+        {
+          "anchor_id": "p9_conclusion",
+          "page": 9,
+          "claim": "三条自检汇聚成结论“先对齐定义，再谈成功率。”",
+          "anchor_type": "conclusion",
+          "expected_observation": "页面收束出结论句“先对齐定义，再谈成功率。”",
+          "acceptable_variants": [],
+          "source_or_reference": "frozen_rewritten_query",
+          "source_span": "三条依次汇聚成一句结论：“先对齐定义，再谈成功率。”",
+          "required_state_ids": [
+            "baseline",
+            "p9_checks_converge:stage:p9.check1",
+            "p9_checks_converge:stage:p9.check2",
+            "p9_checks_converge:stage:p9.check3",
+            "p9_checks_converge:settled"
+          ],
+          "state_quantifier": "any",
+          "state_binding_rule": "page_stable_state_fallback"
+        }
+      ],
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "page": 9,
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_checks_converge:stage:p9.check1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.check1",
+            "label": "核对观察单位"
+          },
+          {
+            "state_id": "p9_checks_converge:stage:p9.check2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.check2",
+            "label": "检查字段缺失口径"
+          },
+          {
+            "state_id": "p9_checks_converge:stage:p9.check3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.check3",
+            "label": "确认标签映射是否可追溯"
+          },
+          {
+            "state_id": "p9_checks_converge:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "contract_plans": [
+          {
+            "schema_version": "novapptbench_state_evidence_plan_v1",
+            "group_id": "p9_checks_converge",
+            "page": 9,
+            "strategy_id": "process.auto_staged_sequence",
+            "states": [
+              {
+                "state_id": "baseline",
+                "role": "baseline",
+                "required": true,
+                "unit_id": null,
+                "label": "页面默认稳定状态"
+              },
+              {
+                "state_id": "p9_checks_converge:stage:p9.check1",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p9.check1",
+                "label": "核对观察单位"
+              },
+              {
+                "state_id": "p9_checks_converge:stage:p9.check2",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p9.check2",
+                "label": "检查字段缺失口径"
+              },
+              {
+                "state_id": "p9_checks_converge:stage:p9.check3",
+                "role": "stage",
+                "required": true,
+                "unit_id": "p9.check3",
+                "label": "确认标签映射是否可追溯"
+              },
+              {
+                "state_id": "p9_checks_converge:settled",
+                "role": "settled",
+                "required": true,
+                "unit_id": null,
+                "label": "声明阶段全部完成后的稳定状态"
+              }
+            ],
+            "state_order": [
+              "baseline",
+              "p9_checks_converge:stage:p9.check1",
+              "p9_checks_converge:stage:p9.check2",
+              "p9_checks_converge:stage:p9.check3",
+              "p9_checks_converge:settled"
+            ],
+            "missing_state_policy": "report_not_reached_without_substitution"
+          }
+        ],
+        "required_state_ids": [
+          "baseline",
+          "p9_checks_converge:stage:p9.check1",
+          "p9_checks_converge:stage:p9.check2",
+          "p9_checks_converge:stage:p9.check3",
+          "p9_checks_converge:settled"
+        ],
+        "anchor_bindings": {
+          "p9_three_steps": [
+            "baseline",
+            "p9_checks_converge:stage:p9.check1",
+            "p9_checks_converge:stage:p9.check2",
+            "p9_checks_converge:stage:p9.check3"
+          ],
+          "p9_conclusion": [
+            "baseline",
+            "p9_checks_converge:stage:p9.check1",
+            "p9_checks_converge:stage:p9.check2",
+            "p9_checks_converge:stage:p9.check3",
+            "p9_checks_converge:settled"
+          ]
+        },
+        "missing_state_policy": "report_not_reached_without_substitution"
+      },
+      "constraints": [
+        {
+          "constraint_id": "constraint-1",
+          "page": 0,
+          "scope": "all_pages",
+          "constraint_type": "content_semantic",
+          "text": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+          "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。"
+        }
+      ],
+      "judge_contract": {
+        "child_scale": [
+          0,
+          1
+        ],
+        "parent_rule": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+      },
+      "ownership": "Judge only settled page content against frozen anchors. Do not score motion quality or trigger execution."
+    }
+  ],
+  "dynamic_groups": [
+    {
+      "group_id": "p2_org_hover",
+      "origin_contract_id": "p2_org_hover",
+      "contract_role": "equal",
+      "page": 2,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.hover_semantic",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "悬停任意一家组织时，右侧同步切出该组织对“修好/未修”的示例判定说明与一句可比性提示，让听众直接对比三家在同一批用词背后的差异。",
+      "target": "组织 A、B、C",
+      "carrier_scope": "content",
+      "semantic_variable": "当前查看的组织",
+      "trigger": "hover",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p2.orgA",
+          "unit_kind": "target",
+          "label": "A",
+          "ordinal": 1,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示例判定说明",
+            "可比性提示"
+          ]
+        },
+        {
+          "unit_id": "p2.orgB",
+          "unit_kind": "target",
+          "label": "B",
+          "ordinal": 2,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示例判定说明",
+            "可比性提示"
+          ]
+        },
+        {
+          "unit_id": "p2.orgC",
+          "unit_kind": "target",
+          "label": "C",
+          "ordinal": 3,
+          "trigger": "hover",
+          "expected_response_channels": [
+            "示例判定说明",
+            "可比性提示"
+          ]
+        }
+      ],
+      "required_states": [
+        "悬停组织 A",
+        "悬停组织 B",
+        "悬停组织 C"
+      ],
+      "required_response_channels": [
+        "示例判定说明",
+        "可比性提示"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "示例判定说明",
+          "可比性提示"
+        ],
+        "per_unit": {
+          "p2.orgA": [
+            "示例判定说明",
+            "可比性提示"
+          ],
+          "p2.orgB": [
+            "示例判定说明",
+            "可比性提示"
+          ],
+          "p2.orgC": [
+            "示例判定说明",
+            "可比性提示"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "悬停三家组织时右侧都能切出该组织的判定说明与可比性提示。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p2.orgA",
+            "label": "A"
+          },
+          {
+            "id": "p2.orgB",
+            "label": "B"
+          },
+          {
+            "id": "p2.orgC",
+            "label": "C"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "悬停组织 A"
+          },
+          {
+            "id": "state-2",
+            "label": "悬停组织 B"
+          },
+          {
+            "id": "state-3",
+            "label": "悬停组织 C"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "示例判定说明"
+          },
+          {
+            "id": "channel-2",
+            "label": "可比性提示"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "悬停三家组织时右侧都能切出该组织的判定说明与可比性提示。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "悬停三家组织时右侧都能切出该组织的判定说明与可比性提示。",
+      "semantic_purpose": "让听众直接对比三家在同一批用词背后的判定差异。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p2_org_hover",
+        "page": 2,
+        "strategy_id": "interaction.hover_tooltip_or_highlight",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p2_org_hover:after:p2.orgA",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.orgA",
+            "label": "A"
+          },
+          {
+            "state_id": "p2_org_hover:after:p2.orgB",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.orgB",
+            "label": "B"
+          },
+          {
+            "state_id": "p2_org_hover:after:p2.orgC",
+            "role": "after",
+            "required": true,
+            "unit_id": "p2.orgC",
+            "label": "C"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p2_org_hover:after:p2.orgA",
+          "p2_org_hover:after:p2.orgB",
+          "p2_org_hover:after:p2.orgC"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p3_completeness_slider",
+      "origin_contract_id": "p3_completeness_slider",
+      "contract_role": "equal",
+      "page": 3,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.slider_or_scrubber",
+      "strategy_id": "interaction.slider_range_control",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "再拖动上方“最低完整度要求”滑杆，在“接受全部字段”和“只接受完整度最高的字段”两个检查点之间移动时，未达标字段依次变灰、可用于共同比较的记录总量随之下降，让读者看到门槛越严、能横比的样本越少。",
+      "target": "最低完整度要求滑杆",
+      "carrier_scope": "content",
+      "semantic_variable": "最低完整度门槛",
+      "trigger": "slider",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p3.accept_all",
+          "unit_kind": "checkpoint",
+          "label": "接受全部字段",
+          "ordinal": 1,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "未达标字段依次变灰",
+            "可用于共同比较的记录总量"
+          ]
+        },
+        {
+          "unit_id": "p3.accept_top",
+          "unit_kind": "checkpoint",
+          "label": "只接受完整度最高的字段",
+          "ordinal": 2,
+          "trigger": "slider",
+          "expected_response_channels": [
+            "未达标字段依次变灰",
+            "可用于共同比较的记录总量"
+          ]
+        }
+      ],
+      "required_states": [
+        "接受全部字段",
+        "只接受完整度最高的字段"
+      ],
+      "required_response_channels": [
+        "未达标字段依次变灰",
+        "可用于共同比较的记录总量"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "未达标字段依次变灰",
+          "可用于共同比较的记录总量"
+        ],
+        "per_unit": {
+          "p3.accept_all": [
+            "未达标字段依次变灰",
+            "可用于共同比较的记录总量"
+          ],
+          "p3.accept_top": [
+            "未达标字段依次变灰",
+            "可用于共同比较的记录总量"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "滑杆在两个检查点之间移动时，未达标字段变灰、可比记录总量随之变化。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p3.accept_all",
+            "label": "接受全部字段"
+          },
+          {
+            "id": "p3.accept_top",
+            "label": "只接受完整度最高的字段"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "接受全部字段"
+          },
+          {
+            "id": "state-2",
+            "label": "只接受完整度最高的字段"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "未达标字段依次变灰"
+          },
+          {
+            "id": "channel-2",
+            "label": "可用于共同比较的记录总量"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "滑杆在两个检查点之间移动时，未达标字段变灰、可比记录总量随之变化。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "滑杆在两个检查点之间移动时，未达标字段变灰、可比记录总量随之变化。",
+      "semantic_purpose": "让读者看到门槛越严、能横比的样本越少。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p3_completeness_slider",
+        "page": 3,
+        "strategy_id": "interaction.slider_range_control",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p3_completeness_slider:after:p3.accept_all",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.accept_all",
+            "label": "接受全部字段"
+          },
+          {
+            "state_id": "p3_completeness_slider:after:p3.accept_top",
+            "role": "after",
+            "required": true,
+            "unit_id": "p3.accept_top",
+            "label": "只接受完整度最高的字段"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p3_completeness_slider:after:p3.accept_all",
+          "p3_completeness_slider:after:p3.accept_top"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p4_view_toggle",
+      "origin_contract_id": "p4_view_toggle",
+      "contract_role": "equal",
+      "page": 4,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "提供一个切换开关，在两种视图间来回切换时，类别数量、每类记录条数和参与统计的总分母同时更新，让读者看清映射前后类别如何合并或拆分、分母如何变化",
+      "target": "本地标签/共享标签切换开关",
+      "carrier_scope": "content",
+      "semantic_variable": "标签视图",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p4.local",
+          "unit_kind": "checkpoint",
+          "label": "原始本地标签",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "类别数量",
+            "每类记录条数",
+            "参与统计的总分母"
+          ]
+        },
+        {
+          "unit_id": "p4.ords",
+          "unit_kind": "checkpoint",
+          "label": "映射到 ORDS 共享标签",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "类别数量",
+            "每类记录条数",
+            "参与统计的总分母"
+          ]
+        }
+      ],
+      "required_states": [
+        "原始本地标签视图",
+        "映射到 ORDS 共享标签视图"
+      ],
+      "required_response_channels": [
+        "类别数量",
+        "每类记录条数",
+        "参与统计的总分母"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "类别数量",
+          "每类记录条数",
+          "参与统计的总分母"
+        ],
+        "per_unit": {
+          "p4.local": [
+            "类别数量",
+            "每类记录条数",
+            "参与统计的总分母"
+          ],
+          "p4.ords": [
+            "类别数量",
+            "每类记录条数",
+            "参与统计的总分母"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "在两种视图间切换时类别数量、每类条数和总分母同步更新。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p4.local",
+            "label": "原始本地标签"
+          },
+          {
+            "id": "p4.ords",
+            "label": "映射到 ORDS 共享标签"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "原始本地标签视图"
+          },
+          {
+            "id": "state-2",
+            "label": "映射到 ORDS 共享标签视图"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "类别数量"
+          },
+          {
+            "id": "channel-2",
+            "label": "每类记录条数"
+          },
+          {
+            "id": "channel-3",
+            "label": "参与统计的总分母"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "在两种视图间切换时类别数量、每类条数和总分母同步更新。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "在两种视图间切换时类别数量、每类条数和总分母同步更新。",
+      "semantic_purpose": "让读者看清映射前后类别如何合并或拆分、分母如何变化。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p4_view_toggle",
+        "page": 4,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p4_view_toggle:after:p4.local",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.local",
+            "label": "原始本地标签"
+          },
+          {
+            "state_id": "p4_view_toggle:after:p4.ords",
+            "role": "after",
+            "required": true,
+            "unit_id": "p4.ords",
+            "label": "映射到 ORDS 共享标签"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p4_view_toggle:after:p4.local",
+          "p4_view_toggle:after:p4.ords"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p5_unit_switch",
+      "origin_contract_id": "p5_unit_switch",
+      "contract_role": "equal",
+      "page": 5,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.click_semantic",
+      "strategy_id": "interaction.click_semantic_target",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "切到任一单位时，画面同步改变三处反馈：主计数（当前单位下的记录量）、一条“重复记录与不可比风险”提示、以及一段“此单位下哪些比较仍成立”的说明",
+      "target": "观察单位标签",
+      "carrier_scope": "content",
+      "semantic_variable": "当前观察单位",
+      "trigger": "click",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p5.event",
+          "unit_kind": "target",
+          "label": "维修事件",
+          "ordinal": 1,
+          "trigger": "click",
+          "expected_response_channels": [
+            "主计数",
+            "重复记录与不可比风险",
+            "此单位下哪些比较仍成立"
+          ]
+        },
+        {
+          "unit_id": "p5.product",
+          "unit_kind": "target",
+          "label": "产品",
+          "ordinal": 2,
+          "trigger": "click",
+          "expected_response_channels": [
+            "主计数",
+            "重复记录与不可比风险",
+            "此单位下哪些比较仍成立"
+          ]
+        },
+        {
+          "unit_id": "p5.participant",
+          "unit_kind": "target",
+          "label": "参与者",
+          "ordinal": 3,
+          "trigger": "click",
+          "expected_response_channels": [
+            "主计数",
+            "重复记录与不可比风险",
+            "此单位下哪些比较仍成立"
+          ]
+        }
+      ],
+      "required_states": [
+        "维修事件",
+        "产品",
+        "参与者"
+      ],
+      "required_response_channels": [
+        "主计数",
+        "重复记录与不可比风险",
+        "此单位下哪些比较仍成立"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "主计数",
+          "重复记录与不可比风险",
+          "此单位下哪些比较仍成立"
+        ],
+        "per_unit": {
+          "p5.event": [
+            "主计数",
+            "重复记录与不可比风险",
+            "此单位下哪些比较仍成立"
+          ],
+          "p5.product": [
+            "主计数",
+            "重复记录与不可比风险",
+            "此单位下哪些比较仍成立"
+          ],
+          "p5.participant": [
+            "主计数",
+            "重复记录与不可比风险",
+            "此单位下哪些比较仍成立"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "切到三个观察单位时主计数、风险提示和成立说明三处同步改变。"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p5.event",
+            "label": "维修事件"
+          },
+          {
+            "id": "p5.product",
+            "label": "产品"
+          },
+          {
+            "id": "p5.participant",
+            "label": "参与者"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "维修事件"
+          },
+          {
+            "id": "state-2",
+            "label": "产品"
+          },
+          {
+            "id": "state-3",
+            "label": "参与者"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "主计数"
+          },
+          {
+            "id": "channel-2",
+            "label": "重复记录与不可比风险"
+          },
+          {
+            "id": "channel-3",
+            "label": "此单位下哪些比较仍成立"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "切到三个观察单位时主计数、风险提示和成立说明三处同步改变。"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "切到三个观察单位时主计数、风险提示和成立说明三处同步改变。",
+      "semantic_purpose": "让读者看到换观察单位会改变计数与可比结论。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p5_unit_switch",
+        "page": 5,
+        "strategy_id": "interaction.click_semantic_target",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p5_unit_switch:after:p5.event",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.event",
+            "label": "维修事件"
+          },
+          {
+            "state_id": "p5_unit_switch:after:p5.product",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.product",
+            "label": "产品"
+          },
+          {
+            "state_id": "p5_unit_switch:after:p5.participant",
+            "role": "after",
+            "required": true,
+            "unit_id": "p5.participant",
+            "label": "参与者"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p5_unit_switch:after:p5.event",
+          "p5_unit_switch:after:p5.product",
+          "p5_unit_switch:after:p5.participant"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p6_merge_drag",
+      "origin_contract_id": "p6_merge_drag",
+      "contract_role": "equal",
+      "page": 6,
+      "axis": "declared_dynamic",
+      "template_id": "interaction.drag_object_or_surface",
+      "strategy_id": "interaction.drag_surface_or_object",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "让讲者把其中一个标签拖到另一个标签上表示合并，落定后立即弹出被隐藏的语义损失说明——合并后成功率分子如何被抬高、原本的差异如何消失；点击“撤销”即可恢复两类分开的状态",
+      "target": "两个结果标签",
+      "carrier_scope": "content",
+      "semantic_variable": "结果标签是否合并",
+      "trigger": "drag",
+      "unit_quantifier": "all",
+      "minimum_successes": 2,
+      "declared_units": [
+        {
+          "unit_id": "p6.fixed",
+          "unit_kind": "target",
+          "label": "当场修好",
+          "ordinal": 1,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "语义损失说明"
+          ]
+        },
+        {
+          "unit_id": "p6.repairable",
+          "unit_kind": "target",
+          "label": "判定可修但未当场完成",
+          "ordinal": 2,
+          "trigger": "drag",
+          "expected_response_channels": [
+            "语义损失说明"
+          ]
+        }
+      ],
+      "required_states": [
+        "两类分开",
+        "合并后"
+      ],
+      "required_response_channels": [
+        "语义损失说明"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "语义损失说明"
+        ],
+        "per_unit": {
+          "p6.fixed": [
+            "语义损失说明"
+          ],
+          "p6.repairable": [
+            "语义损失说明"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "拖动合并后弹出语义损失说明，点击撤销可恢复分开状态。"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p6.fixed",
+            "label": "当场修好"
+          },
+          {
+            "id": "p6.repairable",
+            "label": "判定可修但未当场完成"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "两类分开"
+          },
+          {
+            "id": "state-2",
+            "label": "合并后"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "语义损失说明"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "拖动合并后弹出语义损失说明，点击撤销可恢复分开状态。"
+          }
+        ]
+      },
+      "completion_condition": "拖动合并后弹出语义损失说明，点击撤销可恢复分开状态。",
+      "semantic_purpose": "演示强行合并结果标签会抬高成功率分子并抹去差异。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p6_merge_drag",
+        "page": 6,
+        "strategy_id": "interaction.drag_surface_or_object",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p6_merge_drag:mid:p6.fixed",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p6.fixed",
+            "label": "当场修好操作中"
+          },
+          {
+            "state_id": "p6_merge_drag:after:p6.fixed",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.fixed",
+            "label": "当场修好"
+          },
+          {
+            "state_id": "p6_merge_drag:mid:p6.repairable",
+            "role": "mid",
+            "required": true,
+            "unit_id": "p6.repairable",
+            "label": "判定可修但未当场完成操作中"
+          },
+          {
+            "state_id": "p6_merge_drag:after:p6.repairable",
+            "role": "after",
+            "required": true,
+            "unit_id": "p6.repairable",
+            "label": "判定可修但未当场完成"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p6_merge_drag:mid:p6.fixed",
+          "p6_merge_drag:after:p6.fixed",
+          "p6_merge_drag:mid:p6.repairable",
+          "p6_merge_drag:after:p6.repairable"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p8_tier_staging",
+      "origin_contract_id": "p8_tier_staging",
+      "contract_role": "equal",
+      "page": 8,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "本页进入时，五个字段先并列出现，随后按顺序分三个阶段依次归位到对应档位：先落定“具备比较条件”一档、再落定“只能描述性展示”、最后落定“需要补充采集”，每一档就位时同步亮出该档的判断依据，已归位的字段保持停留在可读的最终布局。",
+      "target": "五个字段的三档归位",
+      "carrier_scope": "content",
+      "semantic_variable": "字段所属结论档位",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p8.tier1",
+          "unit_kind": "step",
+          "label": "具备比较条件",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "判断依据"
+          ]
+        },
+        {
+          "unit_id": "p8.tier2",
+          "unit_kind": "step",
+          "label": "只能描述性展示",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "判断依据"
+          ]
+        },
+        {
+          "unit_id": "p8.tier3",
+          "unit_kind": "step",
+          "label": "需要补充采集",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "判断依据"
+          ]
+        }
+      ],
+      "required_states": [
+        "并列出现",
+        "具备比较条件就位",
+        "只能描述性展示就位",
+        "需要补充采集就位"
+      ],
+      "required_response_channels": [
+        "判断依据"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "判断依据"
+        ],
+        "per_unit": {
+          "p8.tier1": [
+            "判断依据"
+          ],
+          "p8.tier2": [
+            "判断依据"
+          ],
+          "p8.tier3": [
+            "判断依据"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三个阶段依次归位，每档就位时亮出依据，已归位字段停留在最终布局。"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        },
+        {
+          "relation_id": "synchronization",
+          "label": "声明的反馈通道与当前 unit/state 正确同步"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p8.tier1",
+            "label": "具备比较条件"
+          },
+          {
+            "id": "p8.tier2",
+            "label": "只能描述性展示"
+          },
+          {
+            "id": "p8.tier3",
+            "label": "需要补充采集"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "并列出现"
+          },
+          {
+            "id": "state-2",
+            "label": "具备比较条件就位"
+          },
+          {
+            "id": "state-3",
+            "label": "只能描述性展示就位"
+          },
+          {
+            "id": "state-4",
+            "label": "需要补充采集就位"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "判断依据"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三个阶段依次归位，每档就位时亮出依据，已归位字段停留在最终布局。"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          },
+          {
+            "id": "synchronization",
+            "label": "声明的反馈通道与当前 unit/state 正确同步"
+          }
+        ]
+      },
+      "completion_condition": "三个阶段依次归位，每档就位时亮出依据，已归位字段停留在最终布局。",
+      "semantic_purpose": "按顺序说明哪些字段能比、哪些只能描述、哪些要补采及其依据。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p8_tier_staging",
+        "page": 8,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p8_tier_staging:stage:p8.tier1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.tier1",
+            "label": "具备比较条件"
+          },
+          {
+            "state_id": "p8_tier_staging:stage:p8.tier2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.tier2",
+            "label": "只能描述性展示"
+          },
+          {
+            "state_id": "p8_tier_staging:stage:p8.tier3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p8.tier3",
+            "label": "需要补充采集"
+          },
+          {
+            "state_id": "p8_tier_staging:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p8_tier_staging:stage:p8.tier1",
+          "p8_tier_staging:stage:p8.tier2",
+          "p8_tier_staging:stage:p8.tier3",
+          "p8_tier_staging:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    },
+    {
+      "group_id": "p9_checks_converge",
+      "origin_contract_id": "p9_checks_converge",
+      "contract_role": "equal",
+      "page": 9,
+      "axis": "declared_dynamic",
+      "template_id": "process.auto_staged",
+      "strategy_id": "process.auto_staged_sequence",
+      "score_unit": "binary_children_strict_parent_0_0.5_1",
+      "source_span": "给出发布或引用维修数据前的三条自检——先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯；三条依次汇聚成一句结论：“先对齐定义，再谈成功率。”",
+      "target": "三条自检汇聚",
+      "carrier_scope": "content",
+      "semantic_variable": "自检收束进度",
+      "trigger": "auto-staged",
+      "unit_quantifier": "all",
+      "minimum_successes": 3,
+      "declared_units": [
+        {
+          "unit_id": "p9.check1",
+          "unit_kind": "step",
+          "label": "核对观察单位",
+          "ordinal": 1,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "结论句"
+          ]
+        },
+        {
+          "unit_id": "p9.check2",
+          "unit_kind": "step",
+          "label": "检查字段缺失口径",
+          "ordinal": 2,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "结论句"
+          ]
+        },
+        {
+          "unit_id": "p9.check3",
+          "unit_kind": "step",
+          "label": "确认标签映射是否可追溯",
+          "ordinal": 3,
+          "trigger": "auto-staged",
+          "expected_response_channels": [
+            "结论句"
+          ]
+        }
+      ],
+      "required_states": [
+        "三条自检并列",
+        "汇聚为结论句"
+      ],
+      "required_response_channels": [
+        "结论句"
+      ],
+      "declared_channels": {
+        "required_response_channels": [
+          "结论句"
+        ],
+        "per_unit": {
+          "p9.check1": [
+            "结论句"
+          ],
+          "p9.check2": [
+            "结论句"
+          ],
+          "p9.check3": [
+            "结论句"
+          ]
+        }
+      },
+      "required_relations": [
+        {
+          "relation_id": "completion",
+          "label": "三条自检依次汇聚并停在结论句“先对齐定义，再谈成功率。”"
+        },
+        {
+          "relation_id": "order",
+          "label": "声明的 unit 按冻结顺序发生"
+        }
+      ],
+      "closure_catalog": {
+        "units": [
+          {
+            "id": "p9.check1",
+            "label": "核对观察单位"
+          },
+          {
+            "id": "p9.check2",
+            "label": "检查字段缺失口径"
+          },
+          {
+            "id": "p9.check3",
+            "label": "确认标签映射是否可追溯"
+          }
+        ],
+        "states": [
+          {
+            "id": "state-1",
+            "label": "三条自检并列"
+          },
+          {
+            "id": "state-2",
+            "label": "汇聚为结论句"
+          }
+        ],
+        "response_channels": [
+          {
+            "id": "channel-1",
+            "label": "结论句"
+          }
+        ],
+        "relations": [
+          {
+            "id": "completion",
+            "label": "三条自检依次汇聚并停在结论句“先对齐定义，再谈成功率。”"
+          },
+          {
+            "id": "order",
+            "label": "声明的 unit 按冻结顺序发生"
+          }
+        ]
+      },
+      "completion_condition": "三条自检依次汇聚并停在结论句“先对齐定义，再谈成功率。”",
+      "semantic_purpose": "把三步检查收束成一句可记住的结论。",
+      "judge_roles": [
+        "trigger_or_action",
+        "target_state",
+        "semantic_response",
+        "completeness_and_synchronization"
+      ],
+      "ownership": "Judge the declared trigger, state, semantic response, and synchronized completion. Generic visual quality remains fixed Rubric ownership.",
+      "state_evidence_plan": {
+        "schema_version": "novapptbench_state_evidence_plan_v1",
+        "group_id": "p9_checks_converge",
+        "page": 9,
+        "strategy_id": "process.auto_staged_sequence",
+        "states": [
+          {
+            "state_id": "baseline",
+            "role": "baseline",
+            "required": true,
+            "unit_id": null,
+            "label": "页面默认稳定状态"
+          },
+          {
+            "state_id": "p9_checks_converge:stage:p9.check1",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.check1",
+            "label": "核对观察单位"
+          },
+          {
+            "state_id": "p9_checks_converge:stage:p9.check2",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.check2",
+            "label": "检查字段缺失口径"
+          },
+          {
+            "state_id": "p9_checks_converge:stage:p9.check3",
+            "role": "stage",
+            "required": true,
+            "unit_id": "p9.check3",
+            "label": "确认标签映射是否可追溯"
+          },
+          {
+            "state_id": "p9_checks_converge:settled",
+            "role": "settled",
+            "required": true,
+            "unit_id": null,
+            "label": "声明阶段全部完成后的稳定状态"
+          }
+        ],
+        "state_order": [
+          "baseline",
+          "p9_checks_converge:stage:p9.check1",
+          "p9_checks_converge:stage:p9.check2",
+          "p9_checks_converge:stage:p9.check3",
+          "p9_checks_converge:settled"
+        ],
+        "missing_state_policy": "report_not_reached_without_substitution"
+      }
+    }
+  ],
+  "state_evidence_plans": [
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p2_org_hover",
+      "page": 2,
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p2_org_hover:after:p2.orgA",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.orgA",
+          "label": "A"
+        },
+        {
+          "state_id": "p2_org_hover:after:p2.orgB",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.orgB",
+          "label": "B"
+        },
+        {
+          "state_id": "p2_org_hover:after:p2.orgC",
+          "role": "after",
+          "required": true,
+          "unit_id": "p2.orgC",
+          "label": "C"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p2_org_hover:after:p2.orgA",
+        "p2_org_hover:after:p2.orgB",
+        "p2_org_hover:after:p2.orgC"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p3_completeness_slider",
+      "page": 3,
+      "strategy_id": "interaction.slider_range_control",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p3_completeness_slider:after:p3.accept_all",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.accept_all",
+          "label": "接受全部字段"
+        },
+        {
+          "state_id": "p3_completeness_slider:after:p3.accept_top",
+          "role": "after",
+          "required": true,
+          "unit_id": "p3.accept_top",
+          "label": "只接受完整度最高的字段"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p3_completeness_slider:after:p3.accept_all",
+        "p3_completeness_slider:after:p3.accept_top"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p4_view_toggle",
+      "page": 4,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p4_view_toggle:after:p4.local",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.local",
+          "label": "原始本地标签"
+        },
+        {
+          "state_id": "p4_view_toggle:after:p4.ords",
+          "role": "after",
+          "required": true,
+          "unit_id": "p4.ords",
+          "label": "映射到 ORDS 共享标签"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p4_view_toggle:after:p4.local",
+        "p4_view_toggle:after:p4.ords"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p5_unit_switch",
+      "page": 5,
+      "strategy_id": "interaction.click_semantic_target",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p5_unit_switch:after:p5.event",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.event",
+          "label": "维修事件"
+        },
+        {
+          "state_id": "p5_unit_switch:after:p5.product",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.product",
+          "label": "产品"
+        },
+        {
+          "state_id": "p5_unit_switch:after:p5.participant",
+          "role": "after",
+          "required": true,
+          "unit_id": "p5.participant",
+          "label": "参与者"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p5_unit_switch:after:p5.event",
+        "p5_unit_switch:after:p5.product",
+        "p5_unit_switch:after:p5.participant"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p6_merge_drag",
+      "page": 6,
+      "strategy_id": "interaction.drag_surface_or_object",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p6_merge_drag:mid:p6.fixed",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p6.fixed",
+          "label": "当场修好操作中"
+        },
+        {
+          "state_id": "p6_merge_drag:after:p6.fixed",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.fixed",
+          "label": "当场修好"
+        },
+        {
+          "state_id": "p6_merge_drag:mid:p6.repairable",
+          "role": "mid",
+          "required": true,
+          "unit_id": "p6.repairable",
+          "label": "判定可修但未当场完成操作中"
+        },
+        {
+          "state_id": "p6_merge_drag:after:p6.repairable",
+          "role": "after",
+          "required": true,
+          "unit_id": "p6.repairable",
+          "label": "判定可修但未当场完成"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p6_merge_drag:mid:p6.fixed",
+        "p6_merge_drag:after:p6.fixed",
+        "p6_merge_drag:mid:p6.repairable",
+        "p6_merge_drag:after:p6.repairable"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p8_tier_staging",
+      "page": 8,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p8_tier_staging:stage:p8.tier1",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p8.tier1",
+          "label": "具备比较条件"
+        },
+        {
+          "state_id": "p8_tier_staging:stage:p8.tier2",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p8.tier2",
+          "label": "只能描述性展示"
+        },
+        {
+          "state_id": "p8_tier_staging:stage:p8.tier3",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p8.tier3",
+          "label": "需要补充采集"
+        },
+        {
+          "state_id": "p8_tier_staging:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p8_tier_staging:stage:p8.tier1",
+        "p8_tier_staging:stage:p8.tier2",
+        "p8_tier_staging:stage:p8.tier3",
+        "p8_tier_staging:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    },
+    {
+      "schema_version": "novapptbench_state_evidence_plan_v1",
+      "group_id": "p9_checks_converge",
+      "page": 9,
+      "strategy_id": "process.auto_staged_sequence",
+      "states": [
+        {
+          "state_id": "baseline",
+          "role": "baseline",
+          "required": true,
+          "unit_id": null,
+          "label": "页面默认稳定状态"
+        },
+        {
+          "state_id": "p9_checks_converge:stage:p9.check1",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p9.check1",
+          "label": "核对观察单位"
+        },
+        {
+          "state_id": "p9_checks_converge:stage:p9.check2",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p9.check2",
+          "label": "检查字段缺失口径"
+        },
+        {
+          "state_id": "p9_checks_converge:stage:p9.check3",
+          "role": "stage",
+          "required": true,
+          "unit_id": "p9.check3",
+          "label": "确认标签映射是否可追溯"
+        },
+        {
+          "state_id": "p9_checks_converge:settled",
+          "role": "settled",
+          "required": true,
+          "unit_id": null,
+          "label": "声明阶段全部完成后的稳定状态"
+        }
+      ],
+      "state_order": [
+        "baseline",
+        "p9_checks_converge:stage:p9.check1",
+        "p9_checks_converge:stage:p9.check2",
+        "p9_checks_converge:stage:p9.check3",
+        "p9_checks_converge:settled"
+      ],
+      "missing_state_policy": "report_not_reached_without_substitution"
+    }
+  ],
+  "requirement_ledger": [
+    {
+      "requirement_id": "p1_title",
+      "page": 1,
+      "source_span": "主标题“看起来一样，不一定能比”",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p1_subtitle",
+      "page": 1,
+      "source_span": "副标题说明这是一份以 Open Repair Data Standard 为参照的开放维修数据可比性观察报告，面向社区维修网络与循环经济决策者",
+      "owner": "content_anchors",
+      "owner_id": "P1-CONTENT"
+    },
+    {
+      "requirement_id": "p2_structure",
+      "page": 2,
+      "source_span": "并排呈现组织 A、B、C",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_same_words",
+      "page": 2,
+      "source_span": "说明三家都在记录里用“修好”“可修”“未修”这样的词，但结案时点和状态定义可能不同",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p2_not_interchangeable",
+      "page": 2,
+      "source_span": "因此不能默认互换",
+      "owner": "content_anchors",
+      "owner_id": "P2-CONTENT"
+    },
+    {
+      "requirement_id": "p3_field_values",
+      "page": 3,
+      "source_span": "以 90 条记录为总量展示五个字段的完整情况——产品类别 90 条、问题描述 72 条、维修结果 84 条、产品年龄 45 条、使用零件 27 条",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p3_demo_only",
+      "page": 3,
+      "source_span": "并强调这些数值仅用于演示缺失，不能据此判断组织的管理质量或技术能力",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "p4_two_views",
+      "page": 4,
+      "source_span": "展示同一批记录在“原始本地标签”和“映射到 ORDS 共享标签”两种视图下的产品类别分布与对应分母",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p4_lossless",
+      "page": 4,
+      "source_span": "同时提示无法无损映射的本地标签应保留为未知或单独类别，不宜为凑统一指标强行归并",
+      "owner": "content_anchors",
+      "owner_id": "P4-CONTENT"
+    },
+    {
+      "requirement_id": "p5_three_units",
+      "page": 5,
+      "source_span": "设置“维修事件 / 产品 / 参与者”三个可选观察单位标签，这是本页核心交互，共三个可区分状态",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p5_not_interchangeable",
+      "page": 5,
+      "source_span": "强调比较前必须先核对观察单位是事件、产品还是参与者，这些单位不能默认互换",
+      "owner": "content_anchors",
+      "owner_id": "P5-CONTENT"
+    },
+    {
+      "requirement_id": "p6_two_labels",
+      "page": 6,
+      "source_span": "呈现两个含义不同的结果标签（例如“当场修好”与“判定可修但未当场完成”）",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_merge_loss",
+      "page": 6,
+      "source_span": "落定后立即弹出被隐藏的语义损失说明——合并后成功率分子如何被抬高、原本的差异如何消失",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p6_keep_separate",
+      "page": 6,
+      "source_span": "用来演示为何无损映射不成立时应保留单独类别",
+      "owner": "content_anchors",
+      "owner_id": "P6-CONTENT"
+    },
+    {
+      "requirement_id": "p7_directive",
+      "page": 7,
+      "source_span": "简述欧盟 Directive (EU) 2024/1799 建立了促进商品维修的共同规则这一背景",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_boundary",
+      "page": 7,
+      "source_span": "不能据此推断社区维修活动必须采用 ORDS，ORDS 也不是法律强制标准、更不能保证跨组织数据完全可比",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p7_structure",
+      "page": 7,
+      "source_span": "用背景框与边界框左右对照，避免观众把政策背景误读成强制要求",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p8_three_tiers",
+      "page": 8,
+      "source_span": "把五个字段归入三档结论——具备比较条件、只能描述性展示、需要补充采集，并说明依据来自前面的缺失与映射观察",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p8_no_ranking",
+      "page": 8,
+      "source_span": "同时明确不会发布任何地区、国家、品牌或组织的维修表现排名，也不把维修事件成功率等同于产品可修复性或废弃物减量",
+      "owner": "content_anchors",
+      "owner_id": "P8-CONTENT"
+    },
+    {
+      "requirement_id": "p9_three_steps",
+      "page": 9,
+      "source_span": "给出发布或引用维修数据前的三条自检——先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "p9_conclusion",
+      "page": 9,
+      "source_span": "三条依次汇聚成一句结论：“先对齐定义，再谈成功率。”",
+      "owner": "content_anchors",
+      "owner_id": "P9-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-1",
+      "page": 0,
+      "source_span": "为便于讲解，全册统一使用三个虚构组织 A、B、C 各 30 条记录、共 90 条维修事件的示例集，并明确这些只是演示数据，不代表任何真实的 Repair Café、城市或国家。",
+      "owner": "content_anchors",
+      "owner_id": "all-content-pages"
+    },
+    {
+      "requirement_id": "constraint-2",
+      "page": 2,
+      "source_span": "第 2 页｜三家组织的“同词不同义”：并排呈现组织 A、B、C，说明三家都在记录里用“修好”“可修”“未修”这样的词，但结案时点和状态定义可能不同，因此不能默认互换。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_org_hover"
+    },
+    {
+      "requirement_id": "constraint-3",
+      "page": 3,
+      "source_span": "第 3 页｜字段完整度缺失矩阵：以 90 条记录为总量展示五个字段的完整情况——产品类别 90 条、问题描述 72 条、维修结果 84 条、产品年龄 45 条、使用零件 27 条，并强调这些数值仅用于演示缺失，不能据此判断组织的管理质量或技术能力。",
+      "owner": "content_anchors",
+      "owner_id": "P3-CONTENT"
+    },
+    {
+      "requirement_id": "constraint-4",
+      "page": 5,
+      "source_span": "强调比较前必须先核对观察单位是事件、产品还是参与者，这些单位不能默认互换。",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_unit_switch"
+    },
+    {
+      "requirement_id": "constraint-5",
+      "page": 7,
+      "source_span": "第 7 页｜政策背景与它的边界：简述欧盟 Directive (EU) 2024/1799 建立了促进商品维修的共同规则这一背景，同时明确标注一条边界——不能据此推断社区维修活动必须采用 ORDS，ORDS 也不是法律强制标准、更不能保证跨组织数据完全可比。",
+      "owner": "content_anchors",
+      "owner_id": "P7-CONTENT"
+    },
+    {
+      "requirement_id": "p2_org_hover",
+      "page": 2,
+      "source_span": "悬停任意一家组织时，右侧同步切出该组织对“修好/未修”的示例判定说明与一句可比性提示，让听众直接对比三家在同一批用词背后的差异。",
+      "owner": "declared_dynamic",
+      "owner_id": "p2_org_hover"
+    },
+    {
+      "requirement_id": "p3_completeness_slider",
+      "page": 3,
+      "source_span": "再拖动上方“最低完整度要求”滑杆，在“接受全部字段”和“只接受完整度最高的字段”两个检查点之间移动时，未达标字段依次变灰、可用于共同比较的记录总量随之下降，让读者看到门槛越严、能横比的样本越少。",
+      "owner": "declared_dynamic",
+      "owner_id": "p3_completeness_slider"
+    },
+    {
+      "requirement_id": "p4_view_toggle",
+      "page": 4,
+      "source_span": "提供一个切换开关，在两种视图间来回切换时，类别数量、每类记录条数和参与统计的总分母同时更新，让读者看清映射前后类别如何合并或拆分、分母如何变化",
+      "owner": "declared_dynamic",
+      "owner_id": "p4_view_toggle"
+    },
+    {
+      "requirement_id": "p5_unit_switch",
+      "page": 5,
+      "source_span": "切到任一单位时，画面同步改变三处反馈：主计数（当前单位下的记录量）、一条“重复记录与不可比风险”提示、以及一段“此单位下哪些比较仍成立”的说明",
+      "owner": "declared_dynamic",
+      "owner_id": "p5_unit_switch"
+    },
+    {
+      "requirement_id": "p6_merge_drag",
+      "page": 6,
+      "source_span": "让讲者把其中一个标签拖到另一个标签上表示合并，落定后立即弹出被隐藏的语义损失说明——合并后成功率分子如何被抬高、原本的差异如何消失；点击“撤销”即可恢复两类分开的状态",
+      "owner": "declared_dynamic",
+      "owner_id": "p6_merge_drag"
+    },
+    {
+      "requirement_id": "p8_tier_staging",
+      "page": 8,
+      "source_span": "本页进入时，五个字段先并列出现，随后按顺序分三个阶段依次归位到对应档位：先落定“具备比较条件”一档、再落定“只能描述性展示”、最后落定“需要补充采集”，每一档就位时同步亮出该档的判断依据，已归位的字段保持停留在可读的最终布局。",
+      "owner": "declared_dynamic",
+      "owner_id": "p8_tier_staging"
+    },
+    {
+      "requirement_id": "p9_checks_converge",
+      "page": 9,
+      "source_span": "给出发布或引用维修数据前的三条自检——先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯；三条依次汇聚成一句结论：“先对齐定义，再谈成功率。”",
+      "owner": "declared_dynamic",
+      "owner_id": "p9_checks_converge"
+    },
+    {
+      "requirement_id": "P1-FIXED-ENTRY",
+      "page": 1,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P1-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P2-FIXED-ENTRY",
+      "page": 2,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P2-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P3-FIXED-ENTRY",
+      "page": 3,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P3-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P4-FIXED-ENTRY",
+      "page": 4,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P4-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P5-FIXED-ENTRY",
+      "page": 5,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P5-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P6-FIXED-ENTRY",
+      "page": 6,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P6-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P7-FIXED-ENTRY",
+      "page": 7,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P7-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P8-FIXED-ENTRY",
+      "page": 8,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P8-FIXED-ENTRY"
+    },
+    {
+      "requirement_id": "P9-FIXED-ENTRY",
+      "page": 9,
+      "source_span": "每一页翻到时主要内容都要有清楚而稳定的入场",
+      "owner": "fixed_entry",
+      "owner_id": "P9-FIXED-ENTRY"
+    }
+  ],
+  "requirement_coverage": {
+    "dynamic_directives": [
+      {
+        "requirement_id": "p2_org_hover",
+        "page": 2,
+        "source_span": "悬停任意一家组织时，右侧同步切出该组织对“修好/未修”的示例判定说明与一句可比性提示，让听众直接对比三家在同一批用词背后的差异。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p2_org_hover"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p3_completeness_slider",
+        "page": 3,
+        "source_span": "再拖动上方“最低完整度要求”滑杆，在“接受全部字段”和“只接受完整度最高的字段”两个检查点之间移动时，未达标字段依次变灰、可用于共同比较的记录总量随之下降，让读者看到门槛越严、能横比的样本越少。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p3_completeness_slider"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p4_view_toggle",
+        "page": 4,
+        "source_span": "提供一个切换开关，在两种视图间来回切换时，类别数量、每类记录条数和参与统计的总分母同时更新，让读者看清映射前后类别如何合并或拆分、分母如何变化",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p4_view_toggle"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p5_unit_switch",
+        "page": 5,
+        "source_span": "切到任一单位时，画面同步改变三处反馈：主计数（当前单位下的记录量）、一条“重复记录与不可比风险”提示、以及一段“此单位下哪些比较仍成立”的说明",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p5_unit_switch"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p6_merge_drag",
+        "page": 6,
+        "source_span": "让讲者把其中一个标签拖到另一个标签上表示合并，落定后立即弹出被隐藏的语义损失说明——合并后成功率分子如何被抬高、原本的差异如何消失；点击“撤销”即可恢复两类分开的状态",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p6_merge_drag"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p8_tier_staging",
+        "page": 8,
+        "source_span": "本页进入时，五个字段先并列出现，随后按顺序分三个阶段依次归位到对应档位：先落定“具备比较条件”一档、再落定“只能描述性展示”、最后落定“需要补充采集”，每一档就位时同步亮出该档的判断依据，已归位的字段保持停留在可读的最终布局。",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p8_tier_staging"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "p9_checks_converge",
+        "page": 9,
+        "source_span": "给出发布或引用维修数据前的三条自检——先核对观察单位、再检查字段缺失口径、最后确认标签映射是否可追溯；三条依次汇聚成一句结论：“先对齐定义，再谈成功率。”",
+        "owner": "declared_dynamic",
+        "contract_ids": [
+          "p9_checks_converge"
+        ],
+        "covered": true
+      }
+    ],
+    "uncovered_count": 0
+  },
+  "fixed_static": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "child_score_unit": "binary_0_1",
+    "children": [
+      {
+        "id": "SR1",
+        "label": "完整边界"
+      },
+      {
+        "id": "SR2",
+        "label": "无遮挡"
+      },
+      {
+        "id": "SR3",
+        "label": "文字可读"
+      },
+      {
+        "id": "SR4",
+        "label": "构图留白"
+      },
+      {
+        "id": "SR5",
+        "label": "对齐间距"
+      },
+      {
+        "id": "SR6",
+        "label": "层级与视觉语言"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "fixed_entry": {
+    "applicability": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "score_unit": "binary_children_strict_parent_0_0.5_1",
+    "children": [
+      {
+        "id": "ER1",
+        "label": "主要内容真正入场"
+      },
+      {
+        "id": "ER2",
+        "label": "入场有可感层次"
+      },
+      {
+        "id": "ER3",
+        "label": "终态稳定可读"
+      }
+    ],
+    "aggregation": "0 failed children -> 1; 1 failed child -> 0.5; 2+ failed children -> 0"
+  },
+  "ownership": {
+    "content": "one parent per page regardless of anchor count",
+    "dynamic": "one judge per frozen dynamic contract; aggregate within page before page macro",
+    "static": "benchmark-wide query-blind fixed items",
+    "entry": "benchmark-wide query-blind fixed items; base_entry_pages create no query Checklist"
+  },
+  "plan_sha256": "75ef38db34410b9e3596e8b132872f4c682d122f2dbad678fbb74ed0428ef0c0"
+}

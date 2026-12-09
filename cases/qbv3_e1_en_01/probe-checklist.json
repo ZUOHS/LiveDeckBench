@@ -1,0 +1,1204 @@
+{
+  "case_id": "qbv3_e1_en_01",
+  "checklist_version": "v1",
+  "checklist_schema_version": "page_structured_template_compiled_v1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "score_scale": "integer_0_to_5",
+  "judge_policy": {
+    "language": "en",
+    "batching": "one_query_specific_item_per_call",
+    "evidence_validity": "gate_or_cap_not_score",
+    "same_query_same_items": true
+  },
+  "principles": [
+    "The checklist only extracts instruction-following contracts explicitly stated in the query.",
+    "motion_tone does not create a contract.",
+    "Strong process and interaction hooks use group scoring; light hooks stay low-severity or effect-track."
+  ],
+  "delivery_checks": [
+    {
+      "id": "D5",
+      "text": "9 pages",
+      "source_span": "9 pages",
+      "severity": "major",
+      "template_id": "delivery.offline_html",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "evidence": [
+        "navigation_trace"
+      ],
+      "selection_id": "SEL-D5"
+    }
+  ],
+  "page_checklists": [
+    {
+      "page": 1,
+      "page_title": "Page 1 | Cover / Opening",
+      "items": [
+        {
+          "id": "P1-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 1 content: Page 1 | Cover / Opening.",
+          "source_span": "1. Page 1 | Cover / Opening: Use \"Section 14, Quarter by Quarter\" as the title with the subtitle \"Reading a Public Land Survey System description from meridian to forty acres,\" and mark it as the map-reading lesson for our surveying worksheet; a single ruled township grid fades in behind the title, then the title and grid hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 1",
+            "target_objects": [
+              "Page 1 | Cover / Opening",
+              "Use \"Section 14",
+              "Quarter by Quarter\" as the title with the subtitle \"Reading a Public Land Survey System description from meridian to forty acres",
+              "mark it as the map-reading lesson for our surveying worksheet"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P1-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "page_title": "Page 2 | The PLSS hierarchy",
+      "items": [
+        {
+          "id": "P2-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 2 content: Page 2 | The PLSS hierarchy.",
+          "source_span": "2. Page 2 | The PLSS hierarchy: Show that the Public Land Survey System is organized from principal meridians and base lines into townships and ranges, then into sections, and finally into aliquot parts, presented as a four-rung descent from the largest reference frame to the smallest parcel. Note that each lower rung is a subdivision of the one above it. Hovering each of the four rungs — meridian and base line, township and range, section, aliquot part — updates a plain-language definition and highlights that rung's footprint on a small locator diagram together, so students can compare what each level of the framework actually names.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 2",
+            "target_objects": [
+              "Page 2 | The PLSS hierarchy",
+              "Show that the Public Land Survey System is organized from principal meridians",
+              "base lines into townships",
+              "ranges",
+              "into sections",
+              "finally into aliquot parts",
+              "presented as a four-rung descent from the largest reference frame to the smallest parcel",
+              "Note that each lower rung is a subdivision of the one above it"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P2-CONTENT"
+        },
+        {
+          "id": "P2-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.hover_semantic",
+          "check": "the four hierarchy rungs on the locator diagram: Each of the four rungs can be hovered to show its definition and its highlighted footprint.",
+          "source_span": "Hovering each of the four rungs — meridian and base line, township and range, section, aliquot part — updates a plain-language definition and highlights that rung's footprint on a small locator diagram together, so students can compare what each level of the framework actually names.",
+          "structured": {
+            "strategy_id": "interaction.hover_tooltip_or_highlight",
+            "location": "Page 2 area related to the four hierarchy rungs on the locator diagram",
+            "target_objects": [
+              "meridian and base line",
+              "township and range",
+              "section",
+              "aliquot part",
+              "plain-language definition",
+              "footprint highlight on locator diagram",
+              "the four hierarchy rungs on the locator diagram"
+            ],
+            "trigger_targets": [
+              "meridian and base line",
+              "township and range",
+              "section",
+              "aliquot part"
+            ],
+            "response_targets": [
+              "plain-language definition",
+              "footprint highlight on locator diagram"
+            ],
+            "trigger": "hover_declared_target",
+            "expected_observation": "Each of the four rungs can be hovered to show its definition and its highlighted footprint.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "declared_hover_targets": [
+              "meridian and base line",
+              "township and range",
+              "section",
+              "aliquot part"
+            ],
+            "explanation_targets": [
+              "plain-language definition"
+            ],
+            "numeric_feedback_targets": [],
+            "chart_targets": [],
+            "map_highlight_targets": [],
+            "linked_visual_targets": [
+              "footprint highlight on locator diagram"
+            ],
+            "mouseleave_declared": false,
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "hover_target",
+              "targets": [
+                "meridian and base line",
+                "township and range",
+                "section",
+                "aliquot part"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "hover",
+                  "unit_id": "p2.rung1",
+                  "unit_label": "meridian and base line",
+                  "source_target": "meridian and base line"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "hover",
+                  "unit_id": "p2.rung2",
+                  "unit_label": "township and range",
+                  "source_target": "township and range"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "hover",
+                  "unit_id": "p2.rung3",
+                  "unit_label": "section",
+                  "source_target": "section"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "hover",
+                  "unit_id": "p2.rung4",
+                  "unit_label": "aliquot part",
+                  "source_target": "aliquot part"
+                }
+              ],
+              "phases": [
+                "before",
+                "hover"
+              ],
+              "ambient_baseline": true
+            },
+            "declared_states": [
+              "meridian and base line",
+              "township and range",
+              "section",
+              "aliquot part"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 4,
+            "declared_units": [
+              {
+                "unit_id": "p2.rung1",
+                "unit_kind": "target",
+                "label": "meridian and base line",
+                "ordinal": 1,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p2.rung2",
+                "unit_kind": "target",
+                "label": "township and range",
+                "ordinal": 2,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p2.rung3",
+                "unit_kind": "target",
+                "label": "section",
+                "ordinal": 3,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              },
+              {
+                "unit_id": "p2.rung4",
+                "unit_kind": "target",
+                "label": "aliquot part",
+                "ordinal": 4,
+                "trigger": "hover",
+                "expected_response_channels": [
+                  "visual_highlight"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P2-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "page_title": "Page 3 | The 36-section township",
+      "items": [
+        {
+          "id": "P3-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 3 content: Page 3 | The 36-section township.",
+          "source_span": "3. Page 3 | The 36-section township: State that a standard schematic township is nominally six miles square and is divided into 36 sections, numbered in a back-and-forth pattern that begins in the northeast corner. Add that Section 1 sits in the northeast and the count snakes westward, drops one row, and reverses, ending at Section 36 in the southeast. When the page opens, an auto-staged path traces the serpentine numbering row by row, keeping already-numbered sections filled and labelled as it advances and stopping on the completed 36-section grid, so students see the counting order rather than all numbers at once.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 3",
+            "target_objects": [
+              "Page 3 | The 36-section township",
+              "State that a standard schematic township is nominally six miles square",
+              "is divided into 36 sections",
+              "numbered in a back-",
+              "-forth pattern that begins in the northeast corner",
+              "Add that Section 1 sits in the northeast",
+              "count snakes westward",
+              "drops one row",
+              "reverses",
+              "ending at Section 36 in the southeast"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P3-CONTENT"
+        },
+        {
+          "id": "P3-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.auto_staged",
+          "check": "the serpentine section-numbering path: The trace stops on the completed, fully-numbered 36-section grid.",
+          "source_span": "When the page opens, an auto-staged path traces the serpentine numbering row by row, keeping already-numbered sections filled and labelled as it advances and stopping on the completed 36-section grid, so students see the counting order rather than all numbers at once.",
+          "structured": {
+            "strategy_id": "process.auto_staged_sequence",
+            "location": "Page 3 area related to the serpentine section-numbering path",
+            "target_objects": [
+              "filled and labelled sections",
+              "the serpentine section-numbering path"
+            ],
+            "trigger_targets": [],
+            "response_targets": [
+              "filled and labelled sections"
+            ],
+            "trigger": "auto_staged_after_page_enter",
+            "expected_observation": "The trace stops on the completed, fully-numbered 36-section grid.",
+            "evidence_needed": [
+              "process_frames",
+              "dom_states",
+              "terminal_state"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "dense_timeline_until_terminal",
+              "action": "wait_after_page_entry",
+              "targets": [
+                "filled and labelled sections"
+              ],
+              "capture_per_state": [
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "Section 1",
+              "Section 36"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p3.start",
+                "unit_kind": "step",
+                "label": "Section 1",
+                "ordinal": 1,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p3.end",
+                "unit_kind": "step",
+                "label": "Section 36",
+                "ordinal": 2,
+                "trigger": "auto-staged",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P3-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "page_title": "Page 4 | Zooming to one section",
+      "items": [
+        {
+          "id": "P4-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 4 content: Page 4 | Zooming to one section.",
+          "source_span": "4. Page 4 | Zooming to one section: Explain that a regular section is nominally 640 acres and is one of the small squares inside the township, and that our worked example lives in Section 14. After it settles, drag a zoom slider across three named checkpoints — whole township, section neighborhood, and Section 14 alone; at each the outlined extent, the on-screen scale note, and the acreage label (whole township versus a single nominal 640-acre section) update together, so students connect the grid cell to its real size.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 4",
+            "target_objects": [
+              "Page 4 | Zooming to one section",
+              "Explain that a regular section is nominally 640 acres",
+              "is one of the small squares inside the township",
+              "that our worked example lives in Section 14"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P4-CONTENT"
+        },
+        {
+          "id": "P4-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "the zoom slider across three checkpoints: All three checkpoints are reachable and update the outlined extent, scale note, and acreage label together.",
+          "source_span": "After it settles, drag a zoom slider across three named checkpoints — whole township, section neighborhood, and Section 14 alone; at each the outlined extent, the on-screen scale note, and the acreage label (whole township versus a single nominal 640-acre section) update together, so students connect the grid cell to its real size.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 4 area related to the zoom slider across three checkpoints",
+            "target_objects": [
+              "the zoom slider across three checkpoints",
+              "outlined extent",
+              "on-screen scale note",
+              "acreage label"
+            ],
+            "trigger_targets": [
+              "the zoom slider across three checkpoints"
+            ],
+            "response_targets": [
+              "outlined extent",
+              "on-screen scale note",
+              "acreage label"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "All three checkpoints are reachable and update the outlined extent, scale note, and acreage label together.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "zoom extent",
+            "declared_checkpoints": [
+              "whole township",
+              "section neighborhood",
+              "Section 14 alone"
+            ],
+            "linked_state_targets": [
+              "outlined extent",
+              "on-screen scale note",
+              "acreage label"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "whole township",
+                "section neighborhood",
+                "Section 14 alone"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p4_zoom_slider.u1",
+                  "unit_label": "whole township",
+                  "source_target": "zoom extent",
+                  "checkpoint": "whole township"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p4_zoom_slider.u2",
+                  "unit_label": "section neighborhood",
+                  "source_target": "zoom extent",
+                  "checkpoint": "section neighborhood"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "drag",
+                  "unit_id": "p4_zoom_slider.u3",
+                  "unit_label": "Section 14 alone",
+                  "source_target": "zoom extent",
+                  "checkpoint": "Section 14 alone"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "whole township",
+              "section neighborhood",
+              "Section 14 alone"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p4_zoom_slider.u1",
+                "unit_kind": "checkpoint",
+                "label": "whole township",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4_zoom_slider.u2",
+                "unit_kind": "checkpoint",
+                "label": "section neighborhood",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p4_zoom_slider.u3",
+                "unit_kind": "checkpoint",
+                "label": "Section 14 alone",
+                "ordinal": 3,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P4-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "page_title": "Page 5 | Quartering down to forty acres",
+      "items": [
+        {
+          "id": "P5-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 5 content: Page 5 | Quartering down to forty acres.",
+          "source_span": "5. Page 5 | Quartering down to forty acres: Show that successively quartering a section produces nominal 160-acre quarter sections and then nominal 40-acre quarter-quarter sections, and that direction labels (NE, NW, SE, SW) name each quarter. Clicking steps the audience through three nested states — full 640-acre section, a chosen 160-acre quarter, and a chosen 40-acre quarter-quarter — and each click updates the shaded region, the running acreage figure, and the growing directional label chain together, so students watch 640 become 160 become 40.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 5",
+            "target_objects": [
+              "Page 5 | Quartering down to forty acres",
+              "Show that successively quartering a section produces nominal 160-acre quarter sections",
+              "nominal 40-acre quarter-quarter sections",
+              "that direction labels (NE",
+              "NW",
+              "SE",
+              "SW) name each quarter"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P5-CONTENT"
+        },
+        {
+          "id": "P5-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.click_semantic",
+          "check": "the quartering states from section to quarter-quarter: Clicking advances through all three nested states with each updating shaded region, acreage figure, and label chain.",
+          "source_span": "Clicking steps the audience through three nested states — full 640-acre section, a chosen 160-acre quarter, and a chosen 40-acre quarter-quarter — and each click updates the shaded region, the running acreage figure, and the growing directional label chain together, so students watch 640 become 160 become 40.",
+          "structured": {
+            "strategy_id": "interaction.click_semantic_target",
+            "location": "Page 5 area related to the quartering states from section to quarter-quarter",
+            "target_objects": [
+              "full 640-acre section",
+              "a chosen 160-acre quarter",
+              "a chosen 40-acre quarter-quarter",
+              "shaded region",
+              "running acreage figure",
+              "growing directional label chain",
+              "the quartering states from section to quarter-quarter"
+            ],
+            "trigger_targets": [
+              "full 640-acre section",
+              "a chosen 160-acre quarter",
+              "a chosen 40-acre quarter-quarter"
+            ],
+            "response_targets": [
+              "shaded region",
+              "running acreage figure",
+              "growing directional label chain"
+            ],
+            "trigger": "click_declared_target",
+            "expected_observation": "Clicking advances through all three nested states with each updating shaded region, acreage figure, and label chain.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "sampling_plan": {
+              "mode": "each_declared_target",
+              "action": "click_target",
+              "targets": [
+                "full 640-acre section",
+                "a chosen 160-acre quarter",
+                "a chosen 40-acre quarter-quarter"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 3,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p5.s640",
+                  "unit_label": "full 640-acre section",
+                  "source_target": "full 640-acre section"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p5.s160",
+                  "unit_label": "a chosen 160-acre quarter",
+                  "source_target": "a chosen 160-acre quarter"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p5.s40",
+                  "unit_label": "a chosen 40-acre quarter-quarter",
+                  "source_target": "a chosen 40-acre quarter-quarter"
+                }
+              ],
+              "ambient_baseline": true,
+              "capture_per_target": [
+                "before",
+                "after",
+                "dom_state"
+              ]
+            },
+            "declared_states": [
+              "full 640-acre section",
+              "a chosen 160-acre quarter",
+              "a chosen 40-acre quarter-quarter"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 3,
+            "declared_units": [
+              {
+                "unit_id": "p5.s640",
+                "unit_kind": "step",
+                "label": "full 640-acre section",
+                "ordinal": 1,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.s160",
+                "unit_kind": "step",
+                "label": "a chosen 160-acre quarter",
+                "ordinal": 2,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p5.s40",
+                "unit_kind": "step",
+                "label": "a chosen 40-acre quarter-quarter",
+                "ordinal": 3,
+                "trigger": "click",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P5-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "page_title": "Page 6 | Parsing the description phrase by phrase",
+      "items": [
+        {
+          "id": "P6-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 6 content: Page 6 | Parsing the description phrase by phrase.",
+          "source_span": "6. Page 6 | Parsing the description phrase by phrase: Work the illustrative worksheet description \"NW¼ of SE¼ of Section 14, Township 2 North, Range 3 West, Example Principal Meridian,\" and distinguish the two directions: the written aliquot phrase is parsed from the smallest named part outward, but the map location is built from the broadest reference inward — you locate the meridian, then the township and range, then the section, then the quarter, then the quarter-quarter. Using a visible Next control, advance one phrase at a time; each step highlights the phrase on a description ribbon and narrows the highlighted region on the township-and-section diagram together, ending on the nominal 40-acre NW¼ of SE¼, and note that these township, range, meridian, and acreage values are an illustrative teaching fixture, not a real parcel.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 6",
+            "target_objects": [
+              "Page 6 | Parsing the description phrase by phrase",
+              "Work the illustrative worksheet description \"NW¼ of SE¼ of Section 14",
+              "Township 2 North",
+              "Range 3 West",
+              "Example Principal Meridian",
+              "distinguish the two directions",
+              "written aliquot phrase is parsed from the smallest named part outward",
+              "but the map location is built from the broadest reference inward — you locate the meridian",
+              "the township",
+              "range"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P6-CONTENT"
+        },
+        {
+          "id": "P6-AN1",
+          "kind": "process_motion",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "process.manual_step",
+          "check": "the phrase-by-phrase parsing advance: The Next control advances through all five phrases, ending on the nominal 40-acre NW¼ of SE¼.",
+          "source_span": "Using a visible Next control, advance one phrase at a time; each step highlights the phrase on a description ribbon and narrows the highlighted region on the township-and-section diagram together, ending on the nominal 40-acre NW¼ of SE¼",
+          "structured": {
+            "strategy_id": "process.manual_step_sequence",
+            "location": "Page 6 area related to the phrase-by-phrase parsing advance",
+            "target_objects": [
+              "Next",
+              "phrase highlight on description ribbon",
+              "narrowed region on township-and-section diagram",
+              "the phrase-by-phrase parsing advance"
+            ],
+            "trigger_targets": [
+              "Next"
+            ],
+            "response_targets": [
+              "phrase highlight on description ribbon",
+              "narrowed region on township-and-section diagram"
+            ],
+            "trigger": "manual_step_control",
+            "expected_observation": "The Next control advances through all five phrases, ending on the nominal 40-acre NW¼ of SE¼.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "step_click_log",
+              "process_frames",
+              "dom_states"
+            ],
+            "scoring_mode": "light_process_episode_0_to_5",
+            "control_family": "presenter_manual_step",
+            "sampling_plan": {
+              "mode": "adaptive_until_terminal_or_no_change",
+              "action": "click_ranked_manual_step_target",
+              "targets": [
+                "Next"
+              ],
+              "target_mode": "query_declared_or_presenter_control_family",
+              "minimum_distinct_states": 3,
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 4,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "click",
+                  "unit_id": "p6.township_range",
+                  "unit_label": "township and range",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "click",
+                  "unit_id": "p6.section",
+                  "unit_label": "section",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-3",
+                  "ordinal": 3,
+                  "action": "click",
+                  "unit_id": "p6.quarter",
+                  "unit_label": "quarter",
+                  "source_target": "Next"
+                },
+                {
+                  "operation_id": "operation-4",
+                  "ordinal": 4,
+                  "action": "click",
+                  "unit_id": "p6.quarter_quarter",
+                  "unit_label": "quarter-quarter",
+                  "source_target": "Next"
+                }
+              ],
+              "initial_observation_unit_ids": [
+                "p6.meridian"
+              ],
+              "capture_per_state": [
+                "clicked_target",
+                "dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "meridian",
+              "township and range",
+              "section",
+              "quarter",
+              "quarter-quarter"
+            ],
+            "declared_checkpoints": [],
+            "unit_quantifier": "all",
+            "minimum_successes": 5,
+            "declared_units": [
+              {
+                "unit_id": "p6.meridian",
+                "unit_kind": "step",
+                "label": "meridian",
+                "ordinal": 1,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.township_range",
+                "unit_kind": "step",
+                "label": "township and range",
+                "ordinal": 2,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.section",
+                "unit_kind": "step",
+                "label": "section",
+                "ordinal": 3,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.quarter",
+                "unit_kind": "step",
+                "label": "quarter",
+                "ordinal": 4,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              },
+              {
+                "unit_id": "p6.quarter_quarter",
+                "unit_kind": "step",
+                "label": "quarter-quarter",
+                "ordinal": 5,
+                "trigger": "manual-step",
+                "expected_response_channels": [
+                  "process_state"
+                ]
+              }
+            ],
+            "minimum_distinct_states": 3
+          },
+          "selection_id": "SEL-P6-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "page_title": "Page 7 | When the geometry is not exact",
+      "items": [
+        {
+          "id": "P7-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 7 content: Page 7 | When the geometry is not exact.",
+          "source_span": "7. Page 7 | When the geometry is not exact: Explain that convergence, survey history, measurement limits, water boundaries, and correction procedures can produce irregular sections, government lots, and acreages that differ from the nominal values, so not every township holds 36 complete regular sections. Drag a slider from \"idealized grid\" toward \"surveyed reality\"; as it moves, one boundary section morphs from a clean square into an irregular shape with a government-lot label, and the acreage note changes from \"nominal\" to \"must be taken from authoritative records,\" so students see why nominal geometry is not a legal guarantee.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 7",
+            "target_objects": [
+              "Page 7 | When the geometry is not exact",
+              "Explain that convergence",
+              "survey history",
+              "measurement limits",
+              "water boundaries",
+              "correction procedures can produce irregular sections",
+              "government lots",
+              "acreages that differ from the nominal values",
+              "so not every township holds 36 complete regular sections"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P7-CONTENT"
+        },
+        {
+          "id": "P7-IN1",
+          "kind": "interaction",
+          "weight": "light",
+          "severity": "critical",
+          "template_id": "interaction.slider_or_scrubber",
+          "check": "the boundary section morphing from idealized grid to surveyed reality: The slider reaches surveyed reality with the section irregular, government-lot labelled, and the acreage note changed to must be taken from authoritative records.",
+          "source_span": "Drag a slider from \"idealized grid\" toward \"surveyed reality\"; as it moves, one boundary section morphs from a clean square into an irregular shape with a government-lot label, and the acreage note changes from \"nominal\" to \"must be taken from authoritative records,\" so students see why nominal geometry is not a legal guarantee.",
+          "structured": {
+            "strategy_id": "interaction.slider_range_control",
+            "location": "Page 7 area related to the boundary section morphing from idealized grid to surveyed reality",
+            "target_objects": [
+              "the boundary section morphing from idealized grid to surveyed reality",
+              "boundary section shape",
+              "government-lot label",
+              "acreage note"
+            ],
+            "trigger_targets": [
+              "the boundary section morphing from idealized grid to surveyed reality"
+            ],
+            "response_targets": [
+              "boundary section shape",
+              "government-lot label",
+              "acreage note"
+            ],
+            "trigger": "adjust_declared_slider",
+            "expected_observation": "The slider reaches surveyed reality with the section irregular, government-lot labelled, and the acreage note changed to must be taken from authoritative records.",
+            "evidence_needed": [
+              "target_resolution_trace",
+              "before_after_frames",
+              "dom_states",
+              "ambient_baseline"
+            ],
+            "scoring_mode": "light_interaction_episode_0_to_5",
+            "controlled_variable": "grid idealization level",
+            "declared_checkpoints": [
+              "idealized grid",
+              "surveyed reality"
+            ],
+            "linked_state_targets": [
+              "boundary section shape",
+              "government-lot label",
+              "acreage note"
+            ],
+            "sampling_plan": {
+              "mode": "declared_checkpoints",
+              "action": "set_range_value_or_drag_handle",
+              "checkpoints": [
+                "idealized grid",
+                "surveyed reality"
+              ],
+              "operation_policy": "exact_declared_operations",
+              "operation_count": 2,
+              "operations": [
+                {
+                  "operation_id": "operation-1",
+                  "ordinal": 1,
+                  "action": "drag",
+                  "unit_id": "p7.idealized",
+                  "unit_label": "idealized grid",
+                  "source_target": "grid idealization level",
+                  "checkpoint": "idealized grid"
+                },
+                {
+                  "operation_id": "operation-2",
+                  "ordinal": 2,
+                  "action": "drag",
+                  "unit_id": "p7.reality",
+                  "unit_label": "surveyed reality",
+                  "source_target": "grid idealization level",
+                  "checkpoint": "surveyed reality"
+                }
+              ],
+              "require_all_declared": true,
+              "capture_per_checkpoint": [
+                "control_value",
+                "linked_dom_state",
+                "screenshot"
+              ]
+            },
+            "declared_states": [
+              "idealized grid",
+              "surveyed reality"
+            ],
+            "unit_quantifier": "all",
+            "minimum_successes": 2,
+            "declared_units": [
+              {
+                "unit_id": "p7.idealized",
+                "unit_kind": "checkpoint",
+                "label": "idealized grid",
+                "ordinal": 1,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              },
+              {
+                "unit_id": "p7.reality",
+                "unit_kind": "checkpoint",
+                "label": "surveyed reality",
+                "ordinal": 2,
+                "trigger": "slider",
+                "expected_response_channels": [
+                  "semantic_text"
+                ]
+              }
+            ]
+          },
+          "selection_id": "SEL-P7-HOOK"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "page_title": "Page 8 | From diagram to record",
+      "items": [
+        {
+          "id": "P8-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 8 content: Page 8 | From diagram to record.",
+          "source_span": "8. Page 8 | From diagram to record: Use the line \"A classroom grid locates a parcel; it does not prove its boundary\" to connect the schematic work to real practice, reminding students that an official survey plat, field notes, and a legally sufficient boundary determination — not a teaching diagram — settle actual acreage and lines; the illustrative Section 14 example gently dims to hand off to the recap.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 8",
+            "target_objects": [
+              "Page 8 | From diagram to record",
+              "Use the line \"A classroom grid locates a parcel"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P8-CONTENT"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "page_title": "Page 9 | Recap and checklist",
+      "items": [
+        {
+          "id": "P9-C1",
+          "kind": "content",
+          "weight": "core",
+          "severity": "major",
+          "template_id": "content.semantic_presence",
+          "check": "Cover the requested page 9 content: Page 9 | Recap and checklist.",
+          "source_span": "9. Page 9 | Recap and checklist: Close with the four-step reading order — meridian and base line, township and range, section, aliquot part — and the nominal 640 / 160 / 40-acre progression as a quick self-check for the worksheet; the four steps settle into a compact reference card and hold still.",
+          "structured": {
+            "strategy_id": "content.static_semantic_presence",
+            "location": "Main content area on page 9",
+            "target_objects": [
+              "Page 9 | Recap and checklist",
+              "Close with the four-step reading order — meridian",
+              "base line",
+              "township",
+              "range",
+              "section",
+              "aliquot part —",
+              "nominal 640",
+              "160",
+              "40-acre progression as a quick self-check for the worksheet"
+            ],
+            "trigger": "page_enter",
+            "expected_observation": "The page clearly expresses the requested topic and content point.",
+            "evidence_needed": [
+              "settled_screenshot",
+              "visible_dom_text",
+              "visual_judge"
+            ],
+            "scoring_mode": "page_content_binary"
+          },
+          "selection_id": "SEL-P9-CONTENT"
+        }
+      ]
+    }
+  ],
+  "animation_contract_groups": [
+    {
+      "id": "P3-AN1",
+      "page": 3,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "When the page opens, an auto-staged path traces the serpentine numbering row by row, keeping already-numbered sections filled and labelled as it advances and stopping on the completed 36-section grid, so students see the counting order rather than all numbers at once.",
+      "object": "the serpentine section-numbering path",
+      "expected_motion": "The trace stops on the completed, fully-numbered 36-section grid.",
+      "semantic_purpose": "Show the counting order of the sections rather than all numbers at once.",
+      "strategy_id": "process.auto_staged_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P3-HOOK"
+    },
+    {
+      "id": "P6-AN1",
+      "page": 6,
+      "type": "process_motion",
+      "strength": "light",
+      "source_span": "Using a visible Next control, advance one phrase at a time; each step highlights the phrase on a description ribbon and narrows the highlighted region on the township-and-section diagram together, ending on the nominal 40-acre NW¼ of SE¼",
+      "object": "the phrase-by-phrase parsing advance",
+      "expected_motion": "The Next control advances through all five phrases, ending on the nominal 40-acre NW¼ of SE¼.",
+      "semantic_purpose": "Show how each phrase of the description narrows the located region.",
+      "strategy_id": "process.manual_step_sequence",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P6-HOOK"
+    }
+  ],
+  "interaction_contract_groups": [
+    {
+      "id": "P2-IN1",
+      "page": 2,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Hovering each of the four rungs — meridian and base line, township and range, section, aliquot part — updates a plain-language definition and highlights that rung's footprint on a small locator diagram together, so students can compare what each level of the framework actually names.",
+      "object": "the four hierarchy rungs on the locator diagram",
+      "expected_feedback": "Each of the four rungs can be hovered to show its definition and its highlighted footprint.",
+      "semantic_purpose": "Let students compare what each level of the PLSS framework names.",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P2-HOOK"
+    },
+    {
+      "id": "P4-IN1",
+      "page": 4,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "After it settles, drag a zoom slider across three named checkpoints — whole township, section neighborhood, and Section 14 alone; at each the outlined extent, the on-screen scale note, and the acreage label (whole township versus a single nominal 640-acre section) update together, so students connect the grid cell to its real size.",
+      "object": "the zoom slider across three checkpoints",
+      "expected_feedback": "All three checkpoints are reachable and update the outlined extent, scale note, and acreage label together.",
+      "semantic_purpose": "Connect the grid cell to its real size across zoom levels.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P4-HOOK"
+    },
+    {
+      "id": "P5-IN1",
+      "page": 5,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Clicking steps the audience through three nested states — full 640-acre section, a chosen 160-acre quarter, and a chosen 40-acre quarter-quarter — and each click updates the shaded region, the running acreage figure, and the growing directional label chain together, so students watch 640 become 160 become 40.",
+      "object": "the quartering states from section to quarter-quarter",
+      "expected_feedback": "Clicking advances through all three nested states with each updating shaded region, acreage figure, and label chain.",
+      "semantic_purpose": "Show 640 becoming 160 becoming 40 acres through successive quartering.",
+      "strategy_id": "interaction.click_semantic_target",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P5-HOOK"
+    },
+    {
+      "id": "P7-IN1",
+      "page": 7,
+      "type": "interaction",
+      "strength": "light",
+      "source_span": "Drag a slider from \"idealized grid\" toward \"surveyed reality\"; as it moves, one boundary section morphs from a clean square into an irregular shape with a government-lot label, and the acreage note changes from \"nominal\" to \"must be taken from authoritative records,\" so students see why nominal geometry is not a legal guarantee.",
+      "object": "the boundary section morphing from idealized grid to surveyed reality",
+      "expected_feedback": "The slider reaches surveyed reality with the section irregular, government-lot labelled, and the acreage note changed to must be taken from authoritative records.",
+      "semantic_purpose": "Show why nominal geometry is not a legal guarantee.",
+      "strategy_id": "interaction.slider_range_control",
+      "note": "Generated from the query source span plus template schema; no fixed 40/60 weighting.",
+      "selection_id": "SEL-P7-HOOK"
+    }
+  ],
+  "artifact_role": "runtime_evidence_compatibility_expansion",
+  "selection_manifest": "requirements.json"
+}

@@ -1,0 +1,3216 @@
+{
+  "case_id": "qbv3_p2_en_01",
+  "schema_version": "novapptbench_checklist_selection_v1",
+  "compiler_version": "query_case_compiler_v7_manual_agent_grounding",
+  "catalog_version": "v2.1",
+  "template_catalog": "../../definitions/contract-templates.json",
+  "selection_mode": "deterministic_finite_catalog",
+  "score_unit": "one_selected_contract_integer_0_to_5",
+  "binding_policy": {
+    "page_is_binding_not_template_identity": true,
+    "fixed": [
+      "template_id",
+      "strategy_id",
+      "evaluation_semantics"
+    ],
+    "query_bound": [
+      "page",
+      "location_candidates",
+      "trigger",
+      "action_params",
+      "expectations",
+      "evidence_requirements"
+    ],
+    "typed_hook_projection": {
+      "string_lists": [
+        "trigger_targets",
+        "response_targets",
+        "declared_states",
+        "declared_checkpoints",
+        "reference_targets",
+        "from_states",
+        "to_states",
+        "series_identity",
+        "context_targets",
+        "ordered_nodes",
+        "ordered_segments",
+        "ambient_reference_targets",
+        "position_samples",
+        "input_values",
+        "expected_response_channels"
+      ],
+      "non_empty_strings": [
+        "controlled_variable",
+        "semantic_variable",
+        "control_family",
+        "terminal_state",
+        "data_view_target",
+        "cue_target",
+        "expected_emphasis",
+        "mouseleave_policy",
+        "input_mode",
+        "initial_state_policy",
+        "reset_policy",
+        "unit_quantifier"
+      ],
+      "integers": [
+        "minimum_distinct_states",
+        "minimum_successes"
+      ],
+      "response_relations": [
+        "response_bindings"
+      ],
+      "unit_objects": [
+        "declared_units"
+      ],
+      "locator_or_coordinate_fields_forbidden": [
+        "bbox",
+        "coordinates",
+        "css_selector",
+        "dom_path",
+        "locator",
+        "selector",
+        "selectors",
+        "xpath"
+      ]
+    },
+    "source_span_is_provenance_only": true
+  },
+  "contract_schema_version": "novapptbench_compositional_contract_v1",
+  "contract_schema_source": "../../definitions/contract-templates.json#contract_schema",
+  "evidence_strategy_registry": "../../definitions/evidence-strategies.json",
+  "ownership_policy": {
+    "checklist": "query_grounded_instruction_fulfillment_only",
+    "page_rubric": "benchmark_wide_general_quality_only",
+    "shared_evidence_allowed": true,
+    "semantically_duplicate_verdicts_forbidden": true
+  },
+  "selections": [
+    {
+      "selection_id": "SEL-D5",
+      "template_id": "delivery.offline_html",
+      "page": null,
+      "axis": "delivery",
+      "severity": "major",
+      "strategy_id": "delivery.single_html_offline_pages",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "delivery",
+        "trigger": {
+          "family": "package_audit",
+          "declared": "package_audit"
+        },
+        "carrier": {
+          "type": "package",
+          "declared_targets": [
+            "10 pages"
+          ],
+          "location_candidates": []
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "delivery_fact"
+          ],
+          "declared_targets": [],
+          "expected_observation": "10 pages"
+        },
+        "relation": {
+          "types": [
+            "all_required"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "delivery.single_html_offline_pages",
+          "requirements": [
+            "navigation_trace"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Offline single-file delivery",
+      "bindings": {
+        "target": [
+          "10 pages"
+        ],
+        "trigger": "package_audit",
+        "response": "10 pages",
+        "checkpoints": [],
+        "source_span": "10 pages",
+        "requirement": "10 pages",
+        "location_candidates": [],
+        "action_params": {
+          "mode": "inspect_delivery_package"
+        },
+        "expectations": {
+          "before": null,
+          "after": "10 pages",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "navigation_trace"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "file_or_navigation_fact_verified"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "required_delivery_fact_satisfied"
+      ]
+    },
+    {
+      "selection_id": "SEL-P1-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 1,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 1 | Cover / Opening",
+            "Use \"StrataPass\" as the title with the line \"An evidence network for reusing excavated soil",
+            "identify this as a seed-round pitch at a built-environment accelerator demo day"
+          ],
+          "location_candidates": [
+            "Main content area on page 1"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 1 | Cover / Opening",
+          "Use \"StrataPass\" as the title with the line \"An evidence network for reusing excavated soil",
+          "identify this as a seed-round pitch at a built-environment accelerator demo day"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "1. Page 1 | Cover / Opening: Use \"StrataPass\" as the title with the line \"An evidence network for reusing excavated soil,\" and identify this as a seed-round pitch at a built-environment accelerator demo day; let the title and subtitle settle over a faint site-plan ground, with no data yet.",
+        "page": 1,
+        "target_objects": [
+          "Page 1 | Cover / Opening",
+          "Use \"StrataPass\" as the title with the line \"An evidence network for reusing excavated soil",
+          "identify this as a seed-round pitch at a built-environment accelerator demo day"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 1"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 1
+        },
+        "expectations": {
+          "before": "page 1 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P2-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 2,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 2 | The problem we address",
+            "State that legitimately moving excavated material between UK construction sites depends on a documented evidence chain that today is scattered across materials management plans",
+            "laboratory reports",
+            "movement tickets",
+            "acceptance records"
+          ],
+          "location_candidates": [
+            "Main content area on page 2"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 2 | The problem we address",
+          "State that legitimately moving excavated material between UK construction sites depends on a documented evidence chain that today is scattered across materials management plans",
+          "laboratory reports",
+          "movement tickets",
+          "acceptance records"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "2. Page 2 | The problem we address: State that legitimately moving excavated material between UK construction sites depends on a documented evidence chain that today is scattered across materials management plans, laboratory reports, movement tickets, and acceptance records; note plainly that StrataPass is an illustrative venture and that its project, tonnage, and fundraising figures are illustrative, so investors read the story as a concept, not a live deal.",
+        "page": 2,
+        "target_objects": [
+          "Page 2 | The problem we address",
+          "State that legitimately moving excavated material between UK construction sites depends on a documented evidence chain that today is scattered across materials management plans",
+          "laboratory reports",
+          "movement tickets",
+          "acceptance records"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 2"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 2
+        },
+        "expectations": {
+          "before": "page 2 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 3,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 3 | The evidence chain, link by link",
+            "Present the seven links StrataPass can connect — source-site records",
+            "sampling",
+            "laboratory documents",
+            "material descriptions",
+            "qualified review",
+            "movement tickets",
+            "receiver acceptance",
+            "unresolved evidence flags —",
+            "clear the platform organises this workflow rather than making binding decisions"
+          ],
+          "location_candidates": [
+            "Main content area on page 3"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 3 | The evidence chain, link by link",
+          "Present the seven links StrataPass can connect — source-site records",
+          "sampling",
+          "laboratory documents",
+          "material descriptions",
+          "qualified review",
+          "movement tickets",
+          "receiver acceptance",
+          "unresolved evidence flags —",
+          "clear the platform organises this workflow rather than making binding decisions"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "3. Page 3 | The evidence chain, link by link: Present the seven links StrataPass can connect — source-site records, sampling and laboratory documents, material descriptions, qualified review, movement tickets, receiver acceptance, and unresolved evidence flags — and make clear the platform organises this workflow rather than making binding decisions. When the page opens, the chain assembles as an auto-staged process that locks in one link at a time in that order, keeps each completed link visible, and stops on the full chain with a single evidence flag still pending, so the audience sees where a transfer can stall.",
+        "page": 3,
+        "target_objects": [
+          "Page 3 | The evidence chain, link by link",
+          "Present the seven links StrataPass can connect — source-site records",
+          "sampling",
+          "laboratory documents",
+          "material descriptions",
+          "qualified review",
+          "movement tickets",
+          "receiver acceptance",
+          "unresolved evidence flags —",
+          "clear the platform organises this workflow rather than making binding decisions"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 3"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 3
+        },
+        "expectations": {
+          "before": "page 3 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P3-HOOK",
+      "template_id": "process.auto_staged",
+      "page": 3,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.auto_staged_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "auto_process_step",
+          "declared": "auto-staged"
+        },
+        "carrier": {
+          "type": "process_region",
+          "declared_targets": [
+            "locked-in link",
+            "visible completed chain",
+            "evidence chain"
+          ],
+          "location_candidates": [
+            "locked-in link",
+            "visible completed chain",
+            "evidence chain",
+            "Page 3 area related to evidence chain"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "locked-in link",
+            "visible completed chain"
+          ],
+          "expected_observation": "The chain locks in all seven links in order and stops on the full chain with a single evidence flag still pending."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.auto_staged_sequence",
+          "requirements": [
+            "process_frames",
+            "dom_states",
+            "terminal_state"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 7,
+        "declared_units": [
+          {
+            "unit_id": "p3.link1",
+            "unit_kind": "step",
+            "label": "source-site records",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link2",
+            "unit_kind": "step",
+            "label": "sampling and laboratory documents",
+            "ordinal": 2,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link3",
+            "unit_kind": "step",
+            "label": "material descriptions",
+            "ordinal": 3,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link4",
+            "unit_kind": "step",
+            "label": "qualified review",
+            "ordinal": 4,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link5",
+            "unit_kind": "step",
+            "label": "movement tickets",
+            "ordinal": 5,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link6",
+            "unit_kind": "step",
+            "label": "receiver acceptance",
+            "ordinal": 6,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link7",
+            "unit_kind": "step",
+            "label": "unresolved evidence flags",
+            "ordinal": 7,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Automatically staged process",
+      "bindings": {
+        "target": [
+          "locked-in link",
+          "visible completed chain",
+          "evidence chain"
+        ],
+        "trigger": "auto-staged",
+        "response": "The chain locks in all seven links in order and stops on the full chain with a single evidence flag still pending.",
+        "checkpoints": [],
+        "source_span": "When the page opens, the chain assembles as an auto-staged process that locks in one link at a time in that order, keeps each completed link visible, and stops on the full chain with a single evidence flag still pending, so the audience sees where a transfer can stall.",
+        "page": 3,
+        "target_objects": [
+          "locked-in link",
+          "visible completed chain",
+          "evidence chain"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "locked-in link",
+          "visible completed chain"
+        ],
+        "expected_observation": "The chain locks in all seven links in order and stops on the full chain with a single evidence flag still pending.",
+        "location_candidates": [
+          "locked-in link",
+          "visible completed chain",
+          "evidence chain",
+          "Page 3 area related to evidence chain"
+        ],
+        "action_params": {
+          "mode": "dense_timeline_until_terminal",
+          "action": "wait_after_page_entry",
+          "targets": [
+            "locked-in link",
+            "visible completed chain"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "The chain locks in all seven links in order and stops on the full chain with a single evidence flag still pending.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "process_frames",
+          "dom_states",
+          "terminal_state"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p3_chain_assembly",
+        "declared_states": [
+          "link locked in",
+          "completed link visible",
+          "full chain with pending evidence flag"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 7,
+        "declared_units": [
+          {
+            "unit_id": "p3.link1",
+            "unit_kind": "step",
+            "label": "source-site records",
+            "ordinal": 1,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link2",
+            "unit_kind": "step",
+            "label": "sampling and laboratory documents",
+            "ordinal": 2,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link3",
+            "unit_kind": "step",
+            "label": "material descriptions",
+            "ordinal": 3,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link4",
+            "unit_kind": "step",
+            "label": "qualified review",
+            "ordinal": 4,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link5",
+            "unit_kind": "step",
+            "label": "movement tickets",
+            "ordinal": 5,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link6",
+            "unit_kind": "step",
+            "label": "receiver acceptance",
+            "ordinal": 6,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          },
+          {
+            "unit_id": "p3.link7",
+            "unit_kind": "step",
+            "label": "unresolved evidence flags",
+            "ordinal": 7,
+            "trigger": "auto-staged",
+            "expected_response_channels": [
+              "locked-in link"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "process_binding_valid",
+          "process_timeline_valid",
+          "secondary_timeline_collected",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_order",
+        "declared_state_semantics",
+        "requested_end_state_reached"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 4,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 4 | Where the material actually goes",
+            "Show the illustrative mass balance of three source sites supplying 4",
+            "800",
+            "200",
+            "000 tonnes into two receiver sites that accept 6",
+            "500",
+            "500 tonnes",
+            "leaving 1",
+            "000 tonnes pending evidence"
+          ],
+          "location_candidates": [
+            "Main content area on page 4"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 4 | Where the material actually goes",
+          "Show the illustrative mass balance of three source sites supplying 4",
+          "800",
+          "200",
+          "000 tonnes into two receiver sites that accept 6",
+          "500",
+          "500 tonnes",
+          "leaving 1",
+          "000 tonnes pending evidence"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "4. Page 4 | Where the material actually goes: Show the illustrative mass balance of three source sites supplying 4,800, 3,200, and 2,000 tonnes into two receiver sites that accept 6,500 and 2,500 tonnes, leaving 1,000 tonnes pending evidence; the accepted routes carry a slow, steady flow to signal live movement. Hovering each of the three source sites in turn highlights that site's route, updates its tonnage readout, names its destination, and switches its status between accepted and pending together, so investors can trace every batch and see exactly where the 1,000 pending tonnes sit.",
+        "page": 4,
+        "target_objects": [
+          "Page 4 | Where the material actually goes",
+          "Show the illustrative mass balance of three source sites supplying 4",
+          "800",
+          "200",
+          "000 tonnes into two receiver sites that accept 6",
+          "500",
+          "500 tonnes",
+          "leaving 1",
+          "000 tonnes pending evidence"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 4"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 4
+        },
+        "expectations": {
+          "before": "page 4 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK",
+      "template_id": "animation.sustained_semantic",
+      "page": 4,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "animation.sustained_semantic_roi",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "settled_interval",
+        "trigger": {
+          "family": "elapsed_time",
+          "declared": "auto-loop"
+        },
+        "carrier": {
+          "type": "target_roi",
+          "declared_targets": [
+            "steady flow",
+            "accepted routes"
+          ],
+          "location_candidates": [
+            "steady flow",
+            "accepted routes",
+            "Page 4 area related to accepted routes"
+          ]
+        },
+        "temporal_pattern": [
+          "continuous"
+        ],
+        "response": {
+          "channels": [
+            "local_motion_or_transition"
+          ],
+          "declared_targets": [
+            "steady flow"
+          ],
+          "expected_observation": "The accepted routes carry a slow, steady flow while the page is current."
+        },
+        "relation": {
+          "types": [
+            "semantic_correspondence"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "animation.sustained_semantic_roi",
+          "requirements": [
+            "target_roi_timeline",
+            "full_page_locator_frame",
+            "strongest_adjacent_frame_pair",
+            "semantic_motion_summary"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p4.acceptedroutes",
+            "unit_kind": "target",
+            "label": "accepted routes",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "steady flow"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Sustained semantic foreground motion",
+      "bindings": {
+        "target": [
+          "steady flow",
+          "accepted routes"
+        ],
+        "trigger": "auto-loop",
+        "response": "The accepted routes carry a slow, steady flow while the page is current.",
+        "checkpoints": [],
+        "source_span": "the accepted routes carry a slow, steady flow to signal live movement",
+        "page": 4,
+        "target_objects": [
+          "steady flow",
+          "accepted routes"
+        ],
+        "trigger_targets": [],
+        "response_targets": [
+          "steady flow"
+        ],
+        "expected_observation": "The accepted routes carry a slow, steady flow while the page is current.",
+        "location_candidates": [
+          "steady flow",
+          "accepted routes",
+          "Page 4 area related to accepted routes"
+        ],
+        "action_params": {
+          "mode": "post_settle_timeline",
+          "action": "wait_and_sample_declared_targets",
+          "targets": [
+            "steady flow"
+          ],
+          "capture_per_state": [
+            "dom_state",
+            "screenshot",
+            "pixel_change"
+          ]
+        },
+        "expectations": {
+          "before": "Capture the initial state before page entry.",
+          "after": "The accepted routes carry a slow, steady flow while the page is current.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_roi_timeline",
+          "full_page_locator_frame",
+          "strongest_adjacent_frame_pair",
+          "semantic_motion_summary"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p4_accepted_flow",
+        "declared_states": [
+          "The accepted routes carry a slow, steady flow while the page is current."
+        ],
+        "declared_checkpoints": [],
+        "semantic_variable": "material movement",
+        "unit_quantifier": "all",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p4.acceptedroutes",
+            "unit_kind": "target",
+            "label": "accepted routes",
+            "ordinal": 1,
+            "trigger": "while-active",
+            "expected_response_channels": [
+              "steady flow"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "motion_binding_valid",
+          "target_roi_timeline_valid",
+          "target_changes_across_multiple_intervals"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_object_keeps_changing",
+        "motion_phase_or_direction_matches",
+        "stable_reference_does_not_drift"
+      ]
+    },
+    {
+      "selection_id": "SEL-P4-HOOK-2",
+      "template_id": "interaction.hover_semantic",
+      "page": 4,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.hover_tooltip_or_highlight",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "hover_enter_leave",
+          "declared": "hover"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "4",
+            "800",
+            "3",
+            "200",
+            "2",
+            "000",
+            "route highlight",
+            "tonnage readout",
+            "destination name",
+            "status",
+            "source site route and readout"
+          ],
+          "location_candidates": [
+            "4",
+            "800",
+            "3",
+            "200",
+            "2",
+            "000",
+            "route highlight",
+            "tonnage readout",
+            "destination name",
+            "status",
+            "source site route and readout",
+            "Page 4 area related to source site route and readout"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition",
+          "reversible"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "numeric_value",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "route highlight",
+            "tonnage readout",
+            "destination name",
+            "status"
+          ],
+          "expected_observation": "Hovering each of the three source sites highlights its route and updates its readout, destination, and status."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.hover_tooltip_or_highlight",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.site4800",
+            "unit_kind": "target",
+            "label": "4,800",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "route highlight",
+              "tonnage readout",
+              "destination name",
+              "status"
+            ]
+          },
+          {
+            "unit_id": "p4.site3200",
+            "unit_kind": "target",
+            "label": "3,200",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "route highlight",
+              "tonnage readout",
+              "destination name",
+              "status"
+            ]
+          },
+          {
+            "unit_id": "p4.site2000",
+            "unit_kind": "target",
+            "label": "2,000",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "route highlight",
+              "tonnage readout",
+              "destination name",
+              "status"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic hover response",
+      "bindings": {
+        "target": [
+          "4",
+          "800",
+          "3",
+          "200",
+          "2",
+          "000",
+          "route highlight",
+          "tonnage readout",
+          "destination name",
+          "status",
+          "source site route and readout"
+        ],
+        "trigger": "hover",
+        "response": "Hovering each of the three source sites highlights its route and updates its readout, destination, and status.",
+        "checkpoints": [],
+        "source_span": "Hovering each of the three source sites in turn highlights that site's route, updates its tonnage readout, names its destination, and switches its status between accepted and pending together, so investors can trace every batch and see exactly where the 1,000 pending tonnes sit.",
+        "page": 4,
+        "target_objects": [
+          "4",
+          "800",
+          "3",
+          "200",
+          "2",
+          "000",
+          "route highlight",
+          "tonnage readout",
+          "destination name",
+          "status",
+          "source site route and readout"
+        ],
+        "trigger_targets": [
+          "4",
+          "800",
+          "3",
+          "200",
+          "2",
+          "000"
+        ],
+        "response_targets": [
+          "route highlight",
+          "tonnage readout",
+          "destination name",
+          "status"
+        ],
+        "expected_observation": "Hovering each of the three source sites highlights its route and updates its readout, destination, and status.",
+        "location_candidates": [
+          "4",
+          "800",
+          "3",
+          "200",
+          "2",
+          "000",
+          "route highlight",
+          "tonnage readout",
+          "destination name",
+          "status",
+          "source site route and readout",
+          "Page 4 area related to source site route and readout"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "hover_target",
+          "targets": [
+            "4",
+            "800",
+            "3",
+            "200",
+            "2",
+            "000"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "hover",
+              "unit_id": "p4.site4800",
+              "unit_label": "4,800",
+              "source_target": "4,800"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "hover",
+              "unit_id": "p4.site3200",
+              "unit_label": "3,200",
+              "source_target": "3,200"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "hover",
+              "unit_id": "p4.site2000",
+              "unit_label": "2,000",
+              "source_target": "2,000"
+            }
+          ],
+          "phases": [
+            "before",
+            "hover"
+          ],
+          "ambient_baseline": true
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Hovering each of the three source sites highlights its route and updates its readout, destination, and status.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p4_source_hover",
+        "declared_states": [
+          "accepted",
+          "pending"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p4.site4800",
+            "unit_kind": "target",
+            "label": "4,800",
+            "ordinal": 1,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "route highlight",
+              "tonnage readout",
+              "destination name",
+              "status"
+            ]
+          },
+          {
+            "unit_id": "p4.site3200",
+            "unit_kind": "target",
+            "label": "3,200",
+            "ordinal": 2,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "route highlight",
+              "tonnage readout",
+              "destination name",
+              "status"
+            ]
+          },
+          {
+            "unit_id": "p4.site2000",
+            "unit_kind": "target",
+            "label": "2,000",
+            "ordinal": 3,
+            "trigger": "hover",
+            "expected_response_channels": [
+              "route highlight",
+              "tonnage readout",
+              "destination name",
+              "status"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "hover_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_hovered_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit",
+        "mouseleave_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 5,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 5 | What blocks a transfer",
+            "Lay out an evidence-completeness matrix with transfers as rows",
+            "record types — laboratory results",
+            "planning",
+            "materials management",
+            "movement tickets",
+            "receiver acceptance — as columns"
+          ],
+          "location_candidates": [
+            "Main content area on page 5"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 5 | What blocks a transfer",
+          "Lay out an evidence-completeness matrix with transfers as rows",
+          "record types — laboratory results",
+          "planning",
+          "materials management",
+          "movement tickets",
+          "receiver acceptance — as columns"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "5. Page 5 | What blocks a transfer: Lay out an evidence-completeness matrix with transfers as rows and record types — laboratory results, planning and materials management, movement tickets, and receiver acceptance — as columns. Clicking any cell cycles and reveals its state among complete, pending, and blocking, and at the same time updates a reason note and that transfer's overall status, so the audience learns which missing record is what actually holds a movement up.",
+        "page": 5,
+        "target_objects": [
+          "Page 5 | What blocks a transfer",
+          "Lay out an evidence-completeness matrix with transfers as rows",
+          "record types — laboratory results",
+          "planning",
+          "materials management",
+          "movement tickets",
+          "receiver acceptance — as columns"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 5"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 5
+        },
+        "expectations": {
+          "before": "page 5 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P5-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 5,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "cell",
+            "cell state",
+            "reason note",
+            "transfer overall status",
+            "matrix cell"
+          ],
+          "location_candidates": [
+            "cell",
+            "cell state",
+            "reason note",
+            "transfer overall status",
+            "matrix cell",
+            "Page 5 area related to matrix cell"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "cell state",
+            "reason note",
+            "transfer overall status"
+          ],
+          "expected_observation": "Clicking a cell cycles it through complete, pending, and blocking while updating its reason note and the transfer's overall status."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "any",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p5.cell",
+            "unit_kind": "target",
+            "label": "cell",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "cell state",
+              "reason note",
+              "transfer overall status"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "cell",
+          "cell state",
+          "reason note",
+          "transfer overall status",
+          "matrix cell"
+        ],
+        "trigger": "click",
+        "response": "Clicking a cell cycles it through complete, pending, and blocking while updating its reason note and the transfer's overall status.",
+        "checkpoints": [],
+        "source_span": "Clicking any cell cycles and reveals its state among complete, pending, and blocking, and at the same time updates a reason note and that transfer's overall status, so the audience learns which missing record is what actually holds a movement up.",
+        "page": 5,
+        "target_objects": [
+          "cell",
+          "cell state",
+          "reason note",
+          "transfer overall status",
+          "matrix cell"
+        ],
+        "trigger_targets": [
+          "cell"
+        ],
+        "response_targets": [
+          "cell state",
+          "reason note",
+          "transfer overall status"
+        ],
+        "expected_observation": "Clicking a cell cycles it through complete, pending, and blocking while updating its reason note and the transfer's overall status.",
+        "location_candidates": [
+          "cell",
+          "cell state",
+          "reason note",
+          "transfer overall status",
+          "matrix cell",
+          "Page 5 area related to matrix cell"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "cell"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 1,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p5.cell",
+              "unit_label": "cell",
+              "source_target": "cell"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Clicking a cell cycles it through complete, pending, and blocking while updating its reason note and the transfer's overall status.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p5_matrix_cell_click",
+        "declared_states": [
+          "complete",
+          "pending",
+          "blocking"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "any",
+        "minimum_successes": 1,
+        "declared_units": [
+          {
+            "unit_id": "p5.cell",
+            "unit_kind": "target",
+            "label": "cell",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "cell state",
+              "reason note",
+              "transfer overall status"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 6,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 6 | Source law versus our workflow",
+            "Distinguish the external legal context — the CL",
+            "AIRE Definition of Waste Code of Practice framework for documenting legitimate reuse",
+            "Environment Agency's Land Contamination Risk Management framework",
+            "Waste Framework Directive's waste hierarchy",
+            "definitions — from StrataPass's own non-binding functions"
+          ],
+          "location_candidates": [
+            "Main content area on page 6"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 6 | Source law versus our workflow",
+          "Distinguish the external legal context — the CL",
+          "AIRE Definition of Waste Code of Practice framework for documenting legitimate reuse",
+          "Environment Agency's Land Contamination Risk Management framework",
+          "Waste Framework Directive's waste hierarchy",
+          "definitions — from StrataPass's own non-binding functions"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "6. Page 6 | Source law versus our workflow: Distinguish the external legal context — the CL:AIRE Definition of Waste Code of Practice framework for documenting legitimate reuse, the Environment Agency's Land Contamination Risk Management framework, and the Waste Framework Directive's waste hierarchy and definitions — from StrataPass's own non-binding functions. Clicking each of these three frameworks shows what it governs and the explicit boundary line that the platform documents and organises workflow but never makes binding waste-status, contamination, tax, permitting, or legal decisions, and never replaces required qualified persons, sampling, or declarations.",
+        "page": 6,
+        "target_objects": [
+          "Page 6 | Source law versus our workflow",
+          "Distinguish the external legal context — the CL",
+          "AIRE Definition of Waste Code of Practice framework for documenting legitimate reuse",
+          "Environment Agency's Land Contamination Risk Management framework",
+          "Waste Framework Directive's waste hierarchy",
+          "definitions — from StrataPass's own non-binding functions"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 6"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 6
+        },
+        "expectations": {
+          "before": "page 6 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P6-HOOK",
+      "template_id": "interaction.click_semantic",
+      "page": 6,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.click_semantic_target",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "activation_click",
+          "declared": "click"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "CL:AIRE Definition of Waste Code of Practice",
+            "Land Contamination Risk Management",
+            "Waste Framework Directive",
+            "what it governs",
+            "boundary line",
+            "external legal frameworks"
+          ],
+          "location_candidates": [
+            "CL:AIRE Definition of Waste Code of Practice",
+            "Land Contamination Risk Management",
+            "Waste Framework Directive",
+            "what it governs",
+            "boundary line",
+            "external legal frameworks",
+            "Page 6 area related to external legal frameworks"
+          ]
+        },
+        "temporal_pattern": [
+          "state_transition"
+        ],
+        "response": {
+          "channels": [
+            "semantic_text",
+            "visual_highlight",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "what it governs",
+            "boundary line"
+          ],
+          "expected_observation": "Clicking each of the three frameworks reveals what it governs and the explicit non-binding boundary line."
+        },
+        "relation": {
+          "types": [
+            "per_target_mapping"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "interaction.click_semantic_target",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.claire",
+            "unit_kind": "target",
+            "label": "CL:AIRE Definition of Waste Code of Practice",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "what it governs",
+              "boundary line"
+            ]
+          },
+          {
+            "unit_id": "p6.lcrm",
+            "unit_kind": "target",
+            "label": "Land Contamination Risk Management",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "what it governs",
+              "boundary line"
+            ]
+          },
+          {
+            "unit_id": "p6.wfd",
+            "unit_kind": "target",
+            "label": "Waste Framework Directive",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "what it governs",
+              "boundary line"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Semantic click response",
+      "bindings": {
+        "target": [
+          "CL:AIRE Definition of Waste Code of Practice",
+          "Land Contamination Risk Management",
+          "Waste Framework Directive",
+          "what it governs",
+          "boundary line",
+          "external legal frameworks"
+        ],
+        "trigger": "click",
+        "response": "Clicking each of the three frameworks reveals what it governs and the explicit non-binding boundary line.",
+        "checkpoints": [],
+        "source_span": "Clicking each of these three frameworks shows what it governs and the explicit boundary line that the platform documents and organises workflow but never makes binding waste-status, contamination, tax, permitting, or legal decisions, and never replaces required qualified persons, sampling, or declarations.",
+        "page": 6,
+        "target_objects": [
+          "CL:AIRE Definition of Waste Code of Practice",
+          "Land Contamination Risk Management",
+          "Waste Framework Directive",
+          "what it governs",
+          "boundary line",
+          "external legal frameworks"
+        ],
+        "trigger_targets": [
+          "CL:AIRE Definition of Waste Code of Practice",
+          "Land Contamination Risk Management",
+          "Waste Framework Directive"
+        ],
+        "response_targets": [
+          "what it governs",
+          "boundary line"
+        ],
+        "expected_observation": "Clicking each of the three frameworks reveals what it governs and the explicit non-binding boundary line.",
+        "location_candidates": [
+          "CL:AIRE Definition of Waste Code of Practice",
+          "Land Contamination Risk Management",
+          "Waste Framework Directive",
+          "what it governs",
+          "boundary line",
+          "external legal frameworks",
+          "Page 6 area related to external legal frameworks"
+        ],
+        "action_params": {
+          "mode": "each_declared_target",
+          "action": "click_target",
+          "targets": [
+            "CL:AIRE Definition of Waste Code of Practice",
+            "Land Contamination Risk Management",
+            "Waste Framework Directive"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p6.claire",
+              "unit_label": "CL:AIRE Definition of Waste Code of Practice",
+              "source_target": "CL:AIRE Definition of Waste Code of Practice"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p6.lcrm",
+              "unit_label": "Land Contamination Risk Management",
+              "source_target": "Land Contamination Risk Management"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p6.wfd",
+              "unit_label": "Waste Framework Directive",
+              "source_target": "Waste Framework Directive"
+            }
+          ],
+          "ambient_baseline": true,
+          "capture_per_target": [
+            "before",
+            "after",
+            "dom_state"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "Clicking each of the three frameworks reveals what it governs and the explicit non-binding boundary line.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p6_framework_click",
+        "declared_states": [
+          "CL:AIRE Definition of Waste Code of Practice",
+          "Land Contamination Risk Management",
+          "Waste Framework Directive"
+        ],
+        "declared_checkpoints": [],
+        "unit_quantifier": "all",
+        "minimum_successes": 3,
+        "declared_units": [
+          {
+            "unit_id": "p6.claire",
+            "unit_kind": "target",
+            "label": "CL:AIRE Definition of Waste Code of Practice",
+            "ordinal": 1,
+            "trigger": "click",
+            "expected_response_channels": [
+              "what it governs",
+              "boundary line"
+            ]
+          },
+          {
+            "unit_id": "p6.lcrm",
+            "unit_kind": "target",
+            "label": "Land Contamination Risk Management",
+            "ordinal": 2,
+            "trigger": "click",
+            "expected_response_channels": [
+              "what it governs",
+              "boundary line"
+            ]
+          },
+          {
+            "unit_id": "p6.wfd",
+            "unit_kind": "target",
+            "label": "Waste Framework Directive",
+            "ordinal": 3,
+            "trigger": "click",
+            "expected_response_channels": [
+              "what it governs",
+              "boundary line"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "all_declared_targets_located",
+          "runtime_and_navigation_valid",
+          "click_accepted"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "response_matches_selected_target",
+        "declared_response_channels_update",
+        "cross_channel_sync_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P7-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 7,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 7 | From operations to the investment case",
+            "Use the line \"You've seen how the evidence moves — here's what we're raising to build it\" to hand off from the product story to the funding story",
+            "keeping the page to that single bridging statement"
+          ],
+          "location_candidates": [
+            "Main content area on page 7"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 7 | From operations to the investment case",
+          "Use the line \"You've seen how the evidence moves — here's what we're raising to build it\" to hand off from the product story to the funding story",
+          "keeping the page to that single bridging statement"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "7. Page 7 | From operations to the investment case: Use the line \"You've seen how the evidence moves — here's what we're raising to build it\" to hand off from the product story to the funding story, keeping the page to that single bridging statement.",
+        "page": 7,
+        "target_objects": [
+          "Page 7 | From operations to the investment case",
+          "Use the line \"You've seen how the evidence moves — here's what we're raising to build it\" to hand off from the product story to the funding story",
+          "keeping the page to that single bridging statement"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 7"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 7
+        },
+        "expectations": {
+          "before": "page 7 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 8,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 8 | The seed raise and its milestones",
+            "Present an illustrative £1.6 million seed round allocated 45% to product",
+            "compliance workflows",
+            "30% to integrations",
+            "15% to commercial pilots",
+            "10% to operations"
+          ],
+          "location_candidates": [
+            "Main content area on page 8"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 8 | The seed raise and its milestones",
+          "Present an illustrative £1.6 million seed round allocated 45% to product",
+          "compliance workflows",
+          "30% to integrations",
+          "15% to commercial pilots",
+          "10% to operations"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "8. Page 8 | The seed raise and its milestones: Present an illustrative £1.6 million seed round allocated 45% to product and compliance workflows, 30% to integrations, 15% to commercial pilots, and 10% to operations. A slider stepping along the build roadmap moves through four labelled checkpoints in that order, and at each checkpoint the matching allocation bucket highlights while its percentage and the milestone it unlocks update together, so investors can follow where the money goes and in what dependency order.",
+        "page": 8,
+        "target_objects": [
+          "Page 8 | The seed raise and its milestones",
+          "Present an illustrative £1.6 million seed round allocated 45% to product",
+          "compliance workflows",
+          "30% to integrations",
+          "15% to commercial pilots",
+          "10% to operations"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 8"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 8
+        },
+        "expectations": {
+          "before": "page 8 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P8-HOOK",
+      "template_id": "interaction.slider_or_scrubber",
+      "page": 8,
+      "axis": "interaction",
+      "severity": "critical",
+      "strategy_id": "interaction.slider_range_control",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "interaction_episode",
+        "trigger": {
+          "family": "value_slider_scrubber",
+          "declared": "slider"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "build roadmap slider",
+            "allocation bucket highlight",
+            "percentage",
+            "milestone"
+          ],
+          "location_candidates": [
+            "build roadmap slider",
+            "allocation bucket highlight",
+            "percentage",
+            "milestone",
+            "Page 8 area related to build roadmap slider"
+          ]
+        },
+        "temporal_pattern": [
+          "checkpointed"
+        ],
+        "response": {
+          "channels": [
+            "numeric_value",
+            "semantic_text",
+            "chart_or_map_state"
+          ],
+          "declared_targets": [
+            "allocation bucket highlight",
+            "percentage",
+            "milestone"
+          ],
+          "expected_observation": "The slider steps through all four labelled checkpoints in order, each highlighting its allocation bucket and updating percentage and milestone."
+        },
+        "relation": {
+          "types": [
+            "checkpoint_correspondence"
+          ],
+          "checkpoints": [
+            "product and compliance workflows",
+            "integrations",
+            "commercial pilots",
+            "operations"
+          ]
+        },
+        "evidence": {
+          "strategy_id": "interaction.slider_range_control",
+          "requirements": [
+            "target_resolution_trace",
+            "before_after_frames",
+            "dom_states",
+            "ambient_baseline"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p8.product",
+            "unit_kind": "checkpoint",
+            "label": "product and compliance workflows",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "allocation bucket highlight",
+              "percentage",
+              "milestone"
+            ]
+          },
+          {
+            "unit_id": "p8.integrations",
+            "unit_kind": "checkpoint",
+            "label": "integrations",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "allocation bucket highlight",
+              "percentage",
+              "milestone"
+            ]
+          },
+          {
+            "unit_id": "p8.pilots",
+            "unit_kind": "checkpoint",
+            "label": "commercial pilots",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "allocation bucket highlight",
+              "percentage",
+              "milestone"
+            ]
+          },
+          {
+            "unit_id": "p8.operations",
+            "unit_kind": "checkpoint",
+            "label": "operations",
+            "ordinal": 4,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "allocation bucket highlight",
+              "percentage",
+              "milestone"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Slider or scrubber linkage",
+      "bindings": {
+        "target": [
+          "build roadmap slider",
+          "allocation bucket highlight",
+          "percentage",
+          "milestone"
+        ],
+        "trigger": "slider",
+        "response": "The slider steps through all four labelled checkpoints in order, each highlighting its allocation bucket and updating percentage and milestone.",
+        "checkpoints": [
+          "product and compliance workflows",
+          "integrations",
+          "commercial pilots",
+          "operations"
+        ],
+        "source_span": "A slider stepping along the build roadmap moves through four labelled checkpoints in that order, and at each checkpoint the matching allocation bucket highlights while its percentage and the milestone it unlocks update together, so investors can follow where the money goes and in what dependency order.",
+        "page": 8,
+        "target_objects": [
+          "build roadmap slider",
+          "allocation bucket highlight",
+          "percentage",
+          "milestone"
+        ],
+        "trigger_targets": [
+          "build roadmap slider"
+        ],
+        "response_targets": [
+          "allocation bucket highlight",
+          "percentage",
+          "milestone"
+        ],
+        "expected_observation": "The slider steps through all four labelled checkpoints in order, each highlighting its allocation bucket and updating percentage and milestone.",
+        "location_candidates": [
+          "build roadmap slider",
+          "allocation bucket highlight",
+          "percentage",
+          "milestone",
+          "Page 8 area related to build roadmap slider"
+        ],
+        "action_params": {
+          "mode": "declared_checkpoints",
+          "action": "set_range_value_or_drag_handle",
+          "checkpoints": [
+            "product and compliance workflows",
+            "integrations",
+            "commercial pilots",
+            "operations"
+          ],
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 4,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "drag",
+              "unit_id": "p8.product",
+              "unit_label": "product and compliance workflows",
+              "source_target": "roadmap checkpoint",
+              "checkpoint": "product and compliance workflows"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "drag",
+              "unit_id": "p8.integrations",
+              "unit_label": "integrations",
+              "source_target": "roadmap checkpoint",
+              "checkpoint": "integrations"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "drag",
+              "unit_id": "p8.pilots",
+              "unit_label": "commercial pilots",
+              "source_target": "roadmap checkpoint",
+              "checkpoint": "commercial pilots"
+            },
+            {
+              "operation_id": "operation-4",
+              "ordinal": 4,
+              "action": "drag",
+              "unit_id": "p8.operations",
+              "unit_label": "operations",
+              "source_target": "roadmap checkpoint",
+              "checkpoint": "operations"
+            }
+          ],
+          "require_all_declared": true,
+          "capture_per_checkpoint": [
+            "control_value",
+            "linked_dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The slider steps through all four labelled checkpoints in order, each highlighting its allocation bucket and updating percentage and milestone.",
+          "checkpoints": [
+            {
+              "value": "product and compliance workflows",
+              "expected_response": "The slider steps through all four labelled checkpoints in order, each highlighting its allocation bucket and updating percentage and milestone."
+            },
+            {
+              "value": "integrations",
+              "expected_response": "The slider steps through all four labelled checkpoints in order, each highlighting its allocation bucket and updating percentage and milestone."
+            },
+            {
+              "value": "commercial pilots",
+              "expected_response": "The slider steps through all four labelled checkpoints in order, each highlighting its allocation bucket and updating percentage and milestone."
+            },
+            {
+              "value": "operations",
+              "expected_response": "The slider steps through all four labelled checkpoints in order, each highlighting its allocation bucket and updating percentage and milestone."
+            }
+          ]
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "before_after_frames",
+          "dom_states",
+          "ambient_baseline"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p8_roadmap_slider",
+        "declared_states": [
+          "product and compliance workflows",
+          "integrations",
+          "commercial pilots",
+          "operations"
+        ],
+        "declared_checkpoints": [
+          "product and compliance workflows",
+          "integrations",
+          "commercial pilots",
+          "operations"
+        ],
+        "controlled_variable": "roadmap checkpoint",
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p8.product",
+            "unit_kind": "checkpoint",
+            "label": "product and compliance workflows",
+            "ordinal": 1,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "allocation bucket highlight",
+              "percentage",
+              "milestone"
+            ]
+          },
+          {
+            "unit_id": "p8.integrations",
+            "unit_kind": "checkpoint",
+            "label": "integrations",
+            "ordinal": 2,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "allocation bucket highlight",
+              "percentage",
+              "milestone"
+            ]
+          },
+          {
+            "unit_id": "p8.pilots",
+            "unit_kind": "checkpoint",
+            "label": "commercial pilots",
+            "ordinal": 3,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "allocation bucket highlight",
+              "percentage",
+              "milestone"
+            ]
+          },
+          {
+            "unit_id": "p8.operations",
+            "unit_kind": "checkpoint",
+            "label": "operations",
+            "ordinal": 4,
+            "trigger": "slider",
+            "expected_response_channels": [
+              "allocation bucket highlight",
+              "percentage",
+              "milestone"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "control_moved",
+          "declared_checkpoints_reached",
+          "runtime_and_navigation_valid"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "linked_state_updates_at_checkpoints",
+        "control_and_state_semantically_consistent"
+      ]
+    },
+    {
+      "selection_id": "SEL-P9-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 9,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 9 | Contamination risk is staged, not automatic",
+            "Explain that land-contamination risk management is a staged process of risk assessment",
+            "options appraisal",
+            "remediation where required",
+            "verification",
+            "stress that this is deliberate professional judgement rather than a single automated classification"
+          ],
+          "location_candidates": [
+            "Main content area on page 9"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 9 | Contamination risk is staged, not automatic",
+          "Explain that land-contamination risk management is a staged process of risk assessment",
+          "options appraisal",
+          "remediation where required",
+          "verification",
+          "stress that this is deliberate professional judgement rather than a single automated classification"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "9. Page 9 | Contamination risk is staged, not automatic: Explain that land-contamination risk management is a staged process of risk assessment, then options appraisal, then remediation where required, then verification, and stress that this is deliberate professional judgement rather than a single automated classification. A visible Next control advances one stage at a time; each step reveals that stage's purpose and marks it complete while the accumulated progress bar of completed stages carries forward, ending on verification.",
+        "page": 9,
+        "target_objects": [
+          "Page 9 | Contamination risk is staged, not automatic",
+          "Explain that land-contamination risk management is a staged process of risk assessment",
+          "options appraisal",
+          "remediation where required",
+          "verification",
+          "stress that this is deliberate professional judgement rather than a single automated classification"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 9"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 9
+        },
+        "expectations": {
+          "before": "page 9 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    },
+    {
+      "selection_id": "SEL-P9-HOOK",
+      "template_id": "process.manual_step",
+      "page": 9,
+      "axis": "dynamic",
+      "severity": "critical",
+      "strategy_id": "process.manual_step_sequence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "process_episode",
+        "trigger": {
+          "family": "manual_process_step",
+          "declared": "manual-step"
+        },
+        "carrier": {
+          "type": "native_or_custom_control",
+          "declared_targets": [
+            "Next",
+            "stage purpose",
+            "marked complete",
+            "progress bar",
+            "contamination risk stages"
+          ],
+          "location_candidates": [
+            "Next",
+            "stage purpose",
+            "marked complete",
+            "progress bar",
+            "contamination risk stages",
+            "Page 9 area related to contamination risk stages"
+          ]
+        },
+        "temporal_pattern": [
+          "ordered_sequence",
+          "repeated"
+        ],
+        "response": {
+          "channels": [
+            "process_state"
+          ],
+          "declared_targets": [
+            "stage purpose",
+            "marked complete",
+            "progress bar"
+          ],
+          "expected_observation": "The Next control advances through all four stages, revealing each purpose and carrying the progress bar forward, ending on verification."
+        },
+        "relation": {
+          "types": [
+            "path_progression",
+            "terminal_state"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "process.manual_step_sequence",
+          "requirements": [
+            "target_resolution_trace",
+            "step_click_log",
+            "process_frames",
+            "dom_states"
+          ]
+        },
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p9.assessment",
+            "unit_kind": "step",
+            "label": "risk assessment",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage purpose",
+              "marked complete",
+              "progress bar"
+            ]
+          },
+          {
+            "unit_id": "p9.appraisal",
+            "unit_kind": "step",
+            "label": "options appraisal",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage purpose",
+              "marked complete",
+              "progress bar"
+            ]
+          },
+          {
+            "unit_id": "p9.remediation",
+            "unit_kind": "step",
+            "label": "remediation where required",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage purpose",
+              "marked complete",
+              "progress bar"
+            ]
+          },
+          {
+            "unit_id": "p9.verification",
+            "unit_kind": "step",
+            "label": "verification",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage purpose",
+              "marked complete",
+              "progress bar"
+            ]
+          }
+        ]
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Manual step process",
+      "bindings": {
+        "target": [
+          "Next",
+          "stage purpose",
+          "marked complete",
+          "progress bar",
+          "contamination risk stages"
+        ],
+        "trigger": "manual-step",
+        "response": "The Next control advances through all four stages, revealing each purpose and carrying the progress bar forward, ending on verification.",
+        "checkpoints": [],
+        "source_span": "A visible Next control advances one stage at a time; each step reveals that stage's purpose and marks it complete while the accumulated progress bar of completed stages carries forward, ending on verification.",
+        "page": 9,
+        "target_objects": [
+          "Next",
+          "stage purpose",
+          "marked complete",
+          "progress bar",
+          "contamination risk stages"
+        ],
+        "trigger_targets": [
+          "Next"
+        ],
+        "response_targets": [
+          "stage purpose",
+          "marked complete",
+          "progress bar"
+        ],
+        "expected_observation": "The Next control advances through all four stages, revealing each purpose and carrying the progress bar forward, ending on verification.",
+        "location_candidates": [
+          "Next",
+          "stage purpose",
+          "marked complete",
+          "progress bar",
+          "contamination risk stages",
+          "Page 9 area related to contamination risk stages"
+        ],
+        "action_params": {
+          "mode": "adaptive_until_terminal_or_no_change",
+          "action": "click_ranked_manual_step_target",
+          "targets": [
+            "Next"
+          ],
+          "target_mode": "query_declared_or_presenter_control_family",
+          "minimum_distinct_states": 3,
+          "operation_policy": "exact_declared_operations",
+          "operation_count": 3,
+          "operations": [
+            {
+              "operation_id": "operation-1",
+              "ordinal": 1,
+              "action": "click",
+              "unit_id": "p9.appraisal",
+              "unit_label": "options appraisal",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-2",
+              "ordinal": 2,
+              "action": "click",
+              "unit_id": "p9.remediation",
+              "unit_label": "remediation where required",
+              "source_target": "Next"
+            },
+            {
+              "operation_id": "operation-3",
+              "ordinal": 3,
+              "action": "click",
+              "unit_id": "p9.verification",
+              "unit_label": "verification",
+              "source_target": "Next"
+            }
+          ],
+          "initial_observation_unit_ids": [
+            "p9.assessment"
+          ],
+          "capture_per_state": [
+            "clicked_target",
+            "dom_state",
+            "screenshot"
+          ]
+        },
+        "expectations": {
+          "before": "Capture a no-input baseline before user input.",
+          "after": "The Next control advances through all four stages, revealing each purpose and carrying the progress bar forward, ending on verification.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "target_resolution_trace",
+          "step_click_log",
+          "process_frames",
+          "dom_states"
+        ],
+        "carrier_scope": "content",
+        "origin_contract_id": "p9_stage_stepper",
+        "declared_states": [
+          "risk assessment",
+          "options appraisal",
+          "remediation where required",
+          "verification"
+        ],
+        "declared_checkpoints": [],
+        "control_family": "presenter_manual_step",
+        "unit_quantifier": "all",
+        "minimum_successes": 4,
+        "declared_units": [
+          {
+            "unit_id": "p9.assessment",
+            "unit_kind": "step",
+            "label": "risk assessment",
+            "ordinal": 1,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage purpose",
+              "marked complete",
+              "progress bar"
+            ]
+          },
+          {
+            "unit_id": "p9.appraisal",
+            "unit_kind": "step",
+            "label": "options appraisal",
+            "ordinal": 2,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage purpose",
+              "marked complete",
+              "progress bar"
+            ]
+          },
+          {
+            "unit_id": "p9.remediation",
+            "unit_kind": "step",
+            "label": "remediation where required",
+            "ordinal": 3,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage purpose",
+              "marked complete",
+              "progress bar"
+            ]
+          },
+          {
+            "unit_id": "p9.verification",
+            "unit_kind": "step",
+            "label": "verification",
+            "ordinal": 4,
+            "trigger": "manual-step",
+            "expected_response_channels": [
+              "stage purpose",
+              "marked complete",
+              "progress bar"
+            ]
+          }
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "control_located",
+          "runtime_and_navigation_valid",
+          "accepted_steps_detected"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_sequence_progresses",
+        "declared_states_are_distinct",
+        "state_semantics_match_request",
+        "reset_only_if_explicit"
+      ]
+    },
+    {
+      "selection_id": "SEL-P10-CONTENT",
+      "template_id": "content.semantic_presence",
+      "page": 10,
+      "axis": "static",
+      "severity": "major",
+      "strategy_id": "content.static_semantic_presence",
+      "contract": {
+        "schema_version": "novapptbench_compositional_contract_v1",
+        "scope": "page_content",
+        "trigger": {
+          "family": "page_enter",
+          "declared": "page-enter"
+        },
+        "carrier": {
+          "type": "rendered_page",
+          "declared_targets": [
+            "Page 10 | The ask",
+            "Close with the decision you want — fund the commercial pilots",
+            "proceed to diligence —",
+            "restate in one line the boundary that StrataPass supports the evidence workflow without substituting for legal",
+            "permitting",
+            "qualified-person determinations"
+          ],
+          "location_candidates": [
+            "Main content area on page 10"
+          ]
+        },
+        "temporal_pattern": [
+          "snapshot"
+        ],
+        "response": {
+          "channels": [
+            "semantic_content"
+          ],
+          "declared_targets": [],
+          "expected_observation": "The page clearly expresses the requested topic and content point."
+        },
+        "relation": {
+          "types": [
+            "coverage"
+          ],
+          "checkpoints": []
+        },
+        "evidence": {
+          "strategy_id": "content.static_semantic_presence",
+          "requirements": [
+            "settled_screenshot",
+            "visible_dom_text",
+            "visual_judge"
+          ]
+        }
+      },
+      "score_unit": "integer_0_to_5",
+      "localized_label": "Page content coverage",
+      "bindings": {
+        "target": [
+          "Page 10 | The ask",
+          "Close with the decision you want — fund the commercial pilots",
+          "proceed to diligence —",
+          "restate in one line the boundary that StrataPass supports the evidence workflow without substituting for legal",
+          "permitting",
+          "qualified-person determinations"
+        ],
+        "trigger": "page-enter",
+        "response": "The page clearly expresses the requested topic and content point.",
+        "checkpoints": [],
+        "source_span": "10. Page 10 | The ask: Close with the decision you want — fund the commercial pilots and proceed to diligence — and restate in one line the boundary that StrataPass supports the evidence workflow without substituting for legal, permitting, or qualified-person determinations; keep the page to that ask and that reassurance.",
+        "page": 10,
+        "target_objects": [
+          "Page 10 | The ask",
+          "Close with the decision you want — fund the commercial pilots",
+          "proceed to diligence —",
+          "restate in one line the boundary that StrataPass supports the evidence workflow without substituting for legal",
+          "permitting",
+          "qualified-person determinations"
+        ],
+        "expected_observation": "The page clearly expresses the requested topic and content point.",
+        "location_candidates": [
+          "Main content area on page 10"
+        ],
+        "action_params": {
+          "mode": "enter_page",
+          "page": 10
+        },
+        "expectations": {
+          "before": "page 10 is active",
+          "after": "The page clearly expresses the requested topic and content point.",
+          "checkpoints": []
+        },
+        "evidence_requirements": [
+          "settled_screenshot",
+          "visible_dom_text",
+          "visual_judge"
+        ]
+      },
+      "evaluation_semantics": {
+        "evidence_gates": [
+          "correct_page_visible",
+          "visual_or_dom_evidence_available"
+        ],
+        "diagnostics_are_internal": true,
+        "judge_only_query_grounded": true,
+        "generic_quality_owned_by_page_rubric": true
+      },
+      "internal_diagnostic_roles": [
+        "declared_claims_covered",
+        "declared_relationships_semantically_correct"
+      ]
+    }
+  ],
+  "compatibility_evidence_expansion": {
+    "probe-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P10-CONTENT": [
+          "P10-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-AN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-CA1"
+        ],
+        "SEL-P4-HOOK-2": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-IN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ],
+        "SEL-P9-HOOK": [
+          "P9-AN1"
+        ]
+      }
+    },
+    "score-checklist.json": {
+      "artifact_role": "runtime_evidence_compatibility_expansion",
+      "selection_id_to_item_ids": {
+        "SEL-D5": [
+          "D5"
+        ],
+        "SEL-P1-CONTENT": [
+          "P1-C1"
+        ],
+        "SEL-P10-CONTENT": [
+          "P10-C1"
+        ],
+        "SEL-P2-CONTENT": [
+          "P2-C1"
+        ],
+        "SEL-P3-CONTENT": [
+          "P3-C1"
+        ],
+        "SEL-P3-HOOK": [
+          "P3-AN1"
+        ],
+        "SEL-P4-CONTENT": [
+          "P4-C1"
+        ],
+        "SEL-P4-HOOK": [
+          "P4-CA1"
+        ],
+        "SEL-P4-HOOK-2": [
+          "P4-IN1"
+        ],
+        "SEL-P5-CONTENT": [
+          "P5-C1"
+        ],
+        "SEL-P5-HOOK": [
+          "P5-IN1"
+        ],
+        "SEL-P6-CONTENT": [
+          "P6-C1"
+        ],
+        "SEL-P6-HOOK": [
+          "P6-IN1"
+        ],
+        "SEL-P7-CONTENT": [
+          "P7-C1"
+        ],
+        "SEL-P8-CONTENT": [
+          "P8-C1"
+        ],
+        "SEL-P8-HOOK": [
+          "P8-IN1"
+        ],
+        "SEL-P9-CONTENT": [
+          "P9-C1"
+        ],
+        "SEL-P9-HOOK": [
+          "P9-AN1"
+        ]
+      }
+    }
+  }
+}
